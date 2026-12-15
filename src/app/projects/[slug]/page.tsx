@@ -8,6 +8,8 @@ import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { PROJECTS, getProject } from "@/data/projects";
+import { getTech } from "@/data/tech";
+import { ArchDiagram } from "@/components/ArchDiagram";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -26,6 +28,8 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
   const idx = PROJECTS.findIndex((x) => x.slug === slug);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const techs = p.tech.map(getTech).filter((x): x is NonNullable<typeof x> => !!x);
+  const gallery = p.gallery.filter((g) => g.src);
 
   return (
     <>
@@ -42,17 +46,15 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 <h1>{p.title}</h1>
                 <p className="lead">{p.excerpt}</p>
                 <div className="dmeta">
-                  {p.info.slice(0, 4).map((m) => (
-                    <div className="m" key={m.k}>
-                      <div className="k">{m.k}</div>
-                      <div className="v">{m.v}</div>
-                    </div>
-                  ))}
+                  <div className="m"><div className="k">Organization</div><div className="v">{p.owner}</div></div>
+                  <div className="m"><div className="k">My role</div><div className="v">{p.role}</div></div>
+                  <div className="m"><div className="k">Year</div><div className="v">{p.year}</div></div>
+                  {p.commits ? <div className="m"><div className="k">My commits</div><div className="v">{p.commits.toLocaleString("en-US")}</div></div> : null}
                 </div>
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Media media={p.cover} className="bigmedia" dual note="16:9 hero media · replace in code" />
+              <Media media={p.cover} className="bigmedia" art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.owner }} />
             </Reveal>
           </div>
         </header>
@@ -78,12 +80,22 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                       <li key={f}><Icon name="check" /> {f}</li>
                     ))}
                   </ul>
-                  <h2>Gallery</h2>
-                  <div className="gallery">
-                    {p.gallery.map((g, i) => (
-                      <Media key={i} media={g} className={i === 0 ? "wide" : ""} note="replace in code" />
-                    ))}
-                  </div>
+                  {p.arch && (
+                    <>
+                      <h2>Architecture</h2>
+                      <ArchDiagram layers={p.arch} />
+                    </>
+                  )}
+                  {gallery.length > 0 && (
+                    <>
+                      <h2>Gallery</h2>
+                      <div className="gallery">
+                        {gallery.map((g, i) => (
+                          <Media key={i} media={g} className={i === 0 ? "wide" : ""} alt={`${p.title} screenshot ${i + 1}`} />
+                        ))}
+                      </div>
+                    </>
+                  )}
                   {p.impact && (
                     <>
                       <h2>Impact</h2>
@@ -105,11 +117,16 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 <div className="card">
                   <h4>Tech Stack</h4>
                   <div className="tags">
-                    {p.tags.map((t) => (
-                      <span className="tag" key={t}>{t}</span>
+                    {techs.map((t) => (
+                      <Link className="tag tag-link" key={t.slug} href={`/tech/${t.slug}`}>{t.name}</Link>
                     ))}
                   </div>
                 </div>
+                {p.repo && (
+                  <a className="btn btn-ghost" style={{ width: "100%", justifyContent: "center" }} href={p.repo} target="_blank" rel="noopener noreferrer">
+                    <Icon name="github" /> View on GitHub
+                  </a>
+                )}
                 {p.link && (
                   <a className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }} href={p.link} target="_blank" rel="noopener noreferrer">
                     Visit Live Site <Icon name="arrowUpRight" />

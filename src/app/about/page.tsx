@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { EXPERIENCE, EDUCATION, CERTS, SKILLS } from "@/data/site";
+import { findTech } from "@/data/tech";
 
 export const metadata: Metadata = {
   title: "About",
@@ -146,6 +147,7 @@ export default function AboutPage() {
             <Reveal>
               <div className="eyebrow">Tech Stack</div>
               <h2 className="sec-title">Tools I work with daily</h2>
+              <p className="sec-sub">Highlighted tags open a page on how I use that technology. <Link href="/tech">See the full stack →</Link></p>
             </Reveal>
             <div className="skill-grid">
               {SKILLS.map((s, i) => (
@@ -153,9 +155,14 @@ export default function AboutPage() {
                   <div className="card skill-card">
                     <h4><Icon name={s.icon} /> {s.title}</h4>
                     <div className="tags">
-                      {s.items.map((t) => (
-                        <span className="tag" key={t}>{t}</span>
-                      ))}
+                      {s.items.map((t) => {
+                        const tech = findTech(t);
+                        return tech ? (
+                          <Link className="tag tag-link" key={t} href={`/tech/${tech.slug}`}>{t}</Link>
+                        ) : (
+                          <span className="tag" key={t}>{t}</span>
+                        );
+                      })}
                     </div>
                   </div>
                 </Reveal>

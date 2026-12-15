@@ -36,9 +36,10 @@ function BlockView({ b }: { b: Block }) {
         </ul>
       );
     case "embed":
+      if (!b.media.src) return null; // add an image/video src in data/posts.ts to show it
       return (
         <div className="embed">
-          <Media media={b.media} note="in-article media · replace in code" />
+          <Media media={b.media} />
           {b.caption && <div className="cap">{b.caption}</div>}
         </div>
       );
@@ -77,7 +78,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
             </div>
           </div>
           <div className="wrap">
-            <Media media={p.cover} className="art-cover" dual note="cover · replace in code" />
+            <Media media={p.cover} className="art-cover" art={{ title: p.title, tags: [p.category, p.read], sub: "Blog" }} />
           </div>
         </header>
 
@@ -106,7 +107,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
               {related.map((r) => (
                 <Link className="card bcard" key={r.slug} href={`/blog/${r.slug}`}>
                   <div className="bmedia">
-                    <Media media={r.cover} note="cover · replace" />
+                    <Media media={r.cover} art={{ title: r.title, tags: [r.category, r.read], sub: "Blog" }} />
                     <span className="barrow"><Icon name="arrowUpRight" /></span>
                   </div>
                   <div className="bbody">

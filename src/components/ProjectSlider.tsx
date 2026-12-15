@@ -8,6 +8,8 @@ import { PROJECTS } from "@/data/projects";
 import { Media } from "./Media";
 import { Icon } from "./icons";
 
+const FEATURED = PROJECTS.filter((p) => p.featured);
+
 export function ProjectSlider() {
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "start" },
@@ -33,9 +35,9 @@ export function ProjectSlider() {
     <div className="pslider">
       <div className="pviewport" ref={emblaRef}>
         <div className="ptrack">
-          {PROJECTS.map((p, i) => (
+          {FEATURED.map((p, i) => (
             <div className="pslide" key={p.slug}>
-              <Media media={p.cover} dual note="16:9 · replace in code" />
+              <Media media={p.cover} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.owner }} />
               <div className="pinfo">
                 <div className="pnum">{String(i + 1).padStart(2, "0")}</div>
                 <h3>{p.title}</h3>
@@ -62,7 +64,7 @@ export function ProjectSlider() {
       </button>
       <div className="pbar">
         <div className="pdots">
-          {PROJECTS.map((_, i) => (
+          {FEATURED.map((_, i) => (
             <button
               key={i}
               className={`pdot${selected === i ? " on" : ""}`}
@@ -72,7 +74,7 @@ export function ProjectSlider() {
           ))}
         </div>
         <div className="pcount">
-          <b>{String(selected + 1).padStart(2, "0")}</b> / {String(PROJECTS.length).padStart(2, "0")}
+          <b>{String(selected + 1).padStart(2, "0")}</b> / {String(FEATURED.length).padStart(2, "0")}
         </div>
       </div>
     </div>

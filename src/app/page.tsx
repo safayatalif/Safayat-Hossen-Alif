@@ -8,6 +8,10 @@ import { WorkProcess } from "@/components/WorkProcess";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
+import { Hero3D } from "@/components/Hero3D";
+import { Tilt } from "@/components/Tilt";
+import { GithubActivity } from "@/components/GithubActivity";
+import { ORGS, PROJECTS } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { SERVICES, STATS, SITE } from "@/data/site";
 import { POSTS } from "@/data/posts";
@@ -36,6 +40,7 @@ export default function HomePage() {
             <div className="hero-stage">
               <div className="hero-word" aria-hidden="true">PORTFOLIO</div>
               <div className="hero-circle" aria-hidden="true" />
+              <Hero3D />
               <div className="hero-chip chip-a">
                 <div className="n">3+</div>
                 <div className="l">Years</div>
@@ -148,7 +153,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* TESTIMONIALS */}
+        {/* WORK & GITHUB */}
         <section className="sec" style={{ background: "var(--tint2)" }}>
           <svg className="biggraphic" style={{ left: -40, top: 20, width: 260, height: 260, animation: "drift 27s ease-in-out infinite" }} viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="40" />
@@ -157,36 +162,38 @@ export default function HomePage() {
           </svg>
           <div className="wrap">
             <Reveal>
-              <span className="sflair">kind words</span>
-              <div className="eyebrow">Testimonials</div>
-              <h2 className="sec-title">Words from people I work with</h2>
+              <div className="sec-head-row">
+                <div>
+                  <span className="sflair">proof of work</span>
+                  <div className="eyebrow">Where I&apos;ve shipped</div>
+                  <h2 className="sec-title">Teams, products and commits</h2>
+                </div>
+                <Link className="link-arrow" href="/projects">
+                  All {PROJECTS.length} Projects <Icon name="arrowUpRight" />
+                </Link>
+              </div>
             </Reveal>
-            <div className="tst-grid">
-              {[
-                "Your client's words will appear here — a short, specific result you delivered for their team or product.",
-                "A second quote slot — ready for feedback from a teammate, manager, or hospital partner you've shipped with.",
-                "A third quote slot — use it for a recommendation about your leadership, code quality, or delivery speed.",
-              ].map((q, i) => (
-                <Reveal key={i} delay={i * 70}>
-                  <div className="card tst">
-                    <div className="q">&ldquo;</div>
-                    <div className="stars">
-                      {Array.from({ length: 5 }).map((_, s) => (
-                        <Icon name="star" key={s} />
-                      ))}
-                    </div>
-                    <p>{q}</p>
-                    <div className="who">
-                      <span className="av"><Icon name="user" /></span>
-                      <div>
-                        <h5>[ Client Name ]</h5>
-                        <span className="ph-pill">ADD TESTIMONIAL</span>
+            <div className="org-grid">
+              {ORGS.map((o, i) => (
+                <Reveal key={o.org} delay={i * 70}>
+                  <Tilt>
+                    <div className="card org-card">
+                      <div className="org-n">{PROJECTS.filter((p) => p.org === o.org).length}</div>
+                      <h4>{o.title}</h4>
+                      <p>{o.text}</p>
+                      <div className="tags">
+                        {PROJECTS.filter((p) => p.org === o.org).slice(0, 4).map((p) => (
+                          <Link className="tag tag-link" key={p.slug} href={`/projects/${p.slug}`}>{p.title.split(" — ")[0]}</Link>
+                        ))}
                       </div>
                     </div>
-                  </div>
+                  </Tilt>
                 </Reveal>
               ))}
             </div>
+            <Reveal delay={80}>
+              <GithubActivity />
+            </Reveal>
           </div>
         </section>
 
@@ -214,7 +221,7 @@ export default function HomePage() {
                 <Reveal key={p.slug} delay={i * 70}>
                   <Link className="card bcard" href={`/blog/${p.slug}`}>
                     <div className="bmedia">
-                      <Media media={p.cover} note="cover · replace" />
+                      <Media media={p.cover} art={{ title: p.title, tags: [p.category, p.read], sub: "Blog" }} />
                       <span className="barrow"><Icon name="arrowUpRight" /></span>
                     </div>
                     <div className="bbody">

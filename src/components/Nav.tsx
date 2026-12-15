@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV } from "@/data/site";
-import { LogoMark } from "./LogoMark";
+import { LogoMark, Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
@@ -18,9 +18,7 @@ export function Nav() {
       <div className="nav-in">
         <Link className="logo" href="/" aria-label="Safayat Hossen Alif — Home">
           <LogoMark />
-          <span className="wm">
-            Safayat Hossen Alif<b>.</b>
-          </span>
+          <Wordmark />
         </Link>
         <div className="nav-links">
           {NAV.map((n) => (

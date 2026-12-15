@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
-import { LogoMark } from "./LogoMark";
+import { LogoMark, Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
@@ -12,9 +12,7 @@ export function Footer() {
           <div className="footer-col">
             <Link className="logo" href="/">
               <LogoMark />
-              <span className="wm">
-                Safayat Hossen Alif<b>.</b>
-              </span>
+              <Wordmark />
             </Link>
             <p className="footer-bio">{SITE.bio}</p>
           </div>

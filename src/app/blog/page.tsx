@@ -35,7 +35,7 @@ export default function BlogPage() {
                 <Reveal key={p.slug} delay={(i % 3) * 70}>
                   <Link className="card bcard" href={`/blog/${p.slug}`}>
                     <div className="bmedia">
-                      <Media media={p.cover} note="cover · replace" />
+                      <Media media={p.cover} art={{ title: p.title, tags: [p.category, p.read], sub: "Blog" }} />
                       <span className="barrow"><Icon name="arrowUpRight" /></span>
                     </div>
                     <div className="bbody">

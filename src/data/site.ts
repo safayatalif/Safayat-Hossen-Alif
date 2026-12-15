@@ -20,16 +20,36 @@ export const NAV = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "Tech", href: "/tech" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const STATS = [
   { n: "3+", l: "Years Experience" },
+  { n: "4,000+", l: "Commits in 2026" },
+  { n: "17", l: "Products Shipped" },
   { n: "5", l: "Hospital Deployments" },
-  { n: "11", l: "ERP Modules" },
-  { n: "4+", l: "Products Delivered" },
 ];
+
+/** GitHub activity, counted with GitHub commit search on 15 Dec 2026. */
+export const GITHUB = {
+  workLogin: "safayat-gigabit",
+  personalLogin: "safayatalif",
+  publicRepos: 80,
+  workCommits2026: 4017,
+  personalCommits: 872,
+  orgs: [
+    { name: "GigabitHQ", commits: 3082, text: "Gigabit's own products and client platforms" },
+    { name: "McKercher", commits: 802, text: "Solar group: portals, quoting and websites" },
+    { name: "NovaSapienLabsHQ", commits: 133, text: "Booking and venture products" },
+  ],
+  monthly2026: [
+    { m: "Jan", n: 162 }, { m: "Feb", n: 79 }, { m: "Mar", n: 76 }, { m: "Apr", n: 190 },
+    { m: "May", n: 696 }, { m: "Jun", n: 453 }, { m: "Jul", n: 502 }, { m: "Aug", n: 328 },
+    { m: "Sep", n: 445 }, { m: "Oct", n: 532 }, { m: "Nov", n: 330 }, { m: "Dec", n: 228 },
+  ],
+};
 
 export const TECH_ROW_1: { label: string; icon: IconName }[] = [
   { label: "NestJS", icon: "code" },

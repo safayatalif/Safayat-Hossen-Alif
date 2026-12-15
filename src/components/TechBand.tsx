@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon, type IconName } from "./icons";
 import { TECH_ROW_1, TECH_ROW_2 } from "@/data/site";
 
@@ -20,7 +21,7 @@ function Row({ items, rev = false }: { items: { label: string; icon: IconName }[
 export function TechBand() {
   return (
     <section className="techband">
-      <div className="tlabel">— My Stack · Tools I Build With —</div>
+      <Link className="tlabel" href="/tech">— My Stack · Tools I Build With · Explore all →</Link>
       <Row items={TECH_ROW_1} />
       <Row items={TECH_ROW_2} rev />
     </section>
