@@ -15,7 +15,7 @@ export const TECH: Tech[] = [
   { slug: "php", name: "PHP", group: "Languages", since: 2023, short: "Laravel modules for a five-hospital ERP." },
   { slug: "sql", name: "SQL", group: "Languages", since: 2022, short: "Hand-tuned queries, row locks and security policies." },
   { slug: "react", name: "React", group: "Frontend", since: 2023, short: "Dashboards, portals and fast, data-heavy UIs." },
-  { slug: "nextjs", name: "Next.js", group: "Frontend", since: 2023, short: "My go-to for SaaS, websites and admin panels." },
+  { slug: "nextjs", name: "Next.js", group: "Frontend", since: 2023, short: "My go-to for SaaS and sites, now on Next.js 16." },
   { slug: "tailwind", name: "Tailwind CSS", group: "Frontend", since: 2023, short: "Design systems that stay consistent as products grow." },
   { slug: "redux", name: "Redux Toolkit", group: "Frontend", since: 2023, short: "Predictable state for real-time and complex screens." },
   { slug: "threejs", name: "Three.js", group: "Frontend", since: 2025, short: "Light 3D and motion, like the scene on my home page." },
@@ -43,6 +43,10 @@ export const TECH: Tech[] = [
   { slug: "stripe", name: "Stripe", group: "Integrations", since: 2024, short: "Subscriptions, credits, deposits and donations." },
   { slug: "authjs", name: "Auth.js", group: "Integrations", since: 2025, short: "Sign-in with OAuth, magic links and roles." },
   { slug: "resend", name: "Resend", group: "Integrations", since: 2025, short: "Transactional email with React templates." },
+  { slug: "zod", name: "Zod", group: "Backend", since: 2024, short: "One schema to validate forms, APIs and env config." },
+  { slug: "playwright", name: "Playwright", group: "DevOps", since: 2026, short: "End-to-end tests that click through real checkouts." },
+  { slug: "sentry", name: "Sentry", group: "DevOps", since: 2026, short: "Catch production errors before users report them." },
+  { slug: "paypal", name: "PayPal", group: "Integrations", since: 2026, short: "A second checkout option next to Stripe." },
   { slug: "ai-workflows", name: "AI agents", group: "AI", since: 2025, short: "LLM features in products and in how my team ships." },
 ];
 

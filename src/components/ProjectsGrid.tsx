@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PROJECTS, PROJECT_CATEGORIES, hostOf } from "@/data/projects";
+import { PROJECTS_SORTED as PROJECTS, PROJECT_CATEGORIES, hostOf } from "@/data/projects";
 import { Media } from "./Media";
 import { Tilt } from "./Tilt";
 import { Icon } from "./icons";

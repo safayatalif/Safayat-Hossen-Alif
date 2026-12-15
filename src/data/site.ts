@@ -27,7 +27,7 @@ export const NAV = [
 
 export const STATS = [
   { n: "3+", l: "Years experience" },
-  { n: "6", l: "Live products in 2026" },
+  { n: "11", l: "Live products in 2026" },
   { n: "5", l: "Hospitals on my ERP" },
 ];
 

@@ -77,7 +77,10 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
               </div>
             </div>
           </div>
-          <div className="wrap">
+          <div className="art-hero">
+            {p.cover.kind === "image" && p.cover.src && (
+              <div className="art-bg" style={{ backgroundImage: `url(${p.cover.src})` }} aria-hidden="true" />
+            )}
             <Media media={p.cover} className="art-cover" art={{ title: p.title, tags: [p.category, p.read], sub: "Blog" }} />
           </div>
         </header>

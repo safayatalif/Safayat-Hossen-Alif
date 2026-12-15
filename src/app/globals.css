@@ -766,3 +766,82 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .footer-contact a{display:inline-flex;margin:0 6px 8px 0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px}
 }
 .live-ring{height:290px}
+
+/* ───────────── round 3 */
+/* hero: the 3D scene sits below the PORTFOLIO word, as a halo behind the photo, never under the text */
+.hero-word{z-index:3;opacity:.09}
+.hero-3d{top:190px;bottom:auto;width:600px;height:440px}
+.hero-stage:has(.hero-3d.on) .hero-circle{opacity:.4}
+@media (max-width:900px){
+  .hero-stage{position:relative}
+  .hero-word{position:relative;z-index:3;margin-bottom:0}
+  .hero-3d{top:clamp(56px,16vw,84px);width:min(100%,440px);height:400px}
+  .hero-photo{position:relative;z-index:2}
+}
+
+/* blog article: cover fills the page background, no card, no border */
+.pagehead{padding-top:132px}
+.art-hero{position:relative;margin-top:36px;height:clamp(240px,44vw,520px);overflow:hidden}
+.art-hero .media.art-cover{position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border:none;border-radius:0;background:transparent}
+.art-hero .media.art-cover img{object-fit:contain;background:transparent}
+.art-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.1);opacity:.55}
+.art-hero .cover-art{border-radius:0}
+.art-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to bottom,transparent,var(--paper));pointer-events:none;z-index:2}
+.art-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:22%;background:linear-gradient(to top,transparent,var(--paper));pointer-events:none;z-index:2}
+@media (max-width:900px){
+  .pagehead{padding-top:104px}
+  .read{padding:0 22px}
+  .art-head h1{font-size:28px;line-height:1.15}
+  .art-hero{margin-top:26px;height:62vw;min-height:220px}
+  .art-cover{aspect-ratio:auto}
+}
+
+/* contact: 3D envelope */
+.env{position:relative;width:150px;height:96px;transform-style:preserve-3d}
+.env>div{position:absolute;inset:0;border-radius:8px}
+.env-back{background:color-mix(in srgb,var(--ac) 70%,var(--dark));transform:translateZ(0)}
+.env-paper{left:12px!important;right:12px!important;top:8px!important;bottom:auto!important;height:78px;background:var(--card);border-radius:6px!important;padding:14px 14px 0;transform:translateZ(1px) translateY(-46px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.env-paper i{display:block;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);margin-bottom:7px}
+.env-paper i:nth-child(2){width:80%}
+.env-paper i:nth-child(3){width:55%}
+.env-front{background:var(--ac);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);transform:translateZ(2px)}
+.env-flap{background:color-mix(in srgb,var(--ac) 82%,#fff);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:50% 0;transform:translateZ(-1px) rotateX(178deg)}
+.env-idle{position:absolute;top:-34px;right:22px;perspective:700px;pointer-events:none;z-index:2}
+.env-idle .env{width:84px;height:54px;animation:envFloat 6s ease-in-out infinite}
+.env-idle .env-paper{height:44px;padding:8px 8px 0;transform:translateZ(1px) translateY(-14px)}
+.env-idle .env-paper i{height:3px;margin-bottom:5px}
+.env-idle .env-flap{transform:translateZ(3px) rotateX(0)}
+.env-idle .env-paper{transform:translateZ(1px) translateY(0);opacity:0}
+.form{position:relative}
+@keyframes envFloat{0%,100%{transform:rotateX(14deg) rotateY(-18deg) translateY(0)}50%{transform:rotateX(6deg) rotateY(14deg) translateY(-8px)}}
+
+.mailfx{position:fixed;inset:0;z-index:90;pointer-events:none}
+.mailfx-stage{position:absolute;left:50%;top:46%;perspective:900px;transform:translate(-50%,-50%)}
+.mailfx .env{animation:envPop .45s cubic-bezier(.2,.9,.3,1.3) both,envFly .9s cubic-bezier(.55,0,.8,.4) 1.25s forwards}
+.mailfx .env-paper{animation:paperIn .55s cubic-bezier(.3,.7,.3,1) .25s forwards}
+.mailfx .env-flap{animation:flapClose .4s ease-in .85s forwards}
+.mailfx .env::after{content:"";position:absolute;left:10%;right:10%;bottom:-26px;height:14px;border-radius:50%;background:rgba(0,0,0,.18);filter:blur(6px);transform:rotateX(80deg)}
+.mailfx-trail{position:absolute;left:50%;top:50%;width:0;height:0}
+.mailfx-trail i{position:absolute;width:46px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--ac));opacity:0;transform-origin:100% 50%;animation:trail .7s ease-out forwards}
+.mailfx-trail i:nth-child(1){top:-30px;left:-40px;animation-delay:1.3s;transform:rotate(-38deg)}
+.mailfx-trail i:nth-child(2){top:-6px;left:-56px;animation-delay:1.38s;transform:rotate(-38deg)}
+.mailfx-trail i:nth-child(3){top:18px;left:-44px;animation-delay:1.46s;transform:rotate(-38deg)}
+.mailfx-toast{position:absolute;left:50%;bottom:32px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 18px 40px -14px rgba(21,35,28,.45);transform-origin:50% 100%;opacity:0;transform:translateX(-50%) perspective(600px) rotateX(70deg) translateY(30px);animation:toastIn .6s cubic-bezier(.2,.9,.3,1.2) 1.7s forwards,toastOut .4s ease-in 5.2s forwards;white-space:nowrap}
+.mailfx-toast .mt-ic{width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center}
+.mailfx-toast .mt-ic svg{width:18px;height:18px}
+.mailfx-toast b{display:block;font-size:14.5px;color:var(--ink)}
+.mailfx-toast small{display:block;font-size:12.5px;color:var(--ink3)}
+@keyframes envPop{from{opacity:0;transform:rotateX(30deg) scale(.5)}to{opacity:1;transform:rotateX(14deg) scale(1)}}
+@keyframes paperIn{to{transform:translateZ(1px) translateY(6px)}}
+@keyframes flapClose{to{transform:translateZ(3px) rotateX(0)}}
+@keyframes envFly{0%{transform:rotateX(14deg) scale(1)}25%{transform:rotateX(10deg) rotateZ(6deg) translate(-14px,10px) scale(.96)}100%{transform:rotateX(30deg) rotateY(40deg) rotateZ(-24deg) translate(58vw,-62vh) scale(.25);opacity:0}}
+@keyframes trail{0%{opacity:0;transform:rotate(-38deg) scaleX(.2)}40%{opacity:.9}100%{opacity:0;transform:rotate(-38deg) translateX(60px) scaleX(1.2)}}
+@keyframes toastIn{to{opacity:1;transform:translateX(-50%) perspective(600px) rotateX(0) translateY(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-50%) translateY(20px)}}
+@media (max-width:560px){.env-idle{right:14px;top:-28px}.mailfx-toast{bottom:22px}}
+@media (prefers-reduced-motion: reduce){
+  .mailfx .env,.mailfx .env-paper,.mailfx .env-flap,.mailfx-trail i,.env-idle .env{animation:none}
+  .mailfx-stage{display:none}
+  .mailfx-toast{animation:toastIn .01s 0s forwards,toastOut .3s ease-in 4s forwards}
+}
+.live-ring{animation-duration:70s}

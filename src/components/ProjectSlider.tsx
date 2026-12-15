@@ -4,11 +4,11 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { PROJECTS } from "@/data/projects";
+import { HOME_PROJECTS } from "@/data/projects";
 import { Media } from "./Media";
 import { Icon } from "./icons";
 
-const FEATURED = PROJECTS.filter((p) => p.featured);
+const FEATURED = HOME_PROJECTS;
 
 export function ProjectSlider() {
   const [emblaRef, emblaApi] = useEmblaCarousel(

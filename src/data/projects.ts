@@ -32,6 +32,121 @@ const GH = "https://github.com/safayatalif";
 export const PROJECTS: Project[] = [
   // ───────────── live products (2026)
   {
+    slug: "giga-rental-system",
+    title: "Giga Rental System",
+    category: "SaaS",
+    cat: "Party & inflatable rental SaaS",
+    excerpt: "Multi-tenant booking software for party and inflatable rental businesses: storefront, online booking, contracts, payments and delivery planning.",
+    tags: ["Next.js", "Prisma", "PostgreSQL", "Stripe"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "prisma", "postgresql", "stripe", "paypal", "zod", "resend", "dokploy", "github"],
+    featured: true,
+    live: true,
+    role: "Lead engineer",
+    year: "2026",
+    link: "https://gigarentalsystem.com",
+    cover: { kind: "image", src: "/work/gigarentalsystem.webp" },
+    overview:
+      "A SaaS that gives each rental company its own branded storefront and back office. Customers check dates, book and pay online; the owner runs inventory, contracts and deliveries from one dashboard. I led the product, writing most of the storefront, booking engine and billing.",
+    features: [
+      "Multi-tenant storefront with SEO-ready service-area pages",
+      "Booking engine with live availability and a customer portal",
+      "Online contract signing, Stripe and PayPal payments",
+      "Delivery zones drawn on a map, plus Google reviews sync",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "tts-academy",
+    title: "TTS Academy",
+    category: "Platforms",
+    cat: "Online course platform (LMS)",
+    excerpt: "An online learning platform for continuing-education courses: catalog, checkout, lessons, quizzes and certificates.",
+    tags: ["Next.js 16", "Prisma", "Zod", "Playwright"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "prisma", "postgresql", "zod", "stripe", "resend", "playwright", "github"],
+    featured: true,
+    live: true,
+    role: "Full-stack engineer",
+    year: "2026",
+    link: "https://ttsacademy.net",
+    cover: { kind: "image", src: "/work/ttsacademy.webp" },
+    overview:
+      "A course platform where learners buy a course, work through lessons and download a certificate when they finish. I built much of the admin side and the checkout, and hardened the app for production.",
+    features: [
+      "Admin for users, courses, enrollments, refunds and reviews",
+      "Secure checkout with strict security headers and rate limits",
+      "Certificate PDFs generated on completion",
+      "End-to-end tests with Playwright",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "giga-sourcing",
+    title: "Giga Sourcing",
+    category: "Platforms",
+    cat: "Apparel sourcing platform",
+    excerpt: "A buyer portal and operations app for an apparel buying house: quotes, tech packs, orders and a multi-language site.",
+    tags: ["Next.js", "PostgreSQL", "i18n", "Sentry"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "postgresql", "zod", "sentry", "resend", "github"],
+    live: true,
+    role: "Full-stack engineer",
+    year: "2026",
+    link: "https://gigasourcingbd.com",
+    cover: { kind: "image", src: "/work/gigasourcing.webp" },
+    overview:
+      "A public site plus a portal where overseas buyers request quotes and follow orders, and the team runs sales and operations. I worked on the portal, the PDF documents and the translated site.",
+    features: [
+      "Buyer portal with quotes and order tracking",
+      "Quote and tech-pack PDFs generated on the server",
+      "Site in five languages with a review step for translations",
+      "Error monitoring with Sentry",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "gigabit-agency",
+    title: "Gigabit",
+    category: "Websites",
+    cat: "Software agency website",
+    excerpt: "The website of a software and AI-agent studio, with client stories, video case studies and an email-signature tool.",
+    tags: ["Next.js", "Tailwind", "Vercel"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "vercel", "github"],
+    live: true,
+    role: "Full-stack engineer",
+    year: "2026",
+    link: "https://gigabit.agency",
+    cover: { kind: "image", src: "/work/gigabit.webp" },
+    overview:
+      "The public site of the studio I work at. I built client-story pages with click-to-play video, an email-signature generator for the team, and parts of an internal team dashboard.",
+    features: [
+      "Client stories with lightweight click-to-play video",
+      "Email-signature generator for the whole team",
+      "Internal dashboard with sortable tables and a shared inbox",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "expat-tax-abroad",
+    title: "Expat Tax Abroad",
+    category: "Websites",
+    cat: "Tax-service website & admin",
+    excerpt: "A website for a US expat tax service, with an admin area for form submissions and email templates.",
+    tags: ["Next.js", "Dokploy"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "resend", "dokploy", "github"],
+    live: true,
+    role: "Full-stack engineer",
+    year: "2026",
+    link: "https://expattaxabroad.com",
+    cover: { kind: "image", src: "/work/expattaxabroad.webp" },
+    overview:
+      "A service website that turns visitors into clients. I built the admin dashboard for incoming forms, editable email templates and an outbound email log, and set up deployment.",
+    features: [
+      "Dashboard for form submissions",
+      "Editable email templates and an email log",
+      "Mobile-friendly navigation and self-hosted deploys",
+    ],
+    gallery: [],
+  },
+  {
     slug: "vectorwiz",
     title: "VectorWiz",
     category: "SaaS",
@@ -287,6 +402,11 @@ export const PROJECTS: Project[] = [
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const PROJECT_CATEGORIES = ["All", "Live", "SaaS", "Platforms", "Websites", "Hospital ERP", "Open Source"];
-export const LIVE_PROJECTS = PROJECTS.filter((p) => p.live && p.cover.src);
+export const hasImage = (p: Project) => p.cover.kind === "image" && !!p.cover.src;
+/** projects with a screenshot first, the rest after (stable order) */
+export const PROJECTS_SORTED = [...PROJECTS.filter(hasImage), ...PROJECTS.filter((p) => !hasImage(p))];
+export const LIVE_PROJECTS = PROJECTS.filter((p) => p.live && hasImage(p));
+/** home page: only projects with a screenshot */
+export const HOME_PROJECTS = PROJECTS.filter(hasImage);
 export const projectsByTech = (slug: string) => PROJECTS.filter((p) => p.tech.includes(slug));
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { SITE } from "@/data/site";
 import { Icon } from "./icons";
+import { MailSend, EnvelopeIdle } from "./MailSend";
 
 /**
  * Sends to NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree or Web3Forms URL) when it is set.
@@ -14,6 +15,8 @@ type State = "idle" | "sending" | "sent" | "mail" | "error";
 
 export function ContactForm() {
   const [state, setState] = useState<State>("idle");
+  const [fly, setFly] = useState(0);
+  const [toast, setToast] = useState<{ t: string; s?: string }>({ t: "Message sent" });
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,6 +26,9 @@ export function ContactForm() {
     const email = String(data.get("email") || "");
     const subject = String(data.get("subject") || "Project enquiry");
     const message = String(data.get("message") || "");
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
 
     if (ENDPOINT) {
       setState("sending");
@@ -34,6 +40,8 @@ export function ContactForm() {
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
+        setToast({ t: "Message sent", s: "I usually reply within a day." });
+        setFly((k) => k + 1);
         setState("sent");
       } catch {
         setState("error");
@@ -42,12 +50,17 @@ export function ContactForm() {
     }
 
     const body = `${message}\n\n— ${name} (${email})`;
+    setToast({ t: "Message ready", s: "Opening your email app…" });
+    setFly((k) => k + 1);
+    await wait(1500);
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setState("mail");
   };
 
   return (
     <form className="card form" onSubmit={onSubmit}>
+      <EnvelopeIdle />
+      {fly > 0 && <MailSend key={fly} toast={toast.t} sub={toast.s} />}
       {state === "sent" && (
         <div className="form-success">
           <Icon name="check" /> Thanks — your message has been sent. I usually reply within a day.
