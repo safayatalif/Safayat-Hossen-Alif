@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "./icons";
 import { TechBackground } from "./TechBackground";
 import { SITE } from "@/data/site";
+import { Toon } from "./Toon";
 
 export function Cta({
   title = "Have a project in mind?",
@@ -15,6 +16,7 @@ export function Cta({
       <div className="wrap">
         <div className="cta-card">
           <TechBackground compact />
+          <Toon pose="wave" className="cta-toon" />
           <span className="sflair">let&apos;s talk</span>
           <div className="eyebrow">Let&apos;s Work Together</div>
           <h2>{title}</h2>

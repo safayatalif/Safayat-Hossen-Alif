@@ -7,7 +7,6 @@ import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
-import { BrowserShot } from "@/components/BrowserShot";
 import { TechLogo } from "@/components/TechLogo";
 import { PROJECTS, getProject, hostOf } from "@/data/projects";
 import { getTech } from "@/data/tech";
@@ -59,8 +58,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <div className="dshot">
-                <BrowserShot p={p} />
+              <div className="dshot2">
+                <div className="dshot2-in">
+                  <Media media={p.cover} alt={`${p.title} home page`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
+                </div>
+                <i className="dshot2-glow" aria-hidden="true" />
               </div>
             </Reveal>
           </div>
@@ -74,9 +76,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                   <h2>Overview</h2>
                   <p>{p.overview}</p>
                   <h2>What I built</h2>
-                  <ul className="feat-list">
-                    {p.features.map((f) => (
-                      <li key={f}><Icon name="check" /> {f}</li>
+                  <ul className="feat-list feat-anim">
+                    {p.features.map((f, i) => (
+                      <li key={f} style={{ ["--i" as string]: i }}><Icon name="check" /> {f}</li>
                     ))}
                   </ul>
                   {gallery.length > 0 && (
@@ -89,7 +91,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 </div>
               </Reveal>
               <aside className="side">
-                <div className="card">
+                <div className="side-tech">
                   <h4>Built with</h4>
                   <div className="dtech">
                     {techs.map((t) => (
@@ -117,7 +119,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
         <section className="sec" style={{ paddingTop: 0 }}>
           <div className="wrap detail-wrap">
-            <Link className="card nextproj" href={`/projects/${next.slug}`}>
+            <Link className="nextproj nextproj2" href={`/projects/${next.slug}`}>
               <div>
                 <div className="nl">Next project →</div>
                 <h3>{next.title}</h3>

@@ -482,3 +482,7 @@ export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/
 /** projects page: screenshots first (best designs first), the rest after */
 export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !hasImage(p))];
 export const LIVE_PROJECTS = HOME_PROJECTS.filter((p) => p.live);
+
+/** slider items: screenshot, title and category for the Sx carousels */
+export const sxItems = (list: Project[]) =>
+  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat }));

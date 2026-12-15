@@ -3,16 +3,19 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
-import { ProjectSlider } from "@/components/ProjectSlider";
+import { Sx } from "@/components/Sx";
 import { WorkProcess } from "@/components/WorkProcess";
 import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
-import { LiveShowcase } from "@/components/LiveShowcase";
+import { HOME_PROJECTS, LIVE_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { SERVICES, STATS } from "@/data/site";
+import { Toon } from "@/components/Toon";
+import { ToonFlip } from "@/components/ToonFlip";
+import { Bot } from "@/components/Bot";
 import { POSTS } from "@/data/posts";
 
 export default function HomePage() {
@@ -49,9 +52,11 @@ export default function HomePage() {
               </div>
               <div className="hero-photo">
                 <Hero3DBack />
+                <Toon className="hero-toon" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/profile-hero.png" alt="Safayat Hossen Alif" />
+                <img className="hero-real" src="/profile-hero.png" alt="Safayat Hossen Alif" />
                 <Hero3DFront />
+                <ToonFlip />
               </div>
               <div className="hero-l">
                 <div className="hello">Hello, I&apos;m</div>
@@ -108,7 +113,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <ProjectSlider />
+              <Sx kind="stair" items={sxItems(HOME_PROJECTS)} label="Selected projects" />
             </Reveal>
           </div>
         </section>
@@ -121,6 +126,7 @@ export default function HomePage() {
               <div className="eyebrow">Focus</div>
               <h2 className="sec-title">AI agents, automation &amp; real systems</h2>
             </Reveal>
+            <Bot className="focus-bot" say="on it, boss" />
             <Reveal delay={80}>
               <FocusShowcase />
             </Reveal>
@@ -190,7 +196,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <LiveShowcase />
+              <Sx kind="fan" items={sxItems([...LIVE_PROJECTS].reverse())} label="Live products" delay={4200} />
             </Reveal>
           </div>
         </section>

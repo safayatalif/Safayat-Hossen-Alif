@@ -316,3 +316,34 @@
   .svx li:nth-child(even) .svx-row .svx-art{order:0}
   .svx-art{max-width:520px;width:100%;margin:0 auto}
 }
+
+/* ═════════════ round 6: softer scenes, no white boxes */
+.scn .sp{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 46%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 30px 60px -34px rgba(18,30,24,.5),0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset}
+.sc-chip{background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -18px rgba(18,30,24,.45)}
+.sc-chip.ok{background:color-mix(in srgb,var(--ac) 85%,var(--dark));color:#fff}
+@keyframes scnLit{0%,26%,100%{background:color-mix(in srgb,var(--card) 60%,transparent);color:var(--ink);scale:1;box-shadow:none}3%,21%{background:color-mix(in srgb,var(--ac) 28%,var(--card));color:var(--ink);scale:1.06;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 60%,transparent),0 12px 30px -10px color-mix(in srgb,var(--ac) 60%,transparent)}}
+@keyframes scnSeq{0%{opacity:0;transform:translateY(12px) scale(.96);filter:blur(4px)}8%,58%{opacity:1;transform:none;filter:none}68%,100%{opacity:0;transform:translateY(-6px);filter:blur(3px)}}
+.sk-l{animation-timing-function:cubic-bezier(.4,0,.2,1)}
+/* orbit scenes (hospital, ERP) */
+.sorb{position:absolute;left:50%;top:46%;width:72%;aspect-ratio:1;translate:-50% -50%;transform-style:preserve-3d}
+.sorb-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent)}
+.sorb-ring.r2{inset:18%;border-style:solid;opacity:.35}
+.sorb-spin{position:absolute;inset:0;animation:scnSpin 28s linear infinite}
+.sorb-i{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(calc(360deg / var(--n) * var(--i))) translateY(-36cqw)}
+.sorb-l{position:absolute;translate:-50% -50%;white-space:nowrap;padding:.45em .9em;border-radius:999px;font-family:var(--font-mono);font-weight:600;font-size:.95em;color:var(--ink);background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 24px -14px rgba(18,30,24,.5);rotate:calc(-360deg / var(--n) * var(--i));animation:sorbCounter 28s linear infinite,sorbLit 6s var(--d,0s) infinite}
+@keyframes sorbCounter{to{transform:rotate(-360deg)}}
+@keyframes sorbLit{0%,20%,100%{background:color-mix(in srgb,var(--card) 72%,transparent)}5%,15%{background:color-mix(in srgb,var(--ac) 40%,var(--card))}}
+.sorb-core{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac));color:#fff;box-shadow:0 0 0 .6em color-mix(in srgb,var(--ac) 18%,transparent),0 0 3em color-mix(in srgb,var(--ac) 55%,transparent);animation:sorbBeat 1.2s ease-in-out infinite}
+.sorb-core b{font-family:var(--font-unbounded);font-size:1.3em}
+.sorb-core em{font-style:normal;font-family:var(--font-mono);font-size:.9em}
+.sorb-core .sh-plus{font-size:2em;font-weight:700;line-height:1}
+@keyframes sorbBeat{0%,100%{scale:1}15%{scale:1.08}30%{scale:.98}}
+.sh-ecg2{position:absolute;left:8%;right:8%;bottom:6%;width:84%;height:auto;overflow:visible}
+.sh-ecg2 path{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ecgRun 2.6s linear infinite}
+@keyframes ecgRun{to{stroke-dashoffset:-420}}
+.sc-note{position:absolute;display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-mono);font-size:.95em;color:var(--ink2)}
+.sc-note i{width:.6em;height:.6em;border-radius:50%;background:#2fbf71;animation:scnDotPing 1.6s ease-out infinite}
+.sh-c{right:6%;top:6%}
+@media (max-width:900px){.fz-tab{white-space:nowrap}.fz-tab b{white-space:nowrap}}
+@media (prefers-reduced-motion: reduce){.sorb-spin,.sorb-l,.sorb-core,.sh-ecg2 path{animation:none!important}.sh-ecg2 path{stroke-dashoffset:0}}
+.sorb-core .sh-plus::before{content:"+"}

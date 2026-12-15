@@ -149,19 +149,25 @@ function Body({ kind }: { kind: SceneKind }) {
     case "hospital":
       return (
         <>
-          <div className="sh-grid">
-            {["OPD", "IPD", "Pharmacy", "Lab", "Billing", "EMR"].map((m, i) => (
-              <span key={m} className="sh-m lit" style={d(i * 0.6)}>{m}</span>
-            ))}
+          <div className="sorb sorb-h" style={{ ["--n" as string]: 6 }}>
+            <i className="sorb-ring r1" />
+            <i className="sorb-ring r2" />
+            <div className="sorb-spin">
+              {["OPD", "IPD", "Pharmacy", "Lab", "Billing", "EMR"].map((m, i) => (
+                <span key={m} className="sorb-i" style={d(i * 0.6, { ["--i" as string]: i })}>
+                  <b className="sorb-l">{m}</b>
+                </span>
+              ))}
+            </div>
+            <div className="sorb-core">
+              <span className="sh-plus" />
+              <em>72 bpm</em>
+            </div>
           </div>
-          <div className="sp sh-ecg">
-            <span className="sh-plus" />
-            <svg viewBox="0 0 240 60" aria-hidden="true">
-              <path d="M0 34 H60 L70 34 L78 12 L88 54 L96 26 L104 34 H150 L158 34 L166 16 L176 50 L184 30 L190 34 H240" />
-            </svg>
-            <em>72 bpm</em>
-          </div>
-          <Chip className="sh-c"><i />5 hospitals live</Chip>
+          <svg className="sh-ecg2" viewBox="0 0 240 60" aria-hidden="true">
+            <path d="M0 34 H60 L70 34 L78 12 L88 54 L96 26 L104 34 H150 L158 34 L166 16 L176 50 L184 30 L190 34 H240" />
+          </svg>
+          <span className="sc-note sh-c"><i />5 hospitals live</span>
         </>
       );
     case "code":
@@ -180,13 +186,18 @@ function Body({ kind }: { kind: SceneKind }) {
       );
     case "erp":
       return (
-        <>
-          <div className="se-grid">
-            {["Sales", "Stock", "HR", "Billing", "Core", "Reports", "Purchase", "Payroll", "Assets"].map((m, i) => (
-              <span key={m} className={`se-b${m === "Core" ? " core" : ""}`} style={d(i * 0.22)}>{m}</span>
+        <div className="sorb sorb-e" style={{ ["--n" as string]: 8 }}>
+          <i className="sorb-ring r1" />
+          <i className="sorb-ring r2" />
+          <div className="sorb-spin">
+            {["Sales", "Stock", "HR", "Billing", "Reports", "Purchase", "Payroll", "Assets"].map((m, i) => (
+              <span key={m} className="sorb-i" style={d(i * 0.5, { ["--i" as string]: i })}>
+                <b className="sorb-l">{m}</b>
+              </span>
             ))}
           </div>
-        </>
+          <div className="sorb-core"><b>Core</b></div>
+        </div>
       );
     case "saas":
       return (

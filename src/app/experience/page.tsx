@@ -1,0 +1,183 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+import { Reveal } from "@/components/Reveal";
+import { Cta } from "@/components/Cta";
+import { Icon, type IconName } from "@/components/icons";
+import { Scene, type SceneKind } from "@/components/Scene";
+import { Bot } from "@/components/Bot";
+import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description: "Career timeline of Safayat Hossen Alif: Lead Software Engineer at Gigabit, hospital ERP at Nextgen Innovation, education and certificates.",
+};
+
+const ART: SceneKind[] = ["agent", "code", "hospital"];
+
+const HIGHLIGHTS: { icon: IconName; n: string; t: string }[] = [
+  { icon: "rocket", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
+  { icon: "building", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
+  { icon: "globe", n: "11", t: "Live products shipped and running today" },
+  { icon: "user", n: "100%", t: "Pull requests reviewed for the team I lead" },
+];
+
+const GRAPH = [
+  { x: 60, label: "Implementation Engineer", when: "Aug 2023" },
+  { x: 330, label: "Software Engineer", when: "Dec 2024" },
+  { x: 600, label: "Lead Software Engineer", when: "Jan 2026" },
+];
+
+function cgpa(score: string) {
+  const m = score.match(/([\d.]+)\s*\/\s*([\d.]+)/);
+  return m ? Math.round((parseFloat(m[1]) / parseFloat(m[2])) * 100) : 0;
+}
+
+export default function ExperiencePage() {
+  return (
+    <>
+      <Nav />
+      <main>
+        <header className="pagehead xp-head">
+          <div className="wrap">
+            <div className="crumb"><Link href="/">Home</Link> / Experience</div>
+            <div className="xp-hero">
+              <Reveal>
+                <div>
+                  <span className="sflair">career log</span>
+                  <h1 className="ph-title xp-title">
+                    <span>3+ years,</span> <span className="ac">3 roles,</span> <span>one line.</span>
+                  </h1>
+                  <p className="ph-desc">From rolling out hospital ERP to leading product teams. Scroll the line.</p>
+                </div>
+              </Reveal>
+              <Bot className="xp-bot" say="git log --career" />
+            </div>
+            <Reveal delay={80}>
+              <svg className="xp-graph" viewBox="0 0 660 150" role="img" aria-label="Career path from Implementation Engineer to Lead Software Engineer">
+                <path className="xp-g-base" d="M20 110 H640" />
+                <path className="xp-g-path" d="M20 110 H60 C150 110 200 70 330 70 C450 70 500 34 600 34 H640" />
+                {GRAPH.map((g, i) => {
+                  const y = [110, 70, 34][i];
+                  return (
+                    <g key={g.label} className="xp-g-node" style={{ ["--i" as string]: i }}>
+                      <circle cx={g.x} cy={y} r="9" />
+                      <text x={g.x} y={y + 30} textAnchor="middle" className="xp-g-t">{g.label}</text>
+                      <text x={g.x} y={y + 46} textAnchor="middle" className="xp-g-w">{g.when}</text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </Reveal>
+          </div>
+        </header>
+
+        <section className="sec xp-sec">
+          <div className="wrap">
+            <div className="xp-line">
+              <i className="xp-rail" aria-hidden="true"><i /></i>
+              {EXPERIENCE.map((e, i) => (
+                <div className={`xp-i ${i % 2 ? "r" : "l"}`} key={e.role + e.period}>
+                  <Reveal className="xp-txt">
+                    <div>
+                      <span className="xp-when">{e.period}</span>
+                      <h2>{e.role}</h2>
+                      <div className="xp-co"><Icon name="building" /> {e.company} · {e.meta.split(" · ")[0]}</div>
+                      <ul>
+                        {e.points.slice(0, 3).map((p, j) => (
+                          <li key={j} style={{ ["--j" as string]: j }}>{p}</li>
+                        ))}
+                      </ul>
+                      <div className="xp-tags">
+                        {e.tags.map((t) => <span key={t}>{t}</span>)}
+                      </div>
+                    </div>
+                  </Reveal>
+                  <span className="xp-dot" aria-hidden="true"><i /></span>
+                  <div className="xp-art"><Scene kind={ART[i] ?? "code"} /></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="sec xp-hl-sec">
+          <div className="wrap">
+            <Reveal>
+              <span className="sflair">proud of</span>
+              <div className="eyebrow">Highlights</div>
+              <h2 className="sec-title">What the years added up to</h2>
+            </Reveal>
+            <div className="xp-hl">
+              {HIGHLIGHTS.map((h, i) => (
+                <Reveal key={h.t} delay={i * 70}>
+                  <div className="xp-h">
+                    <span className="xp-h-ic"><Icon name={h.icon} /></span>
+                    <b>{h.n}</b>
+                    <p>{h.t}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="sec xp-edu-sec">
+          <div className="wrap">
+            <Reveal>
+              <span className="sflair">still learning</span>
+              <div className="eyebrow">Education</div>
+              <h2 className="sec-title">Where I studied</h2>
+            </Reveal>
+            <div className="xp-edu">
+              <i className="xp-edu-rail" aria-hidden="true" />
+              {[...EDUCATION].reverse().map((e, i) => (
+                <Reveal key={e.title} delay={i * 90}>
+                  <div className="xp-e" style={{ ["--cg" as string]: `${cgpa(e.score)}%` }}>
+                    <span className="xp-e-ic"><Icon name="grad" /></span>
+                    <span className="xp-e-when">{e.when}</span>
+                    <h3>{e.title}</h3>
+                    <p>{e.sub}</p>
+                    <div className="xp-e-bar"><i /></div>
+                    <b>{e.score}</b>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="sec xp-cert-sec">
+          <div className="wrap">
+            <Reveal>
+              <span className="sflair">certified</span>
+              <div className="eyebrow">Certificates &amp; training</div>
+              <h2 className="sec-title">Courses that shaped my work</h2>
+            </Reveal>
+            <div className="xp-certs">
+              {CERTS.map((c, i) => (
+                <Reveal key={c.title} delay={i * 70}>
+                  <div className="xp-c" style={{ ["--i" as string]: i }}>
+                    <svg className="xp-seal" viewBox="0 0 80 80" aria-hidden="true">
+                      <path className="xp-seal-r" d="M28 56 L20 78 L32 72 L38 80 L40 58 M52 56 L60 78 L48 72 L42 80 L40 58" />
+                      <circle className="xp-seal-o" cx="40" cy="34" r="28" />
+                      <circle className="xp-seal-i" cx="40" cy="34" r="20" />
+                      <path className="xp-seal-s" d="M40 22 L43.5 30 L52 30.6 L45.4 36 L47.6 44.4 L40 39.8 L32.4 44.4 L34.6 36 L28 30.6 L36.5 30 Z" />
+                    </svg>
+                    <h3>{c.title}</h3>
+                    <span>{c.sub}</span>
+                    <em>{c.when}</em>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Cta title="Want this experience on your team?" text="I'm open to select engineering work, product builds and AI automation projects." />
+      </main>
+      <Footer />
+    </>
+  );
+}

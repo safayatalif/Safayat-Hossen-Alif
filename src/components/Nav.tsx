@@ -72,6 +72,7 @@ export function Nav() {
           <div className="nav-pill nav-soc">
             <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
             <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+            <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
           </div>
           <Link className="nav-cta" href="/contact">
             Let&apos;s talk <Icon name="arrowUpRight" />
@@ -80,7 +81,7 @@ export function Nav() {
         <div className="nav-social">
           <a className="nso" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
           <a className="nso" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-          <Link className="nso nso-mail" href="/contact" aria-label="Contact"><Icon name="mail" /></Link>
+          <a className="nso" href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
         </div>
       </div>
       <div className={`mobile-menu${open ? " open" : ""}`} aria-hidden={!open}>

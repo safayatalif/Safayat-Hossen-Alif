@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { Bot } from "@/components/Bot";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { SITE } from "@/data/site";
@@ -69,7 +70,10 @@ export default function ContactPage() {
                 </div>
               </Reveal>
               <Reveal delay={100}>
-                <ContactForm />
+                <div className="ct-form-wrap">
+                  <Bot className="ct-bot" say="I'll fly it over" />
+                  <ContactForm />
+                </div>
               </Reveal>
             </div>
           </div>

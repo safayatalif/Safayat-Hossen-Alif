@@ -3,76 +3,70 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Software-themed 3D scene around the hero photo (pure CSS 3D):
- * two floating screens behind the photo (code editor + terminal) and a ring of
- * code chips orbiting the photo. The ring's back half passes behind the photo,
- * its front half in front. Everything is positioned relative to the photo, so it
- * stays below the PORTFOLIO word at every screen size and animation frame.
+ * Coding-agent 3D scene behind the hero photo (pure CSS 3D):
+ * an AI agent panel working through a task, a live diff it is writing,
+ * glowing orbit rings behind the head and a grid floor. Everything is placed
+ * relative to the photo, so it stays below the PORTFOLIO word at every size.
  */
-const CHIPS = ["</>", "git push", "{ api }", "SELECT *", "npm run build", "200 OK", "docker up", "=> deploy"];
-
-const EDITOR = [
-  [["k", "const "], ["v", "dev"], ["p", " = {"]],
-  [["p", "  name: "], ["s", "\"Safayat\""], ["p", ","]],
-  [["p", "  role: "], ["s", "\"Lead Engineer\""], ["p", ","]],
-  [["p", "  stack: ["], ["s", "\"Next.js\""], ["p", ", "], ["s", "\"NestJS\""], ["p", "],"]],
-  [["p", "  ships: "], ["k", "true"], ["p", ","]],
-  [["p", "};"]],
+const STEPS = [
+  ["Read the codebase", "142 files"],
+  ["Plan the change", "4 steps"],
+  ["Edit 3 files", "+86 −12"],
+  ["Run tests", "24/24"],
+  ["Open pull request", "ready"],
 ] as const;
 
-const TERMINAL = [
-  ["c", "$ npm run build"],
-  ["o", "✓ compiled 18 pages"],
-  ["c", "$ git push origin main"],
-  ["o", "✓ deployed · 200 OK"],
+const DIFF = [
+  ["n", "export async function book(slot) {"],
+  ["a", "  const pay = await stripe.charge(slot);"],
+  ["a", "  await db.booking.create({ slot, pay });"],
+  ["r", "  return save(slot);"],
+  ["a", "  notify(slot.user, \"confirmed\");"],
+  ["n", "}"],
 ] as const;
-
-function Ring({ half }: { half: "back" | "front" }) {
-  return (
-    <div className={`h3d-ring ${half}`} aria-hidden="true">
-      <div className="h3d-spin">
-        {CHIPS.map((c, i) => (
-          <span className="h3d-chip" key={c} style={{ ["--i" as string]: i, ["--n" as string]: CHIPS.length }}>
-            <i />
-            {c}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function Hero3DBack() {
   return (
     <div className="h3d h3d-back" aria-hidden="true">
-      <div className="h3d-screen editor">
-        <div className="h3d-bar"><i /><i /><i /><b>engineer.ts</b></div>
-        <div className="h3d-code">
-          {EDITOR.map((line, i) => (
-            <div className="ln" key={i} style={{ ["--d" as string]: i }}>
-              <em>{i + 1}</em>
-              <span className="type">
-                {line.map(([cls, t], j) => (
-                  <span className={cls} key={j}>{t}</span>
-                ))}
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="h3d-orbits">
+        <i className="ob o1" />
+        <i className="ob o2" />
+        <i className="ob o3" />
       </div>
-      <div className="h3d-screen term">
-        <div className="h3d-bar"><i /><i /><i /><b>zsh</b></div>
-        <div className="h3d-code">
-          {TERMINAL.map(([cls, t], i) => (
-            <div className="ln" key={i} style={{ ["--d" as string]: i + 1 }}>
-              <span className={`type ${cls}`}>{t}</span>
+      <div className="h3d-screen agent">
+        <div className="ag-head">
+          <span className="ag-live" /> agent <b>running</b>
+        </div>
+        <div className="ag-prompt">
+          <span>&gt;</span> add booking with payments
+        </div>
+        <div className="ag-bar"><i /></div>
+        <ol className="ag-steps">
+          {STEPS.map(([t, m], i) => (
+            <li key={t} style={{ ["--d" as string]: i }}>
+              <span className="ag-ic" />
+              <span className="ag-t">{t}</span>
+              <span className="ag-m">{m}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="h3d-screen diff">
+        <div className="df-head">
+          <span>booking.ts</span>
+          <b>+86</b>
+          <em>−12</em>
+        </div>
+        <div className="df-code">
+          {DIFF.map(([k, t], i) => (
+            <div className={`df-ln ${k}`} key={i} style={{ ["--d" as string]: i }}>
+              <span className="df-g">{k === "a" ? "+" : k === "r" ? "−" : " "}</span>
+              <span className="df-t">{t}</span>
             </div>
           ))}
-          <div className="ln caret-ln"><span className="caret" /></div>
         </div>
       </div>
       <div className="h3d-grid" />
-      <Ring half="back" />
     </div>
   );
 }
@@ -96,7 +90,9 @@ export function Hero3DFront() {
   }, []);
   return (
     <div className="h3d h3d-front" ref={ref} aria-hidden="true">
-      <Ring half="front" />
+      <i className="h3d-spark s1" />
+      <i className="h3d-spark s2" />
+      <i className="h3d-spark s3" />
     </div>
   );
 }

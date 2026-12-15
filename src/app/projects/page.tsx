@@ -5,7 +5,8 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
-import { LIVE_PROJECTS } from "@/data/projects";
+import { HOME_PROJECTS, LIVE_PROJECTS, sxItems } from "@/data/projects";
+import { Sx } from "@/components/Sx";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -23,11 +24,16 @@ export default function ProjectsPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Projects</div>
               <h1 className="ph-title">Selected work</h1>
-              <p className="ph-desc">{LIVE_PROJECTS.length} products live on the web today, plus hospital systems and open-source work. Tap a card for details or open the live site.</p>
+              <p className="ph-desc">{LIVE_PROJECTS.length} products live on the web today, plus hospital systems and open-source work. Swipe the wall, or pick one from the list.</p>
             </Reveal>
           </div>
+          <Reveal delay={80}>
+            <div className="wrap wrap-wide">
+              <Sx kind="curve" items={sxItems(HOME_PROJECTS)} label="Project wall" delay={4000} />
+            </div>
+          </Reveal>
         </header>
-        <section className="sec" style={{ paddingTop: 36 }}>
+        <section className="sec" style={{ paddingTop: 20 }}>
           <div className="wrap">
             <ProjectsGrid />
           </div>
