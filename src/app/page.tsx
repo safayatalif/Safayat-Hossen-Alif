@@ -8,7 +8,7 @@ import { WorkProcess } from "@/components/WorkProcess";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
-import { Hero3D } from "@/components/Hero3D";
+import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
 import { LiveShowcase } from "@/components/LiveShowcase";
 import { Icon } from "@/components/icons";
 import { SERVICES, STATS } from "@/data/site";
@@ -38,7 +38,6 @@ export default function HomePage() {
             <div className="hero-stage">
               <div className="hero-word" aria-hidden="true">PORTFOLIO</div>
               <div className="hero-circle" aria-hidden="true" />
-              <Hero3D />
               <div className="hero-chip chip-a">
                 <div className="n">3+</div>
                 <div className="l">Years</div>
@@ -48,8 +47,10 @@ export default function HomePage() {
                 <div className="l">Promoted</div>
               </div>
               <div className="hero-photo">
+                <Hero3DBack />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/profile-hero.png" alt="Safayat Hossen Alif" />
+                <Hero3DFront />
               </div>
               <div className="hero-l">
                 <div className="hello">Hello, I&apos;m</div>

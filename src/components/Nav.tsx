@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV } from "@/data/site";
 import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
@@ -24,6 +24,27 @@ export function Nav() {
 
   useEffect(() => setOpen(false), [path]);
 
+  // sliding indicator behind the active (or hovered) link
+  const linksRef = useRef<HTMLElement>(null);
+  const moveTo = useCallback((el: Element | null | undefined) => {
+    const box = linksRef.current;
+    if (!box) return;
+    if (!el) return box.style.setProperty("--iw", "0px");
+    const a = el as HTMLElement;
+    box.style.setProperty("--ix", `${a.offsetLeft}px`);
+    box.style.setProperty("--iw", `${a.offsetWidth}px`);
+  }, []);
+  const toActive = useCallback(() => moveTo(linksRef.current?.querySelector("a.active")), [moveTo]);
+  useEffect(() => {
+    toActive();
+    const t = setTimeout(toActive, 300); // after web fonts settle
+    window.addEventListener("resize", toActive);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", toActive);
+    };
+  }, [path, toActive]);
+
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
       <div className="nav-in">
@@ -38,9 +59,10 @@ export function Nav() {
         <Link className="nav-pill logo" href="/" aria-label="Safayat Hossen Alif, home">
           <Wordmark />
         </Link>
-        <nav className="nav-pill nav-links" aria-label="Main">
+        <nav className="nav-pill nav-links" aria-label="Main" ref={linksRef} onMouseLeave={toActive}>
+          <span className="nav-ind" aria-hidden="true" />
           {NAV.map((n) => (
-            <Link key={n.href} className={isActive(n.href) ? "active" : ""} href={n.href}>
+            <Link key={n.href} className={isActive(n.href) ? "active" : ""} href={n.href} onMouseEnter={(e) => moveTo(e.currentTarget)}>
               {n.label}
             </Link>
           ))}
@@ -58,10 +80,15 @@ export function Nav() {
       <div className={`mobile-menu${open ? " open" : ""}`} aria-hidden={!open}>
         {NAV.map((n, i) => (
           <Link key={n.href} href={n.href} className={isActive(n.href) ? "active" : ""} style={{ transitionDelay: open ? `${60 + i * 35}ms` : "0ms" }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
-            {n.label} <Icon name="arrowRight" />
+            <em>{String(i + 1).padStart(2, "0")}</em>
+            <span>{n.label}</span>
+            <Icon name="arrowRight" />
           </Link>
         ))}
-        <div className="mm-themes"><span>Theme</span><ThemeSwitcher /></div>
+        <div className="mm-foot">
+          <Link className="btn btn-primary" href="/contact" tabIndex={open ? 0 : -1}>Let&apos;s talk <Icon name="arrowUpRight" /></Link>
+          <ThemeSwitcher />
+        </div>
       </div>
       {open && <button className="nav-scrim" aria-label="Close menu" onClick={() => setOpen(false)} />}
     </header>

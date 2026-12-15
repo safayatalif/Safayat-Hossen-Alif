@@ -30,9 +30,23 @@ export default function ContactPage() {
                   <div className="eyebrow">Contact</div>
                   <h2 className="ct-title">Let&apos;s build<br />something solid</h2>
                   <p className="ct-desc">
-                    Have an enterprise system, SaaS product, or real-time feature in mind? I&apos;m open to select
-                    engineering work and collaborations.
+                    Got a product, platform or system in mind? Write me a letter.
                   </p>
+                  <div className="mailscene" aria-hidden="true">
+                    <div className="ms-stage">
+                      <div className="ms-env">
+                        <div className="ms-back" />
+                        <div className="ms-card c1"><i /><i /><i /></div>
+                        <div className="ms-card c2"><i /><i /><i /></div>
+                        <div className="ms-front" />
+                        <div className="ms-flap" />
+                      </div>
+                      <span className="ms-orb o1">@</span>
+                      <span className="ms-orb o2">✉</span>
+                      <span className="ms-orb o3">✓</span>
+                    </div>
+                    <div className="ms-shadow" />
+                  </div>
                   <div className="ct-list">
                     <a className="ct-item" href={`mailto:${SITE.email}`}>
                       <span className="ct-ic"><Icon name="mail" /></span>

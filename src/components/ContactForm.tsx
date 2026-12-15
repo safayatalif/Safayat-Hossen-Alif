@@ -1,22 +1,23 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/data/site";
 import { Icon } from "./icons";
-import { MailSend, EnvelopeIdle } from "./MailSend";
 
 /**
- * Sends to NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree or Web3Forms URL) when it is set.
- * Without it, the form opens the visitor's email app with the message filled in.
+ * The contact form is a letter. Fields sit inside the sentence, the topic is picked
+ * from chips, and on send the letter folds into a paper plane that flies away.
+ * Sends to NEXT_PUBLIC_FORM_ENDPOINT when set; otherwise opens the visitor's email app.
  */
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+const TOPICS = ["A new website", "A SaaS product", "An ERP system", "Something else"];
 
-type State = "idle" | "sending" | "sent" | "mail" | "error";
+type State = "idle" | "flying" | "sent" | "mail" | "error";
 
 export function ContactForm() {
   const [state, setState] = useState<State>("idle");
-  const [fly, setFly] = useState(0);
-  const [toast, setToast] = useState<{ t: string; s?: string }>({ t: "Message sent" });
+  const [run, setRun] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -24,24 +25,25 @@ export function ContactForm() {
     const data = new FormData(form);
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
-    const subject = String(data.get("subject") || "Project enquiry");
+    const subject = String(data.get("topic") || "Project enquiry");
     const message = String(data.get("message") || "");
-
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
 
+    setState("flying");
+
     if (ENDPOINT) {
-      setState("sending");
       try {
-        const res = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, subject, message }),
-        });
+        const [res] = await Promise.all([
+          fetch(ENDPOINT, {
+            method: "POST",
+            headers: { Accept: "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, subject, message }),
+          }),
+          wait(1700),
+        ]);
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        setToast({ t: "Message sent", s: "I usually reply within a day." });
-        setFly((k) => k + 1);
         setState("sent");
       } catch {
         setState("error");
@@ -49,55 +51,75 @@ export function ContactForm() {
       return;
     }
 
+    await wait(1700);
     const body = `${message}\n\n— ${name} (${email})`;
-    setToast({ t: "Message ready", s: "Opening your email app…" });
-    setFly((k) => k + 1);
-    await wait(1500);
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.reset();
     setState("mail");
   };
 
+  const done = state === "sent" || state === "mail" || state === "error";
+
   return (
-    <form className="card form" onSubmit={onSubmit}>
-      <EnvelopeIdle />
-      {fly > 0 && <MailSend key={fly} toast={toast.t} sub={toast.s} />}
-      {state === "sent" && (
-        <div className="form-success">
-          <Icon name="check" /> Thanks — your message has been sent. I usually reply within a day.
+    <div className={`letter-wrap is-${state}`} key={run}>
+      <form className="letter" onSubmit={onSubmit} ref={formRef}>
+        <div className="letter-stamp" aria-hidden="true">
+          <span>SA</span>
+          <small>DHAKA</small>
         </div>
-      )}
-      {state === "mail" && (
-        <div className="form-success">
-          <Icon name="mail" /> Your email app should open with the message ready to send. If it doesn&apos;t, write to{" "}
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-        </div>
-      )}
-      {state === "error" && (
-        <div className="form-success err">
-          <Icon name="x" /> Something went wrong. Please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.
-        </div>
-      )}
-      <div className="form-row">
-        <div className="field">
-          <label htmlFor="nm">Name</label>
-          <input id="nm" name="name" type="text" required placeholder="Your name" autoComplete="name" />
-        </div>
-        <div className="field">
-          <label htmlFor="em">Email</label>
+        <div className="letter-postmark" aria-hidden="true">2026 · AIR MAIL</div>
+        <p className="letter-hi">Hi Safayat,</p>
+        <div className="letter-line">
+          <span>my name is</span>
+          <label className="sr" htmlFor="nm">Name</label>
+          <input id="nm" name="name" type="text" required placeholder="your name" autoComplete="name" />
+          <span>and you can reach me at</span>
+          <label className="sr" htmlFor="em">Email</label>
           <input id="em" name="email" type="email" required placeholder="you@company.com" autoComplete="email" />
         </div>
-      </div>
-      <div className="field">
-        <label htmlFor="sj">Subject</label>
-        <input id="sj" name="subject" type="text" placeholder="Project enquiry" />
-      </div>
-      <div className="field">
-        <label htmlFor="ms">Message</label>
-        <textarea id="ms" name="message" required placeholder="Tell me about your project…" />
-      </div>
-      <button className="btn btn-primary" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Sending…" : "Send Message"} <Icon name="send" />
-      </button>
-    </form>
+        <div className="letter-line">
+          <span>I&apos;d like to talk about</span>
+        </div>
+        <div className="letter-topics" role="radiogroup" aria-label="Topic">
+          {TOPICS.map((t, i) => (
+            <label key={t} className="topic">
+              <input type="radio" name="topic" value={t} defaultChecked={i === 0} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </div>
+        <label className="sr" htmlFor="ms">Message</label>
+        <textarea id="ms" name="message" required placeholder="Tell me a little about it…" rows={4} />
+        <div className="letter-foot">
+          <span className="letter-sign">Thanks!</span>
+          <button className="btn btn-primary letter-send" type="submit" disabled={state === "flying"}>
+            Send it flying <Icon name="send" />
+          </button>
+        </div>
+      </form>
+
+      <svg className="plane" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M4 30 60 6 44 58 32 38z" fill="var(--card)" stroke="var(--ac)" strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M60 6 32 38 28 54" fill="none" stroke="var(--ac)" strokeWidth="2.4" strokeLinejoin="round" />
+      </svg>
+      <div className="plane-trail" aria-hidden="true" />
+
+      {done && (
+        <div className={`letter-note${state === "error" ? " err" : ""}`} role="status">
+          <span className="mt-ic"><Icon name={state === "error" ? "x" : "check"} /></span>
+          <div>
+            <b>{state === "sent" ? "Message sent" : state === "mail" ? "Your letter is on its way" : "It didn't go through"}</b>
+            <small>
+              {state === "sent" && "I usually reply within a day."}
+              {state === "mail" && "Your email app has the message ready. Press send there."}
+              {state === "error" && <>Please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.</>}
+            </small>
+          </div>
+          <button type="button" className="btn btn-ghost" onClick={() => { setState("idle"); setRun((k) => k + 1); }}>
+            Write another
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

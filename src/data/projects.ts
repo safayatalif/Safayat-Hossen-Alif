@@ -403,10 +403,12 @@ export const PROJECTS: Project[] = [
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const PROJECT_CATEGORIES = ["All", "Live", "SaaS", "Platforms", "Websites", "Hospital ERP", "Open Source"];
 export const hasImage = (p: Project) => p.cover.kind === "image" && !!p.cover.src;
-/** projects with a screenshot first, the rest after (stable order) */
-export const PROJECTS_SORTED = [...PROJECTS.filter(hasImage), ...PROJECTS.filter((p) => !hasImage(p))];
-export const LIVE_PROJECTS = PROJECTS.filter((p) => p.live && hasImage(p));
-/** home page: only projects with a screenshot */
-export const HOME_PROJECTS = PROJECTS.filter(hasImage);
+/** home carousel: only projects with a screenshot, strongest designs first */
+const HOME_ORDER = ["giga-rental-system", "vectorwiz", "gigabit-agency", "formbridge", "perth-solar-warehouse", "tts-academy", "psw-energy", "giga-sourcing", "expat-tax-abroad", "top-dentistry", "ncpho"];
+const rank = (p: Project) => { const i = HOME_ORDER.indexOf(p.slug); return i < 0 ? 99 : i; };
+export const HOME_PROJECTS = PROJECTS.filter(hasImage).sort((a, b) => rank(a) - rank(b));
 export const projectsByTech = (slug: string) => PROJECTS.filter((p) => p.tech.includes(slug));
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+/** projects page: screenshots first (best designs first), the rest after */
+export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !hasImage(p))];
+export const LIVE_PROJECTS = HOME_PROJECTS.filter((p) => p.live);

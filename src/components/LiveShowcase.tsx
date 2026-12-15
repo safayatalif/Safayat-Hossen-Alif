@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { LIVE_PROJECTS, hostOf } from "@/data/projects";
+import { LIVE_PROJECTS } from "@/data/projects";
 import { BrowserShot } from "./BrowserShot";
-import { Icon } from "./icons";
 
 /**
  * Live products on a slowly turning 3D ring (desktop) or a swipeable strip (mobile).
@@ -29,13 +28,6 @@ export function LiveShowcase() {
               <span>{p.cat}</span>
             </div>
           </Link>
-        ))}
-      </div>
-      <div className="live-links">
-        {LIVE_PROJECTS.map((p) => (
-          <a key={p.slug} className="live-link" href={p.link} target="_blank" rel="noopener noreferrer">
-            <span className="livedot" /> <b>{p.title}</b> <span>{hostOf(p.link!)}</span> <Icon name="externalLink" />
-          </a>
         ))}
       </div>
     </div>

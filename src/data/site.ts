@@ -11,7 +11,7 @@ export const SITE = {
   github: "https://github.com/safayatalif",
   linkedin: "https://www.linkedin.com/in/safayatalif2021/",
   tagline:
-    "I design and build enterprise HIS/ERP systems, multi-tenant SaaS platforms, and real-time web applications — owning delivery from requirements to cloud production.",
+    "I build multi-tenant SaaS, enterprise ERP and real-time web apps, and own them from the first requirement to production.",
   bio: "Lead Software Engineer building enterprise ERP systems, multi-tenant SaaS, and real-time web apps from Dhaka, Bangladesh.",
 };
 
@@ -60,10 +60,10 @@ export const PROCESS: { icon: IconName; num: string; title: string; desc: string
 export const SKILLS: { icon: IconName; title: string; items: string[] }[] = [
   { icon: "code", title: "Languages", items: ["JavaScript", "TypeScript", "PHP", "SQL", "C", "C++", "Java", "Python"] },
   { icon: "monitor", title: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Redux", "Bootstrap", "jQuery"] },
-  { icon: "server", title: "Backend", items: ["NestJS", "Node.js", "Express.js", "Laravel", "REST API", "Redis", "BullMQ", "Socket.IO", "Prisma", "Drizzle"] },
+  { icon: "server", title: "Backend", items: ["NestJS", "Node.js", "Express.js", "Laravel", "REST API", "Zod", "Redis", "BullMQ", "Socket.IO", "Prisma", "Drizzle"] },
   { icon: "database", title: "Databases", items: ["PostgreSQL", "Oracle", "MySQL", "MongoDB", "Supabase"] },
-  { icon: "boxes", title: "DevOps & Tools", items: ["Git", "GitHub", "GitLab", "Docker", "Dokploy", "CI/CD", "Postman", "DBeaver"] },
-  { icon: "sparkles", title: "AI & Workflows", items: ["Cursor", "Claude", "OpenAI APIs", "Agentic workflows"] },
+  { icon: "boxes", title: "DevOps & Tools", items: ["Git", "GitHub", "Docker", "Dokploy", "Vercel", "CI/CD", "Playwright", "Sentry", "Postman"] },
+  { icon: "sparkles", title: "AI & Payments", items: ["Cursor", "Claude", "OpenAI APIs", "Agentic workflows", "Stripe", "PayPal"] },
 ];
 
 export const EXPERIENCE = [
@@ -73,13 +73,13 @@ export const EXPERIENCE = [
     period: "Jan 2026 — Present",
     meta: "Dhaka, Bangladesh · Promoted from Software Engineer L2",
     points: [
-      "Head cross-project development, define technical direction, and own the full delivery lifecycle from requirement analysis to cloud production deployment.",
-      "Lead and mentor a team of developers across concurrent enterprise and SaaS projects; enforce coding standards through pull request reviews.",
-      "Design multi-tenant architectures, secure RESTful APIs, and normalized, high-performance database schemas.",
-      "Build real-time features and background workers using NestJS, Next.js, PostgreSQL, Redis, BullMQ, and Socket.IO.",
-      "Supervise build/release workflows with Docker, Dokploy, and CI/CD; integrate AI-assisted workflows (Cursor, Claude, OpenAI APIs).",
+      "Lead delivery across several products at once, from requirements to production.",
+      "Built rental SaaS, an online course platform, a sourcing portal and company sites that are live today.",
+      "Design multi-tenant architectures, secure APIs and fast PostgreSQL schemas.",
+      "Mentor developers and review every pull request; run Docker, Dokploy and CI/CD releases.",
+      "Use AI-assisted workflows (Cursor, Claude, OpenAI APIs) to ship faster without cutting corners.",
     ],
-    tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "BullMQ", "Socket.IO", "Docker"],
+    tags: ["Next.js 16", "NestJS", "Prisma", "PostgreSQL", "Stripe", "Redis", "Docker"],
   },
   {
     role: "Software Engineer",
