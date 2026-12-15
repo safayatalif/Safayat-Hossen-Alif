@@ -1,0 +1,27 @@
+{
+  "name": "safayat-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio website for Safayat Hossen Alif — Lead Software Engineer",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "embla-carousel-react": "8.6.0",
+    "embla-carousel-autoplay": "8.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}

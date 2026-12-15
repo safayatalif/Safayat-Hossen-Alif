@@ -1,0 +1,248 @@
+import Link from "next/link";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+import { TechBackground } from "@/components/TechBackground";
+import { TechBand } from "@/components/TechBand";
+import { ProjectSlider } from "@/components/ProjectSlider";
+import { WorkProcess } from "@/components/WorkProcess";
+import { Reveal } from "@/components/Reveal";
+import { Media } from "@/components/Media";
+import { Cta } from "@/components/Cta";
+import { Icon } from "@/components/icons";
+import { SERVICES, STATS, SITE } from "@/data/site";
+import { POSTS } from "@/data/posts";
+
+export default function HomePage() {
+  const heroStats = STATS.slice(0, 3);
+  const posts = POSTS.slice(0, 3);
+  return (
+    <>
+      <Nav />
+      <main>
+        {/* HERO */}
+        <header className="hero">
+          <TechBackground />
+          <svg className="biggraphic" style={{ right: -40, top: 60, width: 340, height: 280, animation: "driftB 20s ease-in-out infinite" }} viewBox="0 0 240 200" aria-hidden="true">
+            <rect x="20" y="20" width="200" height="130" rx="8" />
+            <path d="M20 44h200M40 90l20 16-20 16M80 122h40M90 150v18M150 150v18M70 168h100" />
+          </svg>
+          <div className="wrap">
+            <div className="hero-top">
+              <span className="eyebrow">Software Engineer · Full-Stack</span>
+              <span className="r">
+                <span className="livedot" aria-hidden="true" /> Available for work
+              </span>
+            </div>
+            <div className="hero-stage">
+              <div className="hero-word" aria-hidden="true">PORTFOLIO</div>
+              <div className="hero-circle" aria-hidden="true" />
+              <div className="hero-chip chip-a">
+                <div className="n">3+</div>
+                <div className="l">Years</div>
+              </div>
+              <div className="hero-chip chip-b">
+                <div className="n">L2→Lead</div>
+                <div className="l">Promoted</div>
+              </div>
+              <div className="hero-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/profile-hero.png" alt="Safayat Hossen Alif" />
+              </div>
+              <div className="hero-l">
+                <div className="hello">Hello, I&apos;m</div>
+                <h1>Safayat Hossen Alif</h1>
+                <div className="role">Lead Software Engineer</div>
+                <p className="d">Enterprise ERP, multi-tenant SaaS &amp; real-time web apps — requirements to production.</p>
+                <div className="acts">
+                  <Link className="btn btn-primary" href="/projects">
+                    View Projects <Icon name="arrowUpRight" />
+                  </Link>
+                  <Link className="btn btn-ghost" href="/contact">Hire Me</Link>
+                </div>
+              </div>
+              <div className="hero-r">
+                <div className="tagline">
+                  <span className="sp"><Icon name="sparkles" /></span> Turning ideas into reliable, production-grade systems.
+                </div>
+                {heroStats.map((s) => (
+                  <div className="stat" key={s.l}>
+                    <div className="n">{s.n}</div>
+                    <div className="l">{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="hero-foot">
+              <span className="dot" aria-hidden="true" /> Based in Dhaka, Bangladesh · Working worldwide
+            </div>
+          </div>
+        </header>
+
+        <TechBand />
+
+        {/* PROJECTS */}
+        <section className="sec" id="projects">
+          <svg className="biggraphic" style={{ right: -60, top: 30, width: 320, height: 280, animation: "drift 26s ease-in-out infinite" }} viewBox="0 0 200 160" aria-hidden="true">
+            <path d="M30 30h140v100H30z" />
+            <path d="M30 54h140M60 90l-14 14 14 14M100 118h30" />
+          </svg>
+          <div className="wrap">
+            <Reveal>
+              <div className="sec-head-row">
+                <div>
+                  <span className="sflair">selected work</span>
+                  <div className="eyebrow">Projects</div>
+                  <h2 className="sec-title">A dynamic look at what I&apos;ve shipped</h2>
+                </div>
+                <Link className="link-arrow" href="/projects">
+                  View All Projects <Icon name="arrowUpRight" />
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <ProjectSlider />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="sec" id="services" style={{ background: "var(--tint2)" }}>
+          <div className="wrap">
+            <Reveal>
+              <div className="sec-head-row">
+                <div>
+                  <span className="sflair">what I do</span>
+                  <div className="eyebrow">Services</div>
+                  <h2 className="sec-title">What I can build for you</h2>
+                </div>
+                <Link className="link-arrow" href="/services">
+                  All Services <Icon name="arrowUpRight" />
+                </Link>
+              </div>
+            </Reveal>
+            <div className="svc-grid">
+              {SERVICES.map((s, i) => (
+                <Reveal key={s.title} delay={i * 70}>
+                  <div className={`card svc${s.highlight ? " hl" : ""}`}>
+                    <div className="svc-ic"><Icon name={s.icon} /></div>
+                    <h4>{s.title}</h4>
+                    <p>{s.desc}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WORK PROCESS */}
+        <section className="sec">
+          <div className="wrap">
+            <Reveal>
+              <span className="sflair">how I work</span>
+              <div className="eyebrow">Work Process</div>
+              <h2 className="sec-title">How I take ideas to production</h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <WorkProcess />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* TESTIMONIALS */}
+        <section className="sec" style={{ background: "var(--tint2)" }}>
+          <svg className="biggraphic" style={{ left: -40, top: 20, width: 260, height: 260, animation: "drift 27s ease-in-out infinite" }} viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="40" />
+            <circle cx="60" cy="60" r="15" />
+            <path d="M60 20v-8M60 100v8M20 60h-8M100 60h8M48 48l-10-10M72 72l10 10" />
+          </svg>
+          <div className="wrap">
+            <Reveal>
+              <span className="sflair">kind words</span>
+              <div className="eyebrow">Testimonials</div>
+              <h2 className="sec-title">Words from people I work with</h2>
+            </Reveal>
+            <div className="tst-grid">
+              {[
+                "Your client's words will appear here — a short, specific result you delivered for their team or product.",
+                "A second quote slot — ready for feedback from a teammate, manager, or hospital partner you've shipped with.",
+                "A third quote slot — use it for a recommendation about your leadership, code quality, or delivery speed.",
+              ].map((q, i) => (
+                <Reveal key={i} delay={i * 70}>
+                  <div className="card tst">
+                    <div className="q">&ldquo;</div>
+                    <div className="stars">
+                      {Array.from({ length: 5 }).map((_, s) => (
+                        <Icon name="star" key={s} />
+                      ))}
+                    </div>
+                    <p>{q}</p>
+                    <div className="who">
+                      <span className="av"><Icon name="user" /></span>
+                      <div>
+                        <h5>[ Client Name ]</h5>
+                        <span className="ph-pill">ADD TESTIMONIAL</span>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* BLOG */}
+        <section className="sec" id="blog">
+          <svg className="biggraphic" style={{ left: -50, top: 50, width: 280, height: 280, animation: "driftB 23s ease-in-out infinite" }} viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M30 90V40l30-20 30 20v50z" />
+            <path d="M48 90V64h24v26M30 40l30 22 30-22" />
+          </svg>
+          <div className="wrap">
+            <Reveal>
+              <div className="sec-head-row">
+                <div>
+                  <span className="sflair">field notes</span>
+                  <div className="eyebrow">From the Blog</div>
+                  <h2 className="sec-title">Writing &amp; insights</h2>
+                </div>
+                <Link className="link-arrow" href="/blog">
+                  Read the Blog <Icon name="arrowUpRight" />
+                </Link>
+              </div>
+            </Reveal>
+            <div className="blog-grid">
+              {posts.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 70}>
+                  <Link className="card bcard" href={`/blog/${p.slug}`}>
+                    <div className="bmedia">
+                      <Media media={p.cover} note="cover · replace" />
+                      <span className="barrow"><Icon name="arrowUpRight" /></span>
+                    </div>
+                    <div className="bbody">
+                      <div className="bchips">
+                        <span className="bchip">{p.category}</span>
+                        <span className="bchip">{p.read}</span>
+                      </div>
+                      <h3>{p.title}</h3>
+                      <div className="bauthor">
+                        <span className="ba">SA</span>
+                        <div>
+                          <div className="bn">Safayat H. Alif</div>
+                          <div className="bd">{p.date}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Reveal>
+          <Cta />
+        </Reveal>
+      </main>
+      <Footer />
+    </>
+  );
+}

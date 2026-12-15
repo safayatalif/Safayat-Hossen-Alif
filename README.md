@@ -1,0 +1,114 @@
+# Safayat Hossen Alif — Portfolio
+
+A premium, animated, multi-theme portfolio for a Lead Software Engineer, built with **Next.js (App Router)** and **TypeScript**.
+
+Live sections: Home, About, Services, Projects (+ case-study detail pages), Blog (+ article detail pages), and Contact.
+
+---
+
+## ✨ Features
+
+- **5 light color themes** (Mint · Sage · Peach · Butter · Sky) with an icon switcher in the nav & footer. The choice is saved to `localStorage` and applied before paint (no flash).
+- **Animated tech backgrounds** — floating code glyphs and technology icons (laptop, mouse, keyboard, terminal, server, chip, database, git, cloud…).
+- **Dynamic project slider** (Embla Carousel) with autoplay, prev/next, synced dots, and a counter.
+- **Scroll-reveal animations** on every section (IntersectionObserver), plus a marquee tech band, animated work-process timeline, and hover micro-interactions.
+- **Content-driven** Projects & Blog with dynamic detail routes.
+- **Image + video placeholders** everywhere — drop in your real media without touching layout (see below).
+- Fully **responsive** (desktop / tablet / mobile) with a mobile menu, and `prefers-reduced-motion` support.
+
+---
+
+## 🧰 Tech stack
+
+- Next.js `16.4.5` (App Router) · React `19.3.1` · TypeScript `7`
+- Embla Carousel (project slider)
+- Self-contained inline SVG icons (no icon dependency)
+- Pure CSS design system with CSS variables (`src/app/globals.css`) — no CSS framework
+- Target runtime: **Node 26** (works on Node ≥ 20; see `.nvmrc`)
+
+---
+
+## 🚀 Getting started
+
+```bash
+# use Node 26 (or ≥ 20)
+nvm use            # reads .nvmrc
+
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Build for production:
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## 🖼 Swapping the image / video placeholders
+
+Media is defined as data, so you never edit layout code. A media item looks like:
+
+```ts
+{ kind: "image" }                       // → shows an "Image" placeholder
+{ kind: "video" }                       // → shows a "Video" placeholder with a play button
+{ kind: "image", src: "/work/h360.png" } // → renders your real image
+{ kind: "video", src: "/work/h360.mp4" } // → renders your real looping video
+```
+
+1. Put your files in `public/` (e.g. `public/work/h360.png`, `public/work/h360.mp4`).
+2. Add the `src` to the matching item in:
+   - `src/data/projects.ts` — each project's `cover` and `gallery`
+   - `src/data/posts.ts` — each post's `cover` and in-article `embed` blocks
+3. Done — the placeholder is replaced automatically.
+
+Your profile photos live at `public/profile-hero.png` (hero cutout) and `public/profile-about.png` (About).
+
+---
+
+## ✏️ Editing content
+
+All real content lives in `src/data/`:
+
+- `site.ts` — name, contact, socials, stats, services, process, skills, experience, education, certifications, themes.
+- `projects.ts` — projects + case-study content (overview, features, gallery, info).
+- `posts.ts` — blog posts + article body blocks.
+
+Nav/footer, colors, type scale and spacing are in `src/app/globals.css` (`:root` theme tokens at the top).
+
+---
+
+## 📨 Wiring the contact form
+
+`src/components/ContactForm.tsx` currently shows a success state on submit. To actually receive messages, connect `onSubmit` to:
+
+- a Next.js Route Handler at `src/app/api/contact/route.ts`, or
+- a service like Resend / Formspree / EmailJS.
+
+---
+
+## 📁 Structure
+
+```
+src/
+  app/            # routes (home, about, services, projects, blog, contact, [slug] details)
+  components/     # Nav, Footer, ProjectSlider, Media, Reveal, TechBackground, icons, …
+  data/           # site.ts, projects.ts, posts.ts  ← edit content here
+public/           # images, favicon
+```
+
+---
+
+## 🚢 Deploy
+
+Deploys as-is to **Vercel** (recommended) or any Node host:
+
+```bash
+vercel          # or: npm run build && npm run start
+```
+
+---
+
+© 2026 Safayat Hossen Alif. Built with Next.js.
