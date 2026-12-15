@@ -7,9 +7,10 @@ import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
-import { PROJECTS, getProject } from "@/data/projects";
+import { BrowserShot } from "@/components/BrowserShot";
+import { TechLogo } from "@/components/TechLogo";
+import { PROJECTS, getProject, hostOf } from "@/data/projects";
 import { getTech } from "@/data/tech";
-import { ArchDiagram } from "@/components/ArchDiagram";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -46,15 +47,21 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 <h1>{p.title}</h1>
                 <p className="lead">{p.excerpt}</p>
                 <div className="dmeta">
-                  <div className="m"><div className="k">Organization</div><div className="v">{p.owner}</div></div>
                   <div className="m"><div className="k">My role</div><div className="v">{p.role}</div></div>
                   <div className="m"><div className="k">Year</div><div className="v">{p.year}</div></div>
-                  {p.commits ? <div className="m"><div className="k">My commits</div><div className="v">{p.commits.toLocaleString("en-US")}</div></div> : null}
+                  {p.link && (
+                    <div className="m">
+                      <div className="k">{p.live ? "Live at" : "Link"}</div>
+                      <a className="v vlink" href={p.link} target="_blank" rel="noopener noreferrer">{hostOf(p.link)} <Icon name="externalLink" /></a>
+                    </div>
+                  )}
                 </div>
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Media media={p.cover} className="bigmedia" art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.owner }} />
+              <div className="dshot">
+                <BrowserShot p={p} />
+              </div>
             </Reveal>
           </div>
         </header>
@@ -65,71 +72,42 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               <Reveal>
                 <div>
                   <h2>Overview</h2>
-                  {p.overview.map((t, i) => (
-                    <p key={i}>{t}</p>
-                  ))}
-                  {p.challenge && (
-                    <>
-                      <h2>The Challenge</h2>
-                      <p>{p.challenge}</p>
-                    </>
-                  )}
-                  <h2>What I Built</h2>
+                  <p>{p.overview}</p>
+                  <h2>What I built</h2>
                   <ul className="feat-list">
                     {p.features.map((f) => (
                       <li key={f}><Icon name="check" /> {f}</li>
                     ))}
                   </ul>
-                  {p.arch && (
-                    <>
-                      <h2>Architecture</h2>
-                      <ArchDiagram layers={p.arch} />
-                    </>
-                  )}
                   {gallery.length > 0 && (
-                    <>
-                      <h2>Gallery</h2>
-                      <div className="gallery">
-                        {gallery.map((g, i) => (
-                          <Media key={i} media={g} className={i === 0 ? "wide" : ""} alt={`${p.title} screenshot ${i + 1}`} />
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  {p.impact && (
-                    <>
-                      <h2>Impact</h2>
-                      <p>{p.impact}</p>
-                    </>
+                    <div className="gallery">
+                      {gallery.map((g, i) => (
+                        <Media key={i} media={g} alt={`${p.title} screenshot ${i + 1}`} />
+                      ))}
+                    </div>
                   )}
                 </div>
               </Reveal>
               <aside className="side">
                 <div className="card">
-                  <h4>Project Info</h4>
-                  {p.info.map((m) => (
-                    <div className="row" key={m.k}>
-                      <span className="rk">{m.k}</span>
-                      <span className="rv">{m.v}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="card">
-                  <h4>Tech Stack</h4>
-                  <div className="tags">
+                  <h4>Built with</h4>
+                  <div className="dtech">
                     {techs.map((t) => (
-                      <Link className="tag tag-link" key={t.slug} href={`/tech/${t.slug}`}>{t.name}</Link>
+                      <Link className="dtech-i" key={t.slug} href={`/tech#${t.slug}`} title={t.name}>
+                        <TechLogo slug={t.slug} name={t.name} />
+                        <span>{t.name}</span>
+                      </Link>
                     ))}
                   </div>
                 </div>
-                {p.repo && (
-                  <a className="btn btn-ghost" style={{ width: "100%", justifyContent: "center" }} href={p.repo} target="_blank" rel="noopener noreferrer">
-                    <Icon name="github" /> View on GitHub
-                  </a>
-                )}
                 {p.link && (
                   <a className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }} href={p.link} target="_blank" rel="noopener noreferrer">
-                    Visit Live Site <Icon name="arrowUpRight" />
+                    Visit live site <Icon name="arrowUpRight" />
+                  </a>
+                )}
+                {p.repo && (
+                  <a className="btn btn-ghost" style={{ width: "100%", justifyContent: "center", marginTop: 12 }} href={p.repo} target="_blank" rel="noopener noreferrer">
+                    <Icon name="github" /> Source code
                   </a>
                 )}
               </aside>
@@ -137,14 +115,14 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec" style={{ paddingTop: 0 }}>
           <div className="wrap detail-wrap">
             <Link className="card nextproj" href={`/projects/${next.slug}`}>
               <div>
-                <div className="nl">Next Project →</div>
+                <div className="nl">Next project →</div>
                 <h3>{next.title}</h3>
               </div>
-              <span className="btn btn-ghost">View Case Study <Icon name="arrowUpRight" /></span>
+              <span className="btn btn-ghost">Open <Icon name="arrowUpRight" /></span>
             </Link>
           </div>
         </section>

@@ -5,8 +5,8 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
-import { EXPERIENCE, EDUCATION, CERTS, SKILLS } from "@/data/site";
-import { findTech } from "@/data/tech";
+import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+import { TechMarquee } from "@/components/TechMarquee";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,11 +27,8 @@ export default function AboutPage() {
                   <div className="hello">Hello, I&apos;m</div>
                   <h1>Safayat Hossen Alif</h1>
                   <p className="lead">
-                    I&apos;m a <strong>Lead Software Engineer</strong> with 3+ years of full-stack experience building
-                    enterprise HIS/ERP systems, multi-tenant SaaS platforms, and scalable web applications. I bring a
-                    strong healthcare domain background from developing and implementing the <strong>H360 Hospital ERP</strong>{" "}
-                    across major hospitals — and today I focus on real-time architecture, team leadership, and
-                    AI-assisted engineering.
+                    <strong>Lead Software Engineer</strong> with 3+ years building hospital ERP, SaaS platforms and
+                    real-time web apps, from first idea to production.
                   </p>
                   <div className="about-actions">
                     <Link className="btn btn-primary" href="/contact">Get in Touch <Icon name="arrowUpRight" /></Link>
@@ -69,10 +66,7 @@ export default function AboutPage() {
             <Reveal>
               <div className="eyebrow">My Journey</div>
               <h2 className="sec-title">From implementation to engineering leadership</h2>
-              <p className="sec-desc">
-                I started close to the ground — implementing and training hospital teams on a live ERP — then moved into
-                building the systems themselves, and now I lead delivery across concurrent enterprise and SaaS products.
-              </p>
+              <p className="sec-desc">From rolling out a hospital ERP on-site to leading product teams.</p>
             </Reveal>
             <div className="tl">
               {EXPERIENCE.map((e, i) => (
@@ -86,7 +80,7 @@ export default function AboutPage() {
                     </div>
                     <div className="tl-meta">{e.meta}</div>
                     <ul className="tl-ul">
-                      {e.points.map((p, j) => (
+                      {e.points.slice(0, 3).map((p, j) => (
                         <li key={j}>{p}</li>
                       ))}
                     </ul>
@@ -145,29 +139,17 @@ export default function AboutPage() {
         <section className="sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Tech Stack</div>
-              <h2 className="sec-title">Tools I work with daily</h2>
-              <p className="sec-sub">Highlighted tags open a page on how I use that technology. <Link href="/tech">See the full stack →</Link></p>
+              <div className="sec-head-row">
+                <div>
+                  <div className="eyebrow">Tech stack</div>
+                  <h2 className="sec-title">Tools I work with daily</h2>
+                </div>
+                <Link className="link-arrow" href="/tech">Full stack <Icon name="arrowUpRight" /></Link>
+              </div>
             </Reveal>
-            <div className="skill-grid">
-              {SKILLS.map((s, i) => (
-                <Reveal key={s.title} delay={i * 50}>
-                  <div className="card skill-card">
-                    <h4><Icon name={s.icon} /> {s.title}</h4>
-                    <div className="tags">
-                      {s.items.map((t) => {
-                        const tech = findTech(t);
-                        return tech ? (
-                          <Link className="tag tag-link" key={t} href={`/tech/${tech.slug}`}>{t}</Link>
-                        ) : (
-                          <span className="tag" key={t}>{t}</span>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+          </div>
+          <div style={{ marginTop: 34 }}>
+            <TechMarquee rows={2} />
           </div>
         </section>
 

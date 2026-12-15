@@ -1,7 +1,7 @@
 /**
  * Hero 3D scene (three.js, no React). mountHeroScene(canvas) → dispose().
  *
- * An extruded Arabic Alif (ا) floats in the middle, wrapped by tilted orbit rings
+ * A glossy torus knot floats in the middle, wrapped by tilted orbit rings
  * with small "tech" nodes travelling on them, inside a slow particle field.
  * Colours come from the site's CSS variables and follow the theme switcher.
  * The loop pauses when the canvas is off-screen or the tab is hidden, and a
@@ -15,7 +15,6 @@ import {
   Clock,
   Color,
   DirectionalLight,
-  ExtrudeGeometry,
   Group,
   IcosahedronGeometry,
   Mesh,
@@ -28,10 +27,9 @@ import {
   Scene,
   SphereGeometry,
   TorusGeometry,
+  TorusKnotGeometry,
   WebGLRenderer,
 } from "three";
-import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
-import { ALIF_PATH } from "./alif";
 
 type Opts = { reducedMotion?: boolean };
 
@@ -72,21 +70,9 @@ export function mountHeroScene(canvas: HTMLCanvasElement, opts: Opts = {}) {
   const root = new Group();
   scene.add(root);
 
-  // ---------- extruded Alif
-  const shapes = new SVGLoader()
-    .parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${ALIF_PATH}"/></svg>`)
-    .paths.flatMap((p) => SVGLoader.createShapes(p));
-  const alifGeo = new ExtrudeGeometry(shapes, {
-    depth: 3.2,
-    bevelEnabled: true,
-    bevelThickness: 0.9,
-    bevelSize: 0.55,
-    bevelSegments: small ? 2 : 4,
-    curveSegments: small ? 6 : 12,
-  });
-  alifGeo.center();
-  const alif = new Mesh(alifGeo, alifMat);
-  alif.scale.set(0.075, -0.075, 0.075); // SVG y is down
+  // ---------- core: a glossy torus knot
+  const coreGeo = new TorusKnotGeometry(1.05, 0.3, small ? 140 : 260, small ? 16 : 28, 2, 3);
+  const alif = new Mesh(coreGeo, alifMat);
   root.add(alif);
 
   // inner wire sphere for depth
@@ -182,7 +168,8 @@ export function mountHeroScene(canvas: HTMLCanvasElement, opts: Opts = {}) {
   let raf = 0;
   const clock = new Clock();
   const place = (t: number) => {
-    alif.rotation.y = Math.sin(t * 0.5) * 0.55;
+    alif.rotation.y = t * 0.35;
+    alif.rotation.x = Math.sin(t * 0.4) * 0.35;
     alif.position.y = Math.sin(t * 0.9) * 0.08;
     wire.rotation.y = t * 0.08;
     wire.rotation.x = t * 0.05;

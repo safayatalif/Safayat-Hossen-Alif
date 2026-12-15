@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { TECH } from "@/data/tech";
+import { TechLogo } from "./TechLogo";
 
 /**
  * A rotating 3D sphere of technology names (CSS 3D, no WebGL).
- * Each label links to that technology's page. Drag or move the mouse to spin it;
+ * Each label jumps to that technology on the tech page. Move the mouse to steer it;
  * it stays still for visitors who prefer reduced motion.
  */
 export function TechSphere() {
@@ -77,7 +78,8 @@ export function TechSphere() {
     <div className="tsphere" ref={ref}>
       <div className="ts-core" aria-hidden="true" />
       {TECH.map((t) => (
-        <Link key={t.slug} href={`/tech/${t.slug}`} className="ts-item">
+        <Link key={t.slug} href={`/tech#${t.slug}`} className="ts-item">
+          <TechLogo slug={t.slug} name={t.name} />
           {t.name}
         </Link>
       ))}

@@ -37,7 +37,7 @@ export function ProjectSlider() {
         <div className="ptrack">
           {FEATURED.map((p, i) => (
             <div className="pslide" key={p.slug}>
-              <Media media={p.cover} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.owner }} />
+              <Media media={p.cover} alt={`${p.title} home page`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
               <div className="pinfo">
                 <div className="pnum">{String(i + 1).padStart(2, "0")}</div>
                 <h3>{p.title}</h3>

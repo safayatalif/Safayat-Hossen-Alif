@@ -9,11 +9,9 @@ import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Hero3D } from "@/components/Hero3D";
-import { Tilt } from "@/components/Tilt";
-import { GithubActivity } from "@/components/GithubActivity";
-import { ORGS, PROJECTS } from "@/data/projects";
+import { LiveShowcase } from "@/components/LiveShowcase";
 import { Icon } from "@/components/icons";
-import { SERVICES, STATS, SITE } from "@/data/site";
+import { SERVICES, STATS } from "@/data/site";
 import { POSTS } from "@/data/posts";
 
 export default function HomePage() {
@@ -97,10 +95,10 @@ export default function HomePage() {
                 <div>
                   <span className="sflair">selected work</span>
                   <div className="eyebrow">Projects</div>
-                  <h2 className="sec-title">A dynamic look at what I&apos;ve shipped</h2>
+                  <h2 className="sec-title">Selected work</h2>
                 </div>
                 <Link className="link-arrow" href="/projects">
-                  View All Projects <Icon name="arrowUpRight" />
+                  All projects <Icon name="arrowUpRight" />
                 </Link>
               </div>
             </Reveal>
@@ -121,7 +119,7 @@ export default function HomePage() {
                   <h2 className="sec-title">What I can build for you</h2>
                 </div>
                 <Link className="link-arrow" href="/services">
-                  All Services <Icon name="arrowUpRight" />
+                  All services <Icon name="arrowUpRight" />
                 </Link>
               </div>
             </Reveal>
@@ -153,46 +151,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* WORK & GITHUB */}
-        <section className="sec" style={{ background: "var(--tint2)" }}>
-          <svg className="biggraphic" style={{ left: -40, top: 20, width: 260, height: 260, animation: "drift 27s ease-in-out infinite" }} viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="40" />
-            <circle cx="60" cy="60" r="15" />
-            <path d="M60 20v-8M60 100v8M20 60h-8M100 60h8M48 48l-10-10M72 72l10 10" />
-          </svg>
+        {/* LIVE PRODUCTS */}
+        <section className="sec live-sec" id="live">
           <div className="wrap">
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <span className="sflair">proof of work</span>
-                  <div className="eyebrow">Where I&apos;ve shipped</div>
-                  <h2 className="sec-title">Teams, products and commits</h2>
+                  <span className="sflair">live right now</span>
+                  <div className="eyebrow">Live products</div>
+                  <h2 className="sec-title">Products I built, in use today</h2>
                 </div>
                 <Link className="link-arrow" href="/projects">
-                  All {PROJECTS.length} Projects <Icon name="arrowUpRight" />
+                  All projects <Icon name="arrowUpRight" />
                 </Link>
               </div>
             </Reveal>
-            <div className="org-grid">
-              {ORGS.map((o, i) => (
-                <Reveal key={o.org} delay={i * 70}>
-                  <Tilt>
-                    <div className="card org-card">
-                      <div className="org-n">{PROJECTS.filter((p) => p.org === o.org).length}</div>
-                      <h4>{o.title}</h4>
-                      <p>{o.text}</p>
-                      <div className="tags">
-                        {PROJECTS.filter((p) => p.org === o.org).slice(0, 4).map((p) => (
-                          <Link className="tag tag-link" key={p.slug} href={`/projects/${p.slug}`}>{p.title.split(" — ")[0]}</Link>
-                        ))}
-                      </div>
-                    </div>
-                  </Tilt>
-                </Reveal>
-              ))}
-            </div>
             <Reveal delay={80}>
-              <GithubActivity />
+              <LiveShowcase />
             </Reveal>
           </div>
         </section>
@@ -212,7 +187,7 @@ export default function HomePage() {
                   <h2 className="sec-title">Writing &amp; insights</h2>
                 </div>
                 <Link className="link-arrow" href="/blog">
-                  Read the Blog <Icon name="arrowUpRight" />
+                  All posts <Icon name="arrowUpRight" />
                 </Link>
               </div>
             </Reveal>

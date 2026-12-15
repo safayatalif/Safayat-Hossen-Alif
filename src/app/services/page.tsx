@@ -24,7 +24,7 @@ export default function ServicesPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
               <h1 className="ph-title">Engineering services, grounded in production</h1>
-              <p className="ph-desc">Everything here is something I&apos;ve actually built and shipped — from hospital-wide ERPs to real-time SaaS. Not a generic menu.</p>
+              <p className="ph-desc">Things I have actually built and shipped, from hospital ERP to real-time SaaS.</p>
             </Reveal>
           </div>
         </header>
@@ -42,7 +42,7 @@ export default function ServicesPage() {
                     </div>
                     <p>{s.desc}</p>
                     <ul>
-                      {s.points.map((p) => (
+                      {s.points.slice(0, 3).map((p) => (
                         <li key={p}><Icon name="check" /> {p}</li>
                       ))}
                     </ul>

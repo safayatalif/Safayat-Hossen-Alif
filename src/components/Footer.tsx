@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
-import { LogoMark, Wordmark } from "./LogoMark";
+import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
@@ -9,9 +9,8 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer-top">
-          <div className="footer-col">
+          <div className="footer-col footer-brand">
             <Link className="logo" href="/">
-              <LogoMark />
               <Wordmark />
             </Link>
             <p className="footer-bio">{SITE.bio}</p>
@@ -30,7 +29,7 @@ export function Footer() {
             <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
-          <div className="footer-col">
+          <div className="footer-col footer-contact">
             <h5>Contact</h5>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>

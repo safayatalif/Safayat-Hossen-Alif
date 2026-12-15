@@ -15,8 +15,8 @@ Live sections: Home, About, Services, Projects (+ case-study detail pages), Tech
 - **Content-driven** Projects & Blog with dynamic detail routes.
 - **Image + video placeholders** everywhere — drop in your real media without touching layout (see below).
 - **3D hero scene** (three.js): an extruded Arabic ا (Alif) mark, orbit rings and a particle field that follow the active theme, pause off-screen and fall back to a still frame with `prefers-reduced-motion`.
-- **Tech pages** — `/tech` (rotating 3D tech sphere + grouped cards) and `/tech/[slug]` for every technology, linked to the projects built with it.
-- **Work showcase** — 17 projects across Gigabit, Nextgen Innovation and personal work, filterable by organisation and category, with 3D cover art, architecture diagrams and a GitHub activity section.
+- **Tech page** — `/tech` with a rotating 3D tech sphere, logo carousels and short cards for each technology.
+- **Work showcase** — live products with their URLs and screenshots, plus earlier projects, filterable by category.
 - Fully **responsive** (desktop / tablet / mobile) with a mobile menu, and `prefers-reduced-motion` support.
 
 ---
