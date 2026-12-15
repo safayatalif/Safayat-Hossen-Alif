@@ -30,6 +30,76 @@ export type Project = {
 const GH = "https://github.com/safayatalif";
 
 export const PROJECTS: Project[] = [
+  // ───────────── priority sites (round 5)
+  {
+    slug: "gigaverse",
+    title: "Gigaverse",
+    category: "Platforms",
+    cat: "Venture studio website",
+    excerpt: "The studio site for a group that turns service businesses into software: portfolio pages for each product, plus internal tools like an email-signature generator.",
+    tags: ["Next.js", "TypeScript", "Tailwind"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "vercel", "github"],
+    featured: true,
+    live: true,
+    role: "Full-stack engineer",
+    year: "2026",
+    link: "https://gigaverse.global",
+    cover: { kind: "image", src: "/work/gigaverse.webp" },
+    overview:
+      "A venture studio site that presents each company the studio builds. I added the product pages for the rental, WordPress-care and AI products, and built a small email-signature generator the team uses every day.",
+    features: [
+      "Product pages for each company in the studio",
+      "Email-signature generator for the whole team",
+      "Fast, static-first pages with clean SEO",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "giga-commerce",
+    title: "GigaCommerce",
+    category: "Platforms",
+    cat: "Agentic commerce for Shopify & Amazon",
+    excerpt: "An agentic-commerce agency site: brand agents that answer shoppers, checkout inside chat, and AI-ready product catalogs for Shopify and Amazon stores.",
+    tags: ["Next.js", "AI agents", "Shopify"],
+    tech: ["nextjs", "react", "typescript", "tailwind", "ai-workflows", "vercel", "github"],
+    featured: true,
+    live: true,
+    role: "Storefront & automation engineer",
+    year: "2026",
+    link: "https://gigacommerce.co",
+    cover: { kind: "image", src: "/work/giga-commerce.webp" },
+    overview:
+      "GigaCommerce helps online stores get found and bought from inside AI assistants. I work on the storefront and automation side: the admin, the live agent demo and keeping the app secure and up to date.",
+    features: [
+      "Live brand-agent demo with checkout inside the chat",
+      "Free AI-readiness score for any store",
+      "Admin area for operators, kept patched and secure",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "wp-ministry",
+    title: "WP Ministry",
+    category: "Platforms",
+    cat: "WordPress care & fixes",
+    excerpt: "WordPress care plans, emergency fixes and a library of error guides and free tools, with fixed prices and a free diagnosis.",
+    tags: ["WordPress", "SEO", "Next.js"],
+    tech: ["nextjs", "react", "typescript", "php", "vercel", "github"],
+    featured: true,
+    live: true,
+    role: "WordPress engineer",
+    year: "2026",
+    link: "https://wpministry.co",
+    cover: { kind: "image", src: "/work/wp-ministry.webp" },
+    overview:
+      "A WordPress maintenance and repair service with a large self-help library. I build the SEO and Search Console error guides, cost guides and the structured data that helps them rank.",
+    features: [
+      "Error-fix guides for Search Console and WordPress",
+      "Free tools: debug-log decoder, redirect and sitemap checks",
+      "Care plans, one-time fixes and white-label work for agencies",
+    ],
+    gallery: [],
+  },
   // ───────────── live products (2026)
   {
     slug: "giga-rental-system",
@@ -404,7 +474,7 @@ export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug
 export const PROJECT_CATEGORIES = ["All", "Live", "SaaS", "Platforms", "Websites", "Hospital ERP", "Open Source"];
 export const hasImage = (p: Project) => p.cover.kind === "image" && !!p.cover.src;
 /** home carousel: only projects with a screenshot, strongest designs first */
-const HOME_ORDER = ["giga-rental-system", "vectorwiz", "gigabit-agency", "formbridge", "perth-solar-warehouse", "tts-academy", "psw-energy", "giga-sourcing", "expat-tax-abroad", "top-dentistry", "ncpho"];
+const HOME_ORDER = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "vectorwiz", "gigabit-agency", "formbridge", "perth-solar-warehouse", "tts-academy", "psw-energy", "giga-sourcing", "expat-tax-abroad", "top-dentistry", "ncpho"];
 const rank = (p: Project) => { const i = HOME_ORDER.indexOf(p.slug); return i < 0 ? 99 : i; };
 export const HOME_PROJECTS = PROJECTS.filter(hasImage).sort((a, b) => rank(a) - rank(b));
 export const projectsByTech = (slug: string) => PROJECTS.filter((p) => p.tech.includes(slug));

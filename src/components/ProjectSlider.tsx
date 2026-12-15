@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { HOME_PROJECTS, hostOf } from "@/data/projects";
+import { HOME_PROJECTS } from "@/data/projects";
 import { Icon } from "./icons";
 
 const LIST = HOME_PROJECTS;
@@ -83,7 +83,6 @@ export function ProjectSlider() {
               }}
             >
               <div className="cshot">
-                <div className="cbar"><i /><i /><i /><span>{hostOf(p.link!)}</span></div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.cover.src} alt={`${p.title} home page`} loading={i < 3 ? "eager" : "lazy"} draggable={false} />
               </div>

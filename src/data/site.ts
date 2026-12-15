@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icons";
+import type { SceneKind } from "@/components/Scene";
 
 export const SITE = {
   name: "Safayat Hossen Alif",
@@ -26,35 +27,57 @@ export const NAV = [
 ];
 
 export const STATS = [
-  { n: "3+", l: "Years experience" },
-  { n: "11", l: "Live products in 2026" },
+  { n: "3+", l: "Years shipping" },
+  { n: "11", l: "Live products" },
   { n: "5", l: "Hospitals on my ERP" },
 ];
 
 export const SERVICES: { icon: IconName; title: string; desc: string; highlight?: boolean }[] = [
-  { icon: "code", title: "Full-Stack Development", desc: "End-to-end apps with React, Next.js, NestJS & Laravel.", highlight: true },
-  { icon: "building", title: "Enterprise ERP / HIS", desc: "Hospital & business systems from clinical to billing." },
-  { icon: "zap", title: "Real-Time & SaaS", desc: "Multi-tenant platforms & live features with Socket.IO." },
-  { icon: "boxes", title: "API & DevOps", desc: "Secure REST APIs, Docker, Dokploy & CI/CD." },
+  { icon: "sparkles", title: "AI Agents & Automation", desc: "Agents that plan, call tools and finish real work.", highlight: true },
+  { icon: "code", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },
+  { icon: "building", title: "Custom Software & ERP", desc: "Hospital and business systems built around you." },
+  { icon: "layout", title: "UI/UX Design", desc: "Clean interfaces, design systems and prototypes." },
+  { icon: "globe", title: "WordPress to Custom", desc: "Move off plugins to fast, custom code." },
+  { icon: "boxes", title: "APIs, Cloud & DevOps", desc: "Integrations, Docker and CI/CD to production." },
 ];
 
-export const SERVICES_FULL: {
-  icon: IconName; title: string; desc: string; points: string[];
-}[] = [
-  { icon: "code", title: "Full-Stack Web Development", desc: "End-to-end web applications built with modern JavaScript and PHP stacks, from UI to database.", points: ["React, Next.js & NestJS applications", "Laravel & Node.js backends", "Clean, responsive UI/UX"] },
-  { icon: "building", title: "Enterprise ERP / HIS Systems", desc: "Hospital and business management systems covering clinical, billing, and operational workflows.", points: ["OPD, IPD, Pharmacy, LIS, RIS, EMR", "Billing, Inventory, SCM, HRMS", "Deployment & end-user training"] },
-  { icon: "layout", title: "Multi-Tenant SaaS Platforms", desc: "Scalable, isolated SaaS architectures that serve many clients from one secure codebase.", points: ["Tenant isolation & data security", "Normalized, high-performance schemas", "Role-based access control"] },
-  { icon: "zap", title: "Real-Time Systems & Jobs", desc: "Live, event-driven features and reliable background processing at scale.", points: ["Socket.IO live updates", "Redis caching & pub/sub", "BullMQ background workers"] },
-  { icon: "shield", title: "API Design & Integration", desc: "Secure, well-documented REST APIs and clean integrations with internal and third-party systems.", points: ["RESTful API architecture", "Payment & auth integrations", "Automation & data exchange"] },
-  { icon: "boxes", title: "DevOps & Cloud Deployment", desc: "Reliable build, release, and deployment pipelines to cloud production.", points: ["Dockerized environments", "Dokploy & CI/CD pipelines", "Monitoring & stable releases"] },
+export const FOCUS: { scene: SceneKind; title: string; desc: string }[] = [
+  { scene: "agent", title: "Agent development", desc: "Agents that plan, call tools, check their work and reply." },
+  { scene: "assistant", title: "Personal agents", desc: "An assistant that handles calendar, mail and reminders." },
+  { scene: "flow", title: "Work automation", desc: "Forms, sheets, CRM and Slack wired into one flow." },
+  { scene: "inbox", title: "Chat automation", desc: "WhatsApp, Instagram and Messenger in one smart inbox." },
+  { scene: "call", title: "Calling agents", desc: "Voice agents that answer, book and follow up." },
+  { scene: "leads", title: "Lead handling", desc: "Every lead captured, scored and routed in seconds." },
+  { scene: "solar", title: "Solar analytics", desc: "Quotes, energy data and dashboards for solar teams." },
+  { scene: "hospital", title: "Hospital systems", desc: "ERP for OPD, IPD, pharmacy, lab and billing." },
 ];
 
-export const PROCESS: { icon: IconName; num: string; title: string; desc: string }[] = [
-  { icon: "search", num: "01", title: "Discover", desc: "Goals, users & requirements." },
-  { icon: "layout", num: "02", title: "Architect", desc: "Data models, APIs & structure." },
-  { icon: "code", num: "03", title: "Build", desc: "Full-stack, clean code." },
-  { icon: "check", num: "04", title: "Test", desc: "QA & DB optimization." },
-  { icon: "rocket", num: "05", title: "Deploy", desc: "CI/CD to production & support." },
+export const SERVICES_FULL: { id: string; scene: SceneKind; title: string; desc: string; points: string[] }[] = [
+  { id: "ai-agents", scene: "agent", title: "AI Agent Development", desc: "Agents that reason, use your tools and data, and finish multi-step work with checks along the way.", points: ["Tool calling & guardrails", "Evaluation harness", "OpenAI & Claude"] },
+  { id: "automation", scene: "flow", title: "AI Automation & Workflows", desc: "Repetitive work turned into flows that run on their own, with a person only where it matters.", points: ["Forms → CRM → Slack", "Email & document flows", "Scheduled jobs"] },
+  { id: "voice", scene: "call", title: "Voice & Calling Agents", desc: "Phone agents that pick up, answer questions, book slots and pass hot calls to your team.", points: ["Inbound & outbound", "Live transcripts", "Calendar booking"] },
+  { id: "chat", scene: "inbox", title: "Chatbots & Chat Automation", desc: "WhatsApp, Instagram, Messenger and web chat answered from one inbox, day and night.", points: ["Unified inbox", "Auto-replies", "Human hand-off"] },
+  { id: "leads", scene: "leads", title: "Lead Capture & CRM Automation", desc: "Leads captured from every channel, scored by AI and routed to the right person.", points: ["Lead scoring", "CRM sync", "Follow-up sequences"] },
+  { id: "assistants", scene: "assistant", title: "Personal AI Assistants", desc: "A private assistant that keeps your calendar, inbox and to-dos moving.", points: ["Calendar & mail", "Reminders", "Daily briefs"] },
+  { id: "fullstack", scene: "code", title: "Full-Stack Web Development", desc: "Fast, typed web apps from the database to the last pixel.", points: ["Next.js & React", "NestJS & Laravel", "PostgreSQL"] },
+  { id: "custom", scene: "erp", title: "Custom Software & ERP", desc: "Business and hospital systems shaped around how your team really works.", points: ["Hospital ERP / HIS", "Inventory & HR", "Reports"] },
+  { id: "saas", scene: "saas", title: "Multi-Tenant SaaS", desc: "One secure codebase serving many customers, each with their own data and brand.", points: ["Tenant isolation", "Billing & plans", "Roles & access"] },
+  { id: "design", scene: "design", title: "UI/UX Design", desc: "Interfaces people understand at a glance, from wireframe to design system.", points: ["Wireframes", "Design systems", "Prototypes"] },
+  { id: "wordpress", scene: "migrate", title: "WordPress to Custom Development", desc: "WordPress care and fixes, or a clean move to custom code without losing SEO.", points: ["Care & fixes", "Safe migration", "SEO kept"] },
+  { id: "scraping", scene: "browser", title: "Web Scraping & Site Automation", desc: "Bots that log in, click through sites, collect data and fill forms for you.", points: ["Playwright bots", "Data extraction", "Form filling"] },
+  { id: "solar", scene: "solar", title: "Solar & Energy Software", desc: "Quote tools, client portals and energy dashboards for solar businesses.", points: ["Quote calculators", "Client portals", "Energy charts"] },
+  { id: "hospital", scene: "hospital", title: "Healthcare Systems", desc: "Clinical and billing software running in real hospitals every day.", points: ["OPD / IPD / LIS", "Pharmacy & billing", "EMR"] },
+  { id: "api", scene: "api", title: "API & Integrations", desc: "Secure APIs and clean links between your apps, payments and data.", points: ["REST APIs", "Stripe & PayPal", "Webhooks"] },
+  { id: "devops", scene: "deploy", title: "DevOps & Cloud", desc: "Reliable builds and releases, from Docker to monitoring.", points: ["Docker & Dokploy", "CI/CD", "Monitoring"] },
+  { id: "ecommerce", scene: "shop", title: "E-commerce & Payments", desc: "Stores and checkouts that load fast and convert, with AI-ready catalogs.", points: ["Shopify & WooCommerce", "Checkout", "Payments"] },
+];
+
+export const PROCESS: { icon: IconName; num: string; hash: string; type: string; title: string; desc: string; log: string }[] = [
+  { icon: "search", num: "01", hash: "9f2c1a0", type: "feat", title: "Discover", desc: "Goals, users & requirements.", log: "requirements mapped, scope agreed" },
+  { icon: "layout", num: "02", hash: "3b7e4d2", type: "feat", title: "Architect", desc: "Data models, APIs & structure.", log: "schema + API contracts ready" },
+  { icon: "code", num: "03", hash: "c41a8f9", type: "feat", title: "Build", desc: "Full-stack, clean code.", log: "compiled, 0 type errors" },
+  { icon: "check", num: "04", hash: "e8d05b3", type: "test", title: "Test", desc: "QA & DB optimization.", log: "tests passed, queries optimized" },
+  { icon: "rocket", num: "05", hash: "71fa6c2", type: "ship", title: "Deploy", desc: "CI/CD to production & support.", log: "live in production, 200 OK" },
 ];
 
 export const SKILLS: { icon: IconName; title: string; items: string[] }[] = [

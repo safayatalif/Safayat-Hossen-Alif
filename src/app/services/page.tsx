@@ -5,12 +5,12 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { WorkProcess } from "@/components/WorkProcess";
 import { Cta } from "@/components/Cta";
-import { Icon } from "@/components/icons";
+import { Scene } from "@/components/Scene";
 import { SERVICES_FULL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Engineering services grounded in production experience — full-stack, ERP/HIS, SaaS, real-time, APIs and DevOps.",
+  description: "AI agents, automation, full-stack and custom software, UI/UX, WordPress, scraping, APIs, DevOps and e-commerce.",
 };
 
 export default function ServicesPage() {
@@ -23,33 +23,38 @@ export default function ServicesPage() {
             <div className="crumb"><Link href="/">Home</Link> / Services</div>
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
-              <h1 className="ph-title">Engineering services, grounded in production</h1>
-              <p className="ph-desc">Things I have actually built and shipped, from hospital ERP to real-time SaaS.</p>
+              <h1 className="ph-title">Everything I can build for you</h1>
+              <p className="ph-desc">From AI agents and automation to custom software, design and cloud.</p>
+              <nav className="svx-jump" aria-label="Jump to a service">
+                {SERVICES_FULL.map((s) => (
+                  <a key={s.id} href={`#${s.id}`}>{s.title}</a>
+                ))}
+              </nav>
             </Reveal>
           </div>
         </header>
 
-        <section className="sec" style={{ paddingTop: 40 }}>
+        <section className="sec" style={{ paddingTop: 30 }}>
           <div className="wrap">
-            <div className="svc-detail">
+            <ol className="svx">
               {SERVICES_FULL.map((s, i) => (
-                <Reveal key={s.title} delay={(i % 2) * 80}>
-                  <div className="card svcd">
-                    <div className="top">
-                      <span className="svc-ic"><Icon name={s.icon} /></span>
-                      <h3>{s.title}</h3>
-                      <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <li key={s.id} id={s.id}>
+                  <Reveal>
+                    <div className="svx-row">
+                      <div className="svx-art"><Scene kind={s.scene} /></div>
+                      <div className="svx-copy">
+                        <span className="svx-n">{String(i + 1).padStart(2, "0")}</span>
+                        <h2 className="svx-t">{s.title}</h2>
+                        <p className="svx-d">{s.desc}</p>
+                        <ul className="svx-pts">
+                          {s.points.map((p) => <li key={p}>{p}</li>)}
+                        </ul>
+                      </div>
                     </div>
-                    <p>{s.desc}</p>
-                    <ul>
-                      {s.points.slice(0, 3).map((p) => (
-                        <li key={p}><Icon name="check" /> {p}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 

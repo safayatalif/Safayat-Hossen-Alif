@@ -5,6 +5,7 @@ import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
 import { ProjectSlider } from "@/components/ProjectSlider";
 import { WorkProcess } from "@/components/WorkProcess";
+import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
@@ -56,7 +57,10 @@ export default function HomePage() {
                 <div className="hello">Hello, I&apos;m</div>
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Lead Software Engineer</div>
-                <p className="d">Enterprise ERP, multi-tenant SaaS &amp; real-time web apps — requirements to production.</p>
+                <p className="d">I build AI agents, SaaS platforms and hospital ERP, from the first idea to production.</p>
+                <div className="hero-stack" aria-label="Main stack">
+                  {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
+                </div>
                 <div className="acts">
                   <Link className="btn btn-primary" href="/projects">
                     View Projects <Icon name="arrowUpRight" />
@@ -109,6 +113,20 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* FOCUS AREAS */}
+        <section className="sec" id="focus">
+          <div className="wrap">
+            <Reveal>
+              <span className="sflair">what I work on</span>
+              <div className="eyebrow">Focus</div>
+              <h2 className="sec-title">AI agents, automation &amp; real systems</h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <FocusShowcase />
+            </Reveal>
+          </div>
+        </section>
+
         {/* SERVICES */}
         <section className="sec" id="services" style={{ background: "var(--tint2)" }}>
           <div className="wrap">
@@ -124,17 +142,21 @@ export default function HomePage() {
                 </Link>
               </div>
             </Reveal>
-            <div className="svc-grid">
+            <ol className="srows">
               {SERVICES.map((s, i) => (
-                <Reveal key={s.title} delay={i * 70}>
-                  <div className={`card svc${s.highlight ? " hl" : ""}`}>
-                    <div className="svc-ic"><Icon name={s.icon} /></div>
-                    <h4>{s.title}</h4>
-                    <p>{s.desc}</p>
-                  </div>
-                </Reveal>
+                <li key={s.title}>
+                  <Reveal delay={i * 70}>
+                    <Link className="srow" href="/services">
+                      <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="srow-t">{s.title}</h3>
+                      <p className="srow-d">{s.desc}</p>
+                      <span className="srow-ic" aria-hidden="true"><Icon name={s.icon} /></span>
+                      <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+                    </Link>
+                  </Reveal>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 

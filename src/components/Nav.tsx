@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { NAV } from "@/data/site";
+import { NAV, SITE } from "@/data/site";
 import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
@@ -69,24 +69,30 @@ export function Nav() {
         </nav>
         <div className="nav-right">
           <ThemeSwitcher />
+          <div className="nav-pill nav-soc">
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          </div>
           <Link className="nav-cta" href="/contact">
             Let&apos;s talk <Icon name="arrowUpRight" />
           </Link>
         </div>
-        <Link className="nav-round nav-mail" href="/contact" aria-label="Contact">
-          <Icon name="mail" />
-        </Link>
+        <div className="nav-social">
+          <a className="nso" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+          <a className="nso" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <Link className="nso nso-mail" href="/contact" aria-label="Contact"><Icon name="mail" /></Link>
+        </div>
       </div>
       <div className={`mobile-menu${open ? " open" : ""}`} aria-hidden={!open}>
         {NAV.map((n, i) => (
-          <Link key={n.href} href={n.href} className={isActive(n.href) ? "active" : ""} style={{ transitionDelay: open ? `${60 + i * 35}ms` : "0ms" }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+          <Link key={n.href} href={n.href} className={`mm-link${isActive(n.href) ? " active" : ""}`} style={{ transitionDelay: open ? `${60 + i * 35}ms` : "0ms" }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
             <em>{String(i + 1).padStart(2, "0")}</em>
             <span>{n.label}</span>
             <Icon name="arrowRight" />
           </Link>
         ))}
         <div className="mm-foot">
-          <Link className="btn btn-primary" href="/contact" tabIndex={open ? 0 : -1}>Let&apos;s talk <Icon name="arrowUpRight" /></Link>
+          <Link className="btn btn-primary mm-cta" href="/contact" tabIndex={open ? 0 : -1}>Let&apos;s talk <Icon name="arrowUpRight" /></Link>
           <ThemeSwitcher />
         </div>
       </div>
