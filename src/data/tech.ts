@@ -6,7 +6,8 @@ export type Tech = {
   group: TechGroup;
   /** one-line description */
   short: string;
-  since: number;
+  /** year first used; left out where not known */
+  since?: number;
 };
 
 export const TECH: Tech[] = [
@@ -48,6 +49,13 @@ export const TECH: Tech[] = [
   { slug: "sentry", name: "Sentry", group: "DevOps", since: 2026, short: "Catch production errors before users report them." },
   { slug: "paypal", name: "PayPal", group: "Integrations", since: 2026, short: "A second checkout option next to Stripe." },
   { slug: "ai-workflows", name: "AI agents", group: "AI", since: 2025, short: "LLM features in products and in how my team ships." },
+  { slug: "claude-code", name: "Claude Code", group: "AI", short: "Anthropic's coding agent: plans, edits many files and runs the tests." },
+  { slug: "cursor", name: "Cursor", group: "AI", short: "AI code editor with an agent mode for changes across a codebase." },
+  { slug: "copilot", name: "GitHub Copilot", group: "AI", short: "Inline suggestions and chat right inside the editor." },
+  { slug: "antigravity", name: "Google Antigravity", group: "AI", short: "Google's agent-first IDE where agents plan, code and check their work." },
+  { slug: "windsurf", name: "Windsurf", group: "AI", short: "AI editor whose agent works through multi-step tasks." },
+  { slug: "codex", name: "OpenAI Codex", group: "AI", short: "OpenAI's coding agent for tasks, reviews and pull requests." },
+  { slug: "gemini-cli", name: "Gemini CLI", group: "AI", short: "Google's open-source AI agent for the terminal." },
 ];
 
 export const TECH_GROUPS: TechGroup[] = ["Languages", "Frontend", "Backend", "Data", "Realtime & Jobs", "DevOps", "Integrations", "AI"];
@@ -59,7 +67,7 @@ export const getTech = (slug: string) => TECH.find((t) => t.slug === slug);
 
 const ALIASES: Record<string, string> = {
   "react.js": "react", redux: "redux", "express.js": "express", git: "github", github: "github",
-  "rest api": "rest-api", "openai apis": "ai-workflows", claude: "ai-workflows", cursor: "ai-workflows",
+  "rest api": "rest-api", "openai apis": "ai-workflows", claude: "claude-code", cursor: "cursor", copilot: "copilot", "github copilot": "copilot", codex: "codex", antigravity: "antigravity",
   "agentic workflows": "ai-workflows", "ci/cd": "github", "tailwind css": "tailwind", "oracle database": "oracle",
 };
 /** Find a technology by its display name (used to link skill tags). */

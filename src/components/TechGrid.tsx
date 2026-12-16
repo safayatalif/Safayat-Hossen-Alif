@@ -23,7 +23,7 @@ export function TechGrid() {
               <TechLogo slug={t.slug} name={t.name} />
               <div className="tcard2-t">
                 <h3>{t.name}</h3>
-                <span className="tcard2-g">{t.group} · since {t.since}</span>
+                <span className="tcard2-g">{t.group}{t.since ? ` · since ${t.since}` : ""}</span>
               </div>
             </div>
             <p>{t.short}</p>
