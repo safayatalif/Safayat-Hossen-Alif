@@ -8,7 +8,7 @@ import { Icon } from "./icons";
 const EXPLORE = NAV.slice(0, 4);
 const WORK = NAV.slice(4);
 
-/** Footer as one dark, rounded panel: a two-tone line with the main action, a tidy link directory, then brand, socials, theme and the small print. */
+/** Open footer with no panel: a two-tone line with the main action, a tidy link directory, then brand, socials, theme and the small print. */
 export function Footer() {
   const latest = POSTS.slice(0, 3);
   return (
@@ -76,6 +76,7 @@ export function Footer() {
             </div>
             <ThemeSwitcher />
           </div>
+          <p className="fx-giant" aria-hidden="true">Safayat Hossen Alif</p>
           <div className="fx-legal">
             <span>© 2026 {SITE.name}. {SITE.role}.</span>
             <span>Built with Next.js and deployed on Vercel.</span>

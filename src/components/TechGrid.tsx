@@ -19,6 +19,7 @@ export function TechGrid() {
       <div className="tgrid" key={group}>
         {list.map((t, i) => (
           <div className="tcard2" id={t.slug} data-group={t.group} key={t.slug} style={{ animationDelay: `${Math.min(i, 16) * 35}ms` }}>
+            <span className="tcard2-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <div className="tcard2-in">
               <TechLogo slug={t.slug} name={t.name} />
               <div className="tcard2-t">
