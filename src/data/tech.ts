@@ -52,6 +52,9 @@ export const TECH: Tech[] = [
 
 export const TECH_GROUPS: TechGroup[] = ["Languages", "Frontend", "Backend", "Data", "Realtime & Jobs", "DevOps", "Integrations", "AI"];
 
+/** the core stack shown as icons on Home and About */
+export const CORE_SLUGS = ["nextjs", "react", "typescript", "nodejs", "nestjs", "laravel", "postgresql", "prisma", "redis", "docker", "tailwind", "ai-workflows"];
+
 export const getTech = (slug: string) => TECH.find((t) => t.slug === slug);
 
 const ALIASES: Record<string, string> = {

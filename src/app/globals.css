@@ -2029,3 +2029,42 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .pg-main .gb-tag{margin-top:2px}
 .dhero .dh-gb{display:flex;margin:12px 0 4px}
 @media (max-width:620px){.gb-tag{font-size:9.5px;padding:3px 7px}}
+
+/* ───── round 12: hero fills the screen; agent panels moved right of the photo, clear of the name */
+@media (min-width:901px){
+  .hero{min-height:100vh;min-height:100dvh}
+  .hero>.wrap{flex:1;display:flex;flex-direction:column}
+  .hero-stage{flex:1 1 auto;height:auto;min-height:440px;max-height:none}
+  .hero-photo{height:min(calc(100% - 8px),780px)}
+  .h3d-screen.agent{left:calc(100% - 30px*var(--s));top:0;width:calc(206px*var(--s))}
+  .h3d-screen.diff{left:calc(100% - 52px*var(--s));top:47%;width:calc(206px*var(--s))}
+}
+
+/* ───── round 12: core stack as one gliding row of icons, no chips or lines */
+.core-stack{overflow:hidden;padding:18px 0 34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cs-track{display:flex;width:max-content;gap:clamp(28px,4vw,56px);padding-right:clamp(28px,4vw,56px);animation:marquee 36s linear infinite}
+.core-stack:hover .cs-track,.core-stack:focus-within .cs-track{animation-play-state:paused}
+.cs-i{position:relative;display:flex;flex-direction:column;align-items:center;flex:none;outline:none}
+.cs-i .tlogo{width:clamp(54px,6vw,74px);height:clamp(54px,6vw,74px);border-radius:22%;box-shadow:0 18px 30px -18px rgba(21,35,28,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:csBob 5s ease-in-out infinite;animation-delay:calc(var(--d)*-.42s)}
+.cs-i:hover .tlogo,.cs-i:focus-visible .tlogo{transform:translateY(-8px) scale(1.08);box-shadow:0 26px 40px -18px color-mix(in srgb,var(--ac) 60%,transparent);animation-play-state:paused}
+.cs-n{position:absolute;top:calc(100% + 8px);white-space:nowrap;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cs-i:hover .cs-n,.cs-i:focus-visible .cs-n{opacity:1;transform:none}
+@keyframes csBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.cs-track,.cs-i .tlogo{animation:none}.core-stack{overflow-x:auto}}
+
+/* round 13: contact page. The robot stands inside the form column (the section clips anything above it),
+   its bubble sits to its left, and the stamp and postmark keep clear of the letter's text. */
+.ct-form-wrap{padding-top:112px}
+.ct-bot{top:10px;right:22px;width:92px}
+.ct-bot .bot-say{bottom:auto;top:18px;right:calc(100% + 12px);max-width:150px}
+.ct-bot .bot-say::after{left:100%;right:auto;top:50%;translate:-50% -50%}
+.letter-postmark{top:30px;right:106px;padding:9px 8px}
+.letter-hi + .letter-line{padding-right:94px}
+@media (max-width:900px){
+  .ct-form-wrap{padding-top:92px}
+  .ct-bot{top:8px;right:16px;width:72px}
+}
+@media (max-width:560px){
+  .letter-hi + .letter-line{padding-right:62px}
+  .ct-bot .bot-say{font-size:10.5px;max-width:130px}
+}

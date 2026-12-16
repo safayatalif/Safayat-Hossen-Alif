@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { TechMarquee } from "./TechMarquee";
+import { CoreStack } from "./CoreStack";
 
-/** The stack as two moving rows of logos, on the same background as the sections around it. */
+/** The core stack as one gliding row of icons, on the same background as the sections around it. */
 export function TechBand() {
   return (
     <section className="techband">
       <div className="wrap">
         <div className="tb-head">
-          <span className="eyebrow">My stack</span>
+          <span className="eyebrow">Core stack</span>
           <Link className="link-arrow" href="/tech">All technologies →</Link>
         </div>
       </div>
-      <TechMarquee rows={2} />
+      <CoreStack />
     </section>
   );
 }
