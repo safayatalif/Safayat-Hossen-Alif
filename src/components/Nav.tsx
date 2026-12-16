@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV, SITE } from "@/data/site";
 import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
@@ -24,26 +24,25 @@ export function Nav() {
 
   useEffect(() => setOpen(false), [path]);
 
-  // sliding indicator behind the active (or hovered) link
-  const linksRef = useRef<HTMLElement>(null);
-  const moveTo = useCallback((el: Element | null | undefined) => {
-    const box = linksRef.current;
-    if (!box) return;
-    if (!el) return box.style.setProperty("--iw", "0px");
-    const a = el as HTMLElement;
-    box.style.setProperty("--ix", `${a.offsetLeft}px`);
-    box.style.setProperty("--iw", `${a.offsetWidth}px`);
-  }, []);
-  const toActive = useCallback(() => moveTo(linksRef.current?.querySelector("a.active")), [moveTo]);
+  // desktop: one compact menu button that opens a mega panel on hover or click
+  const [mega, setMega] = useState(false);
+  const closeT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openMega = () => {
+    if (closeT.current) clearTimeout(closeT.current);
+    setMega(true);
+  };
+  const closeMega = () => {
+    if (closeT.current) clearTimeout(closeT.current);
+    closeT.current = setTimeout(() => setMega(false), 140);
+  };
+  useEffect(() => setMega(false), [path]);
   useEffect(() => {
-    toActive();
-    const t = setTimeout(toActive, 300); // after web fonts settle
-    window.addEventListener("resize", toActive);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("resize", toActive);
-    };
-  }, [path, toActive]);
+    if (!mega) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMega(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mega]);
+  const current = NAV.find((n) => isActive(n.href))?.label ?? "Menu";
 
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
@@ -59,20 +58,32 @@ export function Nav() {
         <Link className="nav-pill logo" href="/" aria-label="Safayat Hossen Alif, home">
           <Wordmark />
         </Link>
-        <nav className="nav-pill nav-links" aria-label="Main" ref={linksRef} onMouseLeave={toActive}>
-          <span className="nav-ind" aria-hidden="true" />
-          {NAV.map((n) => (
-            <Link key={n.href} className={isActive(n.href) ? "active" : ""} href={n.href} onMouseEnter={(e) => moveTo(e.currentTarget)}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="nav-right">
-          <ThemeSwitcher />
-          <div className="nav-pill nav-soc">
-            <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-            <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
+        <div className="nav-desk">
+          <div className={`nav-mega-wrap${mega ? " open" : ""}`} onMouseEnter={openMega} onMouseLeave={closeMega}>
+            <button className="nav-pill nav-menu" aria-expanded={mega} aria-controls="nav-mega" aria-label="Open site menu" onClick={() => setMega((v) => !v)}>
+              <span className="nm-cur">{current}</span>
+              <span className="nm-lbl">Menu</span>
+              <span className="nm-burger" aria-hidden="true"><i /><i /></span>
+            </button>
+            <div id="nav-mega" className="mega" aria-hidden={!mega}>
+              <nav className="mega-grid" aria-label="Main">
+                {NAV.map((n, i) => (
+                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} tabIndex={mega ? 0 : -1} style={{ transitionDelay: mega ? `${30 + i * 22}ms` : "0ms" }}>
+                    <em>{String(i + 1).padStart(2, "0")}</em>
+                    <span className="ml-t">{n.label}<small>{n.desc}</small></span>
+                    <Icon name="arrowUpRight" />
+                  </Link>
+                ))}
+              </nav>
+              <div className="mega-foot">
+                <ThemeSwitcher />
+                <div className="mega-soc">
+                  <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" tabIndex={mega ? 0 : -1}><Icon name="github" /></a>
+                  <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" tabIndex={mega ? 0 : -1}><Icon name="linkedin" /></a>
+                  <a href={`mailto:${SITE.email}`} aria-label="Email" tabIndex={mega ? 0 : -1}><Icon name="mail" /></a>
+                </div>
+              </div>
+            </div>
           </div>
           <Link className="nav-cta" href="/contact">
             Let&apos;s talk <Icon name="arrowUpRight" />

@@ -17,14 +17,14 @@ export const SITE = {
 };
 
 export const NAV = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
-  { label: "Services", href: "/services" },
-  { label: "Projects", href: "/projects" },
-  { label: "Tech", href: "/tech" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/", desc: "Start here" },
+  { label: "About", href: "/about", desc: "Who I am and how I work" },
+  { label: "Experience", href: "/experience", desc: "Roles and what I shipped" },
+  { label: "Services", href: "/services", desc: "What I can build for you" },
+  { label: "Projects", href: "/projects", desc: "Live products and case studies" },
+  { label: "Tech", href: "/tech", desc: "The tools I use every day" },
+  { label: "Blog", href: "/blog", desc: "Notes on building software" },
+  { label: "Contact", href: "/contact", desc: "Start a project together" },
 ];
 
 export const STATS = [

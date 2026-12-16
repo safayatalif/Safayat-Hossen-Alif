@@ -35,7 +35,11 @@ export default function TechPage() {
           </div>
         </header>
         <section className="sec tech-marq-sec">
-          <TechMarquee rows={3} />
+          <div className="wrap">
+            <div className="tmq-card">
+              <TechMarquee rows={3} />
+            </div>
+          </div>
         </section>
         <section className="sec" style={{ paddingTop: 10 }}>
           <div className="wrap">

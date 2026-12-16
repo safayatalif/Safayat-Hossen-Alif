@@ -2,14 +2,14 @@ import Link from "next/link";
 import { CORE_SLUGS, getTech } from "@/data/tech";
 import { TechLogo } from "./TechLogo";
 
-/** The core stack as one gliding row of icons, no chips or lines; the name shows on hover or focus. */
-export function CoreStack() {
-  const list = CORE_SLUGS.map((s) => getTech(s)).filter((t): t is NonNullable<typeof t> => Boolean(t));
+type T = NonNullable<ReturnType<typeof getTech>>;
+
+function Row({ list, rev, label }: { list: T[]; rev?: boolean; label: boolean }) {
   return (
-    <div className="core-stack" aria-label="Core stack">
+    <div className={`cs-row${rev ? " rev" : ""}`}>
       <div className="cs-track">
         {[...list, ...list].map((t, i) => {
-          const copy = i >= list.length;
+          const copy = !label || i >= list.length;
           return (
             <Link
               className="cs-i"
@@ -18,7 +18,6 @@ export function CoreStack() {
               aria-label={copy ? undefined : t.name}
               aria-hidden={copy ? true : undefined}
               tabIndex={copy ? -1 : undefined}
-              style={{ ["--d" as string]: i % list.length }}
             >
               <TechLogo slug={t.slug} name={t.name} />
               <span className="cs-n">{t.name}</span>
@@ -26,6 +25,18 @@ export function CoreStack() {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/** The core stack in a contained card: two short rows of chips gliding in opposite directions. */
+export function CoreStack() {
+  const list = CORE_SLUGS.map((s) => getTech(s)).filter((t): t is T => Boolean(t));
+  const half = Math.ceil(list.length / 2);
+  return (
+    <div className="core-stack" aria-label="Core stack">
+      <Row list={list.slice(0, half)} label />
+      <Row list={list.slice(half)} rev label />
     </div>
   );
 }

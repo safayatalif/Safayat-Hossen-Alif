@@ -145,9 +145,9 @@ export default function AboutPage() {
                 <Link className="link-arrow" href="/tech">Full stack <Icon name="arrowUpRight" /></Link>
               </div>
             </Reveal>
-          </div>
-          <div style={{ marginTop: 34 }}>
-            <CoreStack />
+            <div style={{ marginTop: 34 }}>
+              <CoreStack />
+            </div>
           </div>
         </section>
 
