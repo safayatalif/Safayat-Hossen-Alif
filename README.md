@@ -2,7 +2,7 @@
 
 A premium, animated, multi-theme portfolio for a Lead Software Engineer, built with **Next.js (App Router)** and **TypeScript**.
 
-Live sections: Home, About, Services, Projects (+ case-study detail pages), Blog (+ article detail pages), and Contact.
+Live sections: Home, About, Services, Projects (+ case-study detail pages), Tech (+ a detail page per technology), Blog (+ article detail pages), and Contact.
 
 ---
 
@@ -14,6 +14,9 @@ Live sections: Home, About, Services, Projects (+ case-study detail pages), Blog
 - **Scroll-reveal animations** on every section (IntersectionObserver), plus a marquee tech band, animated work-process timeline, and hover micro-interactions.
 - **Content-driven** Projects & Blog with dynamic detail routes.
 - **Image + video placeholders** everywhere — drop in your real media without touching layout (see below).
+- **3D hero scene** (three.js): an extruded Arabic ا (Alif) mark, orbit rings and a particle field that follow the active theme, pause off-screen and fall back to a still frame with `prefers-reduced-motion`.
+- **Tech page** — `/tech` with a rotating 3D tech sphere, logo carousels and short cards for each technology.
+- **Work showcase** — live products with their URLs and screenshots, plus earlier projects, filterable by category.
 - Fully **responsive** (desktop / tablet / mobile) with a mobile menu, and `prefers-reduced-motion` support.
 
 ---
@@ -22,6 +25,7 @@ Live sections: Home, About, Services, Projects (+ case-study detail pages), Blog
 
 - Next.js `16.4.5` (App Router) · React `19.3.1` · TypeScript `7`
 - Embla Carousel (project slider)
+- three.js (hero 3D scene, loaded lazily on the client)
 - Self-contained inline SVG icons (no icon dependency)
 - Pure CSS design system with CSS variables (`src/app/globals.css`) — no CSS framework
 - Target runtime: **Node 26** (works on Node ≥ 20; see `.nvmrc`)
@@ -44,6 +48,16 @@ Build for production:
 npm run build
 npm run start
 ```
+
+Static export (any static host):
+
+```bash
+STATIC_EXPORT=1 npm run build   # writes ./out
+```
+
+### Contact form
+
+To get every message by email, create a free access key at [web3forms.com](https://web3forms.com) with the inbox that should receive them, and set it as `NEXT_PUBLIC_WEB3FORMS_KEY` (see `.env.example`; on Vercel add it under Settings > Environment Variables, then redeploy). You can use `NEXT_PUBLIC_FORM_ENDPOINT` instead for any service that accepts JSON. With neither set, the form opens the visitor's mail app addressed to `SITE.email`.
 
 ---
 
@@ -73,7 +87,8 @@ Your profile photos live at `public/profile-hero.png` (hero cutout) and `public/
 All real content lives in `src/data/`:
 
 - `site.ts` — name, contact, socials, stats, services, process, skills, experience, education, certifications, themes.
-- `projects.ts` — projects + case-study content (overview, features, gallery, info).
+- `projects.ts` — projects + case-study content (overview, features, architecture, gallery, info). Projects without a real `cover.src` show generated 3D cover art; add screenshots any time.
+- `tech.ts` — every technology and its detail page content.
 - `posts.ts` — blog posts + article body blocks.
 
 Nav/footer, colors, type scale and spacing are in `src/app/globals.css` (`:root` theme tokens at the top).

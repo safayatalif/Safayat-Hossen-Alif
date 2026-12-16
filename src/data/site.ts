@@ -1,8 +1,9 @@
 import type { IconName } from "@/components/icons";
+import type { SceneKind } from "@/components/Scene";
 
 export const SITE = {
   name: "Safayat Hossen Alif",
-  role: "Lead Software Engineer",
+  role: "Software Engineer",
   email: "safayatalif2021@gmail.com",
   phone: "+880 1518 957121",
   phoneHref: "+8801518957121",
@@ -11,94 +12,99 @@ export const SITE = {
   github: "https://github.com/safayatalif",
   linkedin: "https://www.linkedin.com/in/safayatalif2021/",
   tagline:
-    "I design and build enterprise HIS/ERP systems, multi-tenant SaaS platforms, and real-time web applications — owning delivery from requirements to cloud production.",
-  bio: "Lead Software Engineer building enterprise ERP systems, multi-tenant SaaS, and real-time web apps from Dhaka, Bangladesh.",
+    "I build multi-tenant SaaS, enterprise ERP and real-time web apps, and own them from the first requirement to production.",
+  bio: "Software Engineer building enterprise ERP systems, multi-tenant SaaS, and real-time web apps from Dhaka, Bangladesh.",
 };
 
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Experience", href: "/experience" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "Tech", href: "/tech" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const STATS = [
-  { n: "3+", l: "Years Experience" },
-  { n: "5", l: "Hospital Deployments" },
-  { n: "11", l: "ERP Modules" },
-  { n: "4+", l: "Products Delivered" },
-];
-
-export const TECH_ROW_1: { label: string; icon: IconName }[] = [
-  { label: "NestJS", icon: "code" },
-  { label: "Next.js", icon: "code" },
-  { label: "React", icon: "code" },
-  { label: "TypeScript", icon: "code" },
-  { label: "Laravel", icon: "code" },
-  { label: "PostgreSQL", icon: "database" },
-  { label: "Oracle", icon: "database" },
-];
-export const TECH_ROW_2: { label: string; icon: IconName }[] = [
-  { label: "Socket.IO", icon: "zap" },
-  { label: "Redis", icon: "database" },
-  { label: "BullMQ", icon: "zap" },
-  { label: "Docker", icon: "boxes" },
-  { label: "Node.js", icon: "code" },
-  { label: "MongoDB", icon: "database" },
-  { label: "Git", icon: "gitBranch" },
+  { n: "3+", l: "Years shipping" },
+  { n: "11", l: "Live products" },
+  { n: "5", l: "Hospitals on my ERP" },
 ];
 
 export const SERVICES: { icon: IconName; title: string; desc: string; highlight?: boolean }[] = [
-  { icon: "code", title: "Full-Stack Development", desc: "End-to-end apps with React, Next.js, NestJS & Laravel.", highlight: true },
-  { icon: "building", title: "Enterprise ERP / HIS", desc: "Hospital & business systems from clinical to billing." },
-  { icon: "zap", title: "Real-Time & SaaS", desc: "Multi-tenant platforms & live features with Socket.IO." },
-  { icon: "boxes", title: "API & DevOps", desc: "Secure REST APIs, Docker, Dokploy & CI/CD." },
+  { icon: "sparkles", title: "AI Agents & Automation", desc: "Agents that plan, call tools and finish real work.", highlight: true },
+  { icon: "code", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },
+  { icon: "building", title: "Custom Software & ERP", desc: "Hospital and business systems built around you." },
+  { icon: "layout", title: "UI/UX Design", desc: "Clean interfaces, design systems and prototypes." },
+  { icon: "globe", title: "WordPress to Custom", desc: "Move off plugins to fast, custom code." },
+  { icon: "boxes", title: "APIs, Cloud & DevOps", desc: "Integrations, Docker and CI/CD to production." },
 ];
 
-export const SERVICES_FULL: {
-  icon: IconName; title: string; desc: string; points: string[];
-}[] = [
-  { icon: "code", title: "Full-Stack Web Development", desc: "End-to-end web applications built with modern JavaScript and PHP stacks, from UI to database.", points: ["React, Next.js & NestJS applications", "Laravel & Node.js backends", "Clean, responsive UI/UX"] },
-  { icon: "building", title: "Enterprise ERP / HIS Systems", desc: "Hospital and business management systems covering clinical, billing, and operational workflows.", points: ["OPD, IPD, Pharmacy, LIS, RIS, EMR", "Billing, Inventory, SCM, HRMS", "Deployment & end-user training"] },
-  { icon: "layout", title: "Multi-Tenant SaaS Platforms", desc: "Scalable, isolated SaaS architectures that serve many clients from one secure codebase.", points: ["Tenant isolation & data security", "Normalized, high-performance schemas", "Role-based access control"] },
-  { icon: "zap", title: "Real-Time Systems & Jobs", desc: "Live, event-driven features and reliable background processing at scale.", points: ["Socket.IO live updates", "Redis caching & pub/sub", "BullMQ background workers"] },
-  { icon: "shield", title: "API Design & Integration", desc: "Secure, well-documented REST APIs and clean integrations with internal and third-party systems.", points: ["RESTful API architecture", "Payment & auth integrations", "Automation & data exchange"] },
-  { icon: "boxes", title: "DevOps & Cloud Deployment", desc: "Reliable build, release, and deployment pipelines to cloud production.", points: ["Dockerized environments", "Dokploy & CI/CD pipelines", "Monitoring & stable releases"] },
+export const FOCUS: { scene: SceneKind; title: string; desc: string }[] = [
+  { scene: "agent", title: "Agent development", desc: "Agents that plan, call tools, check their work and reply." },
+  { scene: "assistant", title: "Personal agents", desc: "An assistant that handles calendar, mail and reminders." },
+  { scene: "flow", title: "Work automation", desc: "Forms, sheets, CRM and Slack wired into one flow." },
+  { scene: "inbox", title: "Chat automation", desc: "WhatsApp, Instagram and Messenger in one smart inbox." },
+  { scene: "call", title: "Calling agents", desc: "Voice agents that answer, book and follow up." },
+  { scene: "leads", title: "Lead handling", desc: "Every lead captured, scored and routed in seconds." },
+  { scene: "solar", title: "Solar analytics", desc: "Quotes, energy data and dashboards for solar teams." },
+  { scene: "hospital", title: "Hospital systems", desc: "ERP for OPD, IPD, pharmacy, lab and billing." },
 ];
 
-export const PROCESS: { icon: IconName; num: string; title: string; desc: string }[] = [
-  { icon: "search", num: "01", title: "Discover", desc: "Goals, users & requirements." },
-  { icon: "layout", num: "02", title: "Architect", desc: "Data models, APIs & structure." },
-  { icon: "code", num: "03", title: "Build", desc: "Full-stack, clean code." },
-  { icon: "check", num: "04", title: "Test", desc: "QA & DB optimization." },
-  { icon: "rocket", num: "05", title: "Deploy", desc: "CI/CD to production & support." },
+export const SERVICES_FULL: { id: string; scene: SceneKind; title: string; desc: string; points: string[] }[] = [
+  { id: "ai-agents", scene: "agent", title: "AI Agent Development", desc: "Agents that reason, use your tools and data, and finish multi-step work with checks along the way.", points: ["Tool calling & guardrails", "Evaluation harness", "OpenAI & Claude"] },
+  { id: "automation", scene: "flow", title: "AI Automation & Workflows", desc: "Repetitive work turned into flows that run on their own, with a person only where it matters.", points: ["Forms → CRM → Slack", "Email & document flows", "Scheduled jobs"] },
+  { id: "voice", scene: "call", title: "Voice & Calling Agents", desc: "Phone agents that pick up, answer questions, book slots and pass hot calls to your team.", points: ["Inbound & outbound", "Live transcripts", "Calendar booking"] },
+  { id: "chat", scene: "inbox", title: "Chatbots & Chat Automation", desc: "WhatsApp, Instagram, Messenger and web chat answered from one inbox, day and night.", points: ["Unified inbox", "Auto-replies", "Human hand-off"] },
+  { id: "leads", scene: "leads", title: "Lead Capture & CRM Automation", desc: "Leads captured from every channel, scored by AI and routed to the right person.", points: ["Lead scoring", "CRM sync", "Follow-up sequences"] },
+  { id: "assistants", scene: "assistant", title: "Personal AI Assistants", desc: "A private assistant that keeps your calendar, inbox and to-dos moving.", points: ["Calendar & mail", "Reminders", "Daily briefs"] },
+  { id: "fullstack", scene: "code", title: "Full-Stack Web Development", desc: "Fast, typed web apps from the database to the last pixel.", points: ["Next.js & React", "NestJS & Laravel", "PostgreSQL"] },
+  { id: "custom", scene: "erp", title: "Custom Software & ERP", desc: "Business and hospital systems shaped around how your team really works.", points: ["Hospital ERP / HIS", "Inventory & HR", "Reports"] },
+  { id: "saas", scene: "saas", title: "Multi-Tenant SaaS", desc: "One secure codebase serving many customers, each with their own data and brand.", points: ["Tenant isolation", "Billing & plans", "Roles & access"] },
+  { id: "design", scene: "design", title: "UI/UX Design", desc: "Interfaces people understand at a glance, from wireframe to design system.", points: ["Wireframes", "Design systems", "Prototypes"] },
+  { id: "wordpress", scene: "migrate", title: "WordPress to Custom Development", desc: "WordPress care and fixes, or a clean move to custom code without losing SEO.", points: ["Care & fixes", "Safe migration", "SEO kept"] },
+  { id: "scraping", scene: "browser", title: "Web Scraping & Site Automation", desc: "Bots that log in, click through sites, collect data and fill forms for you.", points: ["Playwright bots", "Data extraction", "Form filling"] },
+  { id: "solar", scene: "solar", title: "Solar & Energy Software", desc: "Quote tools, client portals and energy dashboards for solar businesses.", points: ["Quote calculators", "Client portals", "Energy charts"] },
+  { id: "hospital", scene: "hospital", title: "Healthcare Systems", desc: "Clinical and billing software running in real hospitals every day.", points: ["OPD / IPD / LIS", "Pharmacy & billing", "EMR"] },
+  { id: "api", scene: "api", title: "API & Integrations", desc: "Secure APIs and clean links between your apps, payments and data.", points: ["REST APIs", "Stripe & PayPal", "Webhooks"] },
+  { id: "devops", scene: "deploy", title: "DevOps & Cloud", desc: "Reliable builds and releases, from Docker to monitoring.", points: ["Docker & Dokploy", "CI/CD", "Monitoring"] },
+  { id: "ecommerce", scene: "shop", title: "E-commerce & Payments", desc: "Stores and checkouts that load fast and convert, with AI-ready catalogs.", points: ["Shopify & WooCommerce", "Checkout", "Payments"] },
+];
+
+export const PROCESS: { icon: IconName; num: string; hash: string; type: string; title: string; desc: string; log: string }[] = [
+  { icon: "search", num: "01", hash: "9f2c1a0", type: "feat", title: "Discover", desc: "Goals, users & requirements.", log: "requirements mapped, scope agreed" },
+  { icon: "layout", num: "02", hash: "3b7e4d2", type: "feat", title: "Architect", desc: "Data models, APIs & structure.", log: "schema + API contracts ready" },
+  { icon: "code", num: "03", hash: "c41a8f9", type: "feat", title: "Build", desc: "Full-stack, clean code.", log: "compiled, 0 type errors" },
+  { icon: "check", num: "04", hash: "e8d05b3", type: "test", title: "Test", desc: "QA & DB optimization.", log: "tests passed, queries optimized" },
+  { icon: "rocket", num: "05", hash: "71fa6c2", type: "ship", title: "Deploy", desc: "CI/CD to production & support.", log: "live in production, 200 OK" },
 ];
 
 export const SKILLS: { icon: IconName; title: string; items: string[] }[] = [
   { icon: "code", title: "Languages", items: ["JavaScript", "TypeScript", "PHP", "SQL", "C", "C++", "Java", "Python"] },
   { icon: "monitor", title: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Redux", "Bootstrap", "jQuery"] },
-  { icon: "server", title: "Backend", items: ["NestJS", "Node.js", "Express.js", "Laravel", "REST API", "Redis", "BullMQ", "Socket.IO", "Prisma", "Drizzle"] },
+  { icon: "server", title: "Backend", items: ["NestJS", "Node.js", "Express.js", "Laravel", "REST API", "Zod", "Redis", "BullMQ", "Socket.IO", "Prisma", "Drizzle"] },
   { icon: "database", title: "Databases", items: ["PostgreSQL", "Oracle", "MySQL", "MongoDB", "Supabase"] },
-  { icon: "boxes", title: "DevOps & Tools", items: ["Git", "GitHub", "GitLab", "Docker", "Dokploy", "CI/CD", "Postman", "DBeaver"] },
-  { icon: "sparkles", title: "AI & Workflows", items: ["Cursor", "Claude", "OpenAI APIs", "Agentic workflows"] },
+  { icon: "boxes", title: "DevOps & Tools", items: ["Git", "GitHub", "Docker", "Dokploy", "Vercel", "CI/CD", "Playwright", "Sentry", "Postman"] },
+  { icon: "sparkles", title: "AI & Payments", items: ["Cursor", "Claude", "OpenAI APIs", "Agentic workflows", "Stripe", "PayPal"] },
 ];
 
 export const EXPERIENCE = [
   {
     role: "Lead Software Engineer",
+    steps: ["Software Engineer L2", "Lead Software Engineer"],
     company: "Gigabit",
     period: "Jan 2026 — Present",
     meta: "Dhaka, Bangladesh · Promoted from Software Engineer L2",
     points: [
-      "Head cross-project development, define technical direction, and own the full delivery lifecycle from requirement analysis to cloud production deployment.",
-      "Lead and mentor a team of developers across concurrent enterprise and SaaS projects; enforce coding standards through pull request reviews.",
-      "Design multi-tenant architectures, secure RESTful APIs, and normalized, high-performance database schemas.",
-      "Build real-time features and background workers using NestJS, Next.js, PostgreSQL, Redis, BullMQ, and Socket.IO.",
-      "Supervise build/release workflows with Docker, Dokploy, and CI/CD; integrate AI-assisted workflows (Cursor, Claude, OpenAI APIs).",
+      "Promoted from Software Engineer L2 to Lead; now run delivery across several products at once, from requirements to production.",
+      "Built rental SaaS, an online course platform, a sourcing portal and company sites that are live today.",
+      "Design multi-tenant architectures, secure APIs and fast PostgreSQL schemas.",
+      "Mentor developers and review every pull request; run Docker, Dokploy and CI/CD releases.",
+      "Use AI-assisted workflows (Cursor, Claude, OpenAI APIs) to ship faster without cutting corners.",
     ],
-    tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "BullMQ", "Socket.IO", "Docker"],
+    tags: ["Next.js 16", "NestJS", "Prisma", "PostgreSQL", "Stripe", "Redis", "Docker"],
   },
   {
     role: "Software Engineer",
@@ -133,10 +139,10 @@ export const EDUCATION = [
 ];
 
 export const CERTS = [
-  { title: "CS Fundamentals with Phitron", when: "Sep 2025 — Present", sub: "Programming Hero · Batch 8" },
-  { title: "Complete Web Development", when: "Jan — Jul 2023", sub: "Programming Hero · Batch 7" },
-  { title: "Web Development & Design", when: "3 Months", sub: "Kaizen IT Ltd. · Industrial Attachment" },
-  { title: "Mobile Game & App Development", when: "Feb — Jul 2022", sub: "ICT Division" },
+  { title: "CS Fundamentals with Phitron", when: "Sep 2025 — Present", sub: "Programming Hero · Batch 8", logo: "/certs/phitron.png", org: "Phitron" },
+  { title: "Complete Web Development", when: "Jan — Jul 2023", sub: "Programming Hero · Batch 7", logo: "/certs/programming-hero.png", org: "Programming Hero" },
+  { title: "Web Development & Design", when: "3 Months", sub: "Kaizen IT Ltd. · Industrial Attachment", logo: "/certs/kaizen-it.png", org: "Kaizen IT Ltd." },
+  { title: "Mobile Game & App Development", when: "Feb — Jul 2022", sub: "ICT Division", logo: "/certs/ict-division.png", org: "ICT Division" },
 ];
 
 export const THEMES: { id: string; label: string; icon: IconName }[] = [

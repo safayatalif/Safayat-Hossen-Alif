@@ -5,33 +5,48 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
-import { EXPERIENCE, EDUCATION, CERTS, SKILLS } from "@/data/site";
+import { Scene } from "@/components/Scene";
+import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+import { TechMarquee } from "@/components/TechMarquee";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Lead Software Engineer with 3+ years building enterprise ERP, multi-tenant SaaS, and real-time systems.",
+  description: "Software Engineer building AI agents, SaaS products and hospital ERP, from first idea to production.",
 };
 
 export default function AboutPage() {
+  const facts = [
+    { v: "3+", l: "Years shipping" },
+    { v: "11", l: "Live products" },
+    { v: "5", l: "Hospitals on my ERP" },
+    { v: "4", l: "Certificates & courses" },
+  ];
+  const drives = [
+    { kind: "agent" as const, t: "Let agents do the busywork", d: "I build AI agents and automations that answer, sort and follow up, so people spend time on real work." },
+    { kind: "deploy" as const, t: "Ship, then keep shipping", d: "Small releases, reviewed pull requests and CI/CD, from the first commit to production." },
+    { kind: "hospital" as const, t: "Software people rely on", d: "Hospital ERP taught me that uptime and clear screens matter more than clever code." },
+  ];
   return (
     <>
       <Nav />
       <main>
-        <header className="pagehead">
+        <header className="pagehead ab-head">
           <div className="wrap">
             <div className="crumb"><Link href="/">Home</Link> / About</div>
-            <div className="about-hero">
+            <div className="about-hero ab-hero">
               <Reveal>
                 <div>
                   <div className="hello">Hello, I&apos;m</div>
-                  <h1>Safayat Hossen Alif</h1>
+                  <h1 className="ab-name">
+                    <span>Safayat</span> <span>Hossen</span> <span className="ac">Alif</span>
+                  </h1>
                   <p className="lead">
-                    I&apos;m a <strong>Lead Software Engineer</strong> with 3+ years of full-stack experience building
-                    enterprise HIS/ERP systems, multi-tenant SaaS platforms, and scalable web applications. I bring a
-                    strong healthcare domain background from developing and implementing the <strong>H360 Hospital ERP</strong>{" "}
-                    across major hospitals — and today I focus on real-time architecture, team leadership, and
-                    AI-assisted engineering.
+                    <strong>Software Engineer</strong> in Dhaka. I build AI agents, automation, SaaS products and
+                    hospital ERP, and I take them from first idea to production.
                   </p>
+                  <div className="ab-now">
+                    <span className="livedot" /> Now: building products at Gigabit
+                  </div>
                   <div className="about-actions">
                     <Link className="btn btn-primary" href="/contact">Get in Touch <Icon name="arrowUpRight" /></Link>
                     <Link className="btn btn-ghost" href="/projects">See My Work</Link>
@@ -39,23 +54,23 @@ export default function AboutPage() {
                 </div>
               </Reveal>
               <Reveal delay={100}>
-                <div className="ah-photo">
+                <div className="ah-photo ab-photo">
+                  <i className="ab-orbit o1" aria-hidden="true" />
+                  <i className="ab-orbit o2" aria-hidden="true" />
+                  <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/profile-about.png" alt="Safayat Hossen Alif" />
+                  <img src="/profile-about-cut.png" alt="Safayat Hossen Alif" />
+                  <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
+                  <span className="ab-tag t2" aria-hidden="true"><span className="livedot" /> deployed</span>
                 </div>
               </Reveal>
             </div>
-            <div className="fact-grid">
-              {[
-                { k: "Role", v: "Lead Software Engineer" },
-                { k: "Based in", v: "Dhaka, Bangladesh" },
-                { k: "Experience", v: "3+ Years" },
-                { k: "Focus", v: "Full-Stack · ERP · SaaS" },
-              ].map((f, i) => (
-                <Reveal key={f.k} delay={i * 60}>
-                  <div className="fact">
-                    <div className="k">{f.k}</div>
-                    <div className="v">{f.v}</div>
+            <div className="ab-stats">
+              {facts.map((f, i) => (
+                <Reveal key={f.l} delay={i * 70}>
+                  <div className="ab-stat">
+                    <b>{f.v}</b>
+                    <span>{f.l}</span>
                   </div>
                 </Reveal>
               ))}
@@ -63,104 +78,76 @@ export default function AboutPage() {
           </div>
         </header>
 
-        <section className="sec">
+        <section className="sec ab-drives">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">My Journey</div>
-              <h2 className="sec-title">From implementation to engineering leadership</h2>
-              <p className="sec-desc">
-                I started close to the ground — implementing and training hospital teams on a live ERP — then moved into
-                building the systems themselves, and now I lead delivery across concurrent enterprise and SaaS products.
-              </p>
+              <span className="sflair">what drives me</span>
+              <div className="eyebrow">How I work</div>
+              <h2 className="sec-title">Three things I care about</h2>
             </Reveal>
-            <div className="tl">
-              {EXPERIENCE.map((e, i) => (
-                <Reveal key={e.role + e.period} delay={i * 60}>
-                  <div className="tl-item">
-                    <div className="tl-top">
-                      <div>
-                        <span className="tl-role">{e.role}</span> · <span className="tl-co">{e.company}</span>
-                      </div>
-                      <span className="tl-period">{e.period}</span>
+            <ol className="ab-drv">
+              {drives.map((d, i) => (
+                <Reveal key={d.t} delay={i * 90}>
+                  <li className="ab-drv-i">
+                    <div className="ab-drv-art"><Scene kind={d.kind} /></div>
+                    <div className="ab-drv-c">
+                      <span className="ab-drv-n">{String(i + 1).padStart(2, "0")}</span>
+                      <h3>{d.t}</h3>
+                      <p>{d.d}</p>
                     </div>
-                    <div className="tl-meta">{e.meta}</div>
-                    <ul className="tl-ul">
-                      {e.points.map((p, j) => (
-                        <li key={j}>{p}</li>
-                      ))}
-                    </ul>
-                    <div className="tags" style={{ marginTop: 16 }}>
-                      {e.tags.map((t) => (
-                        <span className="tag" key={t}>{t}</span>
-                      ))}
-                    </div>
-                  </div>
+                  </li>
                 </Reveal>
               ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="sec ab-xp-sec">
+          <div className="wrap">
+            <Reveal>
+              <div className="sec-head-row">
+                <div>
+                  <span className="sflair">my journey</span>
+                  <div className="eyebrow">Experience</div>
+                  <h2 className="sec-title">From hospital rollouts to shipping products</h2>
+                </div>
+                <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
+              </div>
+            </Reveal>
+            <Link className="ab-xp" href="/experience">
+              <i className="ab-xp-rail" aria-hidden="true"><i /></i>
+              {[...EXPERIENCE].reverse().map((e, i) => (
+                <span className="ab-xp-i" key={e.role + e.period} style={{ ["--i" as string]: i }}>
+                  <span className="ab-xp-dot" aria-hidden="true" />
+                  <em>{e.period.split(" — ")[0]}</em>
+                  <b>{e.role}</b>
+                  <span>{e.company}</span>
+                </span>
+              ))}
+            </Link>
+            <div className="ab-edu-mini">
+              {EDUCATION.map((e) => (
+                <span key={e.title}><Icon name="grad" /> {e.title} · {e.sub.split(" · ")[0]}</span>
+              ))}
+              <span><Icon name="award" /> {CERTS.length} certificates</span>
             </div>
           </div>
         </section>
 
-        <section className="sec" style={{ background: "var(--tint2)" }}>
+        <section className="sec" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Education &amp; Certifications</div>
-              <h2 className="sec-title">Learning foundation</h2>
+              <div className="sec-head-row">
+                <div>
+                  <div className="eyebrow">Tech stack</div>
+                  <h2 className="sec-title">Tools I work with daily</h2>
+                </div>
+                <Link className="link-arrow" href="/tech">Full stack <Icon name="arrowUpRight" /></Link>
+              </div>
             </Reveal>
-            <div className="two-col">
-              <Reveal>
-                <div>
-                  <div className="col-h"><Icon name="grad" /> Education</div>
-                  {EDUCATION.map((e) => (
-                    <div className="card edu-item" key={e.title}>
-                      <div className="ei-top">
-                        <h5>{e.title}</h5>
-                        <span className="ei-when">{e.when}</span>
-                      </div>
-                      <div className="ei-sub">{e.sub}</div>
-                      <div className="ei-score">{e.score}</div>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-              <Reveal delay={90}>
-                <div>
-                  <div className="col-h"><Icon name="award" /> Certifications &amp; Courses</div>
-                  {CERTS.map((c) => (
-                    <div className="card edu-item" key={c.title}>
-                      <div className="ei-top">
-                        <h5>{c.title}</h5>
-                        <span className="ei-when">{c.when}</span>
-                      </div>
-                      <div className="ei-sub">{c.sub}</div>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
           </div>
-        </section>
-
-        <section className="sec">
-          <div className="wrap">
-            <Reveal>
-              <div className="eyebrow">Tech Stack</div>
-              <h2 className="sec-title">Tools I work with daily</h2>
-            </Reveal>
-            <div className="skill-grid">
-              {SKILLS.map((s, i) => (
-                <Reveal key={s.title} delay={i * 50}>
-                  <div className="card skill-card">
-                    <h4><Icon name={s.icon} /> {s.title}</h4>
-                    <div className="tags">
-                      {s.items.map((t) => (
-                        <span className="tag" key={t}>{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+          <div style={{ marginTop: 34 }}>
+            <TechMarquee rows={2} />
           </div>
         </section>
 

@@ -5,10 +5,12 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
+import { HOME_PROJECTS, LIVE_PROJECTS, sxItems } from "@/data/projects";
+import { Sx } from "@/components/Sx";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected production systems and products — from hospital-wide ERPs to consumer health platforms.",
+  description: "Live SaaS products, portals, websites, hospital ERP and open-source projects I have built.",
 };
 
 export default function ProjectsPage() {
@@ -22,11 +24,16 @@ export default function ProjectsPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Projects</div>
               <h1 className="ph-title">Selected work</h1>
-              <p className="ph-desc">Production systems and products I&apos;ve designed and built — from hospital-wide ERPs to consumer health platforms. Each card opens a full case study with images and video.</p>
+              <p className="ph-desc">{LIVE_PROJECTS.length} products live on the web today, plus hospital systems and open-source work. Swipe the wall, or pick one from the list.</p>
             </Reveal>
           </div>
+          <Reveal delay={80}>
+            <div className="wrap wrap-wide">
+              <Sx kind="curve" items={sxItems(HOME_PROJECTS)} label="Project wall" delay={4000} />
+            </div>
+          </Reveal>
         </header>
-        <section className="sec" style={{ paddingTop: 36 }}>
+        <section className="sec" style={{ paddingTop: 20 }}>
           <div className="wrap">
             <ProjectsGrid />
           </div>

@@ -1,18 +1,21 @@
-import { Icon } from "./icons";
+import { CoverArt } from "./CoverArt";
 import type { Media as MediaType } from "@/data/projects";
 
 export function Media({
   media,
   className = "",
-  note,
-  dual = false,
   alt = "",
+  art,
 }: {
   media: MediaType;
   className?: string;
-  note?: string;
-  dual?: boolean;
   alt?: string;
+  /** shown when there is no image or video yet */
+  art?: { title: string; tags?: string[]; sub?: string };
+  /** @deprecated kept for older call sites */
+  note?: string;
+  /** @deprecated kept for older call sites */
+  dual?: boolean;
 }) {
   return (
     <div className={`media ${className}`.trim()}>
@@ -24,26 +27,7 @@ export function Media({
           <img src={media.src} alt={alt} />
         )
       ) : (
-        <>
-          <div className="media-badges">
-            {(dual || media.kind === "image") && (
-              <span className="media-badge">
-                <Icon name="image" /> Image
-              </span>
-            )}
-            {(dual || media.kind === "video") && (
-              <span className="media-badge">
-                <Icon name="video" /> Video
-              </span>
-            )}
-          </div>
-          {media.kind === "video" && (
-            <span className="media-play">
-              <Icon name="play" />
-            </span>
-          )}
-          {note && <span className="media-note">{note}</span>}
-        </>
+        art && <CoverArt {...art} />
       )}
     </div>
   );
