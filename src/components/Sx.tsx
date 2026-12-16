@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import Link from "next/link";
 import { Icon } from "./icons";
 
-export type SxItem = { key: string; href: string; img: string; title: string; sub: string };
+export type SxItem = { key: string; href: string; img: string; title: string; sub: string; org?: string };
 export type SxKind = "fan" | "stair" | "curve";
 
 /** offset of slide i from the active one, wrapped the shortest way round */
@@ -104,6 +104,7 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
                 <img src={it.img} alt="" loading={a < 3 ? "eager" : "lazy"} draggable={false} />
               </span>
               <span className="cx-cap">
+                {it.org && <i className="gb-tag">{it.org}</i>}
                 <b>{it.title}</b>
                 <em>{it.sub}</em>
               </span>
@@ -117,7 +118,7 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
         </button>
         <div className="cx-now" aria-live="polite">
           <b key={cur.key}>{cur.title}</b>
-          <em>{cur.sub}</em>
+          <em>{cur.org ? `${cur.org} · ` : ""}{cur.sub}</em>
         </div>
         <div className="cx-count">
           <b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}

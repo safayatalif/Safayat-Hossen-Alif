@@ -2020,3 +2020,12 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @media (max-width:900px){.xp-i.l .xp-steps{justify-content:flex-start}}
 @media (max-width:900px){.xp-g-t{font-size:19px}.xp-g-w{font-size:14px}}
 @media (max-width:620px){.xp-g-t{font-size:18px}.xp-g-w{font-size:13px}}
+
+/* ───── round 11: "Built at Gigabit" label on in-house projects */
+.gb-tag{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;font-family:var(--font-mono),monospace;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#7c5cff));padding:4px 9px;border-radius:4px;line-height:1.2;text-shadow:none;width:max-content}
+.gb-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.gb-tag-soft{color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.cx-cap .gb-tag{margin-bottom:6px}
+.pg-main .gb-tag{margin-top:2px}
+.dhero .dh-gb{display:flex;margin:12px 0 4px}
+@media (max-width:620px){.gb-tag{font-size:9.5px;padding:3px 7px}}

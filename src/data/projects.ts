@@ -484,8 +484,13 @@ export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !has
 export const LIVE_PROJECTS = HOME_PROJECTS.filter((p) => p.live);
 
 /** slider items: screenshot, title and category for the Sx carousels */
+/** in-house products built at Gigabit (he confirmed these can be shown publicly) */
+const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "tts-academy", "giga-sourcing", "gigabit-agency", "expat-tax-abroad", "vectorwiz", "psw-energy", "perth-solar-warehouse", "top-dentistry", "formbridge", "ncpho"];
+export const GIGABIT_LABEL = "Built at Gigabit";
+export const builtAtGigabit = (p: Project) => GIGABIT_SLUGS.includes(p.slug);
+
 export const sxItems = (list: Project[]) =>
-  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat }));
+  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: builtAtGigabit(p) ? GIGABIT_LABEL : undefined }));
 
 /** tall full-page screenshots of the live home page (public/work/<slug>-full.webp) */
 const FULL_SHOTS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency"];

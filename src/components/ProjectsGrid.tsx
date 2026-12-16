@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PROJECTS_SORTED as PROJECTS, PROJECT_CATEGORIES } from "@/data/projects";
+import { PROJECTS_SORTED as PROJECTS, PROJECT_CATEGORIES, builtAtGigabit, GIGABIT_LABEL } from "@/data/projects";
 import { Media } from "./Media";
 import { Icon } from "./icons";
 
@@ -42,6 +42,7 @@ export function ProjectsGrid() {
                     {p.live && <span className="prow-live"><span className="livedot" /> live</span>}
                   </span>
                   <span className="pg-meta">{p.cat} · {p.year}</span>
+                  {builtAtGigabit(p) && <span className="gb-tag gb-tag-soft">{GIGABIT_LABEL}</span>}
                 </span>
               </span>
             </Link>
