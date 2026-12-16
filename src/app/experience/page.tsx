@@ -11,7 +11,7 @@ import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Career timeline of Safayat Hossen Alif: Lead Software Engineer at Gigabit, hospital ERP at Nextgen Innovation, education and certificates.",
+  description: "Career timeline of Safayat Hossen Alif: from Software Engineer L2 to Lead Software Engineer at Gigabit, hospital ERP at Nextgen Innovation, education and certificates.",
 };
 
 const ART: SceneKind[] = ["agent", "code", "hospital"];
@@ -24,9 +24,10 @@ const HIGHLIGHTS: { icon: IconName; n: string; t: string }[] = [
 ];
 
 const GRAPH = [
-  { x: 60, label: "Implementation Engineer", when: "Aug 2023" },
-  { x: 330, label: "Software Engineer", when: "Dec 2024" },
-  { x: 600, label: "Lead Software Engineer", when: "Jan 2026" },
+  { x: 60, y: 150, label: "Implementation Engineer", when: "Aug 2023" },
+  { x: 240, y: 110, label: "Software Engineer", when: "Dec 2024" },
+  { x: 420, y: 70, label: "Software Engineer L2", when: "Gigabit" },
+  { x: 600, y: 30, label: "Lead Software Engineer", when: "Gigabit · now" },
 ];
 
 function cgpa(score: string) {
@@ -47,7 +48,7 @@ export default function ExperiencePage() {
                 <div>
                   <span className="sflair">career log</span>
                   <h1 className="ph-title xp-title">
-                    <span>3+ years,</span> <span className="ac">3 roles,</span> <span>one line.</span>
+                    <span>3+ years,</span> <span className="ac">4 roles,</span> <span>one line.</span>
                   </h1>
                   <p className="ph-desc">From rolling out hospital ERP to leading product teams. Scroll the line.</p>
                 </div>
@@ -55,11 +56,11 @@ export default function ExperiencePage() {
               <Bot className="xp-bot" say="git log --career" />
             </div>
             <Reveal delay={80}>
-              <svg className="xp-graph" viewBox="0 0 660 170" role="img" aria-label="Career path from Implementation Engineer to Lead Software Engineer">
-                <path className="xp-g-base" d="M20 110 H640" />
-                <path className="xp-g-path" d="M20 110 H60 C150 110 200 70 330 70 C450 70 500 34 600 34 H640" />
+              <svg className="xp-graph" viewBox="0 0 660 212" role="img" aria-label="Career path from Implementation Engineer to Software Engineer, Software Engineer L2 and Lead Software Engineer">
+                <path className="xp-g-base" d="M20 150 H640" />
+                <path className="xp-g-path" d="M20 150 H60 C150 150 150 110 240 110 C330 110 330 70 420 70 C510 70 510 30 600 30 H640" />
                 {GRAPH.map((g, i) => {
-                  const y = [110, 70, 34][i];
+                  const y = g.y;
                   // first label grows right, last grows left, so none leaves the screen
                   const anchor = i === 0 ? "start" : i === GRAPH.length - 1 ? "end" : "middle";
                   const tx = i === 0 ? 20 : i === GRAPH.length - 1 ? 640 : g.x;
@@ -86,6 +87,13 @@ export default function ExperiencePage() {
                     <div>
                       <span className="xp-when">{e.period}</span>
                       <h2>{e.role}</h2>
+                      {"steps" in e && e.steps && (
+                        <div className="xp-steps" aria-label="Promotion path">
+                          {e.steps.map((st, k) => (
+                            <span key={st}>{k > 0 && <Icon name="arrowRight" />}{st}</span>
+                          ))}
+                        </div>
+                      )}
                       <div className="xp-co"><Icon name="building" /> {e.company} · {e.meta.split(" · ")[0]}</div>
                       <ul>
                         {e.points.slice(0, 3).map((p, j) => (

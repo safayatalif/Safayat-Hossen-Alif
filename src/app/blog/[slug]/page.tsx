@@ -98,7 +98,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
             <span className="big-av">SA</span>
             <div>
               <h4>Safayat Hossen Alif</h4>
-              <p>Lead Software Engineer building enterprise ERP, multi-tenant SaaS, and real-time systems. Writing about what I learn shipping production software.</p>
+              <p>Software Engineer building enterprise ERP, multi-tenant SaaS, and real-time systems. Writing about what I learn shipping production software.</p>
             </div>
           </div>
         </article>

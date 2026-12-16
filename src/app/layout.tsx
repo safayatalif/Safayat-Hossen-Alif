@@ -7,11 +7,11 @@ import { ScrollFX } from "@/components/ScrollFX";
 export const metadata: Metadata = {
   metadataBase: new URL("https://safayatalif.dev"),
   title: {
-    default: "Safayat Hossen Alif — Lead Software Engineer",
+    default: "Safayat Hossen Alif — Software Engineer",
     template: "%s · Safayat Hossen Alif",
   },
   description:
-    "Lead Software Engineer building enterprise HIS/ERP systems, multi-tenant SaaS platforms, and real-time web applications — from requirements to cloud production.",
+    "Software Engineer building enterprise HIS/ERP systems, multi-tenant SaaS platforms, and real-time web applications — from requirements to cloud production.",
   keywords: [
     "Safayat Hossen Alif",
     "Software Engineer",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Safayat Hossen Alif", url: "https://github.com/safayatalif" }],
   openGraph: {
-    title: "Safayat Hossen Alif — Lead Software Engineer",
+    title: "Safayat Hossen Alif — Software Engineer",
     description: "Enterprise ERP, multi-tenant SaaS, and real-time web apps — requirements to production.",
     type: "website",
   },

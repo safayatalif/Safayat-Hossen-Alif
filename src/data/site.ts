@@ -3,7 +3,7 @@ import type { SceneKind } from "@/components/Scene";
 
 export const SITE = {
   name: "Safayat Hossen Alif",
-  role: "Lead Software Engineer",
+  role: "Software Engineer",
   email: "safayatalif2021@gmail.com",
   phone: "+880 1518 957121",
   phoneHref: "+8801518957121",
@@ -13,7 +13,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/safayatalif2021/",
   tagline:
     "I build multi-tenant SaaS, enterprise ERP and real-time web apps, and own them from the first requirement to production.",
-  bio: "Lead Software Engineer building enterprise ERP systems, multi-tenant SaaS, and real-time web apps from Dhaka, Bangladesh.",
+  bio: "Software Engineer building enterprise ERP systems, multi-tenant SaaS, and real-time web apps from Dhaka, Bangladesh.",
 };
 
 export const NAV = [
@@ -93,11 +93,12 @@ export const SKILLS: { icon: IconName; title: string; items: string[] }[] = [
 export const EXPERIENCE = [
   {
     role: "Lead Software Engineer",
+    steps: ["Software Engineer L2", "Lead Software Engineer"],
     company: "Gigabit",
     period: "Jan 2026 — Present",
     meta: "Dhaka, Bangladesh · Promoted from Software Engineer L2",
     points: [
-      "Lead delivery across several products at once, from requirements to production.",
+      "Promoted from Software Engineer L2 to Lead; now run delivery across several products at once, from requirements to production.",
       "Built rental SaaS, an online course platform, a sourcing portal and company sites that are live today.",
       "Design multi-tenant architectures, secure APIs and fast PostgreSQL schemas.",
       "Mentor developers and review every pull request; run Docker, Dokploy and CI/CD releases.",

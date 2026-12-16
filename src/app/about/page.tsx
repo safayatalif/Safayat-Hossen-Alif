@@ -11,7 +11,7 @@ import { TechMarquee } from "@/components/TechMarquee";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Lead Software Engineer building AI agents, SaaS products and hospital ERP, from first idea to production.",
+  description: "Software Engineer building AI agents, SaaS products and hospital ERP, from first idea to production.",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
     { v: "3+", l: "Years shipping" },
     { v: "11", l: "Live products" },
     { v: "5", l: "Hospitals on my ERP" },
-    { v: "L2→Lead", l: "Promoted at Gigabit" },
+    { v: "4", l: "Certificates & courses" },
   ];
   const drives = [
     { kind: "agent" as const, t: "Let agents do the busywork", d: "I build AI agents and automations that answer, sort and follow up, so people spend time on real work." },
@@ -41,11 +41,11 @@ export default function AboutPage() {
                     <span>Safayat</span> <span>Hossen</span> <span className="ac">Alif</span>
                   </h1>
                   <p className="lead">
-                    <strong>Lead Software Engineer</strong> in Dhaka. I build AI agents, automation, SaaS products and
+                    <strong>Software Engineer</strong> in Dhaka. I build AI agents, automation, SaaS products and
                     hospital ERP, and I take them from first idea to production.
                   </p>
                   <div className="ab-now">
-                    <span className="livedot" /> Now: leading product teams at Gigabit
+                    <span className="livedot" /> Now: building products at Gigabit
                   </div>
                   <div className="about-actions">
                     <Link className="btn btn-primary" href="/contact">Get in Touch <Icon name="arrowUpRight" /></Link>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 <div>
                   <span className="sflair">my journey</span>
                   <div className="eyebrow">Experience</div>
-                  <h2 className="sec-title">From hospital rollouts to leading teams</h2>
+                  <h2 className="sec-title">From hospital rollouts to shipping products</h2>
                 </div>
                 <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
               </div>
