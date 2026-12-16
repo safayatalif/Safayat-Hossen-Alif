@@ -2029,3 +2029,13 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .pg-main .gb-tag{margin-top:2px}
 .dhero .dh-gb{display:flex;margin:12px 0 4px}
 @media (max-width:620px){.gb-tag{font-size:9.5px;padding:3px 7px}}
+
+/* ───── round 12: hero fills the screen; agent panels moved right of the photo, clear of the name */
+@media (min-width:901px){
+  .hero{min-height:100vh;min-height:100dvh}
+  .hero>.wrap{flex:1;display:flex;flex-direction:column}
+  .hero-stage{flex:1 1 auto;height:auto;min-height:440px;max-height:none}
+  .hero-photo{height:min(calc(100% - 8px),780px)}
+  .h3d-screen.agent{left:calc(100% - 30px*var(--s));top:0;width:calc(206px*var(--s))}
+  .h3d-screen.diff{left:calc(100% - 52px*var(--s));top:47%;width:calc(206px*var(--s))}
+}
