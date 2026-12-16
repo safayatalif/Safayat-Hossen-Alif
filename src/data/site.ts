@@ -138,10 +138,10 @@ export const EDUCATION = [
 ];
 
 export const CERTS = [
-  { title: "CS Fundamentals with Phitron", when: "Sep 2025 — Present", sub: "Programming Hero · Batch 8" },
-  { title: "Complete Web Development", when: "Jan — Jul 2023", sub: "Programming Hero · Batch 7" },
-  { title: "Web Development & Design", when: "3 Months", sub: "Kaizen IT Ltd. · Industrial Attachment" },
-  { title: "Mobile Game & App Development", when: "Feb — Jul 2022", sub: "ICT Division" },
+  { title: "CS Fundamentals with Phitron", when: "Sep 2025 — Present", sub: "Programming Hero · Batch 8", logo: "/certs/phitron.png", org: "Phitron" },
+  { title: "Complete Web Development", when: "Jan — Jul 2023", sub: "Programming Hero · Batch 7", logo: "/certs/programming-hero.png", org: "Programming Hero" },
+  { title: "Web Development & Design", when: "3 Months", sub: "Kaizen IT Ltd. · Industrial Attachment", logo: "/certs/kaizen-it.png", org: "Kaizen IT Ltd." },
+  { title: "Mobile Game & App Development", when: "Feb — Jul 2022", sub: "ICT Division", logo: "/certs/ict-division.png", org: "ICT Division" },
 ];
 
 export const THEMES: { id: string; label: string; icon: IconName }[] = [

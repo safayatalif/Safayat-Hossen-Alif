@@ -135,7 +135,7 @@ export default function ExperiencePage() {
             </Reveal>
             <div className="xp-edu">
               <i className="xp-edu-rail" aria-hidden="true" />
-              {[...EDUCATION].reverse().map((e, i) => (
+              {EDUCATION.map((e, i) => (
                 <Reveal key={e.title} delay={i * 90}>
                   <div className="xp-e" style={{ ["--cg" as string]: `${cgpa(e.score)}%` }}>
                     <span className="xp-e-ic"><Icon name="grad" /></span>
@@ -162,12 +162,10 @@ export default function ExperiencePage() {
               {CERTS.map((c, i) => (
                 <Reveal key={c.title} delay={i * 70}>
                   <div className="xp-c" style={{ ["--i" as string]: i }}>
-                    <svg className="xp-seal" viewBox="0 0 80 80" aria-hidden="true">
-                      <path className="xp-seal-r" d="M28 56 L20 78 L32 72 L38 80 L40 58 M52 56 L60 78 L48 72 L42 80 L40 58" />
-                      <circle className="xp-seal-o" cx="40" cy="34" r="28" />
-                      <circle className="xp-seal-i" cx="40" cy="34" r="20" />
-                      <path className="xp-seal-s" d="M40 22 L43.5 30 L52 30.6 L45.4 36 L47.6 44.4 L40 39.8 L32.4 44.4 L34.6 36 L28 30.6 L36.5 30 Z" />
-                    </svg>
+                    <span className="xp-logo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={c.logo} alt={`${c.org} logo`} width={80} height={80} loading="lazy" />
+                    </span>
                     <h3>{c.title}</h3>
                     <span>{c.sub}</span>
                     <em>{c.when}</em>

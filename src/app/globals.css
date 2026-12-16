@@ -1961,3 +1961,40 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .ft-open .ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:0 auto;max-width:340px}
   .ft-open .ft-contact{justify-items:center;justify-content:center}
 }
+
+/* ───────────── round 9 */
+/* certificates: the issuers' own logos */
+.xp-logo{width:92px;height:92px;margin-bottom:10px;border-radius:26px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(21,35,28,.45);animation:sealSway 5s ease-in-out infinite;animation-delay:calc(var(--i)*-1.2s);transform-origin:50% 0;transition:transform .35s cubic-bezier(.3,1.4,.4,1)}
+.xp-logo img{width:64px;height:64px;object-fit:contain;display:block}
+.xp-c:hover .xp-logo{transform:translateY(-4px) scale(1.04)}
+@media (max-width:620px){.xp-logo{width:78px;height:78px;border-radius:22px}.xp-logo img{width:54px;height:54px}}
+@media (prefers-reduced-motion: reduce){.xp-logo{animation:none}}
+
+/* logo: "Safayat Hossen Alif" on one line everywhere */
+.wm,.wm-a,.wm strong{white-space:nowrap}
+.nav-pill.logo{flex:none}
+@media (max-width:900px){
+  .nav-pill.logo{overflow:hidden;padding:0 12px;justify-content:center}
+  .wm{flex-direction:row;align-items:baseline;gap:.28em;font-size:clamp(9.5px,3.05vw,15px);overflow:visible;text-overflow:clip}
+  .wm-a{font-size:1em;letter-spacing:inherit;text-transform:none;opacity:1}
+  .wm strong{font-size:1em}
+}
+@media (max-width:400px){
+  .nav-social{padding:0 4px}
+  .nso{width:28px;height:28px}
+  .nso svg{width:15px;height:15px}
+}
+@media (max-width:360px){.nav-in{padding:0 10px;gap:6px}}
+
+/* desktop nav: button text never wraps */
+.nav-links,.nav-right{flex:none;flex-wrap:nowrap}
+.nav-links a,.nav-cta,.nav-soc a{white-space:nowrap;flex:none}
+@media (min-width:901px){.nav-pill.logo .wm{font-size:15.5px}}
+@media (min-width:1441px){.nav-in{max-width:1400px}}
+@media (max-width:1440px) and (min-width:901px){.nav-soc{display:none}}
+@media (max-width:1280px) and (min-width:901px){.nav-cta{display:none}}
+@media (max-width:1100px) and (min-width:901px){
+  .nav-links a{padding:8px 9px;font-size:13px}
+  .nav-pill.logo{padding:0 16px}
+  .nav-pill.logo .wm{font-size:14.5px}
+}

@@ -1,4 +1,4 @@
-/** Text-only logotype: "Safayat Hossen Alif" in bold Syne. Stacks to two lines on small screens so the full name always shows. */
+/** Text-only logotype: "Safayat Hossen Alif" in bold Syne. Always one line; the size shrinks on small screens so the full name fits. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`wm ${className}`.trim()}>
