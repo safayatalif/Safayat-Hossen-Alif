@@ -59,6 +59,14 @@ export function Nav() {
           <Wordmark />
         </Link>
         <div className="nav-desk">
+          <div className="nav-pill nav-bsoc" aria-label="Find me online">
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+            <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
+          </div>
+          <div className="nav-pill nav-btheme">
+            <ThemeSwitcher />
+          </div>
           <div className={`nav-mega-wrap${mega ? " open" : ""}`} onMouseEnter={openMega} onMouseLeave={closeMega}>
             <button className="nav-pill nav-menu" aria-expanded={mega} aria-controls="nav-mega" aria-label="Open site menu" onClick={() => setMega((v) => !v)}>
               <span className="nm-cur">{current}</span>
@@ -75,14 +83,6 @@ export function Nav() {
                   </Link>
                 ))}
               </nav>
-              <div className="mega-foot">
-                <ThemeSwitcher />
-                <div className="mega-soc">
-                  <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" tabIndex={mega ? 0 : -1}><Icon name="github" /></a>
-                  <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" tabIndex={mega ? 0 : -1}><Icon name="linkedin" /></a>
-                  <a href={`mailto:${SITE.email}`} aria-label="Email" tabIndex={mega ? 0 : -1}><Icon name="mail" /></a>
-                </div>
-              </div>
             </div>
           </div>
           <Link className="nav-cta" href="/contact">

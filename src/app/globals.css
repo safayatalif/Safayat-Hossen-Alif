@@ -2190,3 +2190,23 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
 /* round 16: titles stay on the content edge (no sideways drift on scroll) */
 .sfx-on .sec-title.sfx,.sfx-on .ph-title.sfx{translate:none}
+
+/* round 17: nav bar shows socials, theme switcher, menu and Let's talk */
+.nav-desk{gap:8px}
+.nav-bsoc{padding:0 6px;gap:2px}
+.nav-bsoc a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink2);transition:background .2s ease,color .2s ease,transform .25s ease}
+.nav-bsoc a:hover{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ink);transform:translateY(-2px)}
+.nav-bsoc svg{width:17px;height:17px}
+.nav-btheme{padding:0 6px}
+.nav .nav-btheme .themebar{display:flex;height:auto;padding:0;background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;gap:2px}
+.nav-btheme .tbtn{width:34px;height:34px}
+.nav-btheme .tbtn svg{width:16px;height:16px}
+@media (min-width:901px){.nav-cta{display:inline-flex!important}}
+@media (max-width:1240px) and (min-width:901px){
+  .nav-menu .nm-cur{display:none}
+  .nav-menu .nm-cur+*{border-left:none;padding-left:0}
+  .nav-btheme .tbtn{width:30px;height:30px}
+  .nav-bsoc a{width:34px;height:34px}
+  .nav-in{padding:0 28px}
+}
+@media (max-width:1060px) and (min-width:901px){.nav-bsoc{display:none}}
