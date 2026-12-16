@@ -21,7 +21,7 @@ export const NAV = [
   { label: "About", href: "/about", desc: "Who I am and how I work" },
   { label: "Experience", href: "/experience", desc: "Roles and what I shipped" },
   { label: "Services", href: "/services", desc: "What I can build for you" },
-  { label: "Projects", href: "/projects", desc: "Live products and case studies" },
+  { label: "Projects", href: "/projects", desc: "Live products I built" },
   { label: "Tech", href: "/tech", desc: "The tools I use every day" },
   { label: "Blog", href: "/blog", desc: "Notes on building software" },
   { label: "Contact", href: "/contact", desc: "Start a project together" },

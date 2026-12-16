@@ -1,53 +1,85 @@
 import Link from "next/link";
 import { NAV, SITE } from "@/data/site";
+import { POSTS } from "@/data/posts";
 import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
-/** Open footer on the page background: brand with icon links, pages, contact; centred on phones. Then one thin bar and the moving name. */
+const EXPLORE = NAV.slice(0, 4);
+const WORK = NAV.slice(4);
+
+/** Footer as one dark, rounded panel: a two-tone line with the main action, a tidy link directory, then brand, socials, theme and the small print. */
 export function Footer() {
+  const latest = POSTS.slice(0, 3);
   return (
-    <footer className="ft">
-      <div className="wrap">
-        <div className="ft-open">
-          <div className="ft-brand">
-            <Link className="logo" href="/" aria-label="Home">
-              <Wordmark />
-            </Link>
-            <p>{SITE.role} · {SITE.shortLocation}</p>
-            <span className="ft-avail"><span className="livedot" /> Available for new work</span>
-            <div className="ft-icons" aria-label="Find me online">
-              <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-              <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
-            </div>
-          </div>
-          <div className="ft-col">
-            <h5>Pages</h5>
-            <nav className="ft-links" aria-label="Footer">
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href}>{n.label}</Link>
-              ))}
-            </nav>
-          </div>
-          <div className="ft-col">
-            <h5>Say hello</h5>
-            <div className="ft-contact">
-              <a href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
-              <a href={`tel:${SITE.phoneHref}`}><Icon name="phone" /> {SITE.phone}</a>
+    <footer className="fx">
+      <div className="fx-panel">
+        <div className="fx-wrap">
+          <div className="fx-top">
+            <p className="fx-line">
+              Software that ships.
+              <span>Built to be used every day.</span>
+            </p>
+            <div className="fx-actions">
+              <Link className="btn fx-btn" href="/contact">
+                Start a project <Icon name="arrowUpRight" />
+              </Link>
+              <a className="fx-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </div>
           </div>
         </div>
-        <div className="ft-bar">
-          <span>© 2026 {SITE.name}</span>
-          <ThemeSwitcher />
-          <span className="ft-made">Built with Next.js · deployed with care</span>
-        </div>
-      </div>
-      <div className="ft-giant" aria-hidden="true">
-        <div className="ft-giant-track">
-          <span>SAFAYAT HOSSEN ALIF ✦ BUILDS SOFTWARE ✦ </span>
-          <span>SAFAYAT HOSSEN ALIF ✦ BUILDS SOFTWARE ✦ </span>
+        <div className="fx-rule" />
+        <div className="fx-wrap">
+          <div className="fx-dir">
+            <div className="fx-col">
+              <h2>Explore</h2>
+              <ul>
+                {EXPLORE.map((n) => (
+                  <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div className="fx-col">
+              <h2>Work</h2>
+              <ul>
+                {WORK.map((n) => (
+                  <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div className="fx-col fx-col-wide">
+              <h2>Latest writing</h2>
+              <ul>
+                {latest.map((p) => (
+                  <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title.split(":")[0]}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div className="fx-col">
+              <h2>Say hello</h2>
+              <p className="fx-strong">{SITE.shortLocation}</p>
+              <p>Working with teams worldwide</p>
+              <p><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></p>
+              <p className="fx-avail"><span className="livedot" /> Available for new work</p>
+            </div>
+          </div>
+          <div className="fx-base">
+            <div className="fx-brand">
+              <Link className="logo" href="/" aria-label="Home">
+                <Wordmark />
+              </Link>
+              <nav className="fx-soc" aria-label="Find me online">
+                <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+                <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+                <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
+              </nav>
+            </div>
+            <ThemeSwitcher />
+          </div>
+          <div className="fx-legal">
+            <span>© 2026 {SITE.name}. {SITE.role}.</span>
+            <span>Built with Next.js and deployed on Vercel.</span>
+          </div>
         </div>
       </div>
     </footer>
