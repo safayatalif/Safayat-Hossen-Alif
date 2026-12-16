@@ -8,7 +8,7 @@ import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { TechLogo } from "@/components/TechLogo";
-import { PROJECTS, getProject, hostOf, fullShotOf, builtAtGigabit, GIGABIT_LABEL } from "@/data/projects";
+import { PROJECTS, getProject, hostOf, fullShotOf, builtAt, orgLabel } from "@/data/projects";
 import { getTech } from "@/data/tech";
 
 export function generateStaticParams() {
@@ -46,13 +46,13 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             <Reveal>
               <div className="dhero">
                 <div className="eyebrow">{p.cat}</div>
-                {builtAtGigabit(p) && <span className="gb-tag gb-tag-soft dh-gb">{GIGABIT_LABEL}</span>}
+                {orgLabel(p) && <span className="gb-tag gb-tag-soft dh-gb">{orgLabel(p)}</span>}
                 <h1>{p.title}</h1>
                 <p className="lead">{p.excerpt}</p>
                 <div className="dmeta">
                   <div className="m"><div className="k">My role</div><div className="v">{p.role}</div></div>
-                  <div className="m"><div className="k">Year</div><div className="v">{p.year}</div></div>
-                  {builtAtGigabit(p) && <div className="m"><div className="k">Built at</div><div className="v">Gigabit</div></div>}
+                  {p.year && <div className="m"><div className="k">Year</div><div className="v">{p.year}</div></div>}
+                  {builtAt(p) && <div className="m"><div className="k">Built at</div><div className="v">{builtAt(p)}</div></div>}
                   {p.link && (
                     <div className="m">
                       <div className="k">{p.live ? "Live at" : "Link"}</div>
@@ -140,7 +140,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 </div>
               </Reveal>
               <aside className="side">
-                <div className="side-tech">
+                {techs.length > 0 && <div className="side-tech">
                   <h4>Built with</h4>
                   <div className="dtech">
                     {techs.map((t) => (
@@ -150,7 +150,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                       </Link>
                     ))}
                   </div>
-                </div>
+                </div>}
                 {p.link && (
                   <a className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }} href={p.link} target="_blank" rel="noopener noreferrer">
                     Visit live site <Icon name="arrowUpRight" />

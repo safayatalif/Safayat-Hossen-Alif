@@ -358,6 +358,187 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [],
   },
+  // ───────────── built at Rizqara (live)
+  {
+    slug: "rizqara-solution",
+    title: "RizQara Solution",
+    category: "SaaS",
+    cat: "POS & retail management",
+    excerpt: "A point-of-sale and retail app for shops, built to ring up sales fast and keep an eye on stock and takings.",
+    tags: ["React", "Node.js", "MongoDB"],
+    tech: ["react", "nextjs", "typescript", "tailwind", "nodejs", "express", "mongodb", "vercel"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "",
+    link: "https://rizqarasolution.vercel.app/",
+    cover: { kind: "image", src: "/work/rq-rizqara-solution.webp" },
+    overview:
+      "RizQara Solution gives a shop one place to sell and track: a quick checkout for the counter and a back office for products and sales.",
+    features: ["Quick checkout for the counter", "Product and stock tracking", "Sales overview", "Secure staff sign-in"],
+    gallery: [],
+  },
+  {
+    slug: "rsiclub",
+    title: "RizQara Science & Innovation Club",
+    category: "Platforms",
+    cat: "Student innovation club platform",
+    excerpt: "Website and member portal for a student science and innovation club: programs, projects, events, achievements and sign-ups.",
+    tags: ["React", "Node.js", "MongoDB"],
+    tech: ["react", "tailwind", "nodejs", "express", "mongodb", "vercel"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "2026",
+    link: "https://rsiclub.vercel.app",
+    cover: { kind: "image", src: "/work/rq-rsiclub.webp" },
+    overview:
+      "The club's home on the web. Students explore programs and projects, follow events and achievements, and join through a member portal.",
+    features: ["Programs, projects and events pages", "Member sign-up and dashboard", "Achievements and gallery", "Support and sponsorship section"],
+    gallery: [],
+  },
+  {
+    slug: "rizqara-restaurant",
+    title: "Rizqara Restaurant",
+    category: "Websites",
+    cat: "Restaurant ordering & reservations",
+    excerpt: "Restaurant website with an online menu and cart, table reservations, catering and a gallery.",
+    tags: ["Next.js", "Node.js", "MongoDB"],
+    tech: ["react", "nextjs", "tailwind", "redux", "nodejs", "express", "mongodb"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "2026",
+    link: "https://rizqararestaurant.vercel.app/",
+    cover: { kind: "image", src: "/work/rq-rizqara-restaurant.webp" },
+    overview:
+      "A full restaurant site where guests browse the menu by category, add dishes to a cart, book a table or ask about catering.",
+    features: ["Menu by category with cart", "Table reservation form", "Catering and gallery pages", "Location map and opening hours"],
+    gallery: [],
+  },
+  {
+    slug: "rizqara-shop",
+    title: "RizQara Shop",
+    category: "Websites",
+    cat: "Handmade gifts e-commerce",
+    excerpt: "Bangla-first online shop for handmade gifts and custom sketches, with photo search, wishlist, cart and order tracking.",
+    tags: ["E-commerce", "Bangla", "Custom orders"],
+    tech: [],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "2026",
+    link: "https://www.rizqarashop.me/",
+    cover: { kind: "image", src: "/work/rq-rizqara-shop.webp" },
+    overview:
+      "An online store for handmade gifts, clay art, wall art and plants. Shoppers can order custom sketches from their own photos and track orders by invoice number.",
+    features: ["Search by text or by photo", "Custom sketch and custom design orders", "Wishlist, cart and offers", "Order tracking by invoice"],
+    gallery: [],
+  },
+  {
+    slug: "zero-code",
+    title: "Zero Code Academy",
+    category: "Platforms",
+    cat: "AI coding academy",
+    excerpt: "Online academy that teaches building web apps with AI tools, with enrolment, a student dashboard and a ready-made website store.",
+    tags: ["Next.js", "PostgreSQL", "Prisma"],
+    tech: ["nextjs", "react", "tailwind", "nodejs", "express", "postgresql", "prisma", "authjs", "stripe"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "2025",
+    link: "https://zerocodeacademy.vercel.app/",
+    cover: { kind: "image", src: "/work/rq-zero-code.webp" },
+    overview:
+      "Zero Code teaches people to build web apps, mobile apps and SaaS with AI tools. The site handles enrolment, the course curriculum, a student dashboard and a marketplace of ready-made websites.",
+    features: ["Course enrolment and student dashboard", "Curriculum and pricing pages", "Website marketplace with cart", "Built-in AI help chat"],
+    gallery: [],
+  },
+  {
+    slug: "pengu",
+    title: "Pengu",
+    category: "SaaS",
+    cat: "Student workspace & co-pilot",
+    excerpt: "A student workspace for academic help, scholarships and career support, with its own AI co-pilot.",
+    tags: ["Students", "Career", "AI co-pilot"],
+    tech: [],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "",
+    link: "https://www.pengui.tech/",
+    cover: { kind: "image", src: "/work/rq-pengu.webp" },
+    overview:
+      "Pengu brings a student's study help, scholarship search and career tools into one workspace. Pengu Co-Pilot, its AI assistant, lives on the same site.",
+    features: ["Academic services and requests", "Scholarship finder", "Pengu Co-Pilot AI assistant", "Reviews and mini games"],
+    gallery: [],
+  },
+  {
+    slug: "get-project",
+    title: "Get Project",
+    category: "SaaS",
+    cat: "Lead-to-client outreach tool",
+    excerpt: "Upload a lead list from CSV or Excel, sort companies by their website status, then send rate-limited outreach with automatic follow-ups.",
+    tags: ["Lead automation", "CSV / XLSX", "Email outreach"],
+    tech: [],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "2026",
+    link: "https://getprojects.vercel.app/",
+    cover: { kind: "image", src: "/work/rq-get-project.webp" },
+    overview:
+      "Get Project helps agencies and freelancers turn a raw lead file into clients: it cleans emails, groups companies (no website, weak website and more), and tracks every send and reply.",
+    features: ["CSV and Excel import with email clean-up", "Automatic lead categories", "Rate-limited sending with follow-ups", "Pipeline and reply tracking"],
+    gallery: [],
+  },
+  {
+    slug: "voca",
+    title: "Voca Messenger",
+    category: "SaaS",
+    cat: "Chat & video calling",
+    excerpt: "Messaging app with email sign-up, voice notes, message editing, groups, and free audio and video calls.",
+    tags: ["React", "Socket.io", "WebRTC"],
+    tech: ["react", "socketio", "nodejs"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "2025",
+    link: "https://vocamessenger.vercel.app",
+    cover: { kind: "image", src: "/work/rq-voca.webp" },
+    overview:
+      "Voca is a messenger that needs no phone number. People sign up with email, chat one-to-one or in groups, and call each other by voice or video.",
+    features: ["Real-time chat and groups", "Audio and video calls", "Voice messages", "Edit sent messages"],
+    gallery: [],
+  },
+  {
+    slug: "techno-care",
+    title: "Techno Care Academy",
+    category: "Platforms",
+    cat: "Coaching platform",
+    excerpt: "Coaching platform for class 9–10 and polytechnic students, with courses, teachers, books and search.",
+    tags: ["React", "Node.js", "MongoDB"],
+    tech: ["react", "tailwind", "nodejs", "express", "mongodb", "vercel"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "",
+    link: "https://technocareacademy.vercel.app",
+    cover: { kind: "image", src: "/work/rq-techno-care.webp" },
+    overview:
+      "An online home for a coaching centre: students find courses, teachers and books, sign up, and get help from a chat assistant.",
+    features: ["Course, teacher and book search", "Student sign-up and login", "Bangla-first content", "Chat assistant"],
+    gallery: [],
+  },
+  {
+    slug: "velvii",
+    title: "Velvii",
+    category: "SaaS",
+    cat: "Dating app",
+    excerpt: "Swipe-based dating app: like people nearby, match when it is mutual, then chat. Visitors can try a demo deck without an account.",
+    tags: ["React", "Swipe UI", "Messaging"],
+    tech: ["react"],
+    live: true,
+    role: "Team build at Rizqara",
+    year: "",
+    link: "https://velvii.vercel.app",
+    cover: { kind: "image", src: "/work/rq-velvii.webp" },
+    overview:
+      "Velvii is a dating app built around a simple loop: discover people nearby, match when the like is mutual, and say hello in Messages.",
+    features: ["Swipe deck with nearby profiles", "Mutual matching", "In-app messages", "No-account demo"],
+    gallery: [],
+  },
   // ───────────── earlier work
   {
     slug: "h360-hospital-erp",
@@ -489,8 +670,16 @@ const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental
 export const GIGABIT_LABEL = "Built at Gigabit";
 export const builtAtGigabit = (p: Project) => GIGABIT_SLUGS.includes(p.slug);
 
+/** live products built with the Rizqara team (he asked for the ones with a live link) */
+const RIZQARA_SLUGS = ["rizqara-solution", "rsiclub", "rizqara-restaurant", "rizqara-shop", "zero-code", "pengu", "get-project", "voca", "techno-care", "velvii"];
+export const RIZQARA_LABEL = "Built at Rizqara";
+export const builtAtRizqara = (p: Project) => RIZQARA_SLUGS.includes(p.slug);
+/** company a project was built at, if any */
+export const builtAt = (p: Project) => (builtAtGigabit(p) ? "Gigabit" : builtAtRizqara(p) ? "Rizqara" : undefined);
+export const orgLabel = (p: Project) => (builtAtGigabit(p) ? GIGABIT_LABEL : builtAtRizqara(p) ? RIZQARA_LABEL : undefined);
+
 export const sxItems = (list: Project[]) =>
-  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: builtAtGigabit(p) ? GIGABIT_LABEL : undefined }));
+  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p) }));
 
 /** tall full-page screenshots of the live home page (public/work/<slug>-full.webp) */
 const FULL_SHOTS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency"];
