@@ -35,7 +35,7 @@ const noFlash = `try{var t=localStorage.getItem('theme');var ok=['mint','sage','
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="mint">
+    <html lang="en" data-theme="mint" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
