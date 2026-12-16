@@ -2268,3 +2268,10 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
 /* blog author box: open row on a hairline */
 .author-card{background:none;border:none;border-top:1px solid var(--line2);border-radius:0;padding:26px 0 0;box-shadow:none}
+
+/* round 19b: contact details as open rows, no icon boxes */
+.ct-list{gap:0;border-top:1px solid var(--line2)}
+.ct-item{padding:16px 0;border-bottom:1px solid var(--line2)}
+.ct-ic{width:auto;height:auto;border:0;background:none;border-radius:0;box-shadow:none;color:var(--ac)}
+.ct-ic svg{width:20px;height:20px}
+a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
