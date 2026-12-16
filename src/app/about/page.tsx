@@ -7,7 +7,7 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
-import { TechMarquee } from "@/components/TechMarquee";
+import { CoreStack } from "@/components/CoreStack";
 
 export const metadata: Metadata = {
   title: "About",
@@ -147,7 +147,7 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <div style={{ marginTop: 34 }}>
-            <TechMarquee rows={2} />
+            <CoreStack />
           </div>
         </section>
 
