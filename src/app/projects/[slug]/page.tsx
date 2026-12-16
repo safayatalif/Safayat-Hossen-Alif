@@ -8,7 +8,7 @@ import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { TechLogo } from "@/components/TechLogo";
-import { PROJECTS, getProject, hostOf } from "@/data/projects";
+import { PROJECTS, getProject, hostOf, fullShotOf } from "@/data/projects";
 import { getTech } from "@/data/tech";
 
 export function generateStaticParams() {
@@ -30,6 +30,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const techs = p.tech.map(getTech).filter((x): x is NonNullable<typeof x> => !!x);
   const gallery = p.gallery.filter((g) => g.src);
+  const full = fullShotOf(p);
+  const shot = full ?? p.cover.src;
+  const host = p.link ? hostOf(p.link) : p.title;
 
   return (
     <>
@@ -58,12 +61,43 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <div className="dshot2">
-                <div className="dshot2-in">
-                  <Media media={p.cover} alt={`${p.title} home page`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
+              {shot ? (
+                <div className={`dstage${full ? " has-full" : ""}`}>
+                  <div className="fs-frame">
+                    <div className="fs-bar">
+                      <i /><i /><i />
+                      <span className="fs-url">{host}</span>
+                      {full && <em className="fs-hint">Hover or swipe to scroll</em>}
+                    </div>
+                    <div className={`fs-view${full ? " scrolls" : ""}`} tabIndex={full ? 0 : undefined}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={shot} alt={`${p.title} ${full ? "full home page" : "home page"}`} />
+                    </div>
+                  </div>
+                  {full && (
+                    <div className="fs-stack" aria-hidden="true">
+                      <figure className="fs-slice s1">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={full} alt="" style={{ objectPosition: "50% 30%" }} />
+                      </figure>
+                      <figure className="fs-slice s2">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={full} alt="" style={{ objectPosition: "50% 62%" }} />
+                      </figure>
+                      <figure className="fs-slice s3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={full} alt="" style={{ objectPosition: "50% 96%" }} />
+                      </figure>
+                    </div>
+                  )}
                 </div>
-                <i className="dshot2-glow" aria-hidden="true" />
-              </div>
+              ) : (
+                <div className="dshot2">
+                  <div className="dshot2-in">
+                    <Media media={p.cover} alt={`${p.title} home page`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
+                  </div>
+                </div>
+              )}
             </Reveal>
           </div>
         </header>
@@ -81,6 +115,19 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                       <li key={f} style={{ ["--i" as string]: i }}><Icon name="check" /> {f}</li>
                     ))}
                   </ul>
+                  {full && (
+                    <>
+                      <h2>Inside the site</h2>
+                      <div className="dscreens">
+                        {[14, 40, 70, 88].map((y, i) => (
+                          <figure key={y} className={`dsc dsc${i + 1}`}>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={full} alt={`${p.title} section ${i + 1}`} loading="lazy" style={{ objectPosition: `50% ${y}%` }} />
+                          </figure>
+                        ))}
+                      </div>
+                    </>
+                  )}
                   {gallery.length > 0 && (
                     <div className="gallery">
                       {gallery.map((g, i) => (

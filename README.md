@@ -57,7 +57,7 @@ STATIC_EXPORT=1 npm run build   # writes ./out
 
 ### Contact form
 
-Set `NEXT_PUBLIC_FORM_ENDPOINT` to a form service URL (Formspree, Getform, your own API…) and the form POSTs JSON to it. Without it, the form opens the visitor's mail app addressed to `SITE.email`.
+To get every message by email, create a free access key at [web3forms.com](https://web3forms.com) with the inbox that should receive them, and set it as `NEXT_PUBLIC_WEB3FORMS_KEY` (see `.env.example`; on Vercel add it under Settings > Environment Variables, then redeploy). You can use `NEXT_PUBLIC_FORM_ENDPOINT` instead for any service that accepts JSON. With neither set, the form opens the visitor's mail app addressed to `SITE.email`.
 
 ---
 

@@ -4,12 +4,12 @@ import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
-/** One compact footer: brand, links and contact in a single panel, then one thin bar. */
+/** Open footer on the page background: brand, then three aligned columns, then one thin bar and the moving name. */
 export function Footer() {
   return (
     <footer className="ft">
       <div className="wrap">
-        <div className="ft-panel">
+        <div className="ft-open">
           <div className="ft-brand">
             <Link className="logo" href="/" aria-label="Home">
               <Wordmark />
@@ -17,17 +17,26 @@ export function Footer() {
             <p>{SITE.role} · {SITE.shortLocation}</p>
             <span className="ft-avail"><span className="livedot" /> Available for new work</span>
           </div>
-          <nav className="ft-links" aria-label="Footer">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href}>{n.label}</Link>
-            ))}
-          </nav>
-          <div className="ft-contact">
-            <a href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
-            <a href={`tel:${SITE.phoneHref}`}><Icon name="phone" /> {SITE.phone}</a>
-            <div className="ft-social">
-              <a className="icon-btn" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-              <a className="icon-btn" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <div className="ft-col">
+            <h5>Pages</h5>
+            <nav className="ft-links" aria-label="Footer">
+              {NAV.map((n) => (
+                <Link key={n.href} href={n.href}>{n.label}</Link>
+              ))}
+            </nav>
+          </div>
+          <div className="ft-col">
+            <h5>Contact</h5>
+            <div className="ft-contact">
+              <a href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
+              <a href={`tel:${SITE.phoneHref}`}><Icon name="phone" /> {SITE.phone}</a>
+            </div>
+          </div>
+          <div className="ft-col">
+            <h5>Follow</h5>
+            <div className="ft-contact">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
+              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
             </div>
           </div>
         </div>

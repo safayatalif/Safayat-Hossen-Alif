@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PROJECTS_SORTED as PROJECTS, PROJECT_CATEGORIES, hasImage } from "@/data/projects";
+import { PROJECTS_SORTED as PROJECTS, PROJECT_CATEGORIES } from "@/data/projects";
+import { Media } from "./Media";
 import { Icon } from "./icons";
 
 /**
- * Editorial project index: one row per project (number, big title, category, tags)
- * with a floating screenshot that follows the hover on desktop and a small thumbnail on phones.
+ * Image-led project gallery: a big screenshot for every project in a staggered two-column layout,
+ * with the title and details under the picture (never on top of it).
  * The class names (.proj-grid > .tilt > .pcard[data-cat][data-live]) are kept for the filter script.
  */
 export function ProjectsGrid() {
@@ -25,30 +26,24 @@ export function ProjectsGrid() {
         ))}
       </div>
       {list.length === 0 && <p className="empty">No projects here yet.</p>}
-      <div className="proj-grid rows">
+      <div className="proj-grid gal">
         {list.map((p, i) => (
-          <div className="tilt prow-w" key={p.slug} style={{ ["--i" as string]: i }}>
-            <Link href={`/projects/${p.slug}`} className={`pcard prow${hasImage(p) ? " has-img" : ""}`} data-cat={p.category} data-live={p.live ? "1" : undefined}>
-              <span className="prow-n">{String(i + 1).padStart(2, "0")}</span>
-              <span className="prow-main">
-                <span className="prow-t">
-                  {p.title}
-                  {p.live && <span className="prow-live"><span className="livedot" /> live</span>}
-                </span>
-                <span className="prow-meta">{p.cat} · {p.year}</span>
+          <div className="tilt pg-w" key={p.slug} style={{ ["--i" as string]: i }}>
+            <Link href={`/projects/${p.slug}`} className="pcard pg" data-cat={p.category} data-live={p.live ? "1" : undefined}>
+              <span className="pg-shot">
+                <Media media={p.cover} alt={`${p.title} screenshot`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
+                <span className="pg-go"><Icon name="arrowUpRight" /></span>
               </span>
-              <span className="prow-tags">
-                {p.tags.slice(0, 3).map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </span>
-              <span className="prow-go"><Icon name="arrowUpRight" /></span>
-              {hasImage(p) && (
-                <span className="prow-shot" aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.cover.src as string} alt="" loading="lazy" />
+              <span className="pg-info">
+                <span className="pg-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pg-main">
+                  <span className="pg-t">
+                    {p.title}
+                    {p.live && <span className="prow-live"><span className="livedot" /> live</span>}
+                  </span>
+                  <span className="pg-meta">{p.cat} · {p.year}</span>
                 </span>
-              )}
+              </span>
             </Link>
           </div>
         ))}

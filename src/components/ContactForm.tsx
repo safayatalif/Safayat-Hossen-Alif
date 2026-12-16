@@ -7,9 +7,13 @@ import { Icon } from "./icons";
 /**
  * The contact form is a letter. Fields sit inside the sentence, the topic is picked
  * from chips, and on send the letter folds into a paper plane that flies away.
- * Sends to NEXT_PUBLIC_FORM_ENDPOINT when set; otherwise opens the visitor's email app.
+ * Sending, in order of preference:
+ * 1. NEXT_PUBLIC_WEB3FORMS_KEY set: posts to Web3Forms, which emails every message to the inbox the key belongs to.
+ * 2. NEXT_PUBLIC_FORM_ENDPOINT set: posts JSON to that URL (Formspree, your own API...).
+ * 3. Neither: opens the visitor's email app addressed to SITE.email.
  */
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 const TOPICS = ["A new website", "A SaaS product", "An ERP system", "Something else"];
 
 type State = "idle" | "flying" | "sent" | "mail" | "error";
@@ -38,11 +42,19 @@ export function ContactForm() {
           fetch(ENDPOINT, {
             method: "POST",
             headers: { Accept: "application/json", "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, subject, message }),
+            body: JSON.stringify(
+              WEB3FORMS_KEY
+                ? { access_key: WEB3FORMS_KEY, subject: `Portfolio: ${subject}`, from_name: name, name, email, replyto: email, topic: subject, message }
+                : { name, email, subject, message },
+            ),
           }),
           wait(1700),
         ]);
         if (!res.ok) throw new Error(String(res.status));
+        if (WEB3FORMS_KEY) {
+          const out = (await res.json().catch(() => null)) as { success?: boolean } | null;
+          if (!out?.success) throw new Error("not sent");
+        }
         form.reset();
         setState("sent");
       } catch {

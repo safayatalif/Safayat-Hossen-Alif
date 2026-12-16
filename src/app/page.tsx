@@ -42,14 +42,6 @@ export default function HomePage() {
             <div className="hero-stage">
               <div className="hero-word" aria-hidden="true">PORTFOLIO</div>
               <div className="hero-circle" aria-hidden="true" />
-              <div className="hero-chip chip-a">
-                <div className="n">3+</div>
-                <div className="l">Years</div>
-              </div>
-              <div className="hero-chip chip-b">
-                <div className="n">L2→Lead</div>
-                <div className="l">Promoted</div>
-              </div>
               <div className="hero-photo">
                 <Hero3DBack />
                 <Toon className="hero-toon" />
@@ -90,8 +82,6 @@ export default function HomePage() {
             </div>
           </div>
         </header>
-
-        <TechBand />
 
         {/* PROJECTS */}
         <section className="sec" id="projects">
@@ -179,6 +169,8 @@ export default function HomePage() {
             </Reveal>
           </div>
         </section>
+
+        <TechBand />
 
         {/* LIVE PRODUCTS */}
         <section className="sec live-sec" id="live">

@@ -2,23 +2,23 @@
 
 import { useState } from "react";
 
-/** Switch between the cartoon and the real photo in the hero. */
+/** Switch between the real photo (shown first) and the cartoon in the hero. */
 export function ToonFlip() {
-  const [real, setReal] = useState(false);
+  const [toon, setToon] = useState(false);
   return (
     <button
       type="button"
       className="toon-flip"
       data-toon-flip
-      aria-pressed={real}
+      aria-pressed={toon}
       onClick={(e) => {
-        const next = !real;
-        setReal(next);
-        e.currentTarget.closest(".hero-photo")?.classList.toggle("real", next);
+        const next = !toon;
+        setToon(next);
+        e.currentTarget.closest(".hero-photo")?.classList.toggle("toon", next);
       }}
     >
-      <span className={real ? "" : "on"}>Toon</span>
-      <span className={real ? "on" : ""}>Photo</span>
+      <span className={toon ? "" : "on"}>Photo</span>
+      <span className={toon ? "on" : ""}>Cartoon</span>
     </button>
   );
 }

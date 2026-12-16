@@ -486,3 +486,7 @@ export const LIVE_PROJECTS = HOME_PROJECTS.filter((p) => p.live);
 /** slider items: screenshot, title and category for the Sx carousels */
 export const sxItems = (list: Project[]) =>
   list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat }));
+
+/** tall full-page screenshots of the live home page (public/work/<slug>-full.webp) */
+const FULL_SHOTS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency"];
+export const fullShotOf = (p: Project) => (FULL_SHOTS.includes(p.slug) ? `/work/${p.slug}-full.webp` : undefined);

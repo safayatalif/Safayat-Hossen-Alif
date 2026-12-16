@@ -59,7 +59,7 @@ export default function AboutPage() {
                   <i className="ab-orbit o2" aria-hidden="true" />
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/profile-about.png" alt="Safayat Hossen Alif" />
+                  <img src="/profile-about-cut.png" alt="Safayat Hossen Alif" />
                   <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
                   <span className="ab-tag t2" aria-hidden="true"><span className="livedot" /> deployed</span>
                 </div>
