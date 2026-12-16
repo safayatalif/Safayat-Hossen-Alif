@@ -2187,3 +2187,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .btn-ghost{background:color-mix(in srgb,var(--card) 60%,transparent)}
 .card{border-radius:var(--r-card)}
 @media (max-width:900px){:root{--sec-y:64px}.btn{height:48px;padding:0 22px}}
+
+/* round 16: titles stay on the content edge (no sideways drift on scroll) */
+.sfx-on .sec-title.sfx,.sfx-on .ph-title.sfx{translate:none}
