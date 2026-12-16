@@ -55,16 +55,19 @@ export default function ExperiencePage() {
               <Bot className="xp-bot" say="git log --career" />
             </div>
             <Reveal delay={80}>
-              <svg className="xp-graph" viewBox="0 0 660 150" role="img" aria-label="Career path from Implementation Engineer to Lead Software Engineer">
+              <svg className="xp-graph" viewBox="0 0 660 170" role="img" aria-label="Career path from Implementation Engineer to Lead Software Engineer">
                 <path className="xp-g-base" d="M20 110 H640" />
                 <path className="xp-g-path" d="M20 110 H60 C150 110 200 70 330 70 C450 70 500 34 600 34 H640" />
                 {GRAPH.map((g, i) => {
                   const y = [110, 70, 34][i];
+                  // first label grows right, last grows left, so none leaves the screen
+                  const anchor = i === 0 ? "start" : i === GRAPH.length - 1 ? "end" : "middle";
+                  const tx = i === 0 ? 20 : i === GRAPH.length - 1 ? 640 : g.x;
                   return (
                     <g key={g.label} className="xp-g-node" style={{ ["--i" as string]: i }}>
                       <circle cx={g.x} cy={y} r="9" />
-                      <text x={g.x} y={y + 30} textAnchor="middle" className="xp-g-t">{g.label}</text>
-                      <text x={g.x} y={y + 46} textAnchor="middle" className="xp-g-w">{g.when}</text>
+                      <text x={tx} y={y + 32} textAnchor={anchor} className="xp-g-t">{g.label}</text>
+                      <text x={tx} y={y + 50} textAnchor={anchor} className="xp-g-w">{g.when}</text>
                     </g>
                   );
                 })}
@@ -111,7 +114,7 @@ export default function ExperiencePage() {
             </Reveal>
             <div className="xp-hl">
               {HIGHLIGHTS.map((h, i) => (
-                <Reveal key={h.t} delay={i * 70}>
+                <Reveal key={h.t} delay={i * 70} className="xp-h-w">
                   <div className="xp-h">
                     <span className="xp-h-ic"><Icon name={h.icon} /></span>
                     <b>{h.n}</b>

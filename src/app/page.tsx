@@ -12,14 +12,13 @@ import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
 import { HOME_PROJECTS, LIVE_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
-import { SERVICES, STATS } from "@/data/site";
+import { SERVICES } from "@/data/site";
 import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
 import { Bot } from "@/components/Bot";
 import { POSTS } from "@/data/posts";
 
 export default function HomePage() {
-  const heroStats = STATS.slice(0, 3);
   const posts = POSTS.slice(0, 3);
   return (
     <>
@@ -54,7 +53,7 @@ export default function HomePage() {
                 <div className="hello">Hello, I&apos;m</div>
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Lead Software Engineer</div>
-                <p className="d">I build AI agents, SaaS platforms and hospital ERP, from the first idea to production.</p>
+                <p className="d">I lead the build of AI agents, SaaS platforms and hospital ERP, from the first idea to a product people use every day.</p>
                 <div className="hero-stack" aria-label="Main stack">
                   {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
                 </div>
@@ -69,12 +68,6 @@ export default function HomePage() {
                 <div className="tagline">
                   <span className="sp"><Icon name="sparkles" /></span> Turning ideas into reliable, production-grade systems.
                 </div>
-                {heroStats.map((s) => (
-                  <div className="stat" key={s.l}>
-                    <div className="n">{s.n}</div>
-                    <div className="l">{s.l}</div>
-                  </div>
-                ))}
               </div>
             </div>
             <div className="hero-foot">

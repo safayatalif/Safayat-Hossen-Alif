@@ -4,7 +4,7 @@ import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
-/** Open footer on the page background: brand, then three aligned columns, then one thin bar and the moving name. */
+/** Open footer on the page background: brand with icon links, pages, contact; centred on phones. Then one thin bar and the moving name. */
 export function Footer() {
   return (
     <footer className="ft">
@@ -16,6 +16,11 @@ export function Footer() {
             </Link>
             <p>{SITE.role} · {SITE.shortLocation}</p>
             <span className="ft-avail"><span className="livedot" /> Available for new work</span>
+            <div className="ft-icons" aria-label="Find me online">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+              <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
+            </div>
           </div>
           <div className="ft-col">
             <h5>Pages</h5>
@@ -26,17 +31,10 @@ export function Footer() {
             </nav>
           </div>
           <div className="ft-col">
-            <h5>Contact</h5>
+            <h5>Say hello</h5>
             <div className="ft-contact">
               <a href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
               <a href={`tel:${SITE.phoneHref}`}><Icon name="phone" /> {SITE.phone}</a>
-            </div>
-          </div>
-          <div className="ft-col">
-            <h5>Follow</h5>
-            <div className="ft-contact">
-              <a href={SITE.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
             </div>
           </div>
         </div>

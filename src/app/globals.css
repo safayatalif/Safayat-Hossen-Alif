@@ -1862,3 +1862,102 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
 /* About photo: cut-out on its background shapes */
 .ab-photo img{border-radius:0}
+
+/* ═════════════ round 8 ═════════════ */
+/* floating header: a soft blurred band behind it once the page scrolls, so text slides under it cleanly */
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--paper) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent);opacity:0;transition:opacity .3s ease}
+.nav.scrolled::before{opacity:1}
+
+/* hero: no counters; code floats as plain text (no dark cards) and fills the space around the photo */
+.hero-r .stat{display:none}
+.h3d-screen{background:none;border:none;box-shadow:none;border-radius:0;overflow:visible;color:var(--ink);font-family:var(--font-mono)}
+.h3d-screen::before{content:"";position:absolute;inset:-22% -16%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--paper) 80%,transparent),transparent)}
+.h3d-screen.agent{padding:0 0 0 calc(14px*var(--s));border-left:2px solid color-mix(in srgb,var(--ac) 55%,transparent)}
+.h3d-screen.diff{padding:0 0 0 calc(14px*var(--s));border-left:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.ag-head,.df-head{border-bottom:none;padding:0 0 calc(6px*var(--s));text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);font-size:calc(10px*var(--s))}
+.ag-head b{color:var(--ac)}
+.df-head span{color:var(--ink2)}.df-head b{color:#1f9d55}.df-head em{color:#d64541}
+.ag-prompt{padding:0;color:var(--ink);font-weight:600;font-size:calc(12.5px*var(--s));white-space:normal}
+.ag-bar{margin:calc(8px*var(--s)) 0 calc(10px*var(--s));background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ag-steps{padding:0;gap:calc(7px*var(--s))}
+.ag-steps li{color:var(--ink);font-size:calc(11.5px*var(--s))}
+.ag-ic{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.ag-m{color:var(--ink3);opacity:1;font-size:calc(10px*var(--s))}
+.df-code{padding:0;font-size:calc(11.5px*var(--s));line-height:1.9}
+.df-ln{padding:0;color:var(--ink2)}
+.df-ln.a{background:none;color:#1f8a4c}
+.df-ln.r{background:none;color:#c0392b;text-decoration-color:currentColor}
+.h3d-screen.agent{top:4%}
+.h3d-screen.diff{top:50%}
+@media (max-width:900px){
+  .hero-photo{--s:.78}
+  .h3d-screen.agent{left:calc(-128px*var(--s));top:-6%;width:calc(170px*var(--s))}
+  .h3d-screen.diff{left:calc(100% - 40px*var(--s));top:44%;width:calc(180px*var(--s))}
+  .hero-word{margin-bottom:-34px}
+  /* the photo / cartoon switch sits at the photo's top corner, clear of the name */
+  .toon-flip{top:auto;bottom:auto;top:-4px;left:auto;right:-6px;translate:none}
+  .hero-l{margin-top:18px}
+  .hero-r{display:none}
+}
+
+/* projects carousel: controls sit clearly under the slides, no progress line */
+.cx-prog{display:none}
+.cx-stage{clip-path:inset(-400px -100vw 0 -100vw)}
+.cx-ctrl{z-index:70;margin-top:40px}
+@media (max-width:900px){
+  .cx-ctrl{margin-top:44px;gap:10px}
+  .cx-fan{--h:clamp(320px,82vw,460px)}
+  .cx-stair{--h:clamp(280px,70vw,420px)}
+  .cx-curve{--h:clamp(260px,62vw,400px)}
+}
+
+/* experience: career line never leaves the screen */
+.sfx-on .xp-graph.sfx{translate:none}
+.xp-graph{max-width:900px;margin-left:auto;margin-right:auto}
+/* experience timeline: each picture centred under its role with room above and below */
+.xp-line{gap:110px}
+.xp-art{max-width:440px;padding:20px 0}
+@media (max-width:900px){
+  .xp-g-t{font-size:22px}.xp-g-w{font-size:16px}
+  .xp-line{gap:84px;padding-left:30px}
+  .xp-i,.xp-i.r{gap:34px}
+  .xp-i .xp-art,.xp-i.r .xp-art{max-width:460px;width:100%;justify-self:center;margin:0 auto;padding:6px 0}
+}
+
+/* experience highlights: clean rows, icon beside number and text, even lines */
+.xp-hl{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.xp-hl>.xp-h-w{display:flex}
+.xp-hl>.xp-h-w+.xp-h-w{border-left:1px solid var(--line2)}
+.xp-hl .xp-h{border:none!important;padding:30px 26px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:6px;align-content:start;width:100%}
+.xp-h-ic{grid-row:1 / span 2;align-self:start}
+.xp-h b{line-height:1.05;align-self:end}
+.xp-h p{margin:0}
+@media (max-width:900px){
+  .xp-hl{grid-template-columns:1fr}
+  .xp-hl>.xp-h-w+.xp-h-w{border-left:none;border-top:1px solid var(--line2)}
+  .xp-hl .xp-h{padding:22px 4px}
+  .xp-h b{font-size:26px}
+}
+
+/* footer: brand with round icon links, pages, contact. Centred and full width on phones */
+.ft-open{grid-template-columns:1.5fr 1fr 1.2fr}
+.ft-icons{display:flex;gap:10px;margin-top:18px}
+.ft-icons a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.ft-icons a svg{width:17px;height:17px}
+.ft-icons a:hover{background:var(--dark);color:var(--onDark);border-color:var(--dark);transform:translateY(-2px)}
+.ft-open .ft-links{grid-template-columns:repeat(2,max-content)}
+@media (max-width:900px){
+  .ft-open{grid-template-columns:1fr 1fr;gap:38px 30px}
+  .ft-brand{grid-column:1 / -1}
+}
+@media (max-width:620px){
+  .ft-open{grid-template-columns:1fr;justify-items:center;text-align:center;gap:34px;padding:46px 0 34px}
+  .ft-brand{display:flex;flex-direction:column;align-items:center}
+  .ft-brand .logo{display:inline-flex;justify-content:center}
+  .ft-icons{justify-content:center}
+  .ft-col{width:100%}
+  .ft-col h5{display:flex;align-items:center;gap:14px;justify-content:center}
+  .ft-col h5::before,.ft-col h5::after{content:"";flex:1;height:1px;background:var(--line2)}
+  .ft-open .ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:0 auto;max-width:340px}
+  .ft-open .ft-contact{justify-items:center;justify-content:center}
+}
