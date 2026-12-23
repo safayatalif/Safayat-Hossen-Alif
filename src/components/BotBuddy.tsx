@@ -69,7 +69,8 @@ export function BotBuddy() {
       el.style.setProperty("--bx", `${(to - mid).toFixed(1)}px`);
     };
     const step = (now: number) => {
-      const dt = Math.min(0.05, (now - s.last) / 1000);
+      // a slow frame can carry a time from before the start, and a negative step would throw the robot off the screen
+      const dt = Math.max(0, Math.min(0.05, (now - s.last) / 1000));
       s.last = now;
       const d = s.tx - s.x;
       const max = (vw() < 700 ? 150 : 210) * s.boost;
@@ -344,7 +345,8 @@ export function BotBuddy() {
     <>
       {open && <BotChat msgs={msgs} setMsgs={setMsgs} onMood={setMood} onClose={close} onHide={hide} />}
       <div className="bb-stage">
-        <div className={`bb is-${mood}${say ? " says" : ""}`} ref={root}>
+        {/* the engine adds its own classes here (run, hi, peek), so React keeps to data attributes */}
+        <div className="bb" data-mood={mood} data-says={say ? "" : undefined} ref={root}>
           <span className="bb-say" ref={bubble} aria-hidden="true">{say}</span>
           <button
             ref={btn}

@@ -40,11 +40,14 @@ export function BotChat({
   const box = useRef<HTMLDivElement>(null);
   const alive = useRef(true);
 
+  /** With a mouse, straight to typing. On a phone the box itself, so the keyboard stays down. */
+  const focusIn = () => (matchMedia("(hover:hover)").matches ? input.current : box.current)?.focus({ preventScroll: true });
+
   useEffect(() => {
     alive.current = true;
     setCanSpeak("speechSynthesis" in window);
     window.speechSynthesis?.getVoices(); // the browser loads its voices on first ask
-    (matchMedia("(hover:hover)").matches ? input.current : box.current)?.focus({ preventScroll: true });
+    focusIn();
     fetch("/api/bot")
       .then((r) => (r.ok ? r.json() : { ai: false }))
       .then((d) => alive.current && setAi(!!d.ai))
@@ -204,7 +207,7 @@ export function BotChat({
         {!msgs.length && (
           <div className="bc-start">
             {STARTERS.map((s) => (
-              <button key={s} type="button" onClick={() => void ask(s)}>{s}</button>
+              <button key={s} type="button" onClick={() => { focusIn(); void ask(s); }}>{s}</button>
             ))}
           </div>
         )}
