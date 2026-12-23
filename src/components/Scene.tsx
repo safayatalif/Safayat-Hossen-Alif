@@ -85,13 +85,13 @@ function Body({ kind }: { kind: SceneKind }) {
         <>
           <Chip className="si-src wa" style={d(0)}><i />WhatsApp</Chip>
           <Chip className="si-src ig" style={d(0.8)}><i />Instagram</Chip>
-          <Chip className="si-src ms" style={d(1.6)}><i />Messenger</Chip>
+          <Chip className="si-src msgr" style={d(1.6)}><i />Messenger</Chip>
           <span className="si-fly wa" style={d(0)} />
           <span className="si-fly ig" style={d(0.8)} />
-          <span className="si-fly ms" style={d(1.6)} />
+          <span className="si-fly msgr" style={d(1.6)} />
           <div className="sp si-box">
             <div className="si-head"><Icon name="mail" /><b>One inbox</b><em>auto-reply on</em></div>
-            {["wa", "ig", "ms", "wa"].map((c, i) => (
+            {["wa", "ig", "msgr", "wa"].map((c, i) => (
               <div key={i} className={`si-row lit-r ${c}`} style={d(i * 0.8)}>
                 <i /><span><b /><em /></span><small>{i === 3 ? "replied" : "new"}</small>
               </div>
@@ -225,7 +225,7 @@ function Body({ kind }: { kind: SceneKind }) {
     case "migrate":
       return (
         <>
-          <div className="sm-t wp"><b>W</b><em>WordPress</em></div>
+          <div className="sm-t wpr"><b>W</b><em>WordPress</em></div>
           <div className="sm-t cu"><b>{"</>"}</b><em>Custom app</em></div>
           <div className="sm-pipe">{[0, 1, 2, 3].map((i) => <i key={i} style={d(i * 0.5)} />)}</div>
           <div className="sp sm-prog">
@@ -293,7 +293,7 @@ function Body({ kind }: { kind: SceneKind }) {
             <span className="img" />
             <b />
             <em>$49.00</em>
-            <span className="btn">Add to cart</span>
+            <span className="buy">Add to cart</span>
           </div>
           <span className="sshop-fly" />
           <div className="sshop-cart"><Icon name="boxes" /><i>1</i></div>
