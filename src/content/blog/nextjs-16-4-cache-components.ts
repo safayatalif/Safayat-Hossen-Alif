@@ -1,5 +1,5 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `Implicit caching was the part of the App Router that surprised people most. Data stayed old when it should have been fresh, and pages became dynamic without anyone noticing. Next.js 16.4 is the release where that story changes for good.
+export default `Implicit caching was the part of the App Router that surprised people most. Data stayed old when it should have been fresh, and pages became dynamic without anyone noticing. Next.js 16.4 replaces that with caching you turn on yourself.
 
 [Next.js 16.4](https://nextjs.org/blog/next-16-4) came out on 6 October 2026. From this version the Next.js team recommends Cache Components for every app, turns it on by default in new projects, and says it will become the default in Next.js 17.
 
@@ -31,7 +31,7 @@ export default function Page() {
 }
 ~~~
 
-The Next.js team describes it as a component-level version of the Cache-Control header. That comparison helps: you already know how to think about how long a response may be reused. Now you decide it per component.
+The Next.js team describes it as a component-level version of the Cache-Control header. If you have set Cache-Control before, the idea is the same, decided per component.
 
 ## Why is this better than the old model?
 
@@ -125,9 +125,7 @@ I would not switch a large app in one pull request. This order keeps each step s
 - **Pick a lifetime on purpose.** "How old may this be before someone complains?" is a product question. Ask it for each list.
 - **Plan how content gets refreshed.** Tag cached data and clear the tag when it changes, so an editor does not wait an hour to see a correction.
 
-> Explicit caching is more typing on day one and far less debugging on day ninety.
-
 ## Should you upgrade now?
 
-For a new project, yes: the defaults already point this way. For an existing app, upgrade to 16.4 for the fixes and smaller bundles, then adopt Cache Components section by section. Since it becomes the default in Next.js 17, time spent on it now is not wasted.
+For a new project, yes: the defaults already point this way. For an existing app, upgrade to 16.4 for the fixes and smaller bundles, then adopt Cache Components section by section. It becomes the default in Next.js 17, so you will need it anyway.
 `;

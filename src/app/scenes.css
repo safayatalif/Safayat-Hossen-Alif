@@ -1,4 +1,4 @@
-/* ───────── animated scenes (services + focus showcase). Pure CSS/SVG. */
+/* animated scenes (services + focus showcase). Pure CSS/SVG. */
 @property --gap{syntax:'<length>';inherits:true;initial-value:26px}
 .scn{position:relative;width:100%;aspect-ratio:5/4;container-type:inline-size;isolation:isolate;content-visibility:auto;contain-intrinsic-size:auto 420px;--cy:4s;--sw:var(--dark);font-size:clamp(9px,2.6cqw,12.5px)}
 .scn-glow{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 55%,transparent),transparent 72%),radial-gradient(circle at 80% 20%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 45%);filter:blur(8px);opacity:.75;z-index:-1;animation:scnBreath 7s ease-in-out infinite}
@@ -251,7 +251,7 @@
 
 @media (prefers-reduced-motion: reduce){.scn *,.scn *::before,.scn *::after,.scn-3d{animation:none!important}.scn .seq,.scn .lit-t,.si-fly,.sl-card{opacity:1}}
 
-/* ───────── focus showcase (home) */
+/* focus showcase (home) */
 .focus{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:34px}
 .fz-tabs{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:fz}
 .fz-tab{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;padding:14px 6px 14px 0;cursor:pointer;border-bottom:1px solid var(--line);background:none;border-left:none;border-right:none;border-top:none;text-align:left;color:var(--ink3);font:inherit;transition:color .3s ease}
@@ -285,7 +285,7 @@
 }
 .fz-desc{display:none;margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink2);min-height:44px}
 
-/* ───────── services page: alternating scene rows */
+/* services page: alternating scene rows */
 .svx{list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,7vw,90px)}
 .svx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .svx li:nth-child(even) .svx-row .svx-art{order:2}
@@ -307,7 +307,7 @@
   .svx-art{max-width:520px;width:100%;margin:0 auto}
 }
 
-/* ═════════════ round 6: softer scenes, no white boxes */
+/* scene surfaces */
 .scn .sp{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 46%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 30px 60px -34px rgba(18,30,24,.5),0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset}
 .sc-chip{background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -18px rgba(18,30,24,.45)}
 .sc-chip.ok{background:color-mix(in srgb,var(--ac) 85%,var(--dark));color:#fff}
@@ -338,7 +338,7 @@
 @media (prefers-reduced-motion: reduce){.sorb-spin,.sorb-l,.sorb-core,.sh-ecg2 path{animation:none!important}.sh-ecg2 path{stroke-dashoffset:0}}
 .sorb-core .sh-plus::before{content:"+"}
 
-/* ═════════════ round 8: scenes stay inside their box, labels never collide */
+/* scenes stay inside their box, labels keep apart */
 /* .scn uses paint containment, so anything past its edge is cut: keep chips inside */
 .sk-api{left:auto;right:3%;top:12%}
 .sk-ok{left:auto;right:8%;top:82%}
@@ -347,7 +347,7 @@
 .sa-n.n2{left:79%}
 .sa-n.n4{left:21%}
 .sa-core{width:19%}
-/* hospital: smaller orbit, heartbeat behind it, the "live" note centred underneath */
+/* hospital: smaller orbit, heartbeat behind it, the "live" note centered underneath */
 .scn-hospital .sorb{top:44%;width:62%;z-index:1}
 .scn-hospital .sorb-i{transform:rotate(calc(360deg / var(--n) * var(--i))) translateY(-31cqw)}
 .sorb-core .sh-plus{position:static;width:auto;height:auto;margin:0;background:none;animation:none}

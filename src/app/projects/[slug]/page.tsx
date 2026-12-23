@@ -184,7 +184,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <div className="wrap detail-wrap">
             <Link className="nextproj nextproj2" href={`/projects/${next.slug}`}>
               <div>
-                <div className="nl">Next project →</div>
+                <div className="nl">Next project</div>
                 <h3>{next.title}</h3>
               </div>
               <span className="btn btn-ghost">Open <Icon name="arrowUpRight" /></span>

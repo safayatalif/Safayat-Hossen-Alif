@@ -9,7 +9,7 @@ import { BotCall } from "./BotCall";
 const EXPLORE = NAV.slice(0, 4);
 const WORK = NAV.slice(4);
 
-/** Open footer with no panel: a two-tone line with the main action, a tidy link directory, then brand, socials, theme and the small print. */
+/** A two-tone line with the main action, the link directory, then brand, socials, theme and the small print. */
 export function Footer() {
   const latest = POSTS.slice(0, 3);
   return (
@@ -18,8 +18,8 @@ export function Footer() {
         <div className="fx-wrap">
           <div className="fx-top">
             <p className="fx-line">
-              Software that ships.
-              <span>Built to be used every day.</span>
+              Need something built?
+              <span>Tell me what it should do.</span>
             </p>
             <div className="fx-actions">
               <Link className="btn fx-btn" href="/contact">

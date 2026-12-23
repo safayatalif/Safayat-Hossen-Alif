@@ -1,11 +1,11 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `Agents fail quietly. The code compiles, the API returns 200, and the answer is still wrong. Evals are how you catch that before your users do.
+export default `An agent can fail while everything looks healthy: the code compiles, the API returns 200, and the answer is wrong. Evals catch that before your users do.
 
-Most teams are still early. [Gartner expects](https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond) eval-driven development to grow from less than 20% of software engineering teams in 2026 to 70% by 2028. The reason is simple: as soon as an agent does something that matters, somebody asks how you know it still works after the last prompt change.
+Most teams are still early. [Gartner expects](https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond) eval-driven development to grow from less than 20% of software engineering teams in 2026 to 70% by 2028. As soon as an agent does something that matters, somebody asks how you know it still works after the last prompt change.
 
 ## What is eval-driven development?
 
-It means you write the evaluation before, or together with, the agent behaviour, and you let the score decide whether a change ships. It is test-driven development for systems whose output is not the same twice.
+It means you write the evaluation before, or together with, the agent behavior, and you let the score decide whether a change ships. It is test-driven development for systems whose output is not the same twice.
 
 A few words are worth fixing first. [Anthropic's guide to agent evals](https://anthropic.com/engineering/demystifying-evals-for-ai-agents) uses these, and they are a good shared vocabulary:
 
@@ -13,9 +13,9 @@ A few words are worth fixing first. [Anthropic's guide to agent evals](https://a
 - **Trial:** one attempt at that task. You run several, because results vary.
 - **Grader:** the logic that scores some part of the result.
 - **Transcript:** the full record of what the agent said, called and received.
-- **Outcome:** the real state at the end. Not "I booked it", but whether the booking exists in the database.
+- **Outcome:** the real state at the end. If the agent says "I booked it", the outcome is whether the booking exists in the database.
 
-That last one is the most important. An agent that says the right thing and does nothing is the classic silent failure.
+The outcome matters most, because an agent can say the right thing and do nothing.
 
 ## How is an eval different from a unit test?
 
@@ -25,13 +25,13 @@ That last one is the most important. An agent that says the right thing and does
 | Expected result | One exact value | Any result that meets the criteria |
 | Runs | Once is enough | Several trials per task |
 | Result | Pass or fail | A rate you track over time |
-| Protects | The plumbing | The judgement |
+| Protects | The code around the model | The model's decisions |
 
 You need both. If a tool has a bug, a unit test should find it in milliseconds. Do not spend model calls to discover that a date parser is broken.
 
 ## How many test cases do you need to start?
 
-Fewer than you think. Anthropic suggests that 20 to 50 simple tasks drawn from real failures is a great start, and warns against waiting until you have hundreds.
+Anthropic suggests starting with 20 to 50 simple tasks drawn from real failures, and warns against waiting until you have hundreds.
 
 Good places to find them:
 
@@ -84,7 +84,7 @@ Start with the cheapest grader that can judge the case.
 2. **A model.** Useful for tone, completeness or whether an answer is supported by its sources. Give it a clear rubric, ask one question at a time, and compare its grades with your own on a sample.
 3. **A person.** Slow and expensive, and still the reference. Use people to calibrate the model grader and to look at the cases that matter most.
 
-One rule saves a lot of pain: grade the result, not the path. If you insist on one exact order of tool calls, you will fail an agent that found a better way.
+Grade the result and leave the path open. If you insist on one exact order of tool calls, you will fail an agent that found a better way.
 
 ## One pass is not enough: pass@k and pass^k
 
@@ -93,7 +93,7 @@ Because runs vary, a single green result says little. Two numbers help:
 - **pass@k** is the chance that at least one of k attempts succeeds. It fits work where a person picks the best draft.
 - **pass^k** is the chance that all k attempts succeed. It fits anything customer-facing, where every run has to work.
 
-The difference is large. An agent that succeeds 75% of the time will pass three times in a row only about 42% of the time. That is the number your users feel.
+An agent that succeeds 75% of the time will pass three times in a row only about 42% of the time. Your users notice the second number.
 
 ## Where evals fit in the release process
 
@@ -104,16 +104,14 @@ Keep two sets:
 
 When a capability eval becomes reliable, move it to the regression set. Then run that set on every change to a prompt, a tool description or a model version, the way CI runs tests on every commit.
 
-> If you cannot measure an agent, you are not improving it. You are guessing.
-
 ## Common mistakes
 
 - **Trusting the score without reading transcripts.** A failing case is sometimes a broken grader, and a passing one is sometimes luck. Read both.
 - **Tasks with an unclear answer.** If two people on your team disagree on what is correct, the agent cannot win.
 - **Optimizing for the eval set.** Keep some cases hidden and add new real failures every week.
-- **Waiting for the perfect tool.** The value is in the cases, and they move with you to any framework.
+- **Waiting for the perfect tool.** Your cases will work in any framework, so write them first.
 
-## The takeaway
+## What to do this week
 
-The goal is not a perfect score. It is knowing, before you ship, whether today's change made things better or worse. Twenty honest cases from real use will teach you more than any public benchmark.
+Write down twenty cases from real use, run them once, and save the score. Run them again after your next prompt change. If the score drops, you find out before your users do.
 `;

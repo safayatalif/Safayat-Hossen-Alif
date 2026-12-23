@@ -12,10 +12,6 @@ export function Media({
   alt?: string;
   /** shown when there is no image or video yet */
   art?: { title: string; tags?: string[]; sub?: string };
-  /** @deprecated kept for older call sites */
-  note?: string;
-  /** @deprecated kept for older call sites */
-  dual?: boolean;
 }) {
   return (
     <div className={`media ${className}`.trim()}>

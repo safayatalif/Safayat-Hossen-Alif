@@ -17,10 +17,10 @@ function offsetOf(i: number, active: number, n: number) {
 
 /**
  * One slider engine, three looks (all pure CSS 3D, driven by --o = offset from the active slide):
- * fan   — screenshots fanned on an arc that swings to the active one
- * stair — a diagonal stack stepping back into the distance
- * curve — a concave wall, as if standing inside a curved screen
- * Autoplay, swipe, keys and arrows. Screenshots only: no frames, no URL bars.
+ * fan: screenshots fanned on an arc that swings to the active one
+ * stair: a diagonal stack stepping back into the distance
+ * curve: a concave wall, as if standing inside a curved screen
+ * Autoplay, swipe, keys and arrows.
  */
 export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: SxItem[]; label: string; delay?: number }) {
   const n = items.length;
@@ -51,8 +51,6 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
     <div
       ref={box}
       className={`cx cx-${kind}${paused || stopped ? " paused" : ""}`}
-      data-cx={kind}
-      data-delay={delay}
       tabIndex={0}
       aria-roledescription="carousel"
       aria-label={label}
@@ -87,7 +85,6 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
               href={it.href}
               className={`cx-s${o === 0 ? " on" : ""}${a > 3 ? " far" : ""}`}
               style={{ ["--o" as string]: o, ["--a" as string]: Math.min(a, 4), zIndex: 60 - a } as CSSProperties}
-              data-i={i}
               tabIndex={o === 0 ? 0 : -1}
               aria-hidden={o !== 0}
               aria-label={`${it.title}, ${it.sub}`}

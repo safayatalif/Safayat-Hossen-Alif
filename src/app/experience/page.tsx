@@ -21,7 +21,7 @@ const ART: SceneKind[] = ["agent", "code", "hospital"];
 const HIGHLIGHTS: { icon: IconName; n: string; t: string }[] = [
   { icon: "rocket", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
   { icon: "building", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
-  { icon: "globe", n: String(LIVE_COUNT), t: "Live products shipped and running today" },
+  { icon: "globe", n: String(LIVE_COUNT), t: "Live products I worked on" },
   { icon: "user", n: "100%", t: "Pull requests reviewed for the team I lead" },
 ];
 
@@ -49,11 +49,10 @@ export default function ExperiencePage() {
             <div className="xp-hero" data-bot-say="git log --career">
               <Reveal>
                 <div>
-                  <span className="sflair">career log</span>
                   <h1 className="ph-title xp-title">
-                    <span>3+ years,</span> <span className="ac">4 roles,</span> <span>one line.</span>
+                    <span>3+ years,</span> <span className="ac">4 roles</span>
                   </h1>
-                  <p className="ph-desc">From rolling out hospital ERP to leading product teams. Scroll the line.</p>
+                  <p className="ph-desc">I started with hospital ERP rollouts and now lead product work at Gigabit.</p>
                   {CV_URL && <a className="btn btn-primary" style={{ marginTop: 22 }} href={CV_URL} download>Download CV</a>}
                 </div>
               </Reveal>
@@ -119,9 +118,8 @@ export default function ExperiencePage() {
         <section className="sec xp-hl-sec">
           <div className="wrap">
             <Reveal>
-              <span className="sflair">proud of</span>
               <div className="eyebrow">Highlights</div>
-              <h2 className="sec-title">What the years added up to</h2>
+              <h2 className="sec-title">In numbers</h2>
             </Reveal>
             <div className="xp-hl">
               {HIGHLIGHTS.map((h, i) => (
@@ -140,7 +138,6 @@ export default function ExperiencePage() {
         <section className="sec xp-edu-sec">
           <div className="wrap">
             <Reveal>
-              <span className="sflair">still learning</span>
               <div className="eyebrow">Education</div>
               <h2 className="sec-title">Where I studied</h2>
             </Reveal>
@@ -165,9 +162,8 @@ export default function ExperiencePage() {
         <section className="sec xp-cert-sec">
           <div className="wrap">
             <Reveal>
-              <span className="sflair">certified</span>
               <div className="eyebrow">Certificates &amp; training</div>
-              <h2 className="sec-title">Courses that shaped my work</h2>
+              <h2 className="sec-title">Courses I took</h2>
             </Reveal>
             <div className="xp-certs">
               {CERTS.map((c, i) => (
@@ -187,7 +183,7 @@ export default function ExperiencePage() {
           </div>
         </section>
 
-        <Cta title="Want this experience on your team?" text="I'm open to select engineering work, product builds and AI automation projects." />
+        <Cta title="Looking for an engineer?" text="I'm open to engineering roles, product builds and AI automation projects." />
       </main>
       <Footer />
     </>

@@ -1,5 +1,5 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `Real-time features feel like magic to users and like a scaling problem to engineers. The trick is to keep the live layer thin and push the heavy work off the request path.
+export default `Live updates are easy to demo with one server and a few users. They get harder with a second server, dropped connections and slow background work.
 
 A reliable real-time stack usually has three parts: a socket layer that pushes updates, a shared layer that keeps several server instances in sync, and a job queue so slow work never blocks a response. In Node.js, Socket.IO, Redis and BullMQ cover these three well. This is how I put them together, and where they tend to break.
 
@@ -12,14 +12,14 @@ Follow one event through the system. A user places a bid in a live auction:
 3. Redis carries the event to every other server instance, and each one passes it to its own connected users.
 4. Slow work, such as emails and invoices, goes to a BullMQ queue and runs in a separate worker.
 
-The database is the truth, the socket is the messenger, and the queue is the back office. Most real-time bugs come from mixing up those roles.
+The database holds the real state. The socket only tells people that something changed, and the queue does the slow work. Many real-time bugs come from mixing these up.
 
 ## Keep the socket layer small
 
-Socket.IO handles connections, reconnection and rooms. The discipline is in what you send.
+Socket.IO handles connections, reconnection and rooms. You decide what goes through it.
 
-- **Send to rooms, not to everyone.** One room per auction, chat or order.
-- **Send changes, not whole objects.** The new price and the bid count are enough.
+- **Send to rooms.** One room per auction, chat or order.
+- **Send only what changed.** The new price and the bid count are enough.
 - **Join rooms on the server, after a permission check.** Never let the client name any room it likes.
 - **Write through your API, listen through the socket.** Validation, rate limits and error handling already exist there.
 
@@ -36,7 +36,7 @@ io.on("connection", (socket) => {
     const allowed = await canView(socket.data.userId, auctionId);
     if (!allowed) return reply({ ok: false });
     await socket.join("auction:" + auctionId);
-    // send the current state, so the client starts from the truth
+    // send the current state, so the client starts with fresh data
     reply({ ok: true, state: await getAuctionState(auctionId) });
   });
 });
@@ -76,7 +76,7 @@ io.on("connection", (socket) => {
 });
 ~~~
 
-The docs are clear that recovery will not always succeed. So build the full path first: on every connect, the client can fetch the current state from the API. Then recovery is an optimization and not something your data depends on.
+The docs are clear that recovery will not always succeed. So build the full path first: on every connect, the client can fetch the current state from the API. Then recovery only saves a request, and your data does not depend on it.
 
 A sequence number on each event makes this simple. If the client holds number 41 and receives 43, it knows that something is missing and asks for the state again.
 
@@ -100,7 +100,7 @@ await receiptQueue.add(
 
 ### Make every job safe to run twice
 
-A worker can crash after sending the email and before marking the job as done. The job will then run again. Design for that: store a "receipt sent" record with a unique key, or pass an idempotency key to the payment provider. "Exactly once" is something you build, not something a queue gives you.
+A worker can crash after sending the email and before marking the job as done. The job will then run again. Design for that: store a "receipt sent" record with a unique key, or pass an idempotency key to the payment provider. No queue gives you "exactly once" for free.
 
 ### Settings that matter in production
 
@@ -114,7 +114,7 @@ From the [BullMQ production guide](https://docs.bullmq.io/guide/going-to-product
 
 ## How do you handle two bids at the same moment?
 
-Not in the socket layer. Two bids in the same millisecond may land on two different servers, so the decision has to happen where there is only one truth: the database.
+In the database. Two bids in the same millisecond may land on two different servers, and the database is the one place both of them go through.
 
 ~~~sql
 UPDATE auctions
@@ -123,18 +123,16 @@ WHERE id = $3 AND current_price < $1 AND ends_at > now()
 RETURNING current_price, version;
 ~~~
 
-If the update returns a row, the bid won, and you emit the event with that version number. If it returns nothing, someone was faster, and the user gets an honest answer. [BikeBid](/projects/bikebid-realtime-auction), my open-source auction project, protects the same moment with row locks and idempotent bids.
+If the update returns a row, the bid won, and you emit the event with that version number. If it returns nothing, someone was faster, and you tell the user so. [BikeBid](/projects/bikebid-realtime-auction), my open-source auction project, protects the same moment with row locks and idempotent bids.
 
 ## What should you measure?
 
 - Connected clients per instance, and how many reconnect per minute.
 - Time from the database commit to the event arriving in the browser.
 - Waiting jobs per queue, and the age of the oldest one.
-- Failed jobs, with an alert. A quiet queue is not always a healthy one.
+- Failed jobs, with an alert.
 
-> A queue that nobody watches is a place where work goes to disappear.
+## In which order should you build it?
 
-## The takeaway
-
-Write to the database first, send small events to specific rooms, let Redis connect the servers, and give slow work to a queue. Keep those roles apart, and going from one server to ten becomes a configuration change instead of a rewrite.
+Build the version without sockets first: save the bid, return the new state, load it again on refresh. Then add the events, the Redis adapter and the queue, one at a time. Each step should work before the next one starts.
 `;

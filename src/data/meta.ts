@@ -12,7 +12,7 @@ export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "p
   },
   about: {
     title: "About Safayat Hossen Alif, Software Engineer",
-    description: "Meet Safayat Hossen Alif, a Software Engineer at Gigabit in Dhaka who builds AI agents, SaaS products and hospital ERP from first idea to production.",
+    description: "Meet Safayat Hossen Alif, a Software Engineer at Gigabit in Dhaka who builds AI agents, SaaS products and hospital ERP, and how those projects are run.",
     absolute: true,
   },
   experience: {
@@ -60,7 +60,7 @@ export const PROJECT_META: Record<string, Meta> = {
   rsiclub: { title: "RizQara Science & Innovation Club", description: "The website and member portal of a student science and innovation club, with programs, projects, events, achievements, a gallery and online sign-up." },
   "rizqara-restaurant": { title: "Rizqara Restaurant: Online Ordering", description: "A restaurant website where guests browse the menu by category, fill a cart, reserve a table, ask about catering and find opening hours and location." },
   "rizqara-shop": { title: "RizQara Shop: Handmade Gifts Store", description: "A Bangla-first online shop for handmade gifts, clay art and custom sketches, with search by photo, wishlist, cart and order tracking by invoice." },
-  "zero-code": { title: "Zero Code Academy: AI Coding Courses", description: "An online academy that teaches people to build web apps with AI tools, with enrolment, curriculum, a student dashboard and a website marketplace." },
+  "zero-code": { title: "Zero Code Academy: AI Coding Courses", description: "An online academy that teaches people to build web apps with AI tools, with enrollment, curriculum, a student dashboard and a website marketplace." },
   pengu: { title: "Pengu: Student Workspace & AI Co-Pilot", description: "Pengu brings study help, scholarship search and career support into one student workspace, with its own AI assistant, reviews and mini games." },
   "get-project": { title: "Get Project: Lead Outreach Tool", description: "Get Project turns a CSV or Excel lead list into clients: it cleans emails, sorts companies, sends rate-limited outreach and tracks every reply." },
   voca: { title: "Voca Messenger: Chat & Video Calls", description: "Voca is a messenger that needs no phone number. Sign up by email, chat one-to-one or in groups, send voice notes and make audio and video calls." },

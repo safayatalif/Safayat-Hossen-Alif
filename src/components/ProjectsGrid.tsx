@@ -8,8 +8,7 @@ import { Icon } from "./icons";
 
 /**
  * Image-led project gallery: a big screenshot for every project in a staggered two-column layout,
- * with the title and details under the picture (never on top of it).
- * The class names (.proj-grid > .tilt > .pcard[data-cat][data-live]) are kept for the filter script.
+ * with the title and details under the picture.
  */
 export function ProjectsGrid() {
   const [filter, setFilter] = useState("All");
@@ -19,7 +18,7 @@ export function ProjectsGrid() {
     <>
       <div className="filters">
         {PROJECT_CATEGORIES.map((c) => (
-          <button key={c} data-cat={c} className={`filt${filter === c ? " on" : ""}`} onClick={() => setFilter(c)}>
+          <button key={c} className={`filt${filter === c ? " on" : ""}`} onClick={() => setFilter(c)}>
             {c === "Live" && <span className="livedot" style={{ marginRight: 7 }} />}
             {c}
           </button>
@@ -29,7 +28,7 @@ export function ProjectsGrid() {
       <div className="proj-grid gal">
         {list.map((p, i) => (
           <div className="tilt pg-w" key={p.slug} style={{ ["--i" as string]: i }}>
-            <Link href={`/projects/${p.slug}`} className="pcard pg" data-cat={p.category} data-live={p.live ? "1" : undefined}>
+            <Link href={`/projects/${p.slug}`} className="pcard pg">
               <span className="pg-shot">
                 <Media media={p.cover} alt={`${p.title} screenshot`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
                 <span className="pg-go"><Icon name="arrowUpRight" /></span>

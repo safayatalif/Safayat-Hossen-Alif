@@ -65,7 +65,7 @@ export function ContactForm() {
       return;
     }
 
-    const body = `${message}\n\n— ${name} (${email})`;
+    const body = `${message}\n\nFrom ${name} (${email})`;
     setDraft(body);
     setCopied(false);
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

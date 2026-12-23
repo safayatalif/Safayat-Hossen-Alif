@@ -40,7 +40,7 @@ export default function ProjectsPage() {
             <ProjectsGrid />
           </div>
         </section>
-        <Reveal><Cta title="Want something like this built?" text="I'm available for enterprise systems, SaaS products, and real-time features." /></Reveal>
+        <Reveal><Cta title="Want something like this built?" text="I'm available for business systems, SaaS products and real-time features." /></Reveal>
       </main>
       <Footer />
     </>

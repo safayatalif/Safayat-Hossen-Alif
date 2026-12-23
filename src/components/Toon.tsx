@@ -1,5 +1,5 @@
 /**
- * Hand-drawn cartoon of Safayat, drawn from his own hero photo
+ * Cartoon of Safayat, drawn from the hero photo
  * (wavy dark hair, short beard, black polo, watch on the left wrist).
  * The head turns and the eyes look around with the scroll: the page sets
  * --lx (-1 … 1, left/right) and --ly on <html>, see ScrollFX.

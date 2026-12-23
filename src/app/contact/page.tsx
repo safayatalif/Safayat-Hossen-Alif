@@ -30,9 +30,9 @@ export default function ContactPage() {
               <Reveal>
                 <div>
                   <div className="eyebrow">Contact</div>
-                  <h1 className="ct-title">Let&apos;s build<br />something solid</h1>
+                  <h1 className="ct-title">Tell me about<br />your project</h1>
                   <p className="ct-desc">
-                    Tell me what you want to build, who will use it and when you need it. A few lines are enough to start.
+                    What do you want to build, who will use it, and when do you need it? A few lines are enough to start.
                   </p>
                   <div className="mailscene" aria-hidden="true">
                     <div className="ms-stage">

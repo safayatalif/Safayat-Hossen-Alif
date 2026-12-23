@@ -1,5 +1,5 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `AI tools multiply your output when you treat them as a fast pair, not as an autopilot. The speed goes up. The bar for quality stays exactly where it was.
+export default `AI tools write code quickly, and some of that code is wrong. So the work moves to two places: choosing what to hand over, and checking what comes back.
 
 I use Cursor, Claude and the OpenAI APIs in my daily work, for my own code and in the products I build. This article describes the workflow around them: what I hand over, what I keep, and how to tell whether it really helps.
 
@@ -26,7 +26,7 @@ I sort tasks by one question: how quickly can I tell that the result is right?
 
 The left column is safe because mistakes show up at once. The right column is yours because a mistake there can stay hidden for months.
 
-## A workflow that keeps quality high
+## The workflow in five steps
 
 ### 1. Write the task before the prompt
 
@@ -40,7 +40,7 @@ Edge cases: refunded order, order without a tax number.
 Done when: \`pnpm check\` passes and there is a test for both edge cases.
 ~~~
 
-If you cannot fill in "done when", the task is not ready for an AI tool. It is not ready for a colleague either.
+If you cannot fill in "done when", the task is not ready for an AI tool or for a colleague.
 
 ### 2. Ask for a plan first
 
@@ -72,8 +72,8 @@ Treat it like sending code to an outside company, because that is what it is.
 
 - Know what your employer and your client allow, and which plan you use. Business plans and personal accounts can have different rules for storage and training.
 - Never paste secrets, tokens, or real customer or patient data. Use made-up examples.
-- Keep .env files out of the tool's reach, not only out of git.
-- Check the licence and the maintenance of any package it suggests. Confirm that the package exists, because models sometimes invent names.
+- Keep .env files out of the tool's reach as well as out of git.
+- Check the license and the maintenance of any package it suggests. Confirm that the package exists, because models sometimes invent names.
 
 ## What about using AI inside the product?
 
@@ -93,9 +93,9 @@ Do not count lines of code or accepted suggestions. Look at the results that mat
 - How long a pull request waits for review. This one often gets worse first, because writing became faster and reading did not.
 - What your team says after a month.
 
-If the first number improves and the second gets worse, you are not faster. You are borrowing time.
+If the first number improves and the second gets worse, the time you saved comes back as fixes.
 
-## The takeaway
+## Where to start
 
-Give AI the work you can check quickly, keep the decisions that are expensive to undo, and hold every change to the same standard. AI removes the friction between an idea and a draft you can review. What ships is still your responsibility.
+Try it on one boring task this week, such as tests for a rule you already understand. You will see quickly where the tool helps and where you still have to do the thinking.
 `;

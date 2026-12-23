@@ -29,7 +29,7 @@ function Row({ list, rev, label }: { list: T[]; rev?: boolean; label: boolean })
   );
 }
 
-/** The core stack in a contained card: two short rows of chips gliding in opposite directions. */
+/** The core stack: two short rows of logos moving in opposite directions. */
 export function CoreStack() {
   const list = CORE_SLUGS.map((s) => getTech(s)).filter((t): t is T => Boolean(t));
   const half = Math.ceil(list.length / 2);

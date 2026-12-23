@@ -9,7 +9,6 @@ export function ToonFlip() {
     <button
       type="button"
       className="toon-flip"
-      data-toon-flip
       aria-pressed={toon}
       onClick={(e) => {
         const next = !toon;

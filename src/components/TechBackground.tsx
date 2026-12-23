@@ -33,17 +33,15 @@ const ICONS: I[] = [
   { name: "monitor", top: "60%", left: "10%", size: 44, dur: 20 },
 ];
 
-export function TechBackground({ compact = false }: { compact?: boolean }) {
-  const glyphs = compact ? GLYPHS.slice(0, 4) : GLYPHS;
-  const icons = compact ? ICONS.slice(0, 3) : ICONS;
+export function TechBackground() {
   return (
     <div className="techbg" aria-hidden="true">
-      {glyphs.map((g, i) => (
+      {GLYPHS.map((g, i) => (
         <span key={`g${i}`} className="g" style={{ top: g.top, left: g.left, fontSize: g.size }}>
           {g.t}
         </span>
       ))}
-      {icons.map((ic, i) => (
+      {ICONS.map((ic, i) => (
         <span
           key={`i${i}`}
           className="ic"

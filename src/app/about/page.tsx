@@ -24,9 +24,9 @@ export default function AboutPage() {
     { v: "4", l: "Certificates & courses" },
   ];
   const drives = [
-    { kind: "agent" as const, t: "Let agents do the busywork", d: "I build AI agents and automations that answer, sort and follow up, so people spend time on real work." },
-    { kind: "deploy" as const, t: "Ship, then keep shipping", d: "Small releases, reviewed pull requests and CI/CD, from the first commit to production." },
-    { kind: "hospital" as const, t: "Software people rely on", d: "Hospital ERP taught me that uptime and clear screens matter more than clever code." },
+    { kind: "agent" as const, t: "Agents for repetitive work", d: "I build AI agents and automations that answer, sort and follow up. A person still approves anything that is hard to undo." },
+    { kind: "deploy" as const, t: "Small releases", d: "Every change goes through a pull request and CI/CD, and stays small enough to review properly." },
+    { kind: "hospital" as const, t: "Uptime and clear screens", d: "Hospital ERP taught me that these two matter more than clever code." },
   ];
   return (
     <>
@@ -45,7 +45,7 @@ export default function AboutPage() {
                   </h1>
                   <p className="lead">
                     <strong>Software Engineer</strong> in Dhaka. I build AI agents, automation, SaaS products and
-                    hospital ERP, and I take them from first idea to production.
+                    hospital ERP.
                   </p>
                   <div className="ab-now">
                     <span className="livedot" /> Now: building products at Gigabit
@@ -84,7 +84,6 @@ export default function AboutPage() {
         <section className="sec ab-drives">
           <div className="wrap">
             <Reveal>
-              <span className="sflair">what drives me</span>
               <div className="eyebrow">How I work</div>
               <h2 className="sec-title">Three things I care about</h2>
             </Reveal>
@@ -110,9 +109,8 @@ export default function AboutPage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <span className="sflair">my journey</span>
                   <div className="eyebrow">Experience</div>
-                  <h2 className="sec-title">From hospital rollouts to shipping products</h2>
+                  <h2 className="sec-title">From hospital rollouts to product work</h2>
                   <p className="sec-desc">I started on site, rolling out a hospital ERP and training the staff who use it. Then I moved into building that kind of software, and today I lead product delivery at Gigabit.</p>
                 </div>
                 <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
@@ -123,7 +121,7 @@ export default function AboutPage() {
               {[...EXPERIENCE].reverse().map((e, i) => (
                 <span className="ab-xp-i" key={e.role + e.period} style={{ ["--i" as string]: i }}>
                   <span className="ab-xp-dot" aria-hidden="true" />
-                  <em>{e.period.split(" — ")[0]}</em>
+                  <em>{e.period.split(" – ")[0]}</em>
                   <b>{e.role}</b>
                   <span>{e.company}</span>
                 </span>
@@ -155,7 +153,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <Reveal><Cta title="Ready to build with me?" text="I'm open to select engineering roles, freelance projects, and collaborations." /></Reveal>
+        <Reveal><Cta title="Have something to build?" text="I'm open to engineering roles, freelance projects and collaborations." /></Reveal>
       </main>
       <Footer />
     </>

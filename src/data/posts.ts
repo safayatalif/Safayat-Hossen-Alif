@@ -89,7 +89,7 @@ const DRAFTS: Draft[] = [
     date: "Dec 2026",
     published: "2026-12",
     updated: "2026-12-23",
-    excerpt: "Frontier models are getting closer to each other. What now decides the quality of agent-written code is the harness you build around it.",
+    excerpt: "How to set up context, tools, checks and limits around a coding agent, so it finds its own mistakes before you review them.",
     answer:
       "An AI coding harness is everything around the model that makes its code reliable: the context it reads, the tools it can call, the checks its work must pass and the sandbox it runs in. It matters more than the choice of model because it lets the agent find and fix its own mistakes before a person reviews them.",
     faq: [
@@ -115,11 +115,11 @@ const DRAFTS: Draft[] = [
     date: "Dec 2026",
     published: "2026-12",
     updated: "2026-12-23",
-    excerpt: "Unit tests tell you the code runs. Evals tell you the agent still does the right thing. Here is how to build them in from day one.",
+    excerpt: "How to test an agent whose answers vary: pick real cases, choose a grader, and run the set on every prompt change.",
     answer:
       "Eval-driven development means you test an AI agent against a set of realistic tasks and let the score decide whether a change ships. Start with 20 to 50 tasks taken from real failures, check the outcome instead of the exact steps, run each task several times, and run the set on every prompt, tool or model change.",
     faq: [
-      { q: "What is the difference between an eval and a unit test?", a: "A unit test checks a fixed input against one exact result. An eval checks behaviour on realistic tasks where several answers can be right, runs each task more than once and gives you a success rate." },
+      { q: "What is the difference between an eval and a unit test?", a: "A unit test checks a fixed input against one exact result. An eval checks behavior on realistic tasks where several answers can be right, runs each task more than once and gives you a success rate." },
       { q: "How many eval cases do I need?", a: "20 to 50 simple tasks drawn from real failures are a good start. Add new cases whenever a user finds a problem." },
       { q: "Can a language model grade another model?", a: "Yes, for things code cannot judge, such as tone or completeness. Give it a clear rubric and compare its grades with a person's on a sample." },
     ],
@@ -141,7 +141,7 @@ const DRAFTS: Draft[] = [
     date: "Dec 2026",
     published: "2026-12",
     updated: "2026-12-23",
-    excerpt: "The Model Context Protocol has become the common way to give agents tools and data. Practical notes on designing servers that agents can actually use.",
+    excerpt: "How to design MCP tools an agent can use, keep the server safe, and decide when you do not need MCP.",
     answer:
       "The Model Context Protocol (MCP) is an open standard that connects AI apps to tools and data through one common interface. A good MCP server offers a few tools built around real jobs, returns short and readable results, gives errors the agent can act on, and checks the user's permissions on the server.",
     faq: [
@@ -222,7 +222,7 @@ const DRAFTS: Draft[] = [
     updated: "2026-12-23",
     excerpt: "Wiring live updates and reliable background workers without overloading the main request path.",
     answer:
-      "To scale real-time features in Node.js, save to the database first, send small Socket.IO events to specific rooms, connect your server instances through a Redis adapter, and move slow work to BullMQ workers. Treat the database as the truth, so a lost event never means lost data.",
+      "To scale real-time features in Node.js, save to the database first, send small Socket.IO events to specific rooms, connect your server instances through a Redis adapter, and move slow work to BullMQ workers. Keep the real state in the database, so a lost event never means lost data.",
     faq: [
       { q: "Do I need Redis to use Socket.IO?", a: "Not with a single server. As soon as you run two or more instances, you need an adapter such as Redis so that events reach users connected to the other instances." },
       { q: "Should I use the Redis adapter or the Redis Streams adapter?", a: "For new projects the Streams adapter is the safer choice. It resumes after a short Redis outage without losing packets and supports connection state recovery." },
@@ -303,7 +303,7 @@ const DRAFTS: Draft[] = [
     updated: "2026-12-23",
     excerpt: "Lessons from moving from on-site ERP rollouts to leading engineering delivery.",
     answer:
-      "Moving from implementation to lead engineer is less a change of direction than a wider view of the same question: does this work for the person who depends on it? Implementation teaches you users and workflows, development adds technical depth, and leading means making sure a whole team delivers.",
+      "Moving from implementation to lead engineer changes what you are responsible for. Implementation teaches you users and workflows, development adds technical depth, and as a lead you make sure a whole team delivers.",
     faq: [
       { q: "What does a software implementation engineer do?", a: "They make finished software work inside an organization: they configure it, move data, connect systems, train the staff and solve problems on site." },
       { q: "Can an implementation engineer become a software developer?", a: "Yes. Knowing the users and the failures is an advantage. Start with bugs you already understand, learn one stack properly and build one complete small product." },
@@ -324,7 +324,7 @@ const DRAFTS: Draft[] = [
     date: "May 2026",
     published: "2026-05",
     updated: "2026-12-23",
-    excerpt: "How I use Cursor, Claude, and OpenAI APIs to boost velocity without losing code quality.",
+    excerpt: "How I use Cursor, Claude and the OpenAI APIs at work: what I hand over, what I keep, and how I check the result.",
     answer:
       "AI-assisted development speeds you up when you give the tool work you can check quickly and keep the decisions that are hard to undo. Write the task with a clear definition of done, ask for a plan first, keep changes small, let the tool run your checks, and review the result like code from someone new.",
     faq: [

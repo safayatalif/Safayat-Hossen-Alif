@@ -1,7 +1,7 @@
 import { EDUCATION, EXPERIENCE, SITE } from "@/data/site";
 
 /** Prepared answers for when the AI is off, busy or not allowed: matched by keywords, in English or Bangla. */
-/** the year the first job started, from its "Aug 2023 — …" period */
+/** the year the first job started, from its "Aug 2023 – …" period */
 const since = EXPERIENCE.at(-1)!.period.match(/\d{4}/)![0];
 const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
 const [now, before] = [EXPERIENCE[0].company, EXPERIENCE[1].company];
