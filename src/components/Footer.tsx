@@ -62,7 +62,7 @@ export function Footer() {
               <p>Working worldwide</p>
               <p><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></p>
               <p><BotCall /></p>
-              <p className="fx-avail"><span className="livedot" /> Available for work</p>
+              <p className="fx-avail"><span className="mark">Available for work</span></p>
             </div>
           </div>
           <div className="fx-base">

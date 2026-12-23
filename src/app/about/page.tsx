@@ -48,7 +48,7 @@ export default function AboutPage() {
                     hospital ERP.
                   </p>
                   <div className="ab-now">
-                    <span className="livedot" /> Now: building products at Gigabit
+                    <b>Now</b> Building products at Gigabit
                   </div>
                   <div className="about-actions">
                     <Link className="btn btn-primary" href="/contact">Get in Touch <Icon name="arrowUpRight" /></Link>
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/profile-about-cut.webp" width={941} height={1290} fetchPriority="high" alt="Safayat Hossen Alif" />
                   <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
-                  <span className="ab-tag t2" aria-hidden="true"><span className="livedot" /> deployed</span>
+                  <span className="ab-tag t2" aria-hidden="true"><Icon name="rocket" /> deployed</span>
                 </div>
               </Reveal>
             </div>

@@ -19,7 +19,6 @@ export function ProjectsGrid() {
       <div className="filters">
         {PROJECT_CATEGORIES.map((c) => (
           <button key={c} className={`filt${filter === c ? " on" : ""}`} onClick={() => setFilter(c)}>
-            {c === "Live" && <span className="livedot" style={{ marginRight: 7 }} />}
             {c}
           </button>
         ))}
@@ -38,7 +37,7 @@ export function ProjectsGrid() {
                 <span className="pg-main">
                   <span className="pg-t">
                     {p.title}
-                    {p.live && <span className="prow-live"><span className="livedot" /> live</span>}
+                    {p.live && <span className="prow-live">live</span>}
                   </span>
                   <span className="pg-meta">{p.year ? `${p.cat} · ${p.year}` : p.cat}</span>
                   {orgLabel(p) && <span className="gb-tag gb-tag-soft">{orgLabel(p)}</span>}

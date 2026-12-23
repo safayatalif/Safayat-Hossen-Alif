@@ -46,7 +46,7 @@ export default function HomePage() {
             <div className="hero-top">
               <span className="eyebrow">Software Engineer · Full-Stack</span>
               <span className="r">
-                <span className="livedot" aria-hidden="true" /> Available for work
+                <span className="mark">Available for work</span>
               </span>
             </div>
             <div className="hero-stage">
@@ -83,7 +83,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hero-foot">
-              <span className="dot" aria-hidden="true" /> Based in Dhaka, Bangladesh · Working worldwide
+              <Icon name="mapPin" /> Based in Dhaka, Bangladesh · Working worldwide
             </div>
           </div>
         </header>

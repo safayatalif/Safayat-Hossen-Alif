@@ -32,7 +32,7 @@ function Body({ kind }: { kind: SceneKind }) {
     case "agent":
       return (
         <>
-          <div className="sa-orbit"><i /></div>
+          <div className="sa-orbit" />
           <div className="sa-core"><Icon name="sparkles" /><b>agent</b></div>
           <Chip icon="search" className="sa-n n1 lit" style={d(0)}>plan</Chip>
           <Chip icon="terminal" className="sa-n n2 lit" style={d(1)}>tool call</Chip>
@@ -68,9 +68,9 @@ function Body({ kind }: { kind: SceneKind }) {
           <path id="sf3" className="sf-edge" d="M200 150 C260 150 270 80 330 80" />
           <path id="sf4" className="sf-edge" d="M200 150 C260 150 270 220 330 220" />
           {["sf1", "sf2", "sf3", "sf4"].map((id, i) => (
-            <circle key={id} r="5" className="sf-dot">
+            <rect key={id} x="-9" y="-6" width="18" height="12" rx="3" className="sf-msg">
               <animateMotion dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite"><mpath href={`#${id}`} /></animateMotion>
-            </circle>
+            </rect>
           ))}
           <g className="sf-node"><rect x="20" y="48" width="100" height="44" rx="12" /><text x="70" y="75">Form</text></g>
           <g className="sf-node"><rect x="20" y="208" width="100" height="44" rx="12" /><text x="70" y="235">Email</text></g>
@@ -112,7 +112,7 @@ function Body({ kind }: { kind: SceneKind }) {
             <span className="seq" style={d(1.3)}><b>Agent</b> Yes, 4 pm is free. Booking it.</span>
           </div>
           <Chip icon="check" className="sc-booked seq ok" style={d(2.6)}>booked</Chip>
-          <Chip className="sc-live"><i />live call 00:42</Chip>
+          <Chip icon="phone" className="sc-live">live call 00:42</Chip>
         </>
       );
     case "leads":
@@ -167,14 +167,14 @@ function Body({ kind }: { kind: SceneKind }) {
           <svg className="sh-ecg2" viewBox="0 0 240 60" aria-hidden="true">
             <path d="M0 34 H60 L70 34 L78 12 L88 54 L96 26 L104 34 H150 L158 34 L166 16 L176 50 L184 30 L190 34 H240" />
           </svg>
-          <span className="sc-note sh-c"><i />5 hospitals live</span>
+          <span className="sc-note sh-c">5 hospitals live</span>
         </>
       );
     case "code":
       return (
         <>
           <div className="sp sk-ed">
-            <div className="sk-top"><i /><i /><i /><em>app/page.tsx</em></div>
+            <div className="sk-top"><em>app/page.tsx</em></div>
             {[62, 44, 78, 36, 58, 70, 30].map((w, i) => (
               <span key={i} className={`sk-l c${i % 4}`} style={d(i * 0.35, { ["--w" as string]: `${w}%`, ["--x" as string]: `${(i % 3) * 7}%` })} />
             ))}
@@ -239,7 +239,7 @@ function Body({ kind }: { kind: SceneKind }) {
       return (
         <>
           <div className="sp sb-win">
-            <div className="sk-top"><i /><i /><i /><em>supplier-portal</em></div>
+            <div className="sk-top"><em>supplier-portal</em></div>
             {[0, 1, 2, 3, 4].map((i) => <span key={i} className="sb-row" />)}
             <span className="sb-scan" />
           </div>
@@ -258,9 +258,9 @@ function Body({ kind }: { kind: SceneKind }) {
             <path id="sa2" className="sf-edge" d="M200 150 L320 70" />
             <path id="sa3" className="sf-edge" d="M200 150 L320 230" />
             {["sa1", "sa2", "sa3"].map((id, i) => (
-              <circle key={id} r="5" className="sf-dot">
+              <rect key={id} x="-9" y="-6" width="18" height="12" rx="3" className="sf-msg">
                 <animateMotion dur="1.8s" begin={`${i * 0.45}s`} repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href={`#${id}`} /></animateMotion>
-              </circle>
+              </rect>
             ))}
             <g className="sf-node"><rect x="20" y="126" width="80" height="48" rx="12" /><text x="60" y="155">App</text></g>
             <g className="sf-node hub"><circle cx="200" cy="150" r="34" /><text x="200" y="155">API</text></g>
@@ -283,7 +283,7 @@ function Body({ kind }: { kind: SceneKind }) {
           <div className="sdp-cubes">
             {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="cube" style={d(i * 0.3)}><i /><i /><i /></span>)}
           </div>
-          <Chip className="sdp-live"><i />live · 200 OK</Chip>
+          <Chip icon="check" className="sdp-live">live · 200 OK</Chip>
         </>
       );
     case "shop":

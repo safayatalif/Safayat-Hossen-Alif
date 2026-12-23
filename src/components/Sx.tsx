@@ -119,7 +119,7 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
           <em>{cur.org ? `${cur.org} · ` : ""}{cur.sub}</em>
         </div>
         <div className="cx-count">
-          <b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}
+          <b key={active}>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}
         </div>
         <button className="cx-play" aria-label={stopped ? "Play slides" : "Pause slides"} onClick={() => setStopped((v) => !v)}>
           <Icon name={stopped ? "play" : "pause"} />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PROCESS } from "@/data/site";
+import { Icon } from "./icons";
 
 /**
  * Work process drawn as a git history: each stage is a commit on `main`, the active one
@@ -36,9 +37,9 @@ export function WorkProcess() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="ship-head" aria-hidden="true">
-        <span className="ship-branch"><i /> main</span>
+        <span className="ship-branch"><Icon name="gitBranch" /> main</span>
         <span className="ship-cmd">git log --graph --oneline</span>
-        <span className="ship-ci"><i /> pipeline</span>
+        <span className="ship-ci">stage {active + 1} of {PROCESS.length}</span>
       </div>
 
       <div className="ship-graph">
@@ -57,7 +58,7 @@ export function WorkProcess() {
               }}
               onClick={() => setActive(i)}
             >
-              <span className="ship-node" aria-hidden="true"><i /></span>
+              <span className="ship-node" aria-hidden="true"><Icon name={s.icon} /></span>
               <code className="ship-hash">{s.hash}</code>
               <h4><em>{s.type}:</em> {s.title}</h4>
               <p>{s.desc}</p>
