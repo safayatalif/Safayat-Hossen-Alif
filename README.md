@@ -59,6 +59,10 @@ STATIC_EXPORT=1 npm run build   # writes ./out
 
 To get every message by email, create a free access key at [web3forms.com](https://web3forms.com) with the inbox that should receive them, and set it as `NEXT_PUBLIC_WEB3FORMS_KEY` (see `.env.example`; on Vercel add it under Settings > Environment Variables, then redeploy). You can use `NEXT_PUBLIC_FORM_ENDPOINT` instead for any service that accepts JSON. With neither set, the form opens the visitor's mail app addressed to `SITE.email`.
 
+### The robot's chat
+
+The robot (`BotBuddy.tsx`, `BotChat.tsx`) answers visitors from the site's own data files (`src/lib/bot-knowledge.ts`). Set `GEMINI_API_KEY` on the host (Vercel > Settings > Environment Variables, then redeploy) to answer with Google's Gemini through `/api/bot`. With no key, over the free limit, in a static export, or for visitors in the EEA, Switzerland and the UK (Google allows only its paid tier there), it uses the prepared answers in `src/lib/bot-answers.ts`. Give any section a `data-bot-say="…"` line and the robot says it when the section is on screen.
+
 ---
 
 ## 🖼 Swapping the image / video placeholders
