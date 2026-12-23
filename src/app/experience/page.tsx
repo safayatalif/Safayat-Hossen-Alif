@@ -10,6 +10,7 @@ import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon, type IconName } from "@/components/icons";
 import { Scene, type SceneKind } from "@/components/Scene";
+import { CV_URL } from "@/data/cv";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 import { LIVE_COUNT } from "@/data/projects";
 
@@ -53,6 +54,7 @@ export default function ExperiencePage() {
                     <span>3+ years,</span> <span className="ac">4 roles,</span> <span>one line.</span>
                   </h1>
                   <p className="ph-desc">From rolling out hospital ERP to leading product teams. Scroll the line.</p>
+                  {CV_URL && <a className="btn btn-primary" style={{ marginTop: 22 }} href={CV_URL} download>Download CV</a>}
                 </div>
               </Reveal>
             </div>

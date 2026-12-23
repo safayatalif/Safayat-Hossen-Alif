@@ -1,0 +1,51 @@
+// Run with: npm test (no packages needed)
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import test from "node:test";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = (file) => readFileSync(root + file, "utf8");
+const all = (text, re) => [...text.matchAll(re)].map((m) => m[1]);
+
+const projects = read("src/data/projects.ts");
+const posts = read("src/data/posts.ts");
+const projectSlugs = all(projects, /^ {4}slug: "([\w-]+)"/gm);
+const postSlugs = all(posts, /^ {4}slug: "([\w-]+)"/gm);
+
+test("every project and article address is used once", () => {
+  assert.ok(projectSlugs.length > 20 && postSlugs.length > 5);
+  assert.equal(new Set(projectSlugs).size, projectSlugs.length);
+  assert.equal(new Set(postSlugs).size, postSlugs.length);
+});
+
+test("every picture in the data files exists", () => {
+  const data = (projects + read("src/data/site.ts")).replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const src of all(data, /"(\/(?:work|certs)\/[^"]+)"/g)) {
+    assert.ok(existsSync(`${root}public${src}`), src);
+  }
+});
+
+test("every page has its own share picture", () => {
+  for (const s of projectSlugs) assert.ok(existsSync(`${root}public/og/project-${s}.jpg`), s);
+  for (const s of postSlugs) assert.ok(existsSync(`${root}public/og/post-${s}.jpg`), s);
+});
+
+test("services point at projects that exist", () => {
+  for (const list of all(read("src/data/site.ts"), /proof: \[([^\]]*)\]/g)) {
+    for (const s of all(list, /"([^"]+)"/g)) assert.ok(projectSlugs.includes(s), s);
+  }
+});
+
+test("articles exist and link to pages that exist", () => {
+  const files = readdirSync(`${root}src/content/blog`).map((f) => f.replace(".ts", ""));
+  for (const s of postSlugs) assert.ok(files.includes(s), s);
+  for (const f of files) {
+    for (const s of all(read(`src/content/blog/${f}.ts`), /\]\(\/blog\/([\w-]+)/g)) assert.ok(postSlugs.includes(s), `${f} links to ${s}`);
+    for (const s of all(read(`src/content/blog/${f}.ts`), /\]\(\/projects\/([\w-]+)/g)) assert.ok(projectSlugs.includes(s), `${f} links to ${s}`);
+  }
+});
+
+test("search titles and descriptions stay within their limits", () => {
+  execFileSync("python3", [`${root}scripts/check-seo.py`]);
+});

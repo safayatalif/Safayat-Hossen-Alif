@@ -17,6 +17,7 @@ import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
 import { HOME_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
+import { CV_URL } from "@/data/cv";
 import { SERVICES } from "@/data/site";
 import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
@@ -72,6 +73,7 @@ export default function HomePage() {
                     View Projects <Icon name="arrowUpRight" />
                   </Link>
                   <Link className="btn btn-ghost" href="/contact">Hire Me</Link>
+                  {CV_URL && <a className="btn btn-ghost" href={CV_URL} download>Download CV</a>}
                 </div>
               </div>
               <div className="hero-r">

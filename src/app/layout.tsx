@@ -29,7 +29,8 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-const noFlash = `try{var t=localStorage.getItem('theme');var ok=['mint','sage','peach','butter','sky'];document.documentElement.dataset.theme=(t&&ok.indexOf(t)>-1)?t:'mint';}catch(e){document.documentElement.dataset.theme='mint';}`;
+/* "js" lets sections wait for their entrance. If the page scripts have not started after 4 seconds, it is taken off and everything shows. */
+const noFlash = `var h=document.documentElement;h.classList.add('js');setTimeout(function(){h.classList.contains('sfx-on')||h.classList.remove('js')},4000);try{var t=localStorage.getItem('theme');var ok=['mint','sage','peach','butter','sky'];document.documentElement.dataset.theme=(t&&ok.indexOf(t)>-1)?t:'mint';}catch(e){document.documentElement.dataset.theme='mint';}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -41,8 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        {/* without scripts, every section is visible from the start */}
-        <noscript><style>{`.reveal,.reveal li,.feat-anim li{opacity:1!important;transform:none!important}`}</style></noscript>
       </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />

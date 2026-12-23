@@ -68,6 +68,11 @@ export const SERVICES_FULL: { id: string; scene: SceneKind; title: string; desc:
   { id: "ecommerce", scene: "shop", title: "E-commerce & Payments", desc: "Stores and checkouts that load fast and convert, with AI-ready catalogs.", fit: "stores that need a faster checkout or a catalog AI assistants can read.", points: ["Shopify & WooCommerce", "Checkout", "Payments"], proof: ["giga-commerce", "rizqara-shop"] },
 ];
 
+/** Shown in full on the Services page: the work with the most live projects behind it. */
+const MAIN_IDS = ["ai-agents", "automation", "fullstack", "saas", "custom", "hospital"];
+export const MAIN_SERVICES = MAIN_IDS.flatMap((id) => SERVICES_FULL.filter((s) => s.id === id));
+export const OTHER_SERVICES = SERVICES_FULL.filter((s) => !MAIN_IDS.includes(s.id));
+
 /** Questions on the Services page. Answers use only facts shown elsewhere on this site. */
 export const SERVICE_FAQ: { q: string; a: string }[] = [
   { q: "What kind of projects do you take on?", a: "AI agents and automation, SaaS products, customer portals, business and hospital software, and websites. I can build a new product from the first idea to production, or work on one part of an existing system." },
