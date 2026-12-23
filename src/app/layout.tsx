@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { SITE_URL } from "@/data/seo";
 import { PAGE_META } from "@/data/meta";
 import { ScrollFX } from "@/components/ScrollFX";
+import { BotBuddy } from "@/components/BotBuddy";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
         <ThemeProvider>{children}</ThemeProvider>
         <ScrollFX />
+        <BotBuddy />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { POSTS } from "@/data/posts";
 import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
+import { BotCall } from "./BotCall";
 
 const EXPLORE = NAV.slice(0, 4);
 const WORK = NAV.slice(4);
@@ -60,6 +61,7 @@ export function Footer() {
               <p className="fx-strong">{SITE.shortLocation}</p>
               <p>Working with teams worldwide</p>
               <p><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></p>
+              <p><BotCall /></p>
               <p className="fx-avail"><span className="livedot" /> Available for new work</p>
             </div>
           </div>

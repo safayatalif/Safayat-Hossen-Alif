@@ -10,7 +10,6 @@ import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon, type IconName } from "@/components/icons";
 import { Scene, type SceneKind } from "@/components/Scene";
-import { Bot } from "@/components/Bot";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 import { LIVE_COUNT } from "@/data/projects";
 
@@ -46,7 +45,7 @@ export default function ExperiencePage() {
         <header className="pagehead xp-head">
           <div className="wrap">
             <div className="crumb"><Link href="/">Home</Link> / Experience</div>
-            <div className="xp-hero">
+            <div className="xp-hero" data-bot-say="git log --career">
               <Reveal>
                 <div>
                   <span className="sflair">career log</span>
@@ -56,7 +55,6 @@ export default function ExperiencePage() {
                   <p className="ph-desc">From rolling out hospital ERP to leading product teams. Scroll the line.</p>
                 </div>
               </Reveal>
-              <Bot className="xp-bot" say="git log --career" />
             </div>
             <Reveal delay={80}>
               <svg className="xp-graph" viewBox="0 0 660 212" role="img" aria-label="Career path from Implementation Engineer to Software Engineer, Software Engineer L2 and Lead Software Engineer">

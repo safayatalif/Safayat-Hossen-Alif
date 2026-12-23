@@ -1,8 +1,7 @@
-/** A small hand-drawn agent robot. Its eyes follow the same --lx/--ly as the cartoon. */
-export function Bot({ say, className = "" }: { say?: string; className?: string }) {
+/** The hand-drawn agent robot. Its eyes follow --lx/--ly; BotBuddy adds the running, waving, thinking and talking states. */
+export function Bot({ className = "" }: { className?: string }) {
   return (
-    <div className={`bot ${className}`.trim()} aria-hidden="true">
-      {say && <span className="bot-say">{say}</span>}
+    <span className={`bot ${className}`.trim()} aria-hidden="true">
       <svg viewBox="0 0 200 230">
         <ellipse className="b-shadow" cx="100" cy="222" rx="46" ry="6" />
         <g className="b-all">
@@ -19,13 +18,13 @@ export function Bot({ say, className = "" }: { say?: string; className?: string 
           <path className="b-smile" d="M88 104 Q100 112 112 104" />
           <g className="b-arm-l"><path className="b-limb" d="M70 156 C54 164 46 178 44 192" /><circle className="b-hand" cx="44" cy="196" r="8" /></g>
           <g className="b-arm-r"><path className="b-limb" d="M130 156 C146 150 156 138 162 122" /><circle className="b-hand" cx="164" cy="117" r="8" /></g>
+          <rect className="b-leg b-leg-l" x="78" y="198" width="14" height="18" rx="7" />
+          <rect className="b-leg b-leg-r" x="108" y="198" width="14" height="18" rx="7" />
           <rect className="b-body" x="66" y="140" width="68" height="62" rx="22" />
           <rect className="b-panel" x="84" y="156" width="32" height="20" rx="6" />
           <path className="b-code" d="M92 162 L88 166 L92 170 M108 162 L112 166 L108 170" />
-          <rect className="b-leg" x="78" y="198" width="14" height="18" rx="7" />
-          <rect className="b-leg" x="108" y="198" width="14" height="18" rx="7" />
         </g>
       </svg>
-    </div>
+    </span>
   );
 }

@@ -7,7 +7,7 @@ export type IconName =
   | "building" | "user" | "arrowUpRight" | "arrowRight" | "chevronLeft"
   | "chevronRight" | "mail" | "phone" | "mapPin" | "menu" | "x" | "leaf"
   | "mountain" | "sun" | "cloudTheme" | "grad" | "award" | "send" | "image"
-  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe";
+  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff";
 
 const S = (props: SVGProps<SVGSVGElement>) => ({
   viewBox: "0 0 24 24",
@@ -76,6 +76,8 @@ export function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGEle
     case "linkedin": return <svg {...F(props)}><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V8h3v11zM6.5 6.7a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM19 19h-3v-5.6c0-1.3-.5-2.2-1.7-2.2-.9 0-1.5.6-1.7 1.3-.1.2-.1.5-.1.8V19h-3V8h3v1.5c.4-.7 1.3-1.6 3-1.6 2.2 0 3.3 1.4 3.3 4.3V19z" /></svg>;
     case "externalLink": return <svg {...S(props)}><path d="M14 3h7v7M21 3l-9 9" /><path d="M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5" /></svg>;
     case "globe": return <svg {...S(props)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></svg>;
+    case "volume": return <svg {...S(props)}><path d="M11 5L6 9H3v6h3l5 4zM15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" /></svg>;
+    case "volumeOff": return <svg {...S(props)}><path d="M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5" /></svg>;
     default: return null;
   }
 }
