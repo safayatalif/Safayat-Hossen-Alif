@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
@@ -14,7 +15,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getPost(slug);
-  return { title: p ? p.title : "Article", description: p?.excerpt };
+  if (!p) return { title: "Article" };
+  return pageMeta({ title: p.title, description: p.excerpt, path: `/blog/${slug}`, image: `post-${slug}` });
 }
 
 function BlockView({ b }: { b: Block }) {

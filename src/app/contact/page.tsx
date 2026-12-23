@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -7,10 +8,12 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { SITE } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: "Get in touch with Safayat Hossen Alif for engineering work and collaborations.",
-};
+  path: "/contact",
+  image: "contact",
+});
 
 export default function ContactPage() {
   return (

@@ -10,7 +10,8 @@ import { Icon } from "./icons";
  * Sending, in order of preference:
  * 1. NEXT_PUBLIC_WEB3FORMS_KEY set: posts to Web3Forms, which emails every message to the inbox the key belongs to.
  * 2. NEXT_PUBLIC_FORM_ENDPOINT set: posts JSON to that URL (Formspree, your own API...).
- * 3. Neither: opens the visitor's email app addressed to SITE.email.
+ * 3. Neither: opens the visitor's email app addressed to SITE.email. Nothing has been sent at that point,
+ *    so the note says so, the letter keeps its text and the message can be copied.
  */
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const ENDPOINT = WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : process.env.NEXT_PUBLIC_FORM_ENDPOINT;
@@ -21,6 +22,8 @@ type State = "idle" | "flying" | "sent" | "mail" | "error";
 export function ContactForm() {
   const [state, setState] = useState<State>("idle");
   const [run, setRun] = useState(0);
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -34,9 +37,8 @@ export function ContactForm() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
 
-    setState("flying");
-
     if (ENDPOINT) {
+      setState("flying");
       try {
         const [res] = await Promise.all([
           fetch(ENDPOINT, {
@@ -63,11 +65,20 @@ export function ContactForm() {
       return;
     }
 
-    await wait(1700);
     const body = `${message}\n\n— ${name} (${email})`;
+    setDraft(body);
+    setCopied(false);
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    form.reset();
     setState("mail");
+  };
+
+  const copyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const done = state === "sent" || state === "mail" || state === "error";
@@ -118,18 +129,31 @@ export function ContactForm() {
 
       {done && (
         <div className={`letter-note${state === "error" ? " err" : ""}`} role="status">
-          <span className="mt-ic"><Icon name={state === "error" ? "x" : "check"} /></span>
+          <span className="mt-ic"><Icon name={state === "error" ? "x" : state === "mail" ? "mail" : "check"} /></span>
           <div>
-            <b>{state === "sent" ? "Message sent" : state === "mail" ? "Your letter is on its way" : "It didn't go through"}</b>
+            <b>{state === "sent" ? "Message sent" : state === "mail" ? "One more step: press send" : "It didn't go through"}</b>
             <small>
               {state === "sent" && "I usually reply within a day."}
-              {state === "mail" && "Your email app has the message ready. Press send there."}
-              {state === "error" && <>Please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.</>}
+              {state === "mail" && <>Nothing is sent yet. Your email app should open with the message ready. If it didn&apos;t, copy the message and email it to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>}
+              {state === "error" && <>Your letter is still here, so you can try again, or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.</>}
             </small>
           </div>
-          <button type="button" className="btn btn-ghost" onClick={() => { setState("idle"); setRun((k) => k + 1); }}>
-            Write another
-          </button>
+          <div className="letter-acts">
+            {state === "mail" && (
+              <button type="button" className="btn btn-primary" onClick={copyDraft}>
+                {copied ? "Copied" : "Copy message"}
+              </button>
+            )}
+            {state === "sent" ? (
+              <button type="button" className="btn btn-ghost" onClick={() => { setState("idle"); setRun((k) => k + 1); }}>
+                Write another
+              </button>
+            ) : (
+              <button type="button" className="btn btn-ghost" onClick={() => setState("idle")}>
+                Back to my letter
+              </button>
+            )}
+          </div>
         </div>
       )}
     </div>

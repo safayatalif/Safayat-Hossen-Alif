@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -7,18 +8,21 @@ import { Cta } from "@/components/Cta";
 import { Icon, type IconName } from "@/components/icons";
 import { Scene, type SceneKind } from "@/components/Scene";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+import { LIVE_COUNT } from "@/data/projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Experience",
   description: "Career timeline of Safayat Hossen Alif: from Software Engineer L2 to Lead Software Engineer at Gigabit, hospital ERP at Nextgen Innovation, education and certificates.",
-};
+  path: "/experience",
+  image: "experience",
+});
 
 const ART: SceneKind[] = ["agent", "code", "hospital"];
 
 const HIGHLIGHTS: { icon: IconName; n: string; t: string }[] = [
   { icon: "rocket", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
   { icon: "building", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
-  { icon: "globe", n: "11", t: "Live products shipped and running today" },
+  { icon: "globe", n: String(LIVE_COUNT), t: "Live products shipped and running today" },
   { icon: "user", n: "100%", t: "Pull requests reviewed for the team I lead" },
 ];
 

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./scenes.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SITE_URL } from "@/data/seo";
 import { ScrollFX } from "@/components/ScrollFX";
 import { BotBuddy } from "@/components/BotBuddy";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://safayatalif.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Safayat Hossen Alif — Software Engineer",
     template: "%s · Safayat Hossen Alif",
@@ -24,11 +25,6 @@ export const metadata: Metadata = {
     "Dhaka",
   ],
   authors: [{ name: "Safayat Hossen Alif", url: "https://github.com/safayatalif" }],
-  openGraph: {
-    title: "Safayat Hossen Alif — Software Engineer",
-    description: "Enterprise ERP, multi-tenant SaaS, and real-time web apps — requirements to production.",
-    type: "website",
-  },
   icons: { icon: "/favicon.svg" },
 };
 

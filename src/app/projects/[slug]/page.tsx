@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
@@ -18,7 +19,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  return { title: p ? p.title : "Project", description: p?.excerpt };
+  if (!p) return { title: "Project" };
+  return pageMeta({ title: `${p.title}: ${p.cat}`, description: p.excerpt, path: `/projects/${slug}`, image: `project-${slug}` });
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {

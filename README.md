@@ -82,7 +82,7 @@ Media is defined as data, so you never edit layout code. A media item looks like
    - `src/data/posts.ts` — each post's `cover` and in-article `embed` blocks
 3. Done — the placeholder is replaced automatically.
 
-Your profile photos live at `public/profile-hero.png` (hero cutout) and `public/profile-about.png` (About).
+Your profile photos live at `public/profile-hero.webp` (hero cutout) and `public/profile-about-cut.webp` (About).
 
 ---
 
