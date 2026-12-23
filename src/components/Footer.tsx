@@ -32,34 +32,34 @@ export function Footer() {
         <div className="fx-rule" />
         <div className="fx-wrap">
           <div className="fx-dir">
-            <div className="fx-col">
+            <nav className="fx-col" aria-label="Explore">
               <h2>Explore</h2>
               <ul>
                 {EXPLORE.map((n) => (
                   <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
                 ))}
               </ul>
-            </div>
-            <div className="fx-col">
+            </nav>
+            <nav className="fx-col" aria-label="Work">
               <h2>Work</h2>
               <ul>
                 {WORK.map((n) => (
                   <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
                 ))}
               </ul>
-            </div>
-            <div className="fx-col fx-col-wide">
+            </nav>
+            <nav className="fx-col" aria-label="Latest writing">
               <h2>Latest writing</h2>
               <ul>
                 {latest.map((p) => (
                   <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title.split(":")[0]}</Link></li>
                 ))}
               </ul>
-            </div>
+            </nav>
             <div className="fx-col">
               <h2>Say hello</h2>
               <p className="fx-strong">{SITE.shortLocation}</p>
-              <p>Working with teams worldwide</p>
+              <p>Working worldwide</p>
               <p><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></p>
               <p><BotCall /></p>
               <p className="fx-avail"><span className="livedot" /> Available for new work</p>
@@ -76,7 +76,10 @@ export function Footer() {
                 <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
               </nav>
             </div>
-            <ThemeSwitcher />
+            <div className="fx-theme">
+              <span>Theme</span>
+              <ThemeSwitcher />
+            </div>
           </div>
           <p className="fx-giant" aria-hidden="true">Safayat Hossen Alif</p>
           <div className="fx-legal">
