@@ -5,87 +5,162 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot } from "./Bot";
 import { BotChat, type Mood, type Msg } from "./BotChat";
 import { Icon } from "./icons";
+import { downOnScreen, lowestEdge, type Edge } from "@/lib/tilt";
 
 const store = {
   get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string | null) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
-type Engine = { settle: () => void; toChat: () => void; place: () => void };
+type Engine = { settle: () => void; toChat: () => void; place: () => void; calm: (on: boolean) => void; feel: () => void };
+
+/** iPhones ask before a page may read the tilt, and only from a tap. */
+type AskTilt = { requestPermission?: () => Promise<"granted" | "denied"> };
+const askTilt = () => (typeof DeviceOrientationEvent === "undefined" ? undefined : (DeviceOrientationEvent as unknown as AskTilt).requestPermission);
+
+/** How far the robot is turned on each edge, so that its feet are on it. */
+const TURN: Record<Edge, number> = { bottom: 0, left: 90, top: 180, right: -90 };
+/** From each edge towards the middle of the screen. */
+const INWARD: Record<Edge, [number, number]> = { bottom: [0, -1], left: [1, 0], top: [0, 1], right: [-1, 0] };
+const EDGES = Object.keys(TURN) as Edge[];
+const KEYS: Record<string, Edge> = { ArrowDown: "bottom", ArrowLeft: "left", ArrowUp: "top", ArrowRight: "right" };
 
 /**
- * The robot that lives on every page. It walks along the bottom of the screen, runs when the page is scrolled or swiped,
- * greets visitors, and opens the chat when tapped. It rests only where it covers no text, picture or button;
- * with no free spot it leans in from the side of the screen.
+ * The robot that lives on every page. It walks along the edges of the screen, runs when the page is scrolled or swiped,
+ * falls to whichever edge is lowest when the phone is turned, and opens the chat when tapped. It can be dragged, or moved with
+ * the arrow keys. It rests only where it covers no text, picture or button; with no free spot it leans in from the side.
  */
 export function BotBuddy() {
   const path = usePathname();
-  const [state, setState] = useState<"wait" | "on" | "hidden">("wait");
+  const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [say, setSay] = useState("");
   const [mood, setMood] = useState<Mood>("idle");
   const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [calm, setCalm] = useState(false);
+  const [canAsk, setCanAsk] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const bubble = useRef<HTMLSpanElement>(null);
+  const bubble = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const engine = useRef<Engine | null>(null);
   const openRef = useRef(false);
+  const calmRef = useRef(false);
+  const quiet = useRef(false);
   const sayTimer = useRef(0);
 
   const speak = useCallback((text: string, ms = 3600) => {
-    if (openRef.current) return;
+    if (openRef.current || quiet.current) return;
     setSay(text);
     clearTimeout(sayTimer.current);
     sayTimer.current = window.setTimeout(() => setSay(""), ms);
   }, []);
 
   useEffect(() => {
-    setState(store.get("bot:hidden") ? "hidden" : "on");
-    const call = () => {
-      store.set("bot:hidden", null);
-      setState("on");
-      setOpen(true);
-    };
+    store.set("bot:hidden", null); // an earlier version let visitors hide the robot for good
+    calmRef.current = !!store.get("bot:calm");
+    setCalm(calmRef.current);
+    setCanAsk(!!askTilt() && !store.get("bot:tilt"));
+    setReady(true);
+    const call = () => setOpen(true);
     window.addEventListener("bot:open", call);
     return () => window.removeEventListener("bot:open", call);
   }, []);
 
   // ───────────── movement
   useEffect(() => {
-    const el = root.current;
-    if (state !== "on" || !el) return;
+    const el = root.current, stage = el?.parentElement;
+    if (!ready || !el || !stage) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const vw = () => document.documentElement.clientWidth;
-    const span = () => Math.max(1, vw() - el.offsetWidth - 16);
-    const s = { x: -el.offsetWidth - 10, tx: 0, v: 0, boost: 1, ph: 0, raf: 0, last: 0, hold: false, typing: false, scrolling: false, keys: false, hi: false, arrive: null as null | (() => void) };
-    s.tx = s.x;
+    const V = () => stage.clientWidth;
+    const H = () => stage.clientHeight;
+    const W = () => el.offsetWidth;
+    const D = () => el.offsetHeight;
+    /** The top edge is the underside of the site's header. */
+    const T = () => Math.min(120, Math.max(0, document.querySelector(".nav-in")?.getBoundingClientRect().bottom ?? 72)) + 4;
+    const flat = (e: Edge) => e === "bottom" || e === "top";
+    /** First place along an edge, and how much room there is to walk. */
+    const start = (e: Edge) => (flat(e) ? 8 : T() + 8);
+    const span = (e: Edge) => Math.max(1, (flat(e) ? V() : H() - T()) - W() - 16);
+    const clamp = (e: Edge, p: number) => Math.max(start(e), Math.min(start(e) + span(e), p));
+    /** Middle of the robot when it stands at p on an edge, sunk that many pixels out of the screen. */
+    const spot = (e: Edge, p: number, sink = 0) => {
+      const mid = p + W() / 2, deep = D() / 2 + 4 - sink;
+      if (e === "bottom") return { x: mid, y: H() - deep };
+      if (e === "top") return { x: mid, y: T() + deep - 4 };
+      return { x: e === "left" ? deep : V() - deep, y: mid };
+    };
+    /** The place along an edge that is level with a point. */
+    const along = (e: Edge, at: { x: number; y: number }) => (flat(e) ? at.x : at.y) - W() / 2;
+
+    type Jump = { edge: Edge; p: number; sink: number; from: { x: number; y: number }; a0: number; a1: number; t: number; dur: number };
+    const s = {
+      edge: "bottom" as Edge, p: -W() - 10, tp: 0, v: 0, sink: 0, tsink: 0, at: { x: 0, y: 0 }, a: 0,
+      jump: null as Jump | null, boost: 1, ph: 0, raf: 0, last: 0,
+      hold: false, typing: false, scrolling: false, keys: false, hi: false, tilt: false, drag: false,
+      arrive: null as null | (() => void),
+    };
+    s.tp = s.p;
+    s.at = spot("bottom", s.p);
     let idle = 0, stroll = 0, hello = 0;
+    const busy = () => openRef.current || s.hold || s.typing || s.drag;
 
     const draw = () => {
-      el.style.transform = `translate3d(${s.x.toFixed(1)}px,0,0)`;
-      const half = (bubble.current?.offsetWidth ?? 0) / 2;
-      const mid = s.x + el.offsetWidth / 2;
-      const to = Math.max(half + 8, Math.min(vw() - half - 8, mid));
-      el.style.setProperty("--bx", `${(to - mid).toFixed(1)}px`);
+      el.style.transform = `translate3d(${(s.at.x - W() / 2).toFixed(1)}px,${(s.at.y - D() / 2).toFixed(1)}px,0) rotate(${s.a.toFixed(1)}deg)`;
+      const b = bubble.current;
+      if (!b) return;
+      // the words stay level with the page, or with the phone once it has told us which way is down
+      const e = s.jump?.edge ?? s.edge, [nx, ny] = INWARD[e], turn = s.tilt ? TURN[e] : 0;
+      const side = !flat(e) && !turn;
+      const deep = (side ? b.offsetWidth : b.offsetHeight) / 2;
+      const swap = Math.abs(turn) === 90;
+      const hx = (swap ? b.offsetHeight : b.offsetWidth) / 2, hy = (swap ? b.offsetWidth : b.offsetHeight) / 2;
+      const out = D() / 2 + 6 + deep;
+      const x = Math.max(hx + 8, Math.min(V() - hx - 8, s.at.x + nx * out));
+      const y = Math.max(T() + hy, Math.min(H() - hy - 8, s.at.y + ny * out));
+      b.style.transform = `translate3d(${(x - b.offsetWidth / 2).toFixed(1)}px,${(y - b.offsetHeight / 2).toFixed(1)}px,0) rotate(${turn}deg)`;
     };
     const step = (now: number) => {
       // a slow frame can carry a time from before the start, and a negative step would throw the robot off the screen
       const dt = Math.max(0, Math.min(0.05, (now - s.last) / 1000));
       s.last = now;
-      const d = s.tx - s.x;
-      const max = (vw() < 700 ? 150 : 210) * s.boost;
-      s.v += (Math.sign(d) * Math.min(max, Math.abs(d) * 5) - s.v) * Math.min(1, dt * 10);
-      s.x += s.v * dt;
-      s.boost += (1 - s.boost) * Math.min(1, dt * 1.5);
-      const moving = Math.abs(d) > 1.5 || Math.abs(s.v) > 14;
-      if (!moving) {
-        s.x = s.tx;
-        s.v = 0;
+      let moving: boolean;
+      const j = s.jump;
+      if (j) {
+        // it falls: faster and faster, then one small bounce
+        j.t = Math.min(1, j.t + dt / j.dur);
+        const b = (j.t - 0.76) / 0.24;
+        const k = b < 0 ? (j.t / 0.76) ** 2 : 1 - 0.28 * b * (1 - b);
+        const to = spot(j.edge, j.p, j.sink);
+        s.at = { x: j.from.x + (to.x - j.from.x) * k, y: j.from.y + (to.y - j.from.y) * k };
+        s.a = j.a0 + (j.a1 - j.a0) * Math.min(1, j.t / 0.76);
+        moving = j.t < 1;
+        if (!moving) Object.assign(s, { edge: j.edge, p: j.p, tp: j.p, v: 0, sink: j.sink, tsink: j.sink, a: TURN[j.edge], jump: null });
+        el.classList.toggle("fall", moving);
+        el.classList.remove("run");
+        el.style.setProperty("--lean", "0deg");
+      } else {
+        const d = s.tp - s.p;
+        const max = (V() < 700 ? 150 : 210) * s.boost;
+        s.v += (Math.sign(d) * Math.min(max, Math.abs(d) * 5) - s.v) * Math.min(1, dt * 10);
+        s.p += s.v * dt;
+        s.sink += (s.tsink - s.sink) * Math.min(1, dt * 7);
+        s.boost += (1 - s.boost) * Math.min(1, dt * 1.5);
+        const walking = Math.abs(d) > 1.5 || Math.abs(s.v) > 14;
+        moving = walking || Math.abs(s.tsink - s.sink) > 0.5;
+        if (!walking) {
+          s.p = s.tp;
+          s.v = 0;
+        }
+        if (!moving) s.sink = s.tsink;
+        s.at = spot(s.edge, s.p, s.sink);
+        s.a = TURN[s.edge];
+        // seen from the robot, walking right is the other way round on the top and right edges
+        const own = s.edge === "bottom" || s.edge === "left" ? 1 : -1;
+        el.classList.toggle("run", walking && Math.abs(s.v) > 18);
+        el.style.setProperty("--lean", `${(own * Math.max(-12, Math.min(12, s.v / 28))).toFixed(1)}deg`);
+        if (walking) el.style.setProperty("--lx", String(own * Math.sign(s.v)));
+        else el.style.removeProperty("--lx");
       }
-      el.classList.toggle("run", moving && Math.abs(s.v) > 18);
-      el.style.setProperty("--lean", `${Math.max(-12, Math.min(12, s.v / 28)).toFixed(1)}deg`);
-      if (moving) el.style.setProperty("--lx", Math.sign(s.v).toString());
-      else el.style.removeProperty("--lx");
       draw();
       if (moving) s.raf = requestAnimationFrame(step);
       else {
@@ -95,61 +170,94 @@ export function BotBuddy() {
         done?.();
       }
     };
-    const go = (x: number, boost = 1, arrive: null | (() => void) = null) => {
-      s.tx = x;
+    const run = () => {
+      if (s.raf) return;
+      s.last = performance.now();
+      s.raf = requestAnimationFrame(step);
+    };
+    const go = (p: number, boost = 1, arrive: null | (() => void) = null, sink = 0) => {
+      s.tp = p;
+      s.tsink = sink;
       s.arrive = arrive;
       if (still) {
-        s.x = x;
+        s.p = p;
+        s.sink = sink;
+        s.at = spot(s.edge, p, sink);
+        s.a = TURN[s.edge];
         draw();
         arrive?.();
         return;
       }
       s.boost = Math.max(s.boost, boost);
-      if (!s.raf) {
-        s.last = performance.now();
-        s.raf = requestAnimationFrame(step);
+      run();
+    };
+    const lift = () => el.classList.remove("peek", "from-l", "from-r");
+    /** Fall to a place on another edge. */
+    const jumpTo = (edge: Edge, p: number, sink = 0, arrive: null | (() => void) = null) => {
+      lift();
+      if (still) {
+        s.edge = edge;
+        go(p, 1, arrive, sink);
+        return;
       }
+      const to = spot(edge, p, sink);
+      const far = Math.hypot(to.x - s.at.x, to.y - s.at.y);
+      const a0 = s.a;
+      let turn = (TURN[edge] - a0) % 360;
+      if (turn > 180) turn -= 360;
+      if (turn < -180) turn += 360;
+      s.arrive = arrive;
+      s.jump = { edge, p, sink, from: { ...s.at }, a0, a1: a0 + turn, t: 0, dur: 0.45 + Math.min(0.5, far / 1600) };
+      run();
     };
 
-    /** Rectangles of the text, pictures and controls behind the strip the robot walks on. */
-    const blocks = () => {
-      const h = innerHeight, top = h - el.offsetHeight, w = vw();
-      const out: DOMRect[] = [];
+    /** Rectangles behind the strip along an edge: controls, and everything else worth reading or seeing. */
+    const blocks = (e: Edge) => {
+      const depth = D(), w = V(), h = H();
+      const l = e === "right" ? w - depth : 0, r = e === "left" ? depth : w;
+      const t = e === "bottom" ? h - depth : T(), b = e === "top" ? T() + depth : h;
+      const cell = w < 700 ? 24 : 44, across = [4, depth * 0.35, depth * 0.68, depth - 5];
+      const out: { rect: DOMRect; control: boolean }[] = [];
       const seen = new Set<Element>();
-      const cell = w < 700 ? 24 : 44;
-      for (const y of [top + 4, top + el.offsetHeight * 0.35, top + el.offsetHeight * 0.68, h - 5]) {
-        for (let x = 6; x < w; x += cell) {
-          const hit = document.elementsFromPoint(x, y).find((n) => !n.closest(".bb-stage,.bc"));
-          if (!hit || seen.has(hit)) continue;
-          seen.add(hit);
-          const solid = hit.closest("a,button,input,textarea,select,label,img,picture,video,canvas,[role=button]");
-          if (solid) {
-            out.push(solid.getBoundingClientRect());
-            continue;
-          }
-          for (const n of hit.childNodes) {
-            if (n.nodeType !== 3 || !n.textContent?.trim()) continue;
-            const r = document.createRange();
-            r.selectNodeContents(n);
-            out.push(...r.getClientRects());
-          }
+      const look = (x: number, y: number) => {
+        const hit = document.elementsFromPoint(x, y).find((n) => !n.closest(".bb-stage,.bc,.nav"));
+        if (!hit || seen.has(hit)) return;
+        seen.add(hit);
+        const control = hit.closest("a,button,input,textarea,select,label,[role=button],[role=tab]");
+        const solid = control ?? hit.closest("img,picture,video,canvas");
+        if (solid) {
+          out.push({ rect: solid.getBoundingClientRect(), control: !!control });
+          return;
         }
-      }
-      return out.filter((r) => r.bottom > top && r.top < h);
+        for (const n of hit.childNodes) {
+          if (n.nodeType !== 3 || !n.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const rect of range.getClientRects()) out.push({ rect, control: false });
+        }
+      };
+      if (flat(e)) for (const o of across) for (let x = 6; x < w; x += cell) look(x, t + o);
+      else for (const o of across) for (let y = t + 6; y < h; y += cell) look(l + o, y);
+      return out.filter(({ rect: q }) => q.bottom > t && q.top < b && q.right > l && q.left < r);
     };
-    const freeSpots = () => {
-      const b = blocks(), w = el.offsetWidth, spots: number[] = [];
+    /** Places on an edge with nothing behind them. With `overText`, only controls count: fine for a moment after a fall. */
+    const freeSpots = (e: Edge, overText = false) => {
+      const b = blocks(e).filter((q) => q.control || !overText), w = W(), spots: number[] = [];
       for (let i = 0; i <= 28; i++) {
-        const x = 8 + (span() * i) / 28;
-        if (!b.some((r) => r.right > x + 2 && r.left < x + w - 2)) spots.push(x);
+        const p = start(e) + (span(e) * i) / 28;
+        if (!b.some(({ rect: q }) => (flat(e) ? q.right > p + 2 && q.left < p + w - 2 : q.bottom > p + 2 && q.top < p + w - 2))) spots.push(p);
       }
       return spots;
     };
+    const nearest = (spots: number[], p: number) => spots.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
+
     const peek = () => {
-      const left = s.x + el.offsetWidth / 2 < vw() / 2;
-      el.classList.add("peek", left ? "from-l" : "from-r");
-      el.classList.remove(left ? "from-r" : "from-l");
-      go(left ? -el.offsetWidth * 0.56 : vw() - el.offsetWidth * 0.44, 1.3, s.hi ? greet : null);
+      const first = s.hi ? greet : null;
+      if (!flat(s.edge)) return go(clamp(s.edge, s.p), 1.3, first, D() * 0.5);
+      const left = s.p + W() / 2 < V() / 2;
+      lift();
+      el.classList.add("peek", left === (s.edge === "bottom") ? "from-l" : "from-r");
+      go(left ? -W() * 0.56 : V() - W() * 0.44, 1.3, first);
     };
     /** The first time it stops on a visit, it waves and says hi. */
     const greet = () => {
@@ -161,26 +269,45 @@ export function BotBuddy() {
       hello = window.setTimeout(() => el.classList.remove("hi"), 5200);
     };
     const settle = () => {
-      if (openRef.current || s.hold) return;
-      if (s.typing) return peek();
-      const spots = freeSpots();
+      if (openRef.current || s.hold || s.drag || s.jump) return;
+      if (s.typing || calmRef.current) return peek();
+      const spots = freeSpots(s.edge);
       if (!spots.length) return peek();
-      el.classList.remove("peek");
-      const near = Math.max(8, Math.min(8 + span(), s.x));
-      go(spots.reduce((a, b) => (Math.abs(b - near) < Math.abs(a - near) ? b : a)), 1.2, s.hi ? greet : null);
+      lift();
+      go(nearest(spots, clamp(s.edge, s.p)), 1.2, s.hi ? greet : null);
+    };
+    const soon = (ms: number) => {
+      clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        s.scrolling = false;
+        settle();
+      }, ms);
+    };
+    /** Move to an edge, near where it is now. It may cover text for a moment there, never a control. */
+    const fallTo = (e: Edge) => {
+      const want = clamp(e, along(e, s.at));
+      let spots = freeSpots(e);
+      if (!spots.length) spots = freeSpots(e, true);
+      const out = !spots.length;
+      jumpTo(e, out ? want : nearest(spots, want), out && !flat(e) ? D() * 0.5 : 0, () => soon(out ? 0 : 3500));
     };
     const toChat = () => {
-      el.classList.remove("peek");
+      lift();
       s.arrive = null;
-      go(8 + span() - (vw() < 700 ? 4 : 16), 2.4);
+      const p = 8 + span("bottom") - (V() < 700 ? 4 : 16);
+      if (s.edge !== "bottom" || s.jump) jumpTo("bottom", p);
+      else go(p, 2.4);
     };
     const wander = () => {
       clearTimeout(stroll);
       stroll = window.setTimeout(() => {
-        if (!document.hidden && !openRef.current && !s.hold && !s.typing && !s.scrolling) {
-          const far = freeSpots().filter((x) => Math.abs(x - s.x) > span() * 0.25);
-          if (far.length) {
-            el.classList.remove("peek");
+        if (!document.hidden && !busy() && !s.scrolling && !s.jump && !calmRef.current) {
+          // when the phone says which way is down, only the phone changes the edge
+          const others = s.tilt || Math.random() > 0.4 ? [] : EDGES.filter((e) => e !== s.edge && freeSpots(e).length);
+          const far = freeSpots(s.edge).filter((p) => Math.abs(p - s.p) > span(s.edge) * 0.25);
+          if (others.length) fallTo(others[Math.floor(Math.random() * others.length)]);
+          else if (far.length) {
+            lift();
             go(far[Math.floor(Math.random() * far.length)]);
           }
         }
@@ -188,23 +315,19 @@ export function BotBuddy() {
       }, 8000 + Math.random() * 7000);
     };
 
-    // scrolling and swiping push the robot along; at the edge it turns around
+    // scrolling and swiping push the robot along its edge; at the end it turns around
     const push = (d: number) => {
-      if (openRef.current || s.hold || s.typing) return;
+      if (busy() || s.jump) return;
       if (!s.scrolling) {
         s.scrolling = true;
-        s.ph = Math.max(0, Math.min(span(), s.x - 8));
+        s.ph = clamp(s.edge, s.p) - start(s.edge);
       }
-      clearTimeout(idle);
-      idle = window.setTimeout(() => {
-        s.scrolling = false;
-        settle();
-      }, 420);
-      if (still) return;
-      el.classList.remove("peek");
+      soon(420);
+      if (still || calmRef.current) return;
+      lift();
       s.ph += d;
-      const len = span(), m = ((s.ph % (2 * len)) + 2 * len) % (2 * len);
-      go(8 + (m <= len ? m : 2 * len - m), Math.min(3, 1 + Math.abs(d) / 24));
+      const len = span(s.edge), m = ((s.ph % (2 * len)) + 2 * len) % (2 * len);
+      go(start(s.edge) + (m <= len ? m : 2 * len - m), Math.min(3, 1 + Math.abs(d) / 24));
     };
     let lastY = scrollY, tx = 0, ty = 0;
     const onScroll = () => {
@@ -222,6 +345,89 @@ export function BotBuddy() {
       tx = nx;
       ty = ny;
     };
+
+    // turning the phone: the robot falls to the edge that is now lowest, and slides along it on a small tilt
+    let wantEdge: Edge | null = null, wantSide = 0, since = 0, slid = 0;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta === null || e.gamma === null || still || calmRef.current) return;
+      const down = downOnScreen(e.beta, e.gamma, screen.orientation?.angle ?? 0);
+      s.tilt = true;
+      const edge = lowestEdge(down) ?? s.edge;
+      const lean = flat(s.edge) ? down.x : -down.y;
+      const side = Math.abs(lean) > 0.3 ? Math.sign(lean) : 0;
+      if (edge !== wantEdge || side !== wantSide) {
+        wantEdge = edge;
+        wantSide = side;
+        since = e.timeStamp;
+        return;
+      }
+      if (!side) slid = 0;
+      if (e.timeStamp - since < 180 || busy() || s.jump) return; // wait for a steady hand
+      if (edge !== s.edge) {
+        slid = 0;
+        s.scrolling = false;
+        clearTimeout(idle);
+        fallTo(edge);
+      } else if (side && side !== slid && !s.scrolling) {
+        slid = side;
+        const spots = freeSpots(edge);
+        if (!spots.length) return;
+        lift();
+        go(side > 0 ? spots[spots.length - 1] : spots[0], 2);
+      }
+    };
+    const feel = () => {
+      removeEventListener("deviceorientation", onTilt);
+      addEventListener("deviceorientation", onTilt);
+    };
+
+    // picking it up and dropping it
+    let grab: { id: number; x: number; y: number; dx: number; dy: number } | null = null, dropped = 0;
+    const handle = btn.current!;
+    const onGrab = (e: PointerEvent) => {
+      if (e.button || openRef.current) return;
+      grab = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: s.at.x - e.clientX, dy: s.at.y - e.clientY };
+    };
+    const onDrag = (e: PointerEvent) => {
+      if (!grab || e.pointerId !== grab.id) return;
+      if (!s.drag) {
+        if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 8) return;
+        s.drag = true;
+        handle.setPointerCapture(grab.id);
+        cancelAnimationFrame(s.raf);
+        clearTimeout(idle);
+        Object.assign(s, { raf: 0, jump: null, arrive: null, v: 0, scrolling: false });
+        lift();
+        el.classList.remove("run", "fall");
+        el.classList.add("held");
+      }
+      s.at = {
+        x: Math.max(W() / 2, Math.min(V() - W() / 2, e.clientX + grab.dx)),
+        y: Math.max(T() + D() / 2, Math.min(H() - D() / 2, e.clientY + grab.dy)),
+      };
+      draw();
+    };
+    const onDrop = () => {
+      grab = null;
+      if (!s.drag) return;
+      s.drag = false;
+      s.hold = false;
+      dropped = performance.now();
+      el.classList.remove("held");
+      const gap: Record<Edge, number> = { bottom: H() - s.at.y, top: s.at.y - T(), left: s.at.x, right: V() - s.at.x };
+      fallTo(s.tilt ? (wantEdge ?? s.edge) : EDGES.reduce((a, b) => (gap[b] < gap[a] ? b : a)));
+    };
+    // letting go is not a tap
+    const onClick = (e: MouseEvent) => {
+      if (performance.now() - dropped < 350) e.stopPropagation();
+    };
+    const onArrow = (e: KeyboardEvent) => {
+      const edge = KEYS[e.key];
+      if (!edge || openRef.current) return;
+      e.preventDefault();
+      if (edge !== s.edge && !s.jump) fallTo(edge);
+    };
+
     // while someone fills in a form the robot stays out of the way
     const isField = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest("input,textarea,select") && !t.closest(".bc");
     const onFocusIn = (e: FocusEvent) => {
@@ -233,61 +439,71 @@ export function BotBuddy() {
     const onFocusOut = (e: FocusEvent) => {
       if (isField(e.target)) {
         s.typing = false;
-        clearTimeout(idle);
-        idle = window.setTimeout(settle, 400);
+        soon(400);
       }
     };
     // it waits for the mouse or keyboard, so it can be clicked
     const hold = () => {
       s.hold = true;
-      if (!openRef.current) s.tx = s.x + s.v * 0.08;
+      if (!openRef.current && !s.jump) s.tp = s.p + s.v * 0.08;
     };
     const letGo = () => { s.hold = s.keys && el.contains(document.activeElement); };
-    const onEnter = (e: PointerEvent) => { if (e.pointerType === "mouse" && !el.classList.contains("peek")) hold(); };
+    const onEnter = (e: PointerEvent) => { if (e.pointerType === "mouse" && !el.classList.contains("peek") && !s.tsink) hold(); };
     const onFocus = () => { if (s.keys) hold(); };
     const onKey = () => { s.keys = true; };
     const onPress = () => { s.keys = false; };
-    const onResize = () => (openRef.current ? toChat() : push(0));
+    const onResize = () => {
+      if (openRef.current) return toChat();
+      if (s.jump || s.drag) return;
+      s.at = spot(s.edge, s.p, s.sink);
+      draw();
+      push(0);
+    };
 
     draw();
     // walk in from the left, once the page has had a moment to load
     try { s.hi = !sessionStorage.getItem("bot:hi"); } catch { s.hi = true; }
     hello = window.setTimeout(() => (openRef.current ? toChat() : settle()), s.hi ? 1500 : 500);
     if (!still) wander();
+    if (!still && matchMedia("(pointer: coarse)").matches) feel();
 
-    engine.current = { settle, toChat, place: draw };
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("touchstart", onTouch, { passive: true });
-    addEventListener("touchmove", onSwipe, { passive: true });
-    addEventListener("resize", onResize);
-    document.addEventListener("focusin", onFocusIn);
-    document.addEventListener("focusout", onFocusOut);
-    el.addEventListener("pointerenter", onEnter);
-    el.addEventListener("pointerleave", letGo);
-    el.addEventListener("focusin", onFocus);
-    el.addEventListener("focusout", letGo);
-    addEventListener("keydown", onKey, true);
-    addEventListener("pointerdown", onPress, true);
+    engine.current = {
+      settle, toChat, place: draw, feel,
+      calm: (on) => {
+        calmRef.current = on;
+        if (on) s.tilt = false;
+      },
+    };
+    const off = new AbortController();
+    const on = { signal: off.signal }, light = { signal: off.signal, passive: true };
+    addEventListener("scroll", onScroll, light);
+    addEventListener("touchstart", onTouch, light);
+    addEventListener("touchmove", onSwipe, light);
+    addEventListener("resize", onResize, on);
+    addEventListener("keydown", onKey, { ...on, capture: true });
+    addEventListener("pointerdown", onPress, { ...on, capture: true });
+    document.addEventListener("focusin", onFocusIn, on);
+    document.addEventListener("focusout", onFocusOut, on);
+    el.addEventListener("pointerenter", onEnter, on);
+    el.addEventListener("pointerleave", letGo, on);
+    el.addEventListener("focusin", onFocus, on);
+    el.addEventListener("focusout", letGo, on);
+    handle.addEventListener("pointerdown", onGrab, on);
+    handle.addEventListener("pointermove", onDrag, on);
+    handle.addEventListener("pointerup", onDrop, on);
+    handle.addEventListener("pointercancel", onDrop, on);
+    handle.addEventListener("click", onClick, on);
+    handle.addEventListener("keydown", onArrow, on);
     return () => {
       engine.current = null;
+      off.abort();
+      removeEventListener("deviceorientation", onTilt);
       cancelAnimationFrame(s.raf);
       clearTimeout(idle);
       clearTimeout(stroll);
       clearTimeout(hello);
-      removeEventListener("scroll", onScroll);
-      removeEventListener("touchstart", onTouch);
-      removeEventListener("touchmove", onSwipe);
-      removeEventListener("resize", onResize);
-      document.removeEventListener("focusin", onFocusIn);
-      document.removeEventListener("focusout", onFocusOut);
-      el.removeEventListener("pointerenter", onEnter);
-      el.removeEventListener("pointerleave", letGo);
-      el.removeEventListener("focusin", onFocus);
-      removeEventListener("keydown", onKey, true);
-      removeEventListener("pointerdown", onPress, true);
-      el.removeEventListener("focusout", letGo);
     };
-  }, [state, speak]);
+  }, [ready, speak]);
 
   // the bubble's width changes with its text, so place it again
   useEffect(() => engine.current?.place(), [say]);
@@ -299,7 +515,7 @@ export function BotBuddy() {
       setSay("");
       engine.current?.toChat();
     } else if (was) engine.current?.settle();
-  }, [open, state]);
+  }, [open, ready]);
 
   // a new page puts different things behind it
   const firstPath = useRef(path);
@@ -312,7 +528,7 @@ export function BotBuddy() {
 
   // some sections have their own line for the robot
   useEffect(() => {
-    if (state !== "on") return;
+    if (!ready) return;
     const done = new Set<Element>();
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -327,40 +543,72 @@ export function BotBuddy() {
       clearTimeout(t);
       io.disconnect();
     };
-  }, [path, state, speak]);
+  }, [path, ready, speak]);
 
   const close = useCallback(() => {
     setOpen(false);
     btn.current?.focus({ preventScroll: true });
   }, []);
-  const hide = useCallback(() => {
-    store.set("bot:hidden", "1");
-    setOpen(false);
-    setSay("");
-    setState("hidden");
+  /** Still, but never gone: it waits at the side until someone wants it to walk again. */
+  const toggleCalm = useCallback(() => {
+    const on = !calmRef.current;
+    store.set("bot:calm", on ? "1" : null);
+    engine.current?.calm(on);
+    setCalm(on);
+  }, []);
+  /** Called from a tap, which iPhones need. After the first yes it is asked again on each visit without a prompt. */
+  const allowTilt = useCallback(async () => {
+    const answer = await askTilt()?.call(DeviceOrientationEvent).catch(() => "denied" as const);
+    setCanAsk(false);
+    if (answer !== "granted") return store.set("bot:tilt", null);
+    store.set("bot:tilt", "1");
+    engine.current?.feel();
   }, []);
 
-  if (state !== "on") return null;
+  if (!ready) return null;
   return (
     <>
-      {open && <BotChat msgs={msgs} setMsgs={setMsgs} onMood={setMood} onClose={close} onHide={hide} />}
+      {open && (
+        <BotChat
+          msgs={msgs} setMsgs={setMsgs} onMood={setMood} onClose={close}
+          calm={calm} onCalm={toggleCalm} onTilt={canAsk && !calm ? allowTilt : undefined}
+        />
+      )}
       <div className="bb-stage">
-        {/* the engine adds its own classes here (run, hi, peek), so React keeps to data attributes */}
-        <div className="bb" data-mood={mood} data-says={say ? "" : undefined} ref={root}>
-          <span className="bb-say" ref={bubble} aria-hidden="true">{say}</span>
+        {/* the engine adds its own classes here (run, fall, held, hi, peek), so React keeps to data attributes */}
+        <div className="bb" data-mood={mood} ref={root}>
           <button
             ref={btn}
             type="button"
             className="bb-btn"
             aria-label={open ? "Close the chat with Safayat's robot" : "Chat with Safayat's robot"}
             aria-expanded={open}
-            onClick={() => (open ? close() : setOpen(true))}
+            onClick={() => {
+              if (store.get("bot:tilt")) void allowTilt();
+              if (open) close();
+              else setOpen(true);
+            }}
           >
             <Bot />
           </button>
-          {!open && (
-            <button type="button" className="bb-x" aria-label="Hide the robot" onClick={hide}><Icon name="x" /></button>
-          )}
+        </div>
+        <div className="bb-say" data-says={say ? "" : undefined} ref={bubble}>
+          <p>
+            <span aria-hidden="true">{say}</span>
+            {say && (
+              <button
+                type="button"
+                className="bb-x"
+                aria-label="Close this message"
+                onClick={() => {
+                  quiet.current = true;
+                  setSay("");
+                }}
+              >
+                <Icon name="x" />
+              </button>
+            )}
+          </p>
         </div>
       </div>
     </>
