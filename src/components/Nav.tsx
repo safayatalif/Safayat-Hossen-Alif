@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { NAV, SITE } from "@/data/site";
 import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
-/** Floating header: separate rounded pills instead of a full-width bar. */
+/** Floating header: separate rounded pills instead of a full-width bar. Phones get the same pills and the same menu panel; what does not fit the bar moves to the foot of the panel. */
 export function Nav() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
@@ -22,18 +21,25 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [path]);
-
-  // desktop: one compact menu button that opens a mega panel on hover or click
+  // one menu button for every screen: a mouse opens the panel on hover, a tap or a key press toggles it
   const [mega, setMega] = useState(false);
   const closeT = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const openMega = () => {
+  const hoveredAt = useRef(0);
+  const openMega = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     if (closeT.current) clearTimeout(closeT.current);
+    if (!mega) hoveredAt.current = Date.now();
     setMega(true);
   };
-  const closeMega = () => {
+  const closeMega = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     if (closeT.current) clearTimeout(closeT.current);
     closeT.current = setTimeout(() => setMega(false), 140);
+  };
+  // a click that lands just after the hover opened the panel should not shut it again
+  const toggleMega = () => {
+    if (mega && Date.now() - hoveredAt.current < 1000) return;
+    setMega((v) => !v);
   };
   useEffect(() => setMega(false), [path]);
   useEffect(() => {
@@ -45,30 +51,18 @@ export function Nav() {
   const current = NAV.find((n) => isActive(n.href))?.label ?? "Menu";
 
   return (
-    <header className={`nav${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
+    <header className={`nav${scrolled ? " scrolled" : ""}`}>
       <div className="nav-in">
-        <button
-          className="nav-round navtoggle"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon name={open ? "x" : "menu"} />
-        </button>
         <Link className="nav-pill logo" href="/" aria-label="Safayat Hossen Alif, home">
           <Wordmark />
         </Link>
         <div className="nav-desk">
-          <div className="nav-pill nav-bsoc" aria-label="Find me online">
-            <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-            <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
-          </div>
+          <Socials />
           <div className="nav-pill nav-btheme">
             <ThemeSwitcher />
           </div>
-          <div className={`nav-mega-wrap${mega ? " open" : ""}`} onMouseEnter={openMega} onMouseLeave={closeMega}>
-            <button className="nav-pill nav-menu" aria-expanded={mega} aria-controls="nav-mega" aria-label="Open site menu" onClick={() => setMega((v) => !v)}>
+          <div className={`nav-mega-wrap${mega ? " open" : ""}`} onPointerEnter={openMega} onPointerLeave={closeMega}>
+            <button className="nav-pill nav-menu" aria-expanded={mega} aria-controls="nav-mega" aria-label={mega ? "Close site menu" : "Open site menu"} onClick={toggleMega}>
               <span className="nm-cur">{current}</span>
               <span className="nm-lbl">Menu</span>
               <span className="nm-burger" aria-hidden="true"><i /><i /></span>
@@ -76,39 +70,41 @@ export function Nav() {
             <div id="nav-mega" className="mega" aria-hidden={!mega}>
               <nav className="mega-grid" aria-label="Main">
                 {NAV.map((n, i) => (
-                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} tabIndex={mega ? 0 : -1} style={{ ["--dl" as string]: `${20 + i * 18}ms` }}>
+                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} onClick={() => setMega(false)} tabIndex={mega ? 0 : -1} style={{ ["--dl" as string]: `${20 + i * 18}ms` }}>
                     <em>{String(i + 1).padStart(2, "0")}</em>
                     <span className="ml-t">{n.label}<small>{n.desc}</small></span>
                     <Icon name="arrowUpRight" />
                   </Link>
                 ))}
               </nav>
+              <div className="mega-foot">
+                <Socials />
+                <Link className="nav-cta" href="/contact" onClick={() => setMega(false)}>
+                  Let&apos;s talk <Icon name="arrowUpRight" />
+                </Link>
+                <div className="nav-pill nav-btheme">
+                  <span>Theme</span>
+                  <ThemeSwitcher />
+                </div>
+              </div>
             </div>
           </div>
           <Link className="nav-cta" href="/contact">
             Let&apos;s talk <Icon name="arrowUpRight" />
           </Link>
         </div>
-        <div className="nav-social">
-          <a className="nso" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-          <a className="nso" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-          <a className="nso" href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
-        </div>
       </div>
-      <div className={`mobile-menu${open ? " open" : ""}`} aria-hidden={!open}>
-        {NAV.map((n, i) => (
-          <Link key={n.href} href={n.href} className={`mm-link${isActive(n.href) ? " active" : ""}`} style={{ ["--dl" as string]: `${50 + i * 30}ms` }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
-            <em>{String(i + 1).padStart(2, "0")}</em>
-            <span>{n.label}</span>
-            <Icon name="arrowRight" />
-          </Link>
-        ))}
-        <div className="mm-foot">
-          <Link className="btn btn-primary mm-cta" href="/contact" tabIndex={open ? 0 : -1}>Let&apos;s talk <Icon name="arrowUpRight" /></Link>
-          <ThemeSwitcher />
-        </div>
-      </div>
-      {open && <button className="nav-scrim" aria-label="Close menu" onClick={() => setOpen(false)} />}
+      {mega && <button className="nav-scrim" aria-label="Close menu" onClick={() => setMega(false)} />}
     </header>
+  );
+}
+
+function Socials() {
+  return (
+    <div className="nav-pill nav-bsoc" role="group" aria-label="Find me online">
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+      <a href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
+    </div>
   );
 }
