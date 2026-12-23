@@ -24,7 +24,7 @@ export function Media({
           <video src={media.src} autoPlay muted loop playsInline />
         ) : (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={media.src} alt={alt} />
+          <img src={media.src} alt={alt} loading="lazy" decoding="async" />
         )
       ) : (
         art && <CoverArt {...art} />

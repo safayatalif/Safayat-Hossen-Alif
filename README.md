@@ -1,36 +1,24 @@
-# Safayat Hossen Alif — Portfolio
+# Safayat Hossen Alif: portfolio
 
-A premium, animated, multi-theme portfolio for a Lead Software Engineer, built with **Next.js (App Router)** and **TypeScript**.
+My personal site, live at [safayat-hossen-alif-5hcm.vercel.app](https://safayat-hossen-alif-5hcm.vercel.app/). Built with **Next.js (App Router)**, **React** and **TypeScript**. Every page is prerendered.
 
-Live sections: Home, About, Services, Projects (+ case-study detail pages), Tech (+ a detail page per technology), Blog (+ article detail pages), and Contact.
+Pages: Home, About, Experience, Services, Projects (one page each), Tech, Blog (one page each) and Contact.
 
----
+## What is inside
 
-## ✨ Features
+- **Five colour themes** with a switcher in the menu and the footer. The choice is saved and applied before the first paint.
+- **Own CSS design system** in `src/app/globals.css` and `scenes.css`. No CSS framework, no animation or icon packages. The 3D and service scenes are plain CSS and SVG.
+- **Three project carousels** (stair, fan and curved wall) with a pause button, swipe and keyboard support.
+- **Content as data**: projects, services, articles and search texts live in `src/data` and `src/content`.
+- **Search and sharing**: title, description, canonical link, share picture and structured data on every page, plus a sitemap.
+- **A robot guide** that answers questions about my work.
+- Works without scripts, and follows `prefers-reduced-motion`.
 
-- **5 light color themes** (Mint · Sage · Peach · Butter · Sky) with an icon switcher in the nav & footer. The choice is saved to `localStorage` and applied before paint (no flash).
-- **Animated tech backgrounds** — floating code glyphs and technology icons (laptop, mouse, keyboard, terminal, server, chip, database, git, cloud…).
-- **Dynamic project slider** (Embla Carousel) with autoplay, prev/next, synced dots, and a counter.
-- **Scroll-reveal animations** on every section (IntersectionObserver), plus a marquee tech band, animated work-process timeline, and hover micro-interactions.
-- **Content-driven** Projects & Blog with dynamic detail routes.
-- **Image + video placeholders** everywhere — drop in your real media without touching layout (see below).
-- **3D hero scene** (three.js): an extruded Arabic ا (Alif) mark, orbit rings and a particle field that follow the active theme, pause off-screen and fall back to a still frame with `prefers-reduced-motion`.
-- **Tech page** — `/tech` with a rotating 3D tech sphere, logo carousels and short cards for each technology.
-- **Work showcase** — live products with their URLs and screenshots, plus earlier projects, filterable by category.
-- Fully **responsive** (desktop / tablet / mobile) with a mobile menu, and `prefers-reduced-motion` support.
+## Tests
 
----
-
-## 🧰 Tech stack
-
-- Next.js `16.4.5` (App Router) · React `19.3.1` · TypeScript `7`
-- Embla Carousel (project slider)
-- three.js (hero 3D scene, loaded lazily on the client)
-- Self-contained inline SVG icons (no icon dependency)
-- Pure CSS design system with CSS variables (`src/app/globals.css`) — no CSS framework
-- Target runtime: **Node 26** (works on Node ≥ 20; see `.nvmrc`)
-
----
+```bash
+npm test   # checks data links, pictures, share images and search text limits
+```
 
 ## 🚀 Getting started
 
@@ -90,7 +78,7 @@ Your profile photos live at `public/profile-hero.webp` (hero cutout) and `public
 All real content lives in `src/data/`:
 
 - `site.ts` — name, contact, socials, stats, services, process, skills, experience, education, certifications, themes.
-- `projects.ts` — projects + case-study content (overview, features, architecture, gallery, info). Projects without a real `cover.src` show generated 3D cover art; add screenshots any time.
+- `projects.ts` — projects + case-study content (overview, features, gallery). Projects without a real `cover.src` show generated 3D cover art; add screenshots any time.
 - `tech.ts` — every technology and its detail page content.
 - `posts.ts` — blog post facts (search title, description, short answer, questions, sources). The text is in `src/content/blog/<slug>.ts`, format in `src/lib/article.ts`.
 - `meta.ts` — search titles and descriptions for every page and project. Run `python3 scripts/check-seo.py` after a change.
@@ -99,12 +87,9 @@ Nav/footer, colors, type scale and spacing are in `src/app/globals.css` (`:root`
 
 ---
 
-## 📨 Wiring the contact form
+## 📄 CV button
 
-`src/components/ContactForm.tsx` currently shows a success state on submit. To actually receive messages, connect `onSubmit` to:
-
-- a Next.js Route Handler at `src/app/api/contact/route.ts`, or
-- a service like Resend / Formspree / EmailJS.
+Put the PDF at `public/safayat-hossen-alif-cv.pdf`. The "Download CV" buttons on Home and Experience appear with the next build.
 
 ---
 
@@ -113,7 +98,7 @@ Nav/footer, colors, type scale and spacing are in `src/app/globals.css` (`:root`
 ```
 src/
   app/            # routes (home, about, services, projects, blog, contact, [slug] details)
-  components/     # Nav, Footer, ProjectSlider, Media, Reveal, TechBackground, icons, …
+  components/     # Nav, Footer, Sx (carousels), Scene, Media, Reveal, icons, …
   data/           # site.ts, projects.ts, posts.ts  ← edit content here
 public/           # images, favicon
 ```
