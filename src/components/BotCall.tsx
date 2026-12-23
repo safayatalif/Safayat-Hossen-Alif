@@ -1,6 +1,6 @@
 "use client";
 
-/** Footer link that opens the robot's chat, and brings the robot back if a visitor has hidden it. */
+/** Footer link that opens the robot's chat. */
 export function BotCall() {
   return (
     <button type="button" className="fx-bot" onClick={() => window.dispatchEvent(new Event("bot:open"))}>
