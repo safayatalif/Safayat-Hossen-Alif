@@ -2106,7 +2106,7 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 /* ===== footer menus: four columns, then a tidy two by two on phones; every row starts and ends on the same edges ===== */
 .fx-dir{grid-template-columns:1fr 1fr 1.5fr 1.1fr}
 .fx-col h2{margin-bottom:14px}
-.fx-col ul{gap:9px;justify-items:start}
+.fx-col ul{gap:6px;justify-items:start}
 .fx-col p{margin-bottom:9px}
 .fx-col .fx-avail{margin:0!important}
 .fx-avail .livedot{flex:none}
@@ -2122,7 +2122,7 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .fx-legal{padding:14px 0 92px;align-items:flex-start;text-align:left}
 }
 @media (max-width:680px){
-  .fx-dir{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+  .fx-dir{grid-template-columns:minmax(max-content,1fr) minmax(max-content,1.1fr);column-gap:16px}
   .fx-col a,.fx-col p,.fx-bot{font-size:14px}
   .fx-base{flex-direction:column;align-items:stretch}
   .fx-brand,.fx-theme{justify-content:space-between;flex-wrap:nowrap}
