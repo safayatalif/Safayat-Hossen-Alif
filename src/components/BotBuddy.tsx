@@ -292,11 +292,12 @@ export function BotBuddy() {
   useEffect(() => engine.current?.place(), [say]);
 
   useEffect(() => {
+    const was = openRef.current;
     openRef.current = open;
     if (open) {
       setSay("");
       engine.current?.toChat();
-    } else engine.current?.settle();
+    } else if (was) engine.current?.settle();
   }, [open, state]);
 
   // a new page puts different things behind it
