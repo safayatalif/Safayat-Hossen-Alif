@@ -1,7 +1,8 @@
-import { EDUCATION, EXPERIENCE, SITE, STATS } from "@/data/site";
+import { EDUCATION, EXPERIENCE, SITE } from "@/data/site";
 
 /** Prepared answers for when the AI is off, busy or not allowed: matched by keywords, in English or Bangla. */
-const years = STATS[0].n;
+/** the year the first job started, from its "Aug 2023 — …" period */
+const since = EXPERIENCE.at(-1)!.period.match(/\d{4}/)![0];
 const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
 const [now, before] = [EXPERIENCE[0].company, EXPERIENCE[1].company];
 
@@ -35,8 +36,8 @@ const ANSWERS: Answer[] = [
   },
   {
     keys: ["experience", "career", "job", "company", "work at", "years", "gigabit", "nextgen", "অভিজ্ঞতা", "চাকরি", "কোম্পানি", "কত বছর"],
-    en: `${years} years of shipping software. Safayat works at ${now} today, after building hospital systems at ${before} The whole line is on /experience.`,
-    bn: `সাফায়াত ${bnDigits(years)} বছর ধরে সফটওয়্যার বানাচ্ছেন। এখন কাজ করেন ${now}-এ, তার আগে ${before} কোম্পানিতে হাসপাতালের সিস্টেম বানিয়েছেন। পুরোটা /experience পেজে।`,
+    en: `Shipping software since ${since}. Safayat works at ${now} today, after building hospital systems at ${before} The whole line is on /experience.`,
+    bn: `সাফায়াত ${bnDigits(since)} সাল থেকে সফটওয়্যার বানাচ্ছেন। এখন কাজ করেন ${now}-এ, তার আগে ${before} কোম্পানিতে হাসপাতালের সিস্টেম বানিয়েছেন। পুরোটা /experience পেজে।`,
   },
   {
     keys: ["tech", "stack", "skill", "language", "framework", "tool", "next.js", "nextjs", "react", "nest", "laravel", "python", "database", "স্কিল", "টেকনোলজি", "প্রযুক্তি"],

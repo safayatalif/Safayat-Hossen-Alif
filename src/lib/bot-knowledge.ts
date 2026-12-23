@@ -1,5 +1,5 @@
 import { CERTS, EDUCATION, EXPERIENCE, NAV, PROCESS, SERVICES_FULL, SITE, SKILLS } from "@/data/site";
-import { PROJECTS, builtAt } from "@/data/projects";
+import { LIVE_COUNT, PROJECTS, builtAt } from "@/data/projects";
 import { TECH } from "@/data/tech";
 import { POSTS } from "@/data/posts";
 
@@ -14,7 +14,7 @@ const FACTS = [
   `HOW A PROJECT RUNS\n${PROCESS.map((p) => `${p.num} ${p.title}: ${p.desc}`).join("\n")}`,
   `SKILLS\n${SKILLS.map((s) => `- ${s.title}: ${s.items.join(", ")}`).join("\n")}`,
   `TECHNOLOGY NOTES, in Safayat's words (page /tech)\n${TECH.map((t) => `- ${t.name}${t.since ? ` (since ${t.since})` : ""}: ${t.short}`).join("\n")}`,
-  `PROJECTS\n${PROJECTS.map((p) => {
+  `PROJECTS (${LIVE_COUNT} live products)\n${PROJECTS.map((p) => {
     const org = builtAt(p);
     return `- ${p.title} [/projects/${p.slug}]: ${p.cat}.${org ? ` Built at ${org}.` : ""} Role: ${p.role}.${p.year ? ` ${p.year}.` : ""}${p.live ? " Live." : ""} ${p.overview} Features: ${p.features.join("; ")}.${p.tags.length ? ` Main tech: ${p.tags.join(", ")}.` : ""}`;
   }).join("\n")}`,
