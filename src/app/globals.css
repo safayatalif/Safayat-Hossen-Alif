@@ -1744,9 +1744,9 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .fx-soc a:hover{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ink)}
 .fx .tbtn{color:var(--ink2)}
 .fx .tbtn.on{color:var(--ink);border-color:var(--line2);background:color-mix(in srgb,var(--ac) 14%,transparent)}
-.fx-giant{margin:6px 0 0;font-family:var(--font-unbounded);font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(34px,8.6vw,124px);white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);text-align:center;user-select:none;overflow:hidden}
+.fx-giant{margin:6px 0 0;font-family:var(--font-unbounded);font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(34px,6.3vw,90px);white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);text-align:center;user-select:none;overflow:hidden}
 .fx-legal{color:var(--ink3);padding:22px 0 30px}
-@media (max-width:900px){.fx{padding:0}.fx-giant{font-size:clamp(26px,9vw,60px)}}
+@media (max-width:900px){.fx{padding:0}.fx-giant{font-size:clamp(18px,7.1vw,60px)}}
 
 /* core stack: two moving rows of icons, no box and no chips */
 .core-stack{background:none;border:none;box-shadow:none;border-radius:0;padding:8px 0;gap:18px}
