@@ -19,13 +19,16 @@ function withLinks(text: string, onGo: () => void): ReactNode[] {
 }
 
 export function BotChat({
-  msgs, setMsgs, onMood, onClose, onHide,
+  msgs, setMsgs, onMood, onClose, calm, onCalm, onTilt,
 }: {
   msgs: Msg[];
   setMsgs: (f: (m: Msg[]) => Msg[]) => void;
   onMood: (m: Mood) => void;
   onClose: () => void;
-  onHide: () => void;
+  calm: boolean;
+  onCalm: () => void;
+  /** iPhone only: asks for permission to read the tilt */
+  onTilt?: () => void;
 }) {
   const [ai, setAi] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
@@ -171,7 +174,10 @@ export function BotChat({
       onKeyDown={(e) => e.key === "Escape" && onClose()}
     >
       <div className="bc-top">
-        <button type="button" className="bc-hide" onClick={onHide}>Hide robot</button>
+        <span className="bc-opts">
+          <button type="button" className="bc-opt" onClick={onCalm}>{calm ? "Walk around" : "Stay still"}</button>
+          {onTilt && <button type="button" className="bc-opt" onClick={onTilt}>Move when I tilt</button>}
+        </span>
         {canSpeak && (
           <button
             type="button"
