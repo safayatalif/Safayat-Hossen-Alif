@@ -1,11 +1,11 @@
 /** Article text. Format: see src/lib/article.ts */
 export default `Clinical and billing data grows fast, and the queries behind a hospital ERP have to stay quick while tables reach millions of rows. A slow report annoys an accountant. A slow patient search holds up a queue at the front desk.
 
-Most slow queries are not slow because of the database. They are slow because of how they ask for data, or because the optimizer was told something that is not true. This is the order I work through, from the first complaint to a fix that lasts.
+The cause is usually the way the query asks for data, or statistics that no longer match the tables. This is the order I work through, from the first complaint to a fix that lasts.
 
 ## Where do you start with a slow Oracle query?
 
-With the plan that really ran, not with a guess and not with a new index.
+With the plan that really ran.
 
 Many people use EXPLAIN PLAN, but it only shows what the optimizer would choose in your session. [Oracle's own guide](https://docs.oracle.com/en/database/oracle/oracle-database/23/tgsql/generating-and-displaying-execution-plans.html) warns that with bind variables it might not represent the real plan. The application may be running something else.
 
@@ -92,11 +92,11 @@ The optimizer makes decisions from statistics about your tables. When they are w
 | Skewed values | 98% of bills are "paid", 2% are "due" | A histogram on the status column |
 | Related columns | Ward and department always go together | Extended statistics on the pair |
 
-If a query was fast yesterday and slow today, and nobody deployed anything, look here first.
+If a query was fast yesterday, is slow today, and nobody deployed anything, look here first.
 
 ## Sometimes the fix is in the application
 
-No index can help when the code asks 500 times.
+An index cannot help when the code sends 500 queries.
 
 - **One query per row.** A list that loads the doctor's name for each appointment turns one page into hundreds of queries. In Laravel, eager loading with "with" solves it.
 - **SELECT * on wide tables.** Clinical tables can have more than a hundred columns. Ask for what the screen shows.
@@ -121,10 +121,4 @@ $appointments = Appointment::query()
 5. Change one thing.
 6. Measure again, with the same values and with production-sized data.
 7. Write down what you changed and why, next to the query.
-
-> Tuning without measuring is only moving the problem.
-
-## The takeaway
-
-Read the real plan, find the line where the expectation and reality part ways, and fix the cause of that gap. The bottleneck is rarely where you first think it is, and the plan will tell you if you ask it.
 `;

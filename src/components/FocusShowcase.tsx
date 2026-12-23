@@ -37,7 +37,6 @@ export function FocusShowcase() {
               role="tab"
               aria-selected={i === active}
               className={`fz-tab${i === active ? " on" : ""}`}
-              data-i={i}
               onClick={() => setActive(i)}
               onMouseEnter={() => { setPaused(true); setActive(i); }}
             >
@@ -51,7 +50,7 @@ export function FocusShowcase() {
       <div>
         <div className="fz-stage">
           {FOCUS.map((f, i) => (
-            <div key={f.title} className={`fz-scene${i === active ? " on" : ""}`} data-i={i}>
+            <div key={f.title} className={`fz-scene${i === active ? " on" : ""}`}>
               <Scene kind={f.scene} />
             </div>
           ))}

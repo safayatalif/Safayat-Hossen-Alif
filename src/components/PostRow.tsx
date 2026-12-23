@@ -3,7 +3,7 @@ import { CoverArt } from "./CoverArt";
 import { Icon } from "./icons";
 import type { Post } from "@/data/posts";
 
-/** One article in a list: picture, title and facts on the page background, no box. */
+/** One article in a list: picture, title and facts. */
 export function PostRow({ p, big = false }: { p: Post; big?: boolean }) {
   const H = big ? "h2" : "h3";
   return (

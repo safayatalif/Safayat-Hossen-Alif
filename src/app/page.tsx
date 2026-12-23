@@ -15,7 +15,7 @@ import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
-import { HOME_PROJECTS, sxItems } from "@/data/projects";
+import { HOME_PROJECTS, LIVE_COUNT, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { CV_URL } from "@/data/cv";
 import { SERVICES } from "@/data/site";
@@ -46,7 +46,7 @@ export default function HomePage() {
             <div className="hero-top">
               <span className="eyebrow">Software Engineer · Full-Stack</span>
               <span className="r">
-                <span className="livedot" aria-hidden="true" /> Available for work
+                <span className="mark">Available for work</span>
               </span>
             </div>
             <div className="hero-stage">
@@ -64,7 +64,7 @@ export default function HomePage() {
                 <div className="hello">Hello, I&apos;m</div>
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Software Engineer</div>
-                <p className="d">I build AI agents, SaaS platforms and hospital ERP, from the first idea to a product people use every day.</p>
+                <p className="d">I build AI agents, SaaS products and hospital ERP. {LIVE_COUNT} products I worked on are live today.</p>
                 <div className="hero-stack" aria-label="Main stack">
                   {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
                 </div>
@@ -78,12 +78,12 @@ export default function HomePage() {
               </div>
               <div className="hero-r">
                 <div className="tagline">
-                  <span className="sp"><Icon name="sparkles" /></span> Turning ideas into reliable, production-grade systems.
+                  <span className="sp"><Icon name="building" /></span> Now building products at Gigabit.
                 </div>
               </div>
             </div>
             <div className="hero-foot">
-              <span className="dot" aria-hidden="true" /> Based in Dhaka, Bangladesh · Working worldwide
+              <Icon name="mapPin" /> Based in Dhaka, Bangladesh · Working worldwide
             </div>
           </div>
         </header>
@@ -98,7 +98,6 @@ export default function HomePage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <span className="sflair">selected work</span>
                   <div className="eyebrow">Projects</div>
                   <h2 className="sec-title">Selected work</h2>
                 </div>
@@ -117,9 +116,8 @@ export default function HomePage() {
         <section className="sec" id="focus" data-bot-say="on it, boss">
           <div className="wrap">
             <Reveal>
-              <span className="sflair">what I work on</span>
               <div className="eyebrow">Focus</div>
-              <h2 className="sec-title">AI agents, automation &amp; real systems</h2>
+              <h2 className="sec-title">What I work on</h2>
             </Reveal>
             <Reveal delay={80}>
               <FocusShowcase />
@@ -133,7 +131,6 @@ export default function HomePage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <span className="sflair">what I do</span>
                   <div className="eyebrow">Services</div>
                   <h2 className="sec-title">What I can build for you</h2>
                 </div>
@@ -164,9 +161,8 @@ export default function HomePage() {
         <section className="sec">
           <div className="wrap">
             <Reveal>
-              <span className="sflair">how I work</span>
               <div className="eyebrow">Work Process</div>
-              <h2 className="sec-title">How I take ideas to production</h2>
+              <h2 className="sec-title">How a project runs</h2>
             </Reveal>
             <Reveal delay={80}>
               <WorkProcess />
@@ -182,7 +178,6 @@ export default function HomePage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <span className="sflair">live right now</span>
                   <div className="eyebrow">Live products</div>
                   <h2 className="sec-title">Products I built, in use today</h2>
                 </div>
@@ -207,9 +202,8 @@ export default function HomePage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <span className="sflair">field notes</span>
                   <div className="eyebrow">From the Blog</div>
-                  <h2 className="sec-title">Writing &amp; insights</h2>
+                  <h2 className="sec-title">Latest articles</h2>
                 </div>
                 <Link className="link-arrow" href="/blog">
                   All posts <Icon name="arrowUpRight" />

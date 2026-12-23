@@ -35,7 +35,7 @@ export function Hero3DBack() {
       </div>
       <div className="h3d-screen agent">
         <div className="ag-head">
-          <span className="ag-live" /> agent <b>running</b>
+          agent <b>running</b>
         </div>
         <div className="ag-prompt">
           <span>&gt;</span> add booking with payments
@@ -88,11 +88,5 @@ export function Hero3DFront() {
     el.addEventListener("pointermove", onMove);
     return () => el.removeEventListener("pointermove", onMove);
   }, []);
-  return (
-    <div className="h3d h3d-front" ref={ref} aria-hidden="true">
-      <i className="h3d-spark s1" />
-      <i className="h3d-spark s2" />
-      <i className="h3d-spark s3" />
-    </div>
-  );
+  return <div className="h3d h3d-front" ref={ref} aria-hidden="true" />;
 }

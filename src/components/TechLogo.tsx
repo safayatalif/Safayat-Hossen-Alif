@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * Simplified brand marks for each technology: brand colour + a small drawn mark.
+ * Simplified brand marks for each technology: brand color + a small drawn mark.
  * Drop official SVGs into /public/tech/<slug>.svg later and set `src` below to use them instead.
  */
 type Mark = { bg: string; fg: string; text?: string; glyph?: ReactNode; src?: string };

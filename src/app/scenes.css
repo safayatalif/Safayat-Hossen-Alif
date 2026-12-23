@@ -1,4 +1,4 @@
-/* ───────── animated scenes (services + focus showcase). Pure CSS/SVG. */
+/* animated scenes (services + focus showcase). Pure CSS/SVG. */
 @property --gap{syntax:'<length>';inherits:true;initial-value:26px}
 .scn{position:relative;width:100%;aspect-ratio:5/4;container-type:inline-size;isolation:isolate;content-visibility:auto;contain-intrinsic-size:auto 420px;--cy:4s;--sw:var(--dark);font-size:clamp(9px,2.6cqw,12.5px)}
 .scn-glow{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 55%,transparent),transparent 72%),radial-gradient(circle at 80% 20%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 45%);filter:blur(8px);opacity:.75;z-index:-1;animation:scnBreath 7s ease-in-out infinite}
@@ -9,7 +9,7 @@
 .sc-chip{position:absolute;display:inline-flex;align-items:center;gap:.5em;padding:.55em 1em;border-radius:999px;background:var(--card);font-family:var(--font-mono);font-weight:600;font-size:1em;color:var(--ink);white-space:nowrap;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),0 12px 26px -14px rgba(18,30,24,.45)}
 .sc-chip svg{width:1.15em;height:1.15em;flex:none}
 .sc-chip.ok{background:var(--dark);color:var(--onDark)}
-.sc-chip > i{width:.6em;height:.6em;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:scnDotPing 1.6s ease-out infinite}
+.sc-chip > i{width:.35em;height:1.1em;border-radius:.2em}
 /* sequence helpers */
 .scn .seq{animation:scnSeq var(--cy2,6.5s) var(--d,0s) infinite both}
 .scn .lit{animation:scnLit var(--cy) var(--d,0s) infinite both}
@@ -22,7 +22,6 @@
 @keyframes scnLitT{0%,27%,100%{opacity:0;transform:translateY(6px)}4%,22%{opacity:1;transform:none}}
 @keyframes scnLitR{0%,30%,100%{background:transparent}4%,24%{background:color-mix(in srgb,var(--ac) 45%,transparent)}}
 @keyframes scnSpin{to{rotate:360deg}}
-@keyframes scnDotPing{0%{box-shadow:0 0 0 0 rgba(47,191,113,.55)}100%{box-shadow:0 0 0 .7em rgba(47,191,113,0)}}
 @keyframes scnRing{0%{transform:scale(.55);opacity:.8}100%{transform:scale(1.9);opacity:0}}
 @keyframes scnBar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @keyframes scnFloat{0%,100%{translate:0 0}50%{translate:0 -5%}}
@@ -32,7 +31,7 @@
 
 /* agent */
 .sa-orbit{position:absolute;left:27%;top:7%;width:46%;aspect-ratio:1;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent);animation:scnSpin var(--cy) linear infinite}
-.sa-orbit i{position:absolute;left:50%;top:-.45em;width:.9em;height:.9em;margin-left:-.45em;border-radius:50%;background:var(--dark);box-shadow:0 0 0 .35em color-mix(in srgb,var(--ac) 70%,transparent)}
+.sa-orbit::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid transparent;border-top-color:var(--ac)}
 .sa-core{position:absolute;left:50%;top:36%;width:21%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--dark);color:var(--onDark);display:grid;place-items:center;align-content:center;gap:.2em;box-shadow:0 0 0 .8em color-mix(in srgb,var(--ac) 40%,transparent),0 20px 40px -14px rgba(0,0,0,.5);animation:scnFloat 4s ease-in-out infinite}
 .sa-core svg{width:30%;height:30%}
 .sa-core b{font-family:var(--font-mono);font-size:.95em}
@@ -56,7 +55,7 @@
 .sf-svg{position:absolute;inset:3%;width:94%;height:94%;overflow:visible}
 .sf-edge{fill:none;stroke:color-mix(in srgb,var(--ink) 28%,transparent);stroke-width:2;stroke-dasharray:5 6;animation:scnDash 1.2s linear infinite}
 @keyframes scnDash{to{stroke-dashoffset:-22}}
-.sf-dot{fill:var(--dark);stroke:var(--ac);stroke-width:3}
+.sf-msg{fill:var(--card);stroke:var(--ac);stroke-width:2.5}
 .sf-node rect,.sf-node circle{fill:var(--card);filter:drop-shadow(0 10px 14px rgba(18,30,24,.22));stroke:color-mix(in srgb,var(--ink) 10%,transparent)}
 .sf-node text{font-family:var(--font-mono);font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle}
 .sf-node.hub circle{fill:var(--dark)}.sf-node.hub text{fill:var(--onDark)}
@@ -73,8 +72,7 @@
 .si-src i,.si-row i,.si-fly{background:#25d366}
 .si-src.ig i,.si-row.ig i,.si-fly.ig{background:#e1306c}
 .si-src.ms i,.si-row.ms i,.si-fly.ms{background:#0a7cff}
-.si-src i{animation:none}
-.si-fly{position:absolute;left:30%;width:1em;height:1em;border-radius:50% 50% 50% 10%;opacity:0;animation:scnFly 2.4s var(--d) ease-in infinite}
+.si-fly{position:absolute;left:30%;width:1.7em;height:1.1em;border-radius:.4em .4em .4em .1em;opacity:0;animation:scnFly 2.4s var(--d) ease-in infinite}
 .si-fly.wa{top:19%}.si-fly.ig{top:47%}.si-fly.ms{top:75%}
 @keyframes scnFly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}70%{opacity:1;transform:translate(min(13cqw,90px),0) scale(1)}85%,100%{opacity:0;transform:translate(min(16cqw,110px),0) scale(.4)}}
 .si-box{left:47%;top:8%;width:49%;height:84%;padding:.8em}
@@ -142,8 +140,7 @@
 .scn-code{--cy2:6s}
 .sk-ed{left:6%;top:7%;width:72%;height:76%;padding:0 0 1em}
 .sk-top{display:flex;align-items:center;gap:.4em;padding:.75em .9em;margin-bottom:.6em;border-bottom:1px solid var(--line);background:var(--tint2)}
-.sk-top i{width:.65em;height:.65em;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
-.sk-top em{margin-left:.6em;font-style:normal;font-family:var(--font-mono);font-size:.85em;color:var(--ink3)}
+.sk-top em{font-style:normal;font-family:var(--font-mono);font-size:.85em;color:var(--ink3)}
 .sk-l{display:block;height:.6em;margin:.75em 1em .75em calc(1em + var(--x));border-radius:4px;width:var(--w);transform-origin:left;animation:scnType 4.2s var(--d) steps(14) infinite both}
 .sk-l.c0{background:#7c6cf2}.sk-l.c1{background:color-mix(in srgb,var(--ink) 28%,transparent)}.sk-l.c2{background:#2fb59a}.sk-l.c3{background:#f0a04b}
 @keyframes scnType{0%{transform:scaleX(0)}22%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
@@ -251,7 +248,7 @@
 
 @media (prefers-reduced-motion: reduce){.scn *,.scn *::before,.scn *::after,.scn-3d{animation:none!important}.scn .seq,.scn .lit-t,.si-fly,.sl-card{opacity:1}}
 
-/* ───────── focus showcase (home) */
+/* focus showcase (home) */
 .focus{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:34px}
 .fz-tabs{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:fz}
 .fz-tab{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;padding:14px 6px 14px 0;cursor:pointer;border-bottom:1px solid var(--line);background:none;border-left:none;border-right:none;border-top:none;text-align:left;color:var(--ink3);font:inherit;transition:color .3s ease}
@@ -285,7 +282,7 @@
 }
 .fz-desc{display:none;margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink2);min-height:44px}
 
-/* ───────── services page: alternating scene rows */
+/* services page: alternating scene rows */
 .svx{list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,7vw,90px)}
 .svx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .svx li:nth-child(even) .svx-row .svx-art{order:2}
@@ -307,7 +304,7 @@
   .svx-art{max-width:520px;width:100%;margin:0 auto}
 }
 
-/* ═════════════ round 6: softer scenes, no white boxes */
+/* scene surfaces */
 .scn .sp{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 46%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 30px 60px -34px rgba(18,30,24,.5),0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset}
 .sc-chip{background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -18px rgba(18,30,24,.45)}
 .sc-chip.ok{background:color-mix(in srgb,var(--ac) 85%,var(--dark));color:#fff}
@@ -332,13 +329,12 @@
 .sh-ecg2 path{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ecgRun 2.6s linear infinite}
 @keyframes ecgRun{to{stroke-dashoffset:-420}}
 .sc-note{position:absolute;display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-mono);font-size:.95em;color:var(--ink2)}
-.sc-note i{width:.6em;height:.6em;border-radius:50%;background:#2fbf71;animation:scnDotPing 1.6s ease-out infinite}
 .sh-c{right:6%;top:6%}
 @media (max-width:900px){.fz-tab{white-space:nowrap}.fz-tab b{white-space:nowrap}}
 @media (prefers-reduced-motion: reduce){.sorb-spin,.sorb-l,.sorb-core,.sh-ecg2 path{animation:none!important}.sh-ecg2 path{stroke-dashoffset:0}}
 .sorb-core .sh-plus::before{content:"+"}
 
-/* ═════════════ round 8: scenes stay inside their box, labels never collide */
+/* scenes stay inside their box, labels keep apart */
 /* .scn uses paint containment, so anything past its edge is cut: keep chips inside */
 .sk-api{left:auto;right:3%;top:12%}
 .sk-ok{left:auto;right:8%;top:82%}
@@ -347,7 +343,7 @@
 .sa-n.n2{left:79%}
 .sa-n.n4{left:21%}
 .sa-core{width:19%}
-/* hospital: smaller orbit, heartbeat behind it, the "live" note centred underneath */
+/* hospital: smaller orbit, heartbeat behind it, the "live" note centered underneath */
 .scn-hospital .sorb{top:44%;width:62%;z-index:1}
 .scn-hospital .sorb-i{transform:rotate(calc(360deg / var(--n) * var(--i))) translateY(-31cqw)}
 .sorb-core .sh-plus{position:static;width:auto;height:auto;margin:0;background:none;animation:none}

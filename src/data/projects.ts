@@ -30,7 +30,6 @@ export type Project = {
 const GH = "https://github.com/safayatalif";
 
 export const PROJECTS: Project[] = [
-  // ───────────── priority sites (round 5)
   {
     slug: "gigaverse",
     title: "Gigaverse",
@@ -50,7 +49,7 @@ export const PROJECTS: Project[] = [
     features: [
       "Product pages for each company in the studio",
       "Email-signature generator for the whole team",
-      "Fast, static-first pages with clean SEO",
+      "Static pages with search titles and share images",
     ],
     gallery: [],
   },
@@ -100,7 +99,7 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [],
   },
-  // ───────────── live products (2026)
+  // built at Gigabit
   {
     slug: "giga-rental-system",
     title: "Giga Rental System",
@@ -208,7 +207,7 @@ export const PROJECTS: Project[] = [
     link: "https://expattaxabroad.com",
     cover: { kind: "image", src: "/work/expattaxabroad.webp" },
     overview:
-      "A service website that turns visitors into clients. I built the admin dashboard for incoming forms, editable email templates and an outbound email log, and set up deployment.",
+      "A tax-service website with its own back office. I built the admin dashboard for incoming forms, editable email templates and an outbound email log, and set up deployment.",
     features: [
       "Dashboard for form submissions",
       "Editable email templates and an email log",
@@ -251,7 +250,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     live: true,
     role: "Technical lead",
-    year: "2025 — 2026",
+    year: "2025 – 2026",
     link: "https://pswenergy.com.au",
     cover: { kind: "image", src: "/work/pswenergy.webp" },
     overview:
@@ -269,7 +268,7 @@ export const PROJECTS: Project[] = [
     title: "Perth Solar Warehouse",
     category: "Websites",
     cat: "Solar retail website",
-    excerpt: "A full rebuild of a solar retailer's website with an editable CMS, lead capture and strong SEO.",
+    excerpt: "A full rebuild of a solar retailer's website with an editable CMS, lead capture and search-friendly pages.",
     tags: ["Next.js", "Supabase", "SEO"],
     tech: ["nextjs", "typescript", "supabase", "postgresql", "tailwind", "resend", "vercel", "github"],
     featured: true,
@@ -358,13 +357,13 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [],
   },
-  // ───────────── built at Rizqara (live)
+  // built at Rizqara
   {
     slug: "rizqara-solution",
     title: "RizQara Solution",
     category: "SaaS",
     cat: "POS & retail management",
-    excerpt: "A point-of-sale and retail app for shops, built to ring up sales fast and keep an eye on stock and takings.",
+    excerpt: "A point-of-sale and retail app for shops, built to ring up sales quickly and track stock and takings.",
     tags: ["React", "Node.js", "MongoDB"],
     tech: ["react", "nextjs", "typescript", "tailwind", "nodejs", "express", "mongodb", "vercel"],
     live: true,
@@ -391,7 +390,7 @@ export const PROJECTS: Project[] = [
     link: "https://rsiclub.vercel.app",
     cover: { kind: "image", src: "/work/rq-rsiclub.webp" },
     overview:
-      "The club's home on the web. Students explore programs and projects, follow events and achievements, and join through a member portal.",
+      "The club's website. Students explore programs and projects, follow events and achievements, and join through a member portal.",
     features: ["Programs, projects and events pages", "Member sign-up and dashboard", "Achievements and gallery", "Support and sponsorship section"],
     gallery: [],
   },
@@ -436,7 +435,7 @@ export const PROJECTS: Project[] = [
     title: "Zero Code Academy",
     category: "Platforms",
     cat: "AI coding academy",
-    excerpt: "Online academy that teaches building web apps with AI tools, with enrolment, a student dashboard and a ready-made website store.",
+    excerpt: "Online academy that teaches building web apps with AI tools, with enrollment, a student dashboard and a ready-made website store.",
     tags: ["Next.js", "PostgreSQL", "Prisma"],
     tech: ["nextjs", "react", "tailwind", "nodejs", "express", "postgresql", "prisma", "authjs", "stripe"],
     live: true,
@@ -445,8 +444,8 @@ export const PROJECTS: Project[] = [
     link: "https://zerocodeacademy.vercel.app/",
     cover: { kind: "image", src: "/work/rq-zero-code.webp" },
     overview:
-      "Zero Code teaches people to build web apps, mobile apps and SaaS with AI tools. The site handles enrolment, the course curriculum, a student dashboard and a marketplace of ready-made websites.",
-    features: ["Course enrolment and student dashboard", "Curriculum and pricing pages", "Website marketplace with cart", "Built-in AI help chat"],
+      "Zero Code teaches people to build web apps, mobile apps and SaaS with AI tools. The site handles enrollment, the course curriculum, a student dashboard and a marketplace of ready-made websites.",
+    features: ["Course enrollment and student dashboard", "Curriculum and pricing pages", "Website marketplace with cart", "Built-in AI help chat"],
     gallery: [],
   },
   {
@@ -517,7 +516,7 @@ export const PROJECTS: Project[] = [
     link: "https://technocareacademy.vercel.app",
     cover: { kind: "image", src: "/work/rq-techno-care.webp" },
     overview:
-      "An online home for a coaching centre: students find courses, teachers and books, sign up, and get help from a chat assistant.",
+      "An online home for a coaching center: students find courses, teachers and books, sign up, and get help from a chat assistant.",
     features: ["Course, teacher and book search", "Student sign-up and login", "Bangla-first content", "Chat assistant"],
     gallery: [],
   },
@@ -539,7 +538,7 @@ export const PROJECTS: Project[] = [
     features: ["Swipe deck with nearby profiles", "Mutual matching", "In-app messages", "No-account demo"],
     gallery: [],
   },
-  // ───────────── earlier work
+  // earlier work
   {
     slug: "h360-hospital-erp",
     title: "H360 Hospital ERP",
@@ -550,10 +549,10 @@ export const PROJECTS: Project[] = [
     tech: ["laravel", "php", "oracle", "sql", "javascript", "rest-api"],
     featured: true,
     role: "Software engineer",
-    year: "2023 — 2026",
+    year: "2023 – 2026",
     cover: { kind: "video" },
     overview:
-      "H360 replaces paper and point tools with one connected hospital system. I built Laravel modules, tuned Oracle queries for billing and clinical reports, and rolled it out on-site.",
+      "H360 replaces paper and separate tools with one hospital system. I built Laravel modules, tuned Oracle queries for billing and clinical reports, and rolled it out on-site.",
     features: [
       "11 modules: OPD, IPD, EMR, LIS, RIS, pharmacy, billing and more",
       "Fast Oracle reporting",
@@ -592,8 +591,8 @@ export const PROJECTS: Project[] = [
     year: "2024",
     link: "https://www.guardianlife.com.bd/",
     cover: { kind: "image", src: "/work/guardian-life.webp" },
-    overview: "Built and deployed the corporate website with a focus on clean design and speed.",
-    features: ["Responsive, fast pages", "Brand-aligned UI"],
+    overview: "I built and deployed the insurer's corporate website.",
+    features: ["Responsive, fast pages", "Interface in the brand's own colors and style"],
     gallery: [],
   },
   {
@@ -610,7 +609,7 @@ export const PROJECTS: Project[] = [
     repo: `${GH}/Real-Time-Bike-Auction-System-Backend`,
     link: "https://real-time-bike-auction-system-front.vercel.app",
     cover: { kind: "image" },
-    overview: "My deep-dive into real-time systems: many people bid on one bike in the last seconds and the server stays correct.",
+    overview: "I built this to learn real-time systems. When many people bid on one bike in the last seconds, the server still has to pick the right winner.",
     features: ["Late bids extend the auction", "Idempotent bids with row locks", "Socket.IO + Redis adapter"],
     gallery: [],
   },
@@ -627,7 +626,7 @@ export const PROJECTS: Project[] = [
     repo: `${GH}/SmartLMS`,
     link: "https://smart-lms-tawny.vercel.app",
     cover: { kind: "image", src: "/work/smartlms.webp" },
-    overview: "A modern front door for a university library: students browse and read online, premium tiers unlock more titles.",
+    overview: "A digital library for a university. Students browse and read online, and premium tiers unlock more titles.",
     features: ["In-app PDF reader", "Stripe membership tiers", "English and Bangla"],
     gallery: [],
   },
@@ -657,28 +656,26 @@ export const hasImage = (p: Project) => p.cover.kind === "image" && !!p.cover.sr
 const HOME_ORDER = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "vectorwiz", "gigabit-agency", "formbridge", "perth-solar-warehouse", "tts-academy", "psw-energy", "giga-sourcing", "expat-tax-abroad", "top-dentistry", "ncpho"];
 const rank = (p: Project) => { const i = HOME_ORDER.indexOf(p.slug); return i < 0 ? 99 : i; };
 export const HOME_PROJECTS = PROJECTS.filter(hasImage).sort((a, b) => rank(a) - rank(b));
-export const projectsByTech = (slug: string) => PROJECTS.filter((p) => p.tech.includes(slug));
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
 /** projects page: screenshots first (best designs first), the rest after */
 export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !hasImage(p))];
 /** every product marked live, with or without a screenshot: the one number shown across the site */
 export const LIVE_COUNT = PROJECTS.filter((p) => p.live).length;
-export const LIVE_PROJECTS = HOME_PROJECTS.filter((p) => p.live);
 
-/** slider items: screenshot, title and category for the Sx carousels */
-/** in-house products built at Gigabit (he confirmed these can be shown publicly) */
+/** in-house products built at Gigabit */
 const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "tts-academy", "giga-sourcing", "gigabit-agency", "expat-tax-abroad", "vectorwiz", "psw-energy", "perth-solar-warehouse", "top-dentistry", "formbridge", "ncpho"];
-export const GIGABIT_LABEL = "Built at Gigabit";
-export const builtAtGigabit = (p: Project) => GIGABIT_SLUGS.includes(p.slug);
+const GIGABIT_LABEL = "Built at Gigabit";
+const builtAtGigabit = (p: Project) => GIGABIT_SLUGS.includes(p.slug);
 
-/** live products built with the Rizqara team (he asked for the ones with a live link) */
+/** live products built with the Rizqara team */
 const RIZQARA_SLUGS = ["rizqara-solution", "rsiclub", "rizqara-restaurant", "rizqara-shop", "zero-code", "pengu", "get-project", "voca", "techno-care", "velvii"];
-export const RIZQARA_LABEL = "Built at Rizqara";
-export const builtAtRizqara = (p: Project) => RIZQARA_SLUGS.includes(p.slug);
+const RIZQARA_LABEL = "Built at Rizqara";
+const builtAtRizqara = (p: Project) => RIZQARA_SLUGS.includes(p.slug);
 /** company a project was built at, if any */
 export const builtAt = (p: Project) => (builtAtGigabit(p) ? "Gigabit" : builtAtRizqara(p) ? "Rizqara" : undefined);
 export const orgLabel = (p: Project) => (builtAtGigabit(p) ? GIGABIT_LABEL : builtAtRizqara(p) ? RIZQARA_LABEL : undefined);
 
+/** screenshot, title and category for the Sx carousels */
 export const sxItems = (list: Project[]) =>
   list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p) }));
 

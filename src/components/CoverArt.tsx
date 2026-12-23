@@ -1,6 +1,6 @@
 /**
  * Generated cover art for projects and posts that don't have a screenshot yet.
- * A 3D stack of "layers" (CSS transforms) labelled with the project's stack, plus the title.
+ * A 3D stack of "layers" (CSS transforms) labeled with the project's stack, plus the title.
  * Drop a real image into the project's `cover.src` and it replaces this automatically.
  */
 function hash(s: string) {

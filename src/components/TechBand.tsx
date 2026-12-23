@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CoreStack } from "./CoreStack";
+import { Icon } from "./icons";
 
-/** Core stack: short copy on the left, a contained two-row slider on the right. */
+/** Core stack: short copy on the left, the moving logo rows on the right. */
 export function TechBand() {
   return (
     <section className="techband">
@@ -9,9 +10,9 @@ export function TechBand() {
         <div className="tb-grid">
           <div className="tb-copy">
             <span className="eyebrow">Core stack</span>
-            <h2 className="sec-title">The tools I reach for every day</h2>
-            <p>TypeScript end to end, a solid database underneath, and AI agents where they save real time.</p>
-            <Link className="link-arrow" href="/tech">All technologies →</Link>
+            <h2 className="sec-title">The tools I use most</h2>
+            <p>TypeScript on both ends, PostgreSQL for the data, and AI agents where they save time.</p>
+            <Link className="link-arrow" href="/tech">All technologies <Icon name="arrowUpRight" /></Link>
           </div>
           <CoreStack />
         </div>

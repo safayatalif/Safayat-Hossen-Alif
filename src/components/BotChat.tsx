@@ -203,7 +203,7 @@ export function BotChat({
           const live = i === msgs.length - 1 && shown !== null;
           return <p key={i} className="bc-b">{live ? words.slice(0, shown).join("") : withLinks(m.text, onGo)}</p>;
         })}
-        {busy && <p className="bc-dots" aria-label="Thinking"><i /><i /><i /></p>}
+        {busy && <p className="bc-wait" aria-label="Thinking"><i /></p>}
         {!msgs.length && (
           <div className="bc-start">
             {STARTERS.map((s) => (

@@ -3,10 +3,10 @@ import { Icon } from "./icons";
 import { SITE } from "@/data/site";
 import { Toon } from "./Toon";
 
-/** Closing call to action: open layout on the page background, no card. Headline left, cartoon right. */
+/** Closing call to action: headline left, cartoon right. */
 export function Cta({
   title = "Have a project in mind?",
-  text = "Enterprise system, SaaS product, or real-time feature. I'm open to select engineering work and collaborations.",
+  text = "I'm available for SaaS products, business systems and AI automation.",
 }: {
   title?: string;
   text?: string;

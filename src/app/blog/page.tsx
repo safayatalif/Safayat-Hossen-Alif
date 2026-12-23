@@ -23,7 +23,7 @@ export default function BlogPage() {
             "@type": "Blog",
             "@id": `${SITE_URL}/blog#blog`,
             url: `${SITE_URL}/blog`,
-            name: "Field notes and insights",
+            name: "Safayat Hossen Alif: articles",
             description: PAGE_META.blog.description,
             author: { "@id": personLd["@id"] },
             blogPost: POSTS.map((p) => ({ "@id": `${SITE_URL}/blog/${p.slug}#article`, "@type": "BlogPosting", headline: p.title, url: `${SITE_URL}/blog/${p.slug}` })),
@@ -40,8 +40,8 @@ export default function BlogPage() {
             <div className="crumb"><Link href="/">Home</Link> / Blog</div>
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Blog</div>
-              <h1 className="ph-title">Field notes &amp; insights</h1>
-              <p className="ph-desc">Practical guides on AI agents, multi-tenant SaaS, real-time systems and databases, with working code and checked sources.</p>
+              <h1 className="ph-title">Articles on building software</h1>
+              <p className="ph-desc">Guides on AI agents, multi-tenant SaaS, real-time systems and databases, with code samples and sources.</p>
             </Reveal>
           </div>
         </header>

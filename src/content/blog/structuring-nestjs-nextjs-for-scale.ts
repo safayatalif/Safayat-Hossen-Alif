@@ -1,7 +1,7 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `A full-stack TypeScript codebase is a gift: one language and shared types from the database to the button. But it only pays off if the two halves help each other instead of drifting apart.
+export default `With TypeScript on both ends, the API and the website can share types, and the compiler tells you when they disagree. That only works if the project is laid out for it.
 
-This is the structure I use for products with a Next.js frontend and a NestJS API. It is not the only way. It is one that stays understandable when the second and the tenth developer join.
+This is the structure I use for products with a Next.js frontend and a NestJS API. Other layouts work too. I like this one because a new developer can find things without asking.
 
 ## What is the best folder structure for NestJS and Next.js?
 
@@ -22,9 +22,9 @@ pnpm-workspace.yaml
 
 The rule that keeps it healthy: apps may import packages, packages never import apps, and the two apps never import each other. If web needs something from api, it goes through the contract.
 
-You do not always need two apps. If the only consumer of your API is your own website, Next.js with server actions may be enough. A separate NestJS API earns its place when you have a mobile app or partner API, long-running jobs, webhooks, or business rules that should outlive the frontend.
+You do not always need two apps. If the only consumer of your API is your own website, Next.js with server actions may be enough. A separate NestJS API makes sense when you have a mobile app or partner API, long-running jobs, webhooks, or business rules that should outlive the frontend.
 
-## Group by feature, not by layer
+## Group by feature
 
 A folder called "services" with sixty files tells a new developer nothing. A folder called "invoices" tells them where to look.
 
@@ -43,7 +43,7 @@ Keep controllers thin. A controller that contains an if statement about discount
 
 ## How do you share types between backend and frontend?
 
-Share the schema, not only the type. A TypeScript type disappears at runtime, so it cannot protect you from bad input. A Zod schema gives you both:
+Share the schema as well as the type. A TypeScript type disappears at runtime, so it cannot protect you from bad input. A Zod schema gives you both:
 
 ~~~ts
 // packages/contracts/src/invoice.ts
@@ -76,7 +76,7 @@ create(@Body(new ZodPipe(createInvoice)) body: CreateInvoice) {
 }
 ~~~
 
-Rename a field in the contract, and both apps fail to compile until they agree again. That is the whole benefit in one sentence.
+Rename a field in the contract, and both apps fail to compile until they agree again.
 
 ### Do not share database types
 
@@ -127,7 +127,7 @@ The cost is that Turborepo cannot cache a build that does not exist, and every c
 Conventions survive only if something checks them:
 
 1. **Import boundaries** in the linter, so web cannot import from api.
-2. **Environment variables** parsed with Zod at startup, so a missing key fails the deploy and not a customer's request.
+2. **Environment variables** parsed with Zod at startup, so a missing key fails the deploy before a customer sees it.
 3. **Type check, lint and tests** on every pull request, only for what changed.
 4. **Migrations** reviewed like code and run as their own step in the release.
 
@@ -138,9 +138,7 @@ Conventions survive only if something checks them:
 - **Splitting too early.** Three packages with a clear purpose beat twelve that were created just in case.
 - **Two sources of truth.** The same status list in the frontend, the API and the database will differ by the end of the year.
 
-> Good structure is not about where files live. It is about how few places you have to change.
+## Which part should you do first?
 
-## The takeaway
-
-Put features in modules, put agreements in a contracts package, and let the compiler tell you when the two halves disagree. The payoff is speed: new features have an obvious home, and a backend change rarely surprises the frontend.
+The contracts package. You can add it to an existing project one endpoint at a time, and it shows you every place where the API and the forms already disagree.
 `;

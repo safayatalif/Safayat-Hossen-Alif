@@ -1,118 +1,79 @@
 # Safayat Hossen Alif: portfolio
 
-My personal site, live at [safayat-hossen-alif-5hcm.vercel.app](https://safayat-hossen-alif-5hcm.vercel.app/). Built with **Next.js (App Router)**, **React** and **TypeScript**. Every page is prerendered.
+My personal site, live at [safayat-hossen-alif-5hcm.vercel.app](https://safayat-hossen-alif-5hcm.vercel.app/). It uses Next.js (App Router), React and TypeScript, with no CSS framework and no animation or icon packages. Every page is prerendered.
 
-Pages: Home, About, Experience, Services, Projects (one page each), Tech, Blog (one page each) and Contact.
+## Run it
 
-## What is inside
-
-- **Five colour themes** with a switcher in the menu and the footer. The choice is saved and applied before the first paint.
-- **Own CSS design system** in `src/app/globals.css` and `scenes.css`. No CSS framework, no animation or icon packages. The 3D and service scenes are plain CSS and SVG.
-- **Three project carousels** (stair, fan and curved wall) with a pause button, swipe and keyboard support.
-- **Content as data**: projects, services, articles and search texts live in `src/data` and `src/content`.
-- **Search and sharing**: title, description, canonical link, share picture and structured data on every page, plus a sitemap.
-- **A robot guide** that answers questions about my work.
-- Works without scripts, and follows `prefers-reduced-motion`.
-
-## Tests
+You need Node 20 or newer (`.nvmrc` has the version I use).
 
 ```bash
-npm test   # checks data links, pictures, share images and search text limits
-```
-
-## 🚀 Getting started
-
-```bash
-# use Node 26 (or ≥ 20)
-nvm use            # reads .nvmrc
-
 npm install
 npm run dev        # http://localhost:3000
 ```
 
-Build for production:
+Production build:
 
 ```bash
 npm run build
 npm run start
 ```
 
-Static export (any static host):
+Static files for any host, written to `./out`:
 
 ```bash
-STATIC_EXPORT=1 npm run build   # writes ./out
+STATIC_EXPORT=1 npm run build
 ```
 
-### Contact form
+Tests check the data links, pictures, share images and search text limits. They need no packages, only Node and Python 3:
 
-To get every message by email, create a free access key at [web3forms.com](https://web3forms.com) with the inbox that should receive them, and set it as `NEXT_PUBLIC_WEB3FORMS_KEY` (see `.env.example`; on Vercel add it under Settings > Environment Variables, then redeploy). You can use `NEXT_PUBLIC_FORM_ENDPOINT` instead for any service that accepts JSON. With neither set, the form opens the visitor's mail app addressed to `SITE.email`.
+```bash
+npm test
+```
 
-### The robot's chat
+Vercel deploys `main`.
 
-The robot (`BotBuddy.tsx`, `BotChat.tsx`) answers visitors from the site's own data files (`src/lib/bot-knowledge.ts`). Set `GEMINI_API_KEY` on the host (Vercel > Settings > Environment Variables, then redeploy) to answer with Google's Gemini through `/api/bot`. With no key, over the free limit, in a static export, or for visitors in the EEA, Switzerland and the UK (Google allows only its paid tier there), it uses the prepared answers in `src/lib/bot-answers.ts`. Give any section a `data-bot-say="…"` line and the robot says it when the section is on screen.
+## Where things are
 
----
+```
+src/app/          pages, globals.css, scenes.css, the robot's API route
+src/components/   Nav, Footer, Sx (carousels), Scene (animated drawings), BotBuddy (robot), ...
+src/data/         site.ts, projects.ts, tech.ts, posts.ts, meta.ts
+src/content/blog/ article texts
+public/           images, share pictures in og/
+scripts/          tests, search text check, share picture maker
+```
 
-## 🖼 Swapping the image / video placeholders
+## Change the content
 
-Media is defined as data, so you never edit layout code. A media item looks like:
+- `site.ts`: name, contact, services, process, skills, experience, education, certificates, themes.
+- `projects.ts`: projects with overview, features and pictures.
+- `tech.ts`: the technologies on the Tech page.
+- `posts.ts`: title, search text, short answer, questions and sources of each article. The text is in `src/content/blog/<slug>.ts`, and `src/lib/article.ts` describes the format.
+- `meta.ts`: search titles and descriptions. Run `python3 scripts/check-seo.py` after a change.
+
+After adding a project or an article, or changing a title, run `python3 scripts/make-og.py` (needs Pillow) to make its share picture.
+
+### Pictures and videos
+
+Put the file in `public/work/` and set it as the project's `cover` or in its `gallery`:
 
 ```ts
-{ kind: "image" }                       // → shows an "Image" placeholder
-{ kind: "video" }                       // → shows a "Video" placeholder with a play button
-{ kind: "image", src: "/work/h360.png" } // → renders your real image
-{ kind: "video", src: "/work/h360.mp4" } // → renders your real looping video
+{ kind: "image", src: "/work/h360.webp" }
+{ kind: "video", src: "/work/h360.mp4" }
 ```
 
-1. Put your files in `public/` (e.g. `public/work/h360.png`, `public/work/h360.mp4`).
-2. Add the `src` to the matching item in:
-   - `src/data/projects.ts` — each project's `cover` and `gallery`
-3. Done — the placeholder is replaced automatically.
+A project without a `src` gets generated cover art. The profile photos are `public/profile-hero.webp` and `public/profile-about-cut.webp`.
 
-Your profile photos live at `public/profile-hero.webp` (hero cutout) and `public/profile-about-cut.webp` (About).
-
----
-
-## ✏️ Editing content
-
-All real content lives in `src/data/`:
-
-- `site.ts` — name, contact, socials, stats, services, process, skills, experience, education, certifications, themes.
-- `projects.ts` — projects + case-study content (overview, features, gallery). Projects without a real `cover.src` show generated 3D cover art; add screenshots any time.
-- `tech.ts` — every technology and its detail page content.
-- `posts.ts` — blog post facts (search title, description, short answer, questions, sources). The text is in `src/content/blog/<slug>.ts`, format in `src/lib/article.ts`.
-- `meta.ts` — search titles and descriptions for every page and project. Run `python3 scripts/check-seo.py` after a change.
-
-Nav/footer, colors, type scale and spacing are in `src/app/globals.css` (`:root` theme tokens at the top).
-
----
-
-## 📄 CV button
+### CV button
 
 Put the PDF at `public/safayat-hossen-alif-cv.pdf`. The "Download CV" buttons on Home and Experience appear with the next build.
 
----
+## Settings
 
-## 📁 Structure
+All are optional. `.env.example` lists them, and on Vercel they go under Settings > Environment Variables, followed by a redeploy.
 
-```
-src/
-  app/            # routes (home, about, services, projects, blog, contact, [slug] details)
-  components/     # Nav, Footer, Sx (carousels), Scene, Media, Reveal, icons, …
-  data/           # site.ts, projects.ts, posts.ts  ← edit content here
-public/           # images, favicon
-```
+- `NEXT_PUBLIC_WEB3FORMS_KEY`: sends contact form messages by email. Create the free key at [web3forms.com](https://web3forms.com) with the inbox that should receive them.
+- `NEXT_PUBLIC_FORM_ENDPOINT`: any other service that accepts JSON. With neither set, the form opens the visitor's mail app.
+- `GEMINI_API_KEY`: lets the robot answer with Google's Gemini through `/api/bot`, using only the facts in `src/lib/bot-knowledge.ts`.
 
----
-
-## 🚢 Deploy
-
-Deploys as-is to **Vercel** (recommended) or any Node host:
-
-```bash
-vercel          # or: npm run build && npm run start
-```
-
----
-
-© 2026 Safayat Hossen Alif. Built with Next.js.
+The robot uses the prepared answers in `src/lib/bot-answers.ts` when there is no key, when the free limit is reached, in a static export, and for visitors in the EEA, Switzerland and the UK, where Google allows only its paid tier. Give a section a `data-bot-say="..."` line and the robot says it when that section is on screen.

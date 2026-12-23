@@ -120,7 +120,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
               <img src="/profile-about-cut.webp" alt="" width={941} height={1290} loading="lazy" />
               <div>
                 <p className="a-author-n">Safayat Hossen Alif</p>
-                <p>Software Engineer in Dhaka. I build AI agents, multi-tenant SaaS and hospital ERP, and write about what it takes to keep them running.</p>
+                <p>Software Engineer in Dhaka. I build AI agents, multi-tenant SaaS and hospital ERP, and I write about the problems I meet on the way.</p>
                 <Link className="link-arrow" href="/about">More about me <Icon name="arrowUpRight" /></Link>
               </div>
             </div>

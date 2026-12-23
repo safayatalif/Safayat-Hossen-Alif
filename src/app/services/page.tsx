@@ -34,8 +34,8 @@ export default function ServicesPage() {
             <div className="crumb"><Link href="/">Home</Link> / Services</div>
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
-              <h1 className="ph-title">Everything I can build for you</h1>
-              <p className="ph-desc">From AI agents and automation to custom software, design and cloud. Where I can show the work, you will find a link to the project.</p>
+              <h1 className="ph-title">What I can build for you</h1>
+              <p className="ph-desc">AI agents, automation, custom software, design and cloud. Most services link to a project that shows the work.</p>
               <nav className="svx-jump" aria-label="Jump to a service">
                 {[...MAIN_SERVICES, ...OTHER_SERVICES].map((s) => (
                   <a key={s.id} href={`#${s.id}`}>{s.title}</a>
@@ -85,7 +85,7 @@ export default function ServicesPage() {
           <div className="wrap">
             <Reveal>
               <div className="eyebrow">Work Process</div>
-              <h2 className="sec-title">A clear path from idea to launch</h2>
+              <h2 className="sec-title">How a project runs</h2>
             </Reveal>
             <Reveal delay={80}><WorkProcess /></Reveal>
           </div>
@@ -108,7 +108,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <Reveal><Cta title="Need one of these built?" text="Tell me what you're working on and I'll map out how I can help." /></Reveal>
+        <Reveal><Cta title="Need one of these built?" text="Tell me what you're working on and I'll tell you how I would build it." /></Reveal>
       </main>
       <Footer />
     </>

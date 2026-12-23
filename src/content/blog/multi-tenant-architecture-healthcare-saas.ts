@@ -1,13 +1,13 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `Building SaaS for hospitals means two things are always true at once. Every client wants it to feel like their own system, and none of them may ever see another client's data. Multi-tenancy is how you deliver both from a single codebase.
+export default `Every hospital wants its software to feel like its own system, and no hospital may ever see another one's data. A multi-tenant design has to give you both from a single codebase.
 
-I came to this from hospital ERP, where each deployment is effectively its own install. That works for a handful of sites. It does not scale: every fix has to be rolled out by hand, and onboarding a new client stays expensive. A multi-tenant design turns that around, with one application, one deployment and many isolated tenants.
+I came to this from hospital ERP, where each deployment is effectively its own install. That works for a handful of sites, but every fix has to be rolled out by hand, and adding a new client stays expensive. A multi-tenant system has one application, one deployment and many isolated tenants.
 
 ## What is multi-tenant architecture?
 
 A tenant is one customer organization, in this case a hospital or a clinic group. In a multi-tenant system, all tenants use the same running application, and the software keeps their data, users, settings and branding apart.
 
-The hard part is not serving many hospitals. It is proving that the walls between them hold, on every query, export and background job.
+Serving many hospitals is the easier part. You also have to prove that the separation holds in every query, export and background job.
 
 ## Which isolation model should you choose?
 
@@ -23,9 +23,7 @@ For most new healthcare products I would start with the pool model, enforce the 
 
 ## How do you stop one tenant from seeing another's data?
 
-By not relying on developers to remember. A where clause that everyone must type will be forgotten once, and once is enough.
-
-> The safest tenant filter is the one a developer cannot forget to write.
+Let the database do it. A where clause that every developer has to type will be forgotten at some point, and one time is enough for a leak.
 
 PostgreSQL can enforce it with row-level security. Each table gets a policy, and the database applies it to every query:
 
@@ -49,15 +47,15 @@ export function withTenant<T>(tenantId: string, work: (tx: Tx) => Promise<T>) {
 }
 ~~~
 
-### Three details that quietly break this
+### Three details that break this
 
 - **The table owner skips the policy.** By default, the role that owns a table is not subject to its policies. FORCE ROW LEVEL SECURITY fixes that, but superusers and roles with BYPASSRLS still skip it. Your app should connect with a plain role that has neither.
 - **Connection pools reuse sessions.** If you set the tenant for the whole session, the next request on that connection may inherit it. Keep the setting local to a transaction, as above.
-- **Silence looks like success.** A blocked read returns zero rows, not an error. Log when a request has no tenant, or you will chase "missing data" bugs that are really configuration bugs.
+- **Blocked reads look empty.** The database returns zero rows and no error. Log when a request has no tenant, or you will chase "missing data" bugs that are really configuration bugs.
 
 ## Where does the tenant come from?
 
-From something the user cannot change. Resolve it on the server from the signed-in session, and check that the user is a member of that tenant. A tenant ID in a URL or a request body is only a hint about what the user wants to open. It is never proof.
+From something the user cannot change. Resolve it on the server from the signed-in session, and check that the user is a member of that tenant. A tenant ID in a URL or a request body only tells you what the user wants to open.
 
 The same rule covers the places that are easy to forget:
 
@@ -74,10 +72,10 @@ Rules differ by country, so check with someone qualified for the market you sell
 1. **Access control:** only people and software with granted rights get in.
 2. **Unique user identification:** no shared logins at the front desk, so each action belongs to a person.
 3. **Audit controls:** record and be able to examine activity. Log who viewed a patient record, not only who changed it.
-4. **Integrity:** protect records from improper changes. Correct a clinical note with a new version, not an overwrite.
+4. **Integrity:** protect records from improper changes. Correct a clinical note by adding a new version.
 5. **Transmission security:** protect data while it moves between systems.
 
-Build the audit log on day one. Adding it later means the first year of history does not exist.
+Build the audit log on day one. If you add it later, the first year of history is missing.
 
 ## How do you handle hospitals that work differently?
 
@@ -90,7 +88,7 @@ Keep differences in data:
 - **Templates** for bills, prescriptions and discharge papers.
 - **Configurable steps** for approvals.
 
-When a request does not fit any of these, that is a product decision and not a quick patch.
+When a request does not fit any of these, treat it as a product decision before anyone writes code.
 
 ## How do you test isolation?
 
@@ -106,9 +104,9 @@ it("does not return another hospital's patient", async () => {
 });
 ~~~
 
-Add a check in CI that fails when a new table has no tenant_id column and no policy. That one check protects you on the day someone is in a hurry.
+Add a check in CI that fails when a new table has no tenant_id column and no policy.
 
-## The takeaway
+## What to do first
 
-Start with shared tables, let the database enforce the walls, take the tenant only from a trusted session, and log every access. Build that into the framework once, and every feature after it inherits the safety for free.
+Set up shared tables with row-level security, the tenant from the session, and the access log before the second hospital joins. With one tenant there is little data to move and nobody to leak it to.
 `;

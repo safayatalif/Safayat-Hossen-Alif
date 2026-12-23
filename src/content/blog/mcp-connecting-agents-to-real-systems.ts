@@ -29,9 +29,9 @@ If your server stored something per session, the new pattern is to return an exp
 
 ## How do you design tools an agent can use?
 
-A person can skim a messy API and guess. An agent reads your names and descriptions literally. The best mental model is a new colleague who is smart, fast and has no context.
+A person can skim a messy API and guess. An agent reads your names and descriptions literally. Write for a new colleague who has no context.
 
-### Build for the job, not for the endpoint
+### Build tools around jobs
 
 Wrapping every REST endpoint as a tool is the most common mistake. The agent then needs five calls and three IDs to do one thing. [Anthropic's advice on writing tools](https://anthropic.com/engineering/writing-tools-for-agents) is to combine steps that always go together, and to offer search instead of "list everything".
 
@@ -59,11 +59,11 @@ server.registerTool(
 );
 ~~~
 
-Four things in that example do the heavy lifting:
+Four details make this tool easy to use:
 
 - The name starts with the area, so related tools sit together.
 - The description says what comes back and which tool comes next.
-- The result is short and readable, not a dump of the database row.
+- The result is one short line per order.
 - The empty result tells the agent what to try instead.
 
 ### Make errors useful
@@ -72,32 +72,30 @@ Four things in that example do the heavy lifting:
 
 ### Watch the size of the answer
 
-Everything a tool returns takes space in the model's context. Set limits, support paging or filters, and leave out fields nobody reads. A smaller answer is cheaper, and it is also more accurate.
+Everything a tool returns takes space in the model's context. Set limits, support paging or filters, and leave out fields nobody reads. Smaller answers cost less, and the model makes fewer mistakes with them.
 
 ## Do you need MCP at all?
 
-Not always. If you have one agent, one codebase and three functions, plain function calling is simpler. MCP earns its place when:
+Not always. If you have one agent, one codebase and three functions, plain function calling is simpler. MCP is worth it when:
 
 - More than one client should use the same tools, for example your product, your IDE and a chat app.
 - A different team owns the system behind the tools.
 - You want one place for access control and logs.
 
-Start inside your own walls. When you control both the server and the client, you can build for what that client supports. Public servers have to work with every client, and support for newer features differs between them.
+Start with internal tools. When you control both the server and the client, you can build for what that client supports. Public servers have to work with every client, and support for newer features differs between them.
 
 ## How do you keep an MCP server safe?
 
-An MCP server is a door into your systems, opened by something that reads untrusted text. An email, a ticket or a web page can contain instructions aimed at your agent. Assume that will happen, and design for it:
+An MCP server gives a model access to your systems, and that model also reads untrusted text. An email, a ticket or a web page can contain instructions aimed at your agent. Assume that will happen, and design for it:
 
-1. **Act as the user, not as an admin.** Use credentials scoped to the person, so the agent can never see more than they can.
+1. **Act as the user.** Use credentials scoped to the person, so the agent can never see more than they can.
 2. **Start with read-only tools.** Add write tools once the reading works and you have watched real use.
 3. **Put a person in front of anything that is hard to undo.** Payments, deletes and messages to customers need a confirmation.
-4. **Check permissions on the server.** A description that says "only for managers" is a hint, not a control.
+4. **Check permissions on the server.** A description that says "only for managers" is only a hint.
 5. **Log every call** with the user, the tool, the arguments and the result.
 6. **Review third-party servers like any dependency.** Installing one gives it a seat inside your agent.
 
-> The hard part is rarely the protocol. It is deciding what the agent should see and what it should be allowed to do.
+## A good first project
 
-## The takeaway
-
-Pick one workflow that people repeat every day, build two or three tools around it, and watch what the agent does with them. The transcripts will tell you which description is unclear and which tool is missing. The protocol will keep changing, but that work keeps its value.
+Pick one task that people repeat every day and build two or three tools for it. Then read the transcripts. They show you which description is unclear and which tool is missing.
 `;

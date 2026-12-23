@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PROCESS } from "@/data/site";
+import { Icon } from "./icons";
 
 /**
- * Work process drawn as a git history / release pipeline: each stage is a
- * commit on `main`, the active one is "running", earlier ones have passed,
- * and a console line underneath prints the active stage's output.
- * Keeps the .wp / .wp-step hooks so the static preview runtime can drive it.
+ * Work process drawn as a git history: each stage is a commit on `main`, the active one
+ * is "running", earlier ones have passed, and a console line prints the active stage's output.
  */
 export function WorkProcess() {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,9 +37,9 @@ export function WorkProcess() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="ship-head" aria-hidden="true">
-        <span className="ship-branch"><i /> main</span>
+        <span className="ship-branch"><Icon name="gitBranch" /> main</span>
         <span className="ship-cmd">git log --graph --oneline</span>
-        <span className="ship-ci"><i /> pipeline</span>
+        <span className="ship-ci">stage {active + 1} of {PROCESS.length}</span>
       </div>
 
       <div className="ship-graph">
@@ -59,7 +58,7 @@ export function WorkProcess() {
               }}
               onClick={() => setActive(i)}
             >
-              <span className="ship-node" aria-hidden="true"><i /></span>
+              <span className="ship-node" aria-hidden="true"><Icon name={s.icon} /></span>
               <code className="ship-hash">{s.hash}</code>
               <h4><em>{s.type}:</em> {s.title}</h4>
               <p>{s.desc}</p>
@@ -76,7 +75,7 @@ export function WorkProcess() {
       <div className="ship-log" aria-live="polite">
         <span className="ship-pr">❯</span>
         {PROCESS.map((s, i) => (
-          <span key={s.num} className={`ship-out${i === active ? " on" : ""}`} data-i={i}>
+          <span key={s.num} className={`ship-out${i === active ? " on" : ""}`}>
             <b>[{s.num}/{String(PROCESS.length).padStart(2, "0")}]</b> {s.title.toLowerCase()} <span className="ok">✓</span> {s.log}
           </span>
         ))}

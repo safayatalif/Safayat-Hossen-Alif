@@ -3,11 +3,11 @@ import { TECH } from "@/data/tech";
 import { TechLogo } from "./TechLogo";
 
 /** Infinite, opposite-direction rows of technology logos. */
-export function TechMarquee({ rows = 2, dark = false }: { rows?: number; dark?: boolean }) {
+export function TechMarquee({ rows = 2 }: { rows?: number }) {
   const per = Math.ceil(TECH.length / rows);
   const chunks = Array.from({ length: rows }, (_, i) => TECH.slice(i * per, (i + 1) * per));
   return (
-    <div className={`lmarq${dark ? " dark" : ""}`}>
+    <div className="lmarq">
       {chunks.map((list, r) => (
         <div className={`lrow${r % 2 ? " rev" : ""}`} key={r}>
           <div className="ltrack" style={{ animationDuration: `${38 + r * 6}s` }}>
