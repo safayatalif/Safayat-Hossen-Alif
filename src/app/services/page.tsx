@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -8,10 +9,12 @@ import { Cta } from "@/components/Cta";
 import { Scene } from "@/components/Scene";
 import { SERVICES_FULL } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Services",
   description: "AI agents, automation, full-stack and custom software, UI/UX, WordPress, scraping, APIs, DevOps and e-commerce.",
-};
+  path: "/services",
+  image: "services",
+});
 
 export default function ServicesPage() {
   return (

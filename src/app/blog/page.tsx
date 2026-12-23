@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -8,10 +9,12 @@ import { Media } from "@/components/Media";
 import { Icon } from "@/components/icons";
 import { POSTS } from "@/data/posts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog",
   description: "Writing on architecture, real-time engineering, databases, and shipping enterprise software.",
-};
+  path: "/blog",
+  image: "blog",
+});
 
 export default function BlogPage() {
   return (
@@ -24,7 +27,7 @@ export default function BlogPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Blog</div>
               <h1 className="ph-title">Field notes &amp; insights</h1>
-              <p className="ph-desc">Writing about the systems I build — architecture, real-time engineering, databases, and lessons from shipping enterprise software. Each post supports images and video.</p>
+              <p className="ph-desc">Writing about the systems I build — architecture, real-time engineering, databases, and lessons from shipping enterprise software.</p>
             </Reveal>
           </div>
         </header>

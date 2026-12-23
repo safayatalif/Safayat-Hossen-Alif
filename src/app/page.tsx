@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/data/seo";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
@@ -17,6 +19,14 @@ import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
 import { Bot } from "@/components/Bot";
 import { POSTS } from "@/data/posts";
+
+export const metadata: Metadata = pageMeta({
+  title: "Safayat Hossen Alif — Software Engineer",
+  description: "Software Engineer in Dhaka building AI agents, SaaS platforms and hospital ERP, from the first idea to production.",
+  path: "/",
+  image: "home",
+  absolute: true,
+});
 
 export default function HomePage() {
   const posts = POSTS.slice(0, 3);
@@ -45,7 +55,7 @@ export default function HomePage() {
                 <Hero3DBack />
                 <Toon className="hero-toon" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="hero-real" src="/profile-hero.png" alt="Safayat Hossen Alif" />
+                <img className="hero-real" src="/profile-hero.webp" width={941} height={1671} fetchPriority="high" alt="Safayat Hossen Alif" />
                 <Hero3DFront />
                 <ToonFlip />
               </div>

@@ -19,7 +19,7 @@ export const TECH: Tech[] = [
   { slug: "nextjs", name: "Next.js", group: "Frontend", since: 2023, short: "My go-to for SaaS and sites, now on Next.js 16." },
   { slug: "tailwind", name: "Tailwind CSS", group: "Frontend", since: 2023, short: "Design systems that stay consistent as products grow." },
   { slug: "redux", name: "Redux Toolkit", group: "Frontend", since: 2023, short: "Predictable state for real-time and complex screens." },
-  { slug: "threejs", name: "Three.js", group: "Frontend", since: 2025, short: "Light 3D and motion, like the scene on my home page." },
+  { slug: "threejs", name: "Three.js", group: "Frontend", since: 2025, short: "Light 3D scenes and motion for the web." },
   { slug: "nestjs", name: "NestJS", group: "Backend", since: 2024, short: "Structured, modular APIs for bigger teams." },
   { slug: "nodejs", name: "Node.js", group: "Backend", since: 2022, short: "APIs, workers and scripts behind most of my products." },
   { slug: "express", name: "Express.js", group: "Backend", since: 2022, short: "Lean REST APIs with auth and role guards." },
