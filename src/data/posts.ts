@@ -1,5 +1,6 @@
 import type { Media } from "./projects";
 import { countWords, parseArticle, type Block } from "@/lib/article";
+import runQwenLocallyOllama from "@/content/blog/run-qwen-locally-ollama";
 import harnessEngineeringCodingAgents from "@/content/blog/harness-engineering-coding-agents";
 import evalDrivenDevelopmentAiAgents from "@/content/blog/eval-driven-development-ai-agents";
 import mcpConnectingAgentsToRealSystems from "@/content/blog/mcp-connecting-agents-to-real-systems";
@@ -42,6 +43,42 @@ export type Post = {
 type Draft = Omit<Post, "content" | "read" | "words"> & { body: string };
 
 const DRAFTS: Draft[] = [
+  {
+    slug: "run-qwen-locally-ollama",
+    title: "How to Run Qwen Locally: A Step-by-Step Setup With Ollama",
+    metaTitle: "How to Run Qwen Locally With Ollama: Setup Guide",
+    metaDescription: "Set up Qwen on your own computer with Ollama: which model fits your memory, the install commands, context and GPU checks, and how to call it from code.",
+    keywords: ["run Qwen locally", "Qwen Ollama", "Qwen3.5", "Qwen4", "local LLM setup"],
+    category: "AI Engineering",
+    date: "Dec 2026",
+    published: "2026-12",
+    updated: "2026-12-23",
+    excerpt: "From an empty computer to a private AI model that answers in your terminal and your code. Which Qwen fits your memory, and every command you need.",
+    answer:
+      "To run Qwen locally, install Ollama, then run \"ollama run qwen3.5:4b\" in a terminal. The 4B model is a download of 3.3 to 4 GB and suits a computer with about 8 GB of free memory. Use \"ollama ps\" to check that it runs on your graphics card, and pick a smaller or larger size from there.",
+    faq: [
+      { q: "Can I run Qwen without a graphics card?", a: "Yes. The small sizes, such as qwen3.5:2b and qwen3.5:4b, also run on the processor alone. Answers take longer than with a graphics card." },
+      { q: "How much memory do I need for Qwen4?", a: "Qwen4-35B-A3B is a 37 GB download in Ollama, so plan for 48 GB or more of graphics or shared memory. On a smaller computer, use Qwen3.5 in the 2B, 4B or 9B size." },
+      { q: "Is Qwen free for commercial use?", a: "The model cards of Qwen3.5-4B, Qwen3.8-27B and Qwen4-35B-A3B list the Apache 2.0 license, which allows commercial use. Check the card of the exact model you download, because licenses can differ." },
+      { q: "Does a local Qwen model need the internet?", a: "Only to install Ollama and download the model. After that it answers offline." },
+    ],
+    sources: [
+      { title: "Qwen: Qwen4-35B-A3B model card", url: "https://huggingface.co/Qwen/Qwen4-35B-A3B" },
+      { title: "Qwen: Qwen3.5-4B model card", url: "https://huggingface.co/Qwen/Qwen3.5-4B" },
+      { title: "Qwen: Qwen3.8-27B model card", url: "https://huggingface.co/Qwen/Qwen3.8-27B" },
+      { title: "Ollama library: Qwen3.5 sizes", url: "https://ollama.com/library/qwen3.5/tags" },
+      { title: "Ollama: Download and install", url: "https://ollama.com/download" },
+      { title: "Ollama: Context length", url: "https://docs.ollama.com/context-length" },
+      { title: "Ollama: OpenAI compatibility", url: "https://docs.ollama.com/api/openai-compatibility" },
+      { title: "Ollama: Thinking", url: "https://ollama.com/blog/thinking" },
+      { title: "Ollama: FAQ on GPU use, storage, network and privacy", url: "https://docs.ollama.com/faq" },
+      { title: "LM Studio: System requirements", url: "https://lmstudio.ai/docs/app/system-requirements" },
+      { title: "llama.cpp: Qwen3.5-4B GGUF files", url: "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF" },
+    ],
+    related: ["eval-driven-development-ai-agents", "harness-engineering-coding-agents", "mcp-connecting-agents-to-real-systems"],
+    cover: { kind: "image" },
+    body: runQwenLocallyOllama,
+  },
   {
     slug: "harness-engineering-coding-agents",
     title: "Harness Engineering: The Setup Around a Coding Agent Matters More Than the Model",
