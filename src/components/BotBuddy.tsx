@@ -465,7 +465,12 @@ export function BotBuddy() {
     const onPress = () => { s.keys = false; };
     const onResize = () => {
       if (openRef.current) return toChat();
+      // a smaller screen must not leave it outside, even while it is held or focused
+      const inside = (e: Edge, p: number) => Math.min(p, start(e) + span(e));
+      if (s.jump) s.jump.p = inside(s.jump.edge, s.jump.p);
       if (s.jump || s.drag) return;
+      s.p = inside(s.edge, s.p);
+      s.tp = inside(s.edge, s.tp);
       s.at = spot(s.edge, s.p, s.sink);
       draw();
       push(0);
