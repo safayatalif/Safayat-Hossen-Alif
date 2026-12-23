@@ -9,6 +9,7 @@ export type Post = {
   slug: string;
   title: string;
   category: string;
+  /** reading time, counted from the text */
   read: string;
   date: string;
   excerpt: string;
@@ -16,12 +17,11 @@ export type Post = {
   content: Block[];
 };
 
-export const POSTS: Post[] = [
+const DRAFTS: Omit<Post, "read">[] = [
   {
     slug: "harness-engineering-coding-agents",
     title: "Harness Engineering: The Setup Around a Coding Agent Matters More Than the Model",
     category: "AI Engineering",
-    read: "6 min",
     date: "Dec 2026",
     excerpt: "Frontier models are getting closer to each other. What now decides the quality of agent-written code is the harness you build around it.",
     cover: { kind: "image" },
@@ -43,7 +43,6 @@ export const POSTS: Post[] = [
     slug: "eval-driven-development-ai-agents",
     title: "Eval-Driven Development: Testing AI Agents Like Real Software",
     category: "AI Engineering",
-    read: "7 min",
     date: "Dec 2026",
     excerpt: "Unit tests tell you the code runs. Evals tell you the agent still does the right thing. Here is how I think about building them in from day one.",
     cover: { kind: "image" },
@@ -64,7 +63,6 @@ export const POSTS: Post[] = [
     slug: "mcp-connecting-agents-to-real-systems",
     title: "MCP in Practice: Connecting AI Agents to Real Systems",
     category: "AI Engineering",
-    read: "8 min",
     date: "Dec 2026",
     excerpt: "The Model Context Protocol has become the common way to give agents tools and data. Some practical notes on designing servers that agents can actually use.",
     cover: { kind: "image" },
@@ -85,7 +83,6 @@ export const POSTS: Post[] = [
     slug: "nextjs-16-4-cache-components",
     title: "Next.js 16.4 and Cache Components: What Changes in the App Router",
     category: "Frontend",
-    read: "6 min",
     date: "Dec 2026",
     excerpt: "Caching in the App Router is becoming opt-in and explicit. A short guide to use cache, ensureStatic and the new prefetch controls.",
     cover: { kind: "image" },
@@ -105,7 +102,6 @@ export const POSTS: Post[] = [
     slug: "multi-tenant-architecture-healthcare-saas",
     title: "Designing Multi-Tenant Architecture for Healthcare SaaS",
     category: "Architecture",
-    read: "8 min",
     date: "Oct 2026",
     excerpt:
       "How to isolate tenants, share schemas safely, and keep clinical data secure as a platform scales across many hospital clients.",
@@ -127,7 +123,6 @@ export const POSTS: Post[] = [
     slug: "real-time-at-scale-socketio-redis-bullmq",
     title: "Real-Time at Scale with Socket.IO, Redis & BullMQ",
     category: "Real-Time",
-    read: "10 min",
     date: "Sep 2026",
     excerpt: "Wiring live updates and reliable background workers without overloading the main request path.",
     cover: { kind: "video" },
@@ -147,7 +142,6 @@ export const POSTS: Post[] = [
     slug: "optimizing-oracle-queries-clinical-workflows",
     title: "Optimizing Oracle Queries for Clinical Workflows",
     category: "Databases",
-    read: "7 min",
     date: "Aug 2026",
     excerpt: "Indexing, execution plans, and where the real bottlenecks hide in hospital ERP data.",
     cover: { kind: "image" },
@@ -165,7 +159,6 @@ export const POSTS: Post[] = [
     slug: "structuring-nestjs-nextjs-for-scale",
     title: "Structuring a NestJS + Next.js Project for Scale",
     category: "Backend",
-    read: "9 min",
     date: "Jul 2026",
     excerpt: "How I organize modules, shared types, and APIs across a full-stack TypeScript codebase.",
     cover: { kind: "image" },
@@ -182,7 +175,6 @@ export const POSTS: Post[] = [
     slug: "from-implementation-engineer-to-lead",
     title: "From Implementation Engineer to Lead: What Changed",
     category: "Career",
-    read: "5 min",
     date: "Jun 2026",
     excerpt: "Lessons from moving from on-site ERP rollouts to leading engineering delivery.",
     cover: { kind: "image" },
@@ -198,7 +190,6 @@ export const POSTS: Post[] = [
     slug: "shipping-faster-with-ai-assisted-workflows",
     title: "Shipping Faster with AI-Assisted Workflows",
     category: "AI Engineering",
-    read: "7 min",
     date: "May 2026",
     excerpt: "How I use Cursor, Claude, and OpenAI APIs to boost velocity without losing code quality.",
     cover: { kind: "image" },
@@ -211,4 +202,11 @@ export const POSTS: Post[] = [
   },
 ];
 
+/** reading time at 200 words a minute, so it always matches the text */
+function readTime(blocks: Block[]) {
+  const text = blocks.map((b) => (b.t === "ul" ? b.items.join(" ") : b.t === "embed" ? (b.caption ?? "") : b.text)).join(" ");
+  return `${Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200))} min`;
+}
+
+export const POSTS: Post[] = DRAFTS.map((p) => ({ ...p, read: readTime(p.content) }));
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);

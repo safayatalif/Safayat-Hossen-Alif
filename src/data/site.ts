@@ -27,12 +27,6 @@ export const NAV = [
   { label: "Contact", href: "/contact", desc: "Start a project together" },
 ];
 
-export const STATS = [
-  { n: "3+", l: "Years shipping" },
-  { n: "11", l: "Live products" },
-  { n: "5", l: "Hospitals on my ERP" },
-];
-
 export const SERVICES: { icon: IconName; title: string; desc: string; highlight?: boolean }[] = [
   { icon: "sparkles", title: "AI Agents & Automation", desc: "Agents that plan, call tools and finish real work.", highlight: true },
   { icon: "code", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },

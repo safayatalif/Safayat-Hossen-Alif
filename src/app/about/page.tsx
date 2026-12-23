@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -7,17 +8,20 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+import { LIVE_COUNT } from "@/data/projects";
 import { CoreStack } from "@/components/CoreStack";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
   description: "Software Engineer building AI agents, SaaS products and hospital ERP, from first idea to production.",
-};
+  path: "/about",
+  image: "about",
+});
 
 export default function AboutPage() {
   const facts = [
     { v: "3+", l: "Years shipping" },
-    { v: "11", l: "Live products" },
+    { v: String(LIVE_COUNT), l: "Live products" },
     { v: "5", l: "Hospitals on my ERP" },
     { v: "4", l: "Certificates & courses" },
   ];
@@ -59,7 +63,7 @@ export default function AboutPage() {
                   <i className="ab-orbit o2" aria-hidden="true" />
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/profile-about-cut.png" alt="Safayat Hossen Alif" />
+                  <img src="/profile-about-cut.webp" width={941} height={1290} fetchPriority="high" alt="Safayat Hossen Alif" />
                   <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
                   <span className="ab-tag t2" aria-hidden="true"><span className="livedot" /> deployed</span>
                 </div>

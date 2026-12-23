@@ -551,7 +551,6 @@ export const PROJECTS: Project[] = [
     featured: true,
     role: "Software engineer",
     year: "2023 — 2026",
-    link: "https://development.nextgenitltd.com/login",
     cover: { kind: "video" },
     overview:
       "H360 replaces paper and point tools with one connected hospital system. I built Laravel modules, tuned Oracle queries for billing and clinical reports, and rolled it out on-site.",
@@ -662,6 +661,8 @@ export const projectsByTech = (slug: string) => PROJECTS.filter((p) => p.tech.in
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
 /** projects page: screenshots first (best designs first), the rest after */
 export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !hasImage(p))];
+/** every product marked live, with or without a screenshot: the one number shown across the site */
+export const LIVE_COUNT = PROJECTS.filter((p) => p.live).length;
 export const LIVE_PROJECTS = HOME_PROJECTS.filter((p) => p.live);
 
 /** slider items: screenshot, title and category for the Sx carousels */
