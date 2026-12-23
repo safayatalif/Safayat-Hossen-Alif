@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
+import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -11,12 +14,7 @@ import { Bot } from "@/components/Bot";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 import { LIVE_COUNT } from "@/data/projects";
 
-export const metadata: Metadata = pageMeta({
-  title: "Experience",
-  description: "Career timeline of Safayat Hossen Alif: from Software Engineer L2 to Lead Software Engineer at Gigabit, hospital ERP at Nextgen Innovation, education and certificates.",
-  path: "/experience",
-  image: "experience",
-});
+export const metadata: Metadata = pageMeta({ ...PAGE_META.experience, path: "/experience", image: "experience" });
 
 const ART: SceneKind[] = ["agent", "code", "hospital"];
 
@@ -42,6 +40,7 @@ function cgpa(score: string) {
 export default function ExperiencePage() {
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Experience", path: "/experience" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead xp-head">

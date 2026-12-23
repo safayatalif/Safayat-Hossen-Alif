@@ -26,6 +26,7 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
   const n = items.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const [vis, setVis] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
@@ -40,16 +41,16 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
   }, []);
 
   useEffect(() => {
-    if (paused || !vis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || stopped || !vis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => go(active + 1), delay);
     return () => clearTimeout(t);
-  }, [active, paused, vis, go, delay]);
+  }, [active, paused, stopped, vis, go, delay]);
 
   const cur = items[active];
   return (
     <div
       ref={box}
-      className={`cx cx-${kind}${paused ? " paused" : ""}`}
+      className={`cx cx-${kind}${paused || stopped ? " paused" : ""}`}
       data-cx={kind}
       data-delay={delay}
       tabIndex={0}
@@ -116,13 +117,16 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
         <button className="cx-nav" aria-label="Previous" onClick={() => go(active - 1)}>
           <Icon name="chevronLeft" />
         </button>
-        <div className="cx-now" aria-live="polite">
+        <div className="cx-now" aria-live={paused || stopped ? "polite" : "off"}>
           <b key={cur.key}>{cur.title}</b>
           <em>{cur.org ? `${cur.org} · ` : ""}{cur.sub}</em>
         </div>
         <div className="cx-count">
           <b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}
         </div>
+        <button className="cx-play" aria-label={stopped ? "Play slides" : "Pause slides"} onClick={() => setStopped((v) => !v)}>
+          <Icon name={stopped ? "play" : "pause"} />
+        </button>
         <button className="cx-nav" aria-label="Next" onClick={() => go(active + 1)}>
           <Icon name="chevronRight" />
         </button>

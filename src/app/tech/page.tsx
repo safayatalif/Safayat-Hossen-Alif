@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
+import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -10,16 +13,12 @@ import { TechMarquee } from "@/components/TechMarquee";
 import { TechGrid } from "@/components/TechGrid";
 import { TECH } from "@/data/tech";
 
-export const metadata: Metadata = pageMeta({
-  title: "Tech Stack",
-  description: "The languages, frameworks, databases and tools I use to ship products.",
-  path: "/tech",
-  image: "tech",
-});
+export const metadata: Metadata = pageMeta({ ...PAGE_META.tech, path: "/tech", image: "tech" });
 
 export default function TechPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Tech", path: "/tech" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead">

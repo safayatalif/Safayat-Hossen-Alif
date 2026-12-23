@@ -27,13 +27,13 @@ export const NAV = [
   { label: "Contact", href: "/contact", desc: "Start a project together" },
 ];
 
-export const SERVICES: { icon: IconName; title: string; desc: string; highlight?: boolean }[] = [
-  { icon: "sparkles", title: "AI Agents & Automation", desc: "Agents that plan, call tools and finish real work.", highlight: true },
-  { icon: "code", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },
-  { icon: "building", title: "Custom Software & ERP", desc: "Hospital and business systems built around you." },
-  { icon: "layout", title: "UI/UX Design", desc: "Clean interfaces, design systems and prototypes." },
-  { icon: "globe", title: "WordPress to Custom", desc: "Move off plugins to fast, custom code." },
-  { icon: "boxes", title: "APIs, Cloud & DevOps", desc: "Integrations, Docker and CI/CD to production." },
+export const SERVICES: { id: string; icon: IconName; title: string; desc: string; highlight?: boolean }[] = [
+  { id: "ai-agents", icon: "sparkles", title: "AI Agents & Automation", desc: "Agents that plan, call tools and finish real work.", highlight: true },
+  { id: "fullstack", icon: "code", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },
+  { id: "custom", icon: "building", title: "Custom Software & ERP", desc: "Hospital and business systems built around you." },
+  { id: "design", icon: "layout", title: "UI/UX Design", desc: "Clean interfaces, design systems and prototypes." },
+  { id: "wordpress", icon: "globe", title: "WordPress to Custom", desc: "Move off plugins to fast, custom code." },
+  { id: "api", icon: "boxes", title: "APIs, Cloud & DevOps", desc: "Integrations, Docker and CI/CD to production." },
 ];
 
 export const FOCUS: { scene: SceneKind; title: string; desc: string }[] = [
@@ -47,24 +47,34 @@ export const FOCUS: { scene: SceneKind; title: string; desc: string }[] = [
   { scene: "hospital", title: "Hospital systems", desc: "ERP for OPD, IPD, pharmacy, lab and billing." },
 ];
 
-export const SERVICES_FULL: { id: string; scene: SceneKind; title: string; desc: string; points: string[] }[] = [
-  { id: "ai-agents", scene: "agent", title: "AI Agent Development", desc: "Agents that reason, use your tools and data, and finish multi-step work with checks along the way.", points: ["Tool calling & guardrails", "Evaluation harness", "OpenAI & Claude"] },
-  { id: "automation", scene: "flow", title: "AI Automation & Workflows", desc: "Repetitive work turned into flows that run on their own, with a person only where it matters.", points: ["Forms → CRM → Slack", "Email & document flows", "Scheduled jobs"] },
-  { id: "voice", scene: "call", title: "Voice & Calling Agents", desc: "Phone agents that pick up, answer questions, book slots and pass hot calls to your team.", points: ["Inbound & outbound", "Live transcripts", "Calendar booking"] },
-  { id: "chat", scene: "inbox", title: "Chatbots & Chat Automation", desc: "WhatsApp, Instagram, Messenger and web chat answered from one inbox, day and night.", points: ["Unified inbox", "Auto-replies", "Human hand-off"] },
-  { id: "leads", scene: "leads", title: "Lead Capture & CRM Automation", desc: "Leads captured from every channel, scored by AI and routed to the right person.", points: ["Lead scoring", "CRM sync", "Follow-up sequences"] },
-  { id: "assistants", scene: "assistant", title: "Personal AI Assistants", desc: "A private assistant that keeps your calendar, inbox and to-dos moving.", points: ["Calendar & mail", "Reminders", "Daily briefs"] },
-  { id: "fullstack", scene: "code", title: "Full-Stack Web Development", desc: "Fast, typed web apps from the database to the last pixel.", points: ["Next.js & React", "NestJS & Laravel", "PostgreSQL"] },
-  { id: "custom", scene: "erp", title: "Custom Software & ERP", desc: "Business and hospital systems shaped around how your team really works.", points: ["Hospital ERP / HIS", "Inventory & HR", "Reports"] },
-  { id: "saas", scene: "saas", title: "Multi-Tenant SaaS", desc: "One secure codebase serving many customers, each with their own data and brand.", points: ["Tenant isolation", "Billing & plans", "Roles & access"] },
-  { id: "design", scene: "design", title: "UI/UX Design", desc: "Interfaces people understand at a glance, from wireframe to design system.", points: ["Wireframes", "Design systems", "Prototypes"] },
-  { id: "wordpress", scene: "migrate", title: "WordPress to Custom Development", desc: "WordPress care and fixes, or a clean move to custom code without losing SEO.", points: ["Care & fixes", "Safe migration", "SEO kept"] },
-  { id: "scraping", scene: "browser", title: "Web Scraping & Site Automation", desc: "Bots that log in, click through sites, collect data and fill forms for you.", points: ["Playwright bots", "Data extraction", "Form filling"] },
-  { id: "solar", scene: "solar", title: "Solar & Energy Software", desc: "Quote tools, client portals and energy dashboards for solar businesses.", points: ["Quote calculators", "Client portals", "Energy charts"] },
-  { id: "hospital", scene: "hospital", title: "Healthcare Systems", desc: "Clinical and billing software running in real hospitals every day.", points: ["OPD / IPD / LIS", "Pharmacy & billing", "EMR"] },
-  { id: "api", scene: "api", title: "API & Integrations", desc: "Secure APIs and clean links between your apps, payments and data.", points: ["REST APIs", "Stripe & PayPal", "Webhooks"] },
-  { id: "devops", scene: "deploy", title: "DevOps & Cloud", desc: "Reliable builds and releases, from Docker to monitoring.", points: ["Docker & Dokploy", "CI/CD", "Monitoring"] },
-  { id: "ecommerce", scene: "shop", title: "E-commerce & Payments", desc: "Stores and checkouts that load fast and convert, with AI-ready catalogs.", points: ["Shopify & WooCommerce", "Checkout", "Payments"] },
+/** fit: what the service suits. proof: projects on this site that show it. */
+export const SERVICES_FULL: { id: string; scene: SceneKind; title: string; desc: string; fit: string; points: string[]; proof?: string[] }[] = [
+  { id: "ai-agents", scene: "agent", title: "AI Agent Development", desc: "Agents that reason, use your tools and data, and finish multi-step work with checks along the way.", fit: "support answers, document checks and internal tasks with clear rules.", points: ["Tool calling & guardrails", "Evaluation harness", "OpenAI & Claude"], proof: ["formbridge", "giga-commerce"] },
+  { id: "automation", scene: "flow", title: "AI Automation & Workflows", desc: "Repetitive work turned into flows that run on their own, with a person only where it matters.", fit: "teams that copy the same data between forms, sheets, email and a CRM.", points: ["Forms → CRM → Slack", "Email & document flows", "Scheduled jobs"], proof: ["psw-energy", "get-project"] },
+  { id: "voice", scene: "call", title: "Voice & Calling Agents", desc: "Phone agents that pick up, answer questions, book slots and pass hot calls to your team.", fit: "businesses that miss calls while the team is busy or closed.", points: ["Inbound & outbound", "Live transcripts", "Calendar booking"] },
+  { id: "chat", scene: "inbox", title: "Chatbots & Chat Automation", desc: "WhatsApp, Instagram, Messenger and web chat answered from one inbox, day and night.", fit: "shops and services that answer the same questions every day.", points: ["Unified inbox", "Auto-replies", "Human hand-off"], proof: ["giga-commerce", "techno-care"] },
+  { id: "leads", scene: "leads", title: "Lead Capture & CRM Automation", desc: "Leads captured from every channel, scored by AI and routed to the right person.", fit: "sales teams that lose leads between the form and the first call.", points: ["Lead scoring", "CRM sync", "Follow-up sequences"], proof: ["get-project", "perth-solar-warehouse"] },
+  { id: "assistants", scene: "assistant", title: "Personal AI Assistants", desc: "A private assistant that keeps your calendar, inbox and to-dos moving.", fit: "founders and small teams whose day is spread over too many apps.", points: ["Calendar & mail", "Reminders", "Daily briefs"], proof: ["pengu"] },
+  { id: "fullstack", scene: "code", title: "Full-Stack Web Development", desc: "Fast, typed web apps from the database to the last pixel.", fit: "new products, customer portals and admin dashboards.", points: ["Next.js & React", "NestJS & Laravel", "PostgreSQL"], proof: ["tts-academy", "top-dentistry"] },
+  { id: "custom", scene: "erp", title: "Custom Software & ERP", desc: "Business and hospital systems shaped around how your team really works.", fit: "work that no ready-made tool fits without workarounds.", points: ["Hospital ERP / HIS", "Inventory & HR", "Reports"], proof: ["h360-hospital-erp", "giga-sourcing"] },
+  { id: "saas", scene: "saas", title: "Multi-Tenant SaaS", desc: "One secure codebase serving many customers, each with their own data and brand.", fit: "one product sold to many businesses, each with its own users and data.", points: ["Tenant isolation", "Billing & plans", "Roles & access"], proof: ["giga-rental-system", "vectorwiz"] },
+  { id: "design", scene: "design", title: "UI/UX Design", desc: "Interfaces people understand at a glance, from wireframe to design system.", fit: "products that work well but feel hard to use.", points: ["Wireframes", "Design systems", "Prototypes"], proof: ["guardian-life-insurance", "rizqara-restaurant"] },
+  { id: "wordpress", scene: "migrate", title: "WordPress to Custom Development", desc: "WordPress care and fixes, or a clean move to custom code without losing SEO.", fit: "sites slowed down by plugins, or ready to grow past WordPress.", points: ["Care & fixes", "Safe migration", "SEO kept"], proof: ["wp-ministry"] },
+  { id: "scraping", scene: "browser", title: "Web Scraping & Site Automation", desc: "Bots that log in, click through sites, collect data and fill forms for you.", fit: "research, price checks and forms that someone fills in by hand today.", points: ["Playwright bots", "Data extraction", "Form filling"] },
+  { id: "solar", scene: "solar", title: "Solar & Energy Software", desc: "Quote tools, client portals and energy dashboards for solar businesses.", fit: "installers who want quotes, documents and customers in one place.", points: ["Quote calculators", "Client portals", "Energy charts"], proof: ["psw-energy", "perth-solar-warehouse"] },
+  { id: "hospital", scene: "hospital", title: "Healthcare Systems", desc: "Clinical and billing software running in real hospitals every day.", fit: "hospitals and clinics that still move between paper and separate tools.", points: ["OPD / IPD / LIS", "Pharmacy & billing", "EMR"], proof: ["h360-hospital-erp", "divine-mercy-hospital"] },
+  { id: "api", scene: "api", title: "API & Integrations", desc: "Secure APIs and clean links between your apps, payments and data.", fit: "systems that should share data without anyone exporting a file.", points: ["REST APIs", "Stripe & PayPal", "Webhooks"], proof: ["divine-mercy-hospital", "psw-energy"] },
+  { id: "devops", scene: "deploy", title: "DevOps & Cloud", desc: "Reliable builds and releases, from Docker to monitoring.", fit: "teams whose releases are manual, slow or stressful.", points: ["Docker & Dokploy", "CI/CD", "Monitoring"], proof: ["perth-solar-warehouse", "expat-tax-abroad"] },
+  { id: "ecommerce", scene: "shop", title: "E-commerce & Payments", desc: "Stores and checkouts that load fast and convert, with AI-ready catalogs.", fit: "stores that need a faster checkout or a catalog AI assistants can read.", points: ["Shopify & WooCommerce", "Checkout", "Payments"], proof: ["giga-commerce", "rizqara-shop"] },
+];
+
+/** Questions on the Services page. Answers use only facts shown elsewhere on this site. */
+export const SERVICE_FAQ: { q: string; a: string }[] = [
+  { q: "What kind of projects do you take on?", a: "AI agents and automation, SaaS products, customer portals, business and hospital software, and websites. I can build a new product from the first idea to production, or work on one part of an existing system." },
+  { q: "How does a project run?", a: "In five steps: discover, architect, build, test and deploy. We agree on goals and scope first, then data models and APIs. After that I build in small releases, so you can see the product while it grows." },
+  { q: "Do you work with clients outside Bangladesh?", a: "Yes. I am based in Dhaka and work worldwide. Products I have worked on serve customers in Australia, the United States and the United Kingdom." },
+  { q: "Can you move my WordPress site to custom code without losing SEO?", a: "Keeping your search rankings is part of the plan: pages keep their address or get a redirect, and titles, descriptions and structured data move with the content. If WordPress still fits, I can also maintain and fix it." },
+  { q: "What should I send you to get started?", a: "A few lines are enough: what you want to build, who will use it, what exists today and when you need it. Links and screenshots help. You will find the form on the Contact page." },
 ];
 
 export const PROCESS: { icon: IconName; num: string; hash: string; type: string; title: string; desc: string; log: string }[] = [

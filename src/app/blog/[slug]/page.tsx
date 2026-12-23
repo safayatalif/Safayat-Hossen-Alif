@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/data/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Media } from "@/components/Media";
+import { ArticleBody, Rich } from "@/components/ArticleBody";
+import { CoverArt } from "@/components/CoverArt";
+import { JsonLd } from "@/components/JsonLd";
+import { PostRow } from "@/components/PostRow";
+import { Toc } from "@/components/Toc";
 import { Icon } from "@/components/icons";
-import { POSTS, getPost, type Block } from "@/data/posts";
+import { POSTS, getPost, relatedPosts } from "@/data/posts";
+import { breadcrumbLd, faqLd, personLd, postLd, websiteLd } from "@/data/schema";
+import { pageMeta } from "@/data/seo";
+import { plain } from "@/lib/article";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -16,114 +22,116 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return { title: "Article" };
-  return pageMeta({ title: p.title, description: p.excerpt, path: `/blog/${slug}`, image: `post-${slug}` });
+  return {
+    ...pageMeta({
+      title: p.metaTitle,
+      description: p.metaDescription,
+      path: `/blog/${slug}`,
+      image: `post-${slug}`,
+      article: { publishedTime: p.published, modifiedTime: p.updated, tags: p.keywords },
+    }),
+    keywords: p.keywords,
+  };
 }
 
-function BlockView({ b }: { b: Block }) {
-  switch (b.t) {
-    case "lead":
-      return <p className="lead">{b.text}</p>;
-    case "p":
-      return <p>{b.text}</p>;
-    case "h2":
-      return <h2>{b.text}</h2>;
-    case "quote":
-      return <blockquote>{b.text}</blockquote>;
-    case "ul":
-      return (
-        <ul>
-          {b.items.map((it, i) => (
-            <li key={i}><Icon name="check" /> {it}</li>
-          ))}
-        </ul>
-      );
-    case "embed":
-      if (!b.media.src) return null; // add an image/video src in data/posts.ts to show it
-      return (
-        <div className="embed">
-          <Media media={b.media} />
-          {b.caption && <div className="cap">{b.caption}</div>}
-        </div>
-      );
-    default:
-      return null;
-  }
-}
+const longDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export default async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) notFound();
 
-  const related = POSTS.filter((x) => x.slug !== slug).slice(0, 3);
+  const toc = [
+    ...p.content.flatMap((b) => (b.t === "h2" ? [{ id: b.id, text: plain(b.text) }] : [])),
+    { id: "common-questions", text: "Common questions" },
+  ];
 
   return (
     <>
+      <JsonLd
+        data={[
+          postLd(p),
+          faqLd(p.faq),
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: p.metaTitle, path: `/blog/${p.slug}` }]),
+          personLd,
+          websiteLd,
+        ]}
+      />
       <Nav />
-      <main>
+      <main className="article">
+        <div className="readbar" aria-hidden="true"><i /></div>
         <header className="pagehead">
-          <div className="read">
-            <div className="crumb">
-              <Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / Article
-            </div>
-            <div className="art-head">
-              <div className="eyebrow" style={{ justifyContent: "center" }}>{p.category}</div>
-              <h1>{p.title}</h1>
-              <div className="art-byline">
-                <span className="ba">SA</span>
-                <span>Safayat Hossen Alif</span>
-                <span>·</span>
-                <span>{p.date}</span>
-                <span>·</span>
-                <span>{p.read} read</span>
+          <div className="wrap">
+            <nav className="crumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / {p.category}
+            </nav>
+            <div className="a-head">
+              <div>
+                <h1>{p.title}</h1>
+                <p className="a-ex">{p.excerpt}</p>
+                <div className="a-by">
+                  <span>By <Link href="/about" rel="author">Safayat Hossen Alif</Link></span>
+                  <span><time dateTime={p.published}>{p.date}</time></span>
+                  <span>Updated <time dateTime={p.updated}>{longDate(p.updated)}</time></span>
+                  <span>{p.read} read</span>
+                </div>
+              </div>
+              <div className="a-art" aria-hidden="true">
+                <CoverArt title={p.title} tags={[p.category, p.read]} />
               </div>
             </div>
           </div>
-          <div className="art-hero">
-            {p.cover.kind === "image" && p.cover.src && (
-              <div className="art-bg" style={{ backgroundImage: `url(${p.cover.src})` }} aria-hidden="true" />
-            )}
-            <Media media={p.cover} className="art-cover" art={{ title: p.title, tags: [p.category, p.read], sub: "Blog" }} />
-          </div>
         </header>
 
-        <article className="read prose">
-          {p.content.map((b, i) => (
-            <BlockView key={i} b={b} />
-          ))}
-          <div className="art-tags">
-            <span className="tag">{p.category}</span>
-            <span className="tag">Engineering</span>
-            <span className="tag">Safayat H. Alif</span>
-          </div>
-          <div className="card author-card">
-            <span className="big-av">SA</span>
-            <div>
-              <h4>Safayat Hossen Alif</h4>
-              <p>Software Engineer building enterprise ERP, multi-tenant SaaS, and real-time systems. Writing about what I learn shipping production software.</p>
+        <div className="wrap a-grid">
+          <aside className="a-side"><Toc items={toc} /></aside>
+          <article className="prose">
+            <section className="a-answer" aria-labelledby="short-answer">
+              <h2 id="short-answer">Short answer</h2>
+              <p>{p.answer}</p>
+            </section>
+
+            <ArticleBody blocks={p.content} />
+
+            <section className="a-faq">
+              <h2 id="common-questions">Common questions</h2>
+              {p.faq.map((f) => (
+                <div key={f.q}>
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </section>
+
+            {p.sources.length > 0 && (
+              <section className="a-src">
+                <h2 id="sources">Sources</h2>
+                <ol>
+                  {p.sources.map((s) => (
+                    <li key={s.url}><Rich text={`[${s.title}](${s.url})`} /></li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            <div className="a-author">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/profile-about-cut.webp" alt="" width={941} height={1290} loading="lazy" />
+              <div>
+                <p className="a-author-n">Safayat Hossen Alif</p>
+                <p>Software Engineer in Dhaka. I build AI agents, multi-tenant SaaS and hospital ERP, and write about what it takes to keep them running.</p>
+                <Link className="link-arrow" href="/about">More about me <Icon name="arrowUpRight" /></Link>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
 
         <section className="sec">
           <div className="wrap">
-            <h2 className="sec-title" style={{ fontSize: 30 }}>Related articles</h2>
-            <div className="rel-grid">
-              {related.map((r) => (
-                <Link className="card bcard" key={r.slug} href={`/blog/${r.slug}`}>
-                  <div className="bmedia">
-                    <Media media={r.cover} art={{ title: r.title, tags: [r.category, r.read], sub: "Blog" }} />
-                    <span className="barrow"><Icon name="arrowUpRight" /></span>
-                  </div>
-                  <div className="bbody">
-                    <div className="bchips">
-                      <span className="bchip">{r.category}</span>
-                      <span className="bchip">{r.read}</span>
-                    </div>
-                    <h3>{r.title}</h3>
-                  </div>
-                </Link>
-              ))}
+            <h2 className="sec-title a-rel-t">Read next</h2>
+            <div className="posts posts-3">
+              {relatedPosts(p).map((r) => <PostRow key={r.slug} p={r} />)}
             </div>
           </div>
         </section>

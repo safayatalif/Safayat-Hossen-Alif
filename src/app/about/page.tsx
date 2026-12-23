@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
+import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -11,12 +14,7 @@ import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 import { LIVE_COUNT } from "@/data/projects";
 import { CoreStack } from "@/components/CoreStack";
 
-export const metadata: Metadata = pageMeta({
-  title: "About",
-  description: "Software Engineer building AI agents, SaaS products and hospital ERP, from first idea to production.",
-  path: "/about",
-  image: "about",
-});
+export const metadata: Metadata = pageMeta({ ...PAGE_META.about, path: "/about", image: "about" });
 
 export default function AboutPage() {
   const facts = [
@@ -32,6 +30,7 @@ export default function AboutPage() {
   ];
   return (
     <>
+      <JsonLd data={[{ "@type": "ProfilePage", mainEntity: { "@id": personLd["@id"] } }, breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead ab-head">
@@ -114,6 +113,7 @@ export default function AboutPage() {
                   <span className="sflair">my journey</span>
                   <div className="eyebrow">Experience</div>
                   <h2 className="sec-title">From hospital rollouts to shipping products</h2>
+                  <p className="sec-desc">I started on site, rolling out a hospital ERP and training the staff who use it. Then I moved into building that kind of software, and today I lead product delivery at Gigabit.</p>
                 </div>
                 <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
               </div>

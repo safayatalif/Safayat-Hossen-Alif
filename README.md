@@ -75,7 +75,6 @@ Media is defined as data, so you never edit layout code. A media item looks like
 1. Put your files in `public/` (e.g. `public/work/h360.png`, `public/work/h360.mp4`).
 2. Add the `src` to the matching item in:
    - `src/data/projects.ts` — each project's `cover` and `gallery`
-   - `src/data/posts.ts` — each post's `cover` and in-article `embed` blocks
 3. Done — the placeholder is replaced automatically.
 
 Your profile photos live at `public/profile-hero.webp` (hero cutout) and `public/profile-about-cut.webp` (About).
@@ -89,7 +88,8 @@ All real content lives in `src/data/`:
 - `site.ts` — name, contact, socials, stats, services, process, skills, experience, education, certifications, themes.
 - `projects.ts` — projects + case-study content (overview, features, architecture, gallery, info). Projects without a real `cover.src` show generated 3D cover art; add screenshots any time.
 - `tech.ts` — every technology and its detail page content.
-- `posts.ts` — blog posts + article body blocks.
+- `posts.ts` — blog post facts (search title, description, short answer, questions, sources). The text is in `src/content/blog/<slug>.ts`, format in `src/lib/article.ts`.
+- `meta.ts` — search titles and descriptions for every page and project. Run `python3 scripts/check-seo.py` after a change.
 
 Nav/footer, colors, type scale and spacing are in `src/app/globals.css` (`:root` theme tokens at the top).
 

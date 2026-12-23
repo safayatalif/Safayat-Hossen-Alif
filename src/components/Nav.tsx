@@ -76,7 +76,7 @@ export function Nav() {
             <div id="nav-mega" className="mega" aria-hidden={!mega}>
               <nav className="mega-grid" aria-label="Main">
                 {NAV.map((n, i) => (
-                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} tabIndex={mega ? 0 : -1} style={{ transitionDelay: mega ? `${30 + i * 22}ms` : "0ms" }}>
+                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} tabIndex={mega ? 0 : -1} style={{ ["--dl" as string]: `${20 + i * 18}ms` }}>
                     <em>{String(i + 1).padStart(2, "0")}</em>
                     <span className="ml-t">{n.label}<small>{n.desc}</small></span>
                     <Icon name="arrowUpRight" />
@@ -97,7 +97,7 @@ export function Nav() {
       </div>
       <div className={`mobile-menu${open ? " open" : ""}`} aria-hidden={!open}>
         {NAV.map((n, i) => (
-          <Link key={n.href} href={n.href} className={`mm-link${isActive(n.href) ? " active" : ""}`} style={{ transitionDelay: open ? `${60 + i * 35}ms` : "0ms" }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+          <Link key={n.href} href={n.href} className={`mm-link${isActive(n.href) ? " active" : ""}`} style={{ ["--dl" as string]: `${50 + i * 30}ms` }} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
             <em>{String(i + 1).padStart(2, "0")}</em>
             <span>{n.label}</span>
             <Icon name="arrowRight" />
