@@ -7,6 +7,8 @@ import { ServiceProof, type Proof } from "./ServiceProof";
 
 type Service = Omit<(typeof SERVICES_FULL)[number], "proof"> & { proof: Proof };
 
+const WIDE = () => window.innerWidth > 900;
+
 /**
  * The other services: names on the left, one shared stage on the right (an accordion on phones).
  * Pointing at a name, choosing it or opening the page with #id shows that service.
@@ -20,8 +22,8 @@ export function MoreServices({ items, start }: { items: Service[]; start: number
       const id = window.location.hash.slice(1);
       if (!items.some((s) => s.id === id)) return;
       setOn(id);
-      // opening one closes another, which moves the page on phones
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+      // on a wide screen show the whole stage, on a phone the opened name
+      requestAnimationFrame(() => document.getElementById(id)?.closest(WIDE() ? "ol" : "li")?.scrollIntoView({ block: "start" }));
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -35,7 +37,7 @@ export function MoreServices({ items, start }: { items: Service[]; start: number
     clearTimeout(timer.current);
     setOn(id);
     requestAnimationFrame(() => {
-      if (el.getBoundingClientRect().top < 90) el.parentElement?.scrollIntoView({ block: "start" });
+      if (!WIDE() && el.getBoundingClientRect().top < 90) el.parentElement?.scrollIntoView({ block: "start" });
     });
   };
 
@@ -50,7 +52,7 @@ export function MoreServices({ items, start }: { items: Service[]; start: number
             aria-controls={`${s.id}-panel`}
             onClick={(e) => choose(s.id, e.currentTarget)}
             onPointerEnter={(e) => {
-              if (e.pointerType !== "mouse" || window.innerWidth <= 900) return;
+              if (e.pointerType !== "mouse" || !WIDE()) return;
               // a short wait, so crossing other names on the way to the stage changes nothing
               clearTimeout(timer.current);
               timer.current = window.setTimeout(() => setOn(s.id), 140);
