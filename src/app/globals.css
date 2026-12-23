@@ -1982,7 +1982,6 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 .mega-foot .nav-btheme{display:none;flex:1 1 230px;justify-content:space-between;padding:0 4px 0 18px}
 .mega-foot .nav-btheme>span{font-family:var(--font-space);font-weight:600;font-size:14px}
 .mega-foot .nav-btheme .tbtn{width:40px;height:40px}
-.nav-mega-wrap:not(.open) .mega-foot{visibility:hidden}
 @media (max-width:1060px){.mega-foot{display:flex}}
 /* wide touch screens: a tap outside closes the panel, with nothing dimmed */
 @media (hover:none) and (min-width:901px){.nav-scrim{display:block;position:fixed;inset:0;z-index:-1;background:none;border:none;pointer-events:auto}}

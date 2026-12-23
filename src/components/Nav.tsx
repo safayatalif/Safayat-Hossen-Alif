@@ -38,7 +38,7 @@ export function Nav() {
   };
   // a click that lands just after the hover opened the panel should not shut it again
   const toggleMega = () => {
-    if (mega && Date.now() - hoveredAt.current < 500) return;
+    if (mega && Date.now() - hoveredAt.current < 1000) return;
     setMega((v) => !v);
   };
   useEffect(() => setMega(false), [path]);
