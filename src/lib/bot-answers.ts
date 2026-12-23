@@ -1,0 +1,94 @@
+import { EDUCATION, EXPERIENCE, SITE, STATS } from "@/data/site";
+
+/** Prepared answers for when the AI is off, busy or not allowed: matched by keywords, in English or Bangla. */
+const years = STATS[0].n;
+const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
+const [now, before] = [EXPERIENCE[0].company, EXPERIENCE[1].company];
+
+type Answer = { keys: string[]; en: string; bn: string };
+
+const ANSWERS: Answer[] = [
+  {
+    keys: ["hire", "contact", "email", "e-mail", "phone", "call", "reach", "price", "pricing", "cost", "rate", "quote", "budget", "book", "meeting", "available", "availability", "freelance", "jogajog", "যোগাযোগ", "ইমেইল", "ফোন", "দাম", "খরচ", "কাজ দিতে", "কাজ করাতে"],
+    en: `Safayat is available for new work. Write to ${SITE.email}, or send a letter from /contact and I'll fly it over.`,
+    bn: `সাফায়াত নতুন কাজ নিচ্ছেন। ${SITE.email} ঠিকানায় লিখতে পারেন, অথবা /contact পেজ থেকে চিঠি পাঠান।`,
+  },
+  {
+    keys: ["project", "portfolio", "best work", "example", "built", "made", "app", "website", "saas", "প্রজেক্ট", "প্রোজেক্ট", "বানিয়েছে", "ওয়েবসাইট"],
+    en: "VectorWiz turns artwork into vector files at /projects/vectorwiz, and Giga Rental System runs rental businesses at /projects/giga-rental-system. The full wall is on /projects.",
+    bn: "VectorWiz ছবি থেকে ভেক্টর ফাইল বানিয়ে দেয়, দেখুন /projects/vectorwiz পেজে। ভাড়ার ব্যবসার জন্য আছে /projects/giga-rental-system, আর সব কাজ /projects পেজে।",
+  },
+  {
+    keys: ["agent", "automation", "chatbot", "llm", "openai", "claude", " ai ", "এআই", "এজেন্ট", "অটোমেশন"],
+    en: "Safayat builds AI agents that call tools, check their work and finish real tasks, plus chat, voice and workflow automation. The details are on /services.",
+    bn: "সাফায়াত এমন এআই এজেন্ট বানান যারা টুল ব্যবহার করে, নিজের কাজ যাচাই করে আর কাজ শেষ করে। সাথে চ্যাট, ভয়েস আর কাজের অটোমেশনও আছে। বিস্তারিত /services পেজে।",
+  },
+  {
+    keys: ["service", "offer", "can he build", "build for me", "help me", "can you build", "do for me", "সার্ভিস", "সেবা", "কী করতে পারে", "কি করতে পারে"],
+    en: "AI agents and automation, full-stack web apps, multi-tenant SaaS, custom ERP, UI/UX design and moving WordPress sites to custom code. Everything is on /services.",
+    bn: "এআই এজেন্ট ও অটোমেশন, ফুল-স্ট্যাক ওয়েব অ্যাপ, SaaS, কাস্টম ERP, UI/UX ডিজাইন, আর WordPress থেকে কাস্টম কোডে যাওয়া। সব আছে /services পেজে।",
+  },
+  {
+    keys: ["hospital", "erp", "health", "h360", "হাসপাতাল"],
+    en: "Safayat built modules and tuned reports for H360, an ERP running in real hospitals, and rolled it out on-site. See /projects/h360-hospital-erp.",
+    bn: "H360 নামের একটা ERP কয়েকটা হাসপাতালে চলে। সাফায়াত তার মডিউল বানিয়েছেন, রিপোর্ট দ্রুত করেছেন আর হাসপাতালে গিয়ে চালু করেছেন। দেখুন /projects/h360-hospital-erp।",
+  },
+  {
+    keys: ["experience", "career", "job", "company", "work at", "years", "gigabit", "nextgen", "অভিজ্ঞতা", "চাকরি", "কোম্পানি", "কত বছর"],
+    en: `${years} years of shipping software. Safayat works at ${now} today, after building hospital systems at ${before} The whole line is on /experience.`,
+    bn: `সাফায়াত ${bnDigits(years)} বছর ধরে সফটওয়্যার বানাচ্ছেন। এখন কাজ করেন ${now}-এ, তার আগে ${before} কোম্পানিতে হাসপাতালের সিস্টেম বানিয়েছেন। পুরোটা /experience পেজে।`,
+  },
+  {
+    keys: ["tech", "stack", "skill", "language", "framework", "tool", "next.js", "nextjs", "react", "nest", "laravel", "python", "database", "স্কিল", "টেকনোলজি", "প্রযুক্তি"],
+    en: "Mostly TypeScript with Next.js, NestJS and PostgreSQL, plus Laravel, Docker and AI tools. Every tool has its own note on /tech.",
+    bn: "বেশির ভাগ কাজ TypeScript, Next.js, NestJS আর PostgreSQL দিয়ে। সাথে Laravel, Docker আর এআই টুল। পুরো তালিকা /tech পেজে।",
+  },
+  {
+    keys: ["education", "study", "studies", "university", "degree", "college", "cgpa", "certificate", "পড়াশোনা", "পড়াশোনা", "বিশ্ববিদ্যালয়", "ডিগ্রি"],
+    en: `${EDUCATION[0].title} at Southeast University, Dhaka, still ongoing, after a ${EDUCATION[1].title} at Shariatpur Polytechnic Institute. More on /experience.`,
+    bn: "সাফায়াত ঢাকার সাউথইস্ট বিশ্ববিদ্যালয়ে CSE-তে বি.এসসি. পড়ছেন। তার আগে শরীয়তপুর পলিটেকনিক থেকে CSE-তে ডিপ্লোমা করেছেন। আরও আছে /experience পেজে।",
+  },
+  {
+    keys: ["where", "location", "based", "live", "country", "city", "remote", "timezone", "কোথায়", "কোথায়", "ঠিকানা", "থাকে"],
+    en: `Safayat is based in ${SITE.shortLocation}, and works with teams worldwide.`,
+    bn: "সাফায়াত থাকেন ঢাকা, বাংলাদেশে, আর কাজ করেন সারা দুনিয়ার টিমের সাথে।",
+  },
+  {
+    keys: ["blog", "article", "post", "writing", "ব্লগ", "লেখা"],
+    en: "Safayat writes about coding agents, evals, MCP and Next.js. Pull up a chair at /blog.",
+    bn: "সাফায়াত কোডিং এজেন্ট, এআই পরীক্ষা, MCP আর Next.js নিয়ে লেখেন। পড়ুন /blog পেজে।",
+  },
+  {
+    keys: ["are you", "robot", "real person", "human", "your name", "তুমি কে", "আপনি কে", "রোবট"],
+    en: "I'm a robot. I live on this page and answer questions about Safayat's work from what's on this site.",
+    bn: "আমি একটা রোবট। এই সাইটেই থাকি, আর সাইটের তথ্য থেকে সাফায়াতের কাজ নিয়ে প্রশ্নের উত্তর দিই।",
+  },
+  {
+    keys: ["who", "safayat", "alif", "about", "introduce", "সাফায়াত", "সাফায়াত", "আলিফ", "কে "],
+    en: `${SITE.name} is a Software Engineer from Dhaka who builds AI agents, multi-tenant SaaS and hospital ERP. There's more on /about.`,
+    bn: "সাফায়াত হোসেন আলিফ ঢাকার একজন সফটওয়্যার ইঞ্জিনিয়ার। এআই এজেন্ট, SaaS আর হাসপাতালের ERP বানান। আরও আছে /about পেজে।",
+  },
+  {
+    keys: ["hello", "hi ", "hey", "salam", "হাই", "হ্যালো", "সালাম"],
+    en: "Hi there! Ask me about Safayat's projects, skills or how to start working together.",
+    bn: "হাই! সাফায়াতের প্রজেক্ট, স্কিল বা একসাথে কাজ শুরু করা নিয়ে জিজ্ঞাসা করুন।",
+  },
+];
+
+export const isBangla = (s: string) => /[\u0980-\u09FF]/.test(s);
+
+export function preparedAnswer(question: string) {
+  const q = ` ${question.normalize("NFC").toLowerCase().replace(/[?!.,।]/g, " ")} `;
+  const bn = isBangla(question);
+  let best: Answer | undefined;
+  let top = 0;
+  for (const a of ANSWERS) {
+    // Latin words must start at a word boundary ("app" but not "happy"); Bangla words take endings, so any place counts
+    const score = a.keys.filter((k) => q.includes(isBangla(k) || k.startsWith(" ") ? k.normalize("NFC") : ` ${k}`)).length;
+    if (score > top) [best, top] = [a, score];
+  }
+  if (best) return bn ? best.bn : best.en;
+  return bn
+    ? "এটা আমার জানা নেই। সাফায়াতকে সরাসরি জিজ্ঞাসা করতে পারেন /contact পেজ থেকে।"
+    : "I don't know that one. Ask Safayat directly from /contact and you'll get a real answer.";
+}

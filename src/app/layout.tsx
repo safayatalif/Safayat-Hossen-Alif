@@ -3,6 +3,7 @@ import "./globals.css";
 import "./scenes.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollFX } from "@/components/ScrollFX";
+import { BotBuddy } from "@/components/BotBuddy";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://safayatalif.dev"),
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
         <ThemeProvider>{children}</ThemeProvider>
         <ScrollFX />
+        <BotBuddy />
       </body>
     </html>
   );

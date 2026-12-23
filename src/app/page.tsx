@@ -15,7 +15,6 @@ import { Icon } from "@/components/icons";
 import { SERVICES } from "@/data/site";
 import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
-import { Bot } from "@/components/Bot";
 import { POSTS } from "@/data/posts";
 
 export default function HomePage() {
@@ -102,14 +101,13 @@ export default function HomePage() {
         </section>
 
         {/* FOCUS AREAS */}
-        <section className="sec" id="focus">
+        <section className="sec" id="focus" data-bot-say="on it, boss">
           <div className="wrap">
             <Reveal>
               <span className="sflair">what I work on</span>
               <div className="eyebrow">Focus</div>
               <h2 className="sec-title">AI agents, automation &amp; real systems</h2>
             </Reveal>
-            <Bot className="focus-bot" say="on it, boss" />
             <Reveal delay={80}>
               <FocusShowcase />
             </Reveal>
