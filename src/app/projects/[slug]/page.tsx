@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
+import { PROJECT_META } from "@/data/meta";
+import { breadcrumbLd, personLd, projectLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
@@ -20,7 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return { title: "Project" };
-  return pageMeta({ title: `${p.title}: ${p.cat}`, description: p.excerpt, path: `/projects/${slug}`, image: `project-${slug}` });
+  const m = PROJECT_META[slug] ?? { title: `${p.title}: ${p.cat}`, description: p.excerpt };
+  return pageMeta({ ...m, path: `/projects/${slug}`, image: `project-${slug}` });
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,6 +42,14 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <JsonLd
+        data={[
+          projectLd(p, PROJECT_META[slug]?.description ?? p.excerpt),
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }, { name: p.title, path: `/projects/${p.slug}` }]),
+          personLd,
+          websiteLd,
+        ]}
+      />
       <Nav />
       <main>
         <header className="pagehead">

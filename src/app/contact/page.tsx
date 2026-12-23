@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
+import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -8,16 +11,12 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { SITE } from "@/data/site";
 
-export const metadata: Metadata = pageMeta({
-  title: "Contact",
-  description: "Get in touch with Safayat Hossen Alif for engineering work and collaborations.",
-  path: "/contact",
-  image: "contact",
-});
+export const metadata: Metadata = pageMeta({ ...PAGE_META.contact, path: "/contact", image: "contact" });
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead">
@@ -31,9 +30,9 @@ export default function ContactPage() {
               <Reveal>
                 <div>
                   <div className="eyebrow">Contact</div>
-                  <h2 className="ct-title">Let&apos;s build<br />something solid</h2>
+                  <h1 className="ct-title">Let&apos;s build<br />something solid</h1>
                   <p className="ct-desc">
-                    Got a product, platform or system in mind? Write me a letter.
+                    Tell me what you want to build, who will use it and when you need it. A few lines are enough to start.
                   </p>
                   <div className="mailscene" aria-hidden="true">
                     <div className="ms-stage">

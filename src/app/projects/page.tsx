@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
+import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -9,16 +12,12 @@ import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { HOME_PROJECTS, LIVE_COUNT, sxItems } from "@/data/projects";
 import { Sx } from "@/components/Sx";
 
-export const metadata: Metadata = pageMeta({
-  title: "Projects",
-  description: "Live SaaS products, portals, websites, hospital ERP and open-source projects I have built.",
-  path: "/projects",
-  image: "projects",
-});
+export const metadata: Metadata = pageMeta({ ...PAGE_META.projects, path: "/projects", image: "projects" });
 
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead">

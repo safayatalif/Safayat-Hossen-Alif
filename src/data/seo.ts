@@ -29,10 +29,13 @@ export function pageMeta({
   absolute?: boolean;
   article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
 }): Metadata {
-  const shareTitle = absolute ? title : `${title} · ${SITE.name}`;
+  // the name goes after the title only when the whole title still fits in a search result (60 characters)
+  const withName = `${title} · ${SITE.name}`;
+  const full = absolute || withName.length > 60 ? title : withName;
+  const shareTitle = full;
   const images = [{ url: ogImage(image), width: 1200, height: 630, alt: shareTitle }];
   return {
-    title: absolute ? { absolute: title } : title,
+    title: { absolute: full },
     description,
     alternates: { canonical: path },
     openGraph: {

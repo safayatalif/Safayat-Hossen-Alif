@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
+import { personLd, websiteLd } from "@/data/schema";
+import { JsonLd } from "@/components/JsonLd";
+import { PostRow } from "@/components/PostRow";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
@@ -9,28 +13,25 @@ import { Sx } from "@/components/Sx";
 import { WorkProcess } from "@/components/WorkProcess";
 import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
-import { Media } from "@/components/Media";
 import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
-import { HOME_PROJECTS, LIVE_PROJECTS, sxItems } from "@/data/projects";
+import { HOME_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { SERVICES } from "@/data/site";
 import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
 import { POSTS } from "@/data/posts";
 
-export const metadata: Metadata = pageMeta({
-  title: "Safayat Hossen Alif — Software Engineer",
-  description: "Software Engineer in Dhaka building AI agents, SaaS platforms and hospital ERP, from the first idea to production.",
-  path: "/",
-  image: "home",
-  absolute: true,
-});
+export const metadata: Metadata = pageMeta({ ...PAGE_META.home, path: "/", image: "home" });
+
+/** the first slider shows the strongest projects, the second one the other live products */
+const HOME_FEATURED = 10;
 
 export default function HomePage() {
   const posts = POSTS.slice(0, 3);
   return (
     <>
+      <JsonLd data={[personLd, websiteLd]} />
       <Nav />
       <main>
         {/* HERO */}
@@ -105,7 +106,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Sx kind="stair" items={sxItems(HOME_PROJECTS)} label="Selected projects" />
+              <Sx kind="stair" items={sxItems(HOME_PROJECTS.slice(0, HOME_FEATURED))} label="Selected projects" />
             </Reveal>
           </div>
         </section>
@@ -143,7 +144,7 @@ export default function HomePage() {
               {SERVICES.map((s, i) => (
                 <li key={s.title}>
                   <Reveal delay={i * 70}>
-                    <Link className="srow" href="/services">
+                    <Link className="srow" href={`/services#${s.id}`}>
                       <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
                       <h3 className="srow-t">{s.title}</h3>
                       <p className="srow-d">{s.desc}</p>
@@ -189,7 +190,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Sx kind="fan" items={sxItems([...LIVE_PROJECTS].reverse())} label="Live products" delay={4200} />
+              <Sx kind="fan" items={sxItems(HOME_PROJECTS.slice(HOME_FEATURED).filter((p) => p.live))} label="Live products" delay={4200} />
             </Reveal>
           </div>
         </section>
@@ -213,29 +214,10 @@ export default function HomePage() {
                 </Link>
               </div>
             </Reveal>
-            <div className="blog-grid">
+            <div className="posts posts-3">
               {posts.map((p, i) => (
                 <Reveal key={p.slug} delay={i * 70}>
-                  <Link className="card bcard" href={`/blog/${p.slug}`}>
-                    <div className="bmedia">
-                      <Media media={p.cover} art={{ title: p.title, tags: [p.category, p.read], sub: "Blog" }} />
-                      <span className="barrow"><Icon name="arrowUpRight" /></span>
-                    </div>
-                    <div className="bbody">
-                      <div className="bchips">
-                        <span className="bchip">{p.category}</span>
-                        <span className="bchip">{p.read}</span>
-                      </div>
-                      <h3>{p.title}</h3>
-                      <div className="bauthor">
-                        <span className="ba">SA</span>
-                        <div>
-                          <div className="bn">Safayat H. Alif</div>
-                          <div className="bd">{p.date}</div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
+                  <PostRow p={p} />
                 </Reveal>
               ))}
             </div>

@@ -1,212 +1,316 @@
 import type { Media } from "./projects";
-
-export type Block =
-  | { t: "lead" | "p" | "h2" | "quote"; text: string }
-  | { t: "ul"; items: string[] }
-  | { t: "embed"; media: Media; caption?: string };
+import { countWords, parseArticle, type Block } from "@/lib/article";
+import harnessEngineeringCodingAgents from "@/content/blog/harness-engineering-coding-agents";
+import evalDrivenDevelopmentAiAgents from "@/content/blog/eval-driven-development-ai-agents";
+import mcpConnectingAgentsToRealSystems from "@/content/blog/mcp-connecting-agents-to-real-systems";
+import nextjs164CacheComponents from "@/content/blog/nextjs-16-4-cache-components";
+import multiTenantArchitectureHealthcareSaas from "@/content/blog/multi-tenant-architecture-healthcare-saas";
+import realTimeAtScaleSocketioRedisBullmq from "@/content/blog/real-time-at-scale-socketio-redis-bullmq";
+import optimizingOracleQueriesClinicalWorkflows from "@/content/blog/optimizing-oracle-queries-clinical-workflows";
+import structuringNestjsNextjsForScale from "@/content/blog/structuring-nestjs-nextjs-for-scale";
+import fromImplementationEngineerToLead from "@/content/blog/from-implementation-engineer-to-lead";
+import shippingFasterWithAiAssistedWorkflows from "@/content/blog/shipping-faster-with-ai-assisted-workflows";
 
 export type Post = {
   slug: string;
   title: string;
+  /** browser and search title, 60 characters at most */
+  metaTitle: string;
+  /** search description, 120 to 160 characters */
+  metaDescription: string;
+  keywords: string[];
   category: string;
-  /** reading time, counted from the text */
-  read: string;
+  /** shown on the page */
   date: string;
+  /** the same month for search engines (YYYY-MM) */
+  published: string;
+  /** last real change to the text (YYYY-MM-DD) */
+  updated: string;
   excerpt: string;
+  /** the answer in two or three sentences, shown at the top and easy to quote */
+  answer: string;
+  faq: { q: string; a: string }[];
+  sources: { title: string; url: string }[];
+  related: string[];
   cover: Media;
   content: Block[];
+  /** reading time and word count, counted from the text */
+  read: string;
+  words: number;
 };
 
-const DRAFTS: Omit<Post, "read">[] = [
+type Draft = Omit<Post, "content" | "read" | "words"> & { body: string };
+
+const DRAFTS: Draft[] = [
   {
     slug: "harness-engineering-coding-agents",
     title: "Harness Engineering: The Setup Around a Coding Agent Matters More Than the Model",
+    metaTitle: "Harness Engineering for AI Coding Agents: A Guide",
+    metaDescription: "Learn what an AI coding harness is, its four layers (context, tools, checks, boundaries), and how to add one to an existing codebase in five steps.",
+    keywords: ["harness engineering", "AI coding agents", "AGENTS.md", "agent sandboxing", "coding agent setup"],
     category: "AI Engineering",
     date: "Dec 2026",
+    published: "2026-12",
+    updated: "2026-12-23",
     excerpt: "Frontier models are getting closer to each other. What now decides the quality of agent-written code is the harness you build around it.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "A year ago the first question about any coding agent was which model it ran on. Today I care far more about what surrounds the model: the context it gets, the tools it may call, the checks its work has to pass, and the place it runs." },
-      { t: "p", text: "In November 2026 Gartner named harness engineering as one of the top software engineering trends for the coming years. Its prediction is that by 2028, organizations with AI coding harness infrastructure will see 60% fewer post-deployment defects than those without, and that the harness will matter more to output quality than the choice of model as frontier models converge." },
-      { t: "h2", text: "What a harness actually is" },
-      { t: "p", text: "A harness is everything an agent touches between your prompt and a merged pull request. None of it is exotic. Most of it is the same discipline we already expect from human engineers, written down so a machine can follow it." },
-      { t: "ul", items: ["Context: project rules, architecture notes and conventions the agent reads before it starts.", "Tools: a small, well-described set of actions, such as running tests, querying a schema or opening a PR.", "Checks: type checks, linters, unit tests and evals that every change has to pass.", "Boundaries: a sandbox, scoped credentials and clear limits on what can reach production."] },
-      { t: "h2", text: "Why it beats model shopping" },
-      { t: "p", text: "Swapping models changes the voice of the output. A good harness changes whether the output is correct. When an agent can run the tests itself, read the failure and try again, the loop catches most mistakes before a reviewer ever sees them." },
-      { t: "quote", text: "An agent is only as reliable as the feedback it gets before it says it is done." },
-      { t: "h2", text: "Where I would start" },
-      { t: "ul", items: ["Write a short rules file for the repo: stack, folder layout, naming, what never to touch.", "Make the full test and type-check run one command, so the agent always uses it.", "Give the agent a sandboxed environment with its own database, never shared credentials.", "Review the diff, not the chat. The pull request is still the unit of trust."] },
-      { t: "p", text: "None of this needs a new framework. It needs the same care we put into CI, pointed at a new kind of contributor." },
+    answer:
+      "An AI coding harness is everything around the model that makes its code reliable: the context it reads, the tools it can call, the checks its work must pass and the sandbox it runs in. It matters more than the choice of model because it lets the agent find and fix its own mistakes before a person reviews them.",
+    faq: [
+      { q: "What is harness engineering?", a: "Harness engineering is the work of building the setup around an AI coding agent: project context, tools, automatic checks and safe limits. The goal is that wrong code gets caught and corrected before a person has to review it." },
+      { q: "Do I need a special framework to build a harness?", a: "No. A short rules file, one command that runs all checks, and a container with a test database cover most of it. These help human developers as well." },
+      { q: "What should go into an AGENTS.md file?", a: "Only facts and rules the agent cannot guess from the code: the stack, the check command, what never to touch, and links to deeper documents. Keep it short and move anything a linter can enforce into the linter." },
     ],
+    sources: [
+      { title: "Gartner: Top Strategic Technology Trends in Software Engineering for 2026 and Beyond", url: "https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond" },
+      { title: "Anthropic: Writing effective tools for agents", url: "https://anthropic.com/engineering/writing-tools-for-agents" },
+    ],
+    related: ["eval-driven-development-ai-agents", "shipping-faster-with-ai-assisted-workflows", "mcp-connecting-agents-to-real-systems"],
+    cover: { kind: "image" },
+    body: harnessEngineeringCodingAgents,
   },
   {
     slug: "eval-driven-development-ai-agents",
     title: "Eval-Driven Development: Testing AI Agents Like Real Software",
+    metaTitle: "Eval-Driven Development: How to Test AI Agents",
+    metaDescription: "A practical guide to evals for AI agents: how they differ from unit tests, how many cases to start with, which grader to use, and pass@k explained.",
+    keywords: ["eval-driven development", "AI agent evaluation", "LLM evals", "agent testing", "pass@k"],
     category: "AI Engineering",
     date: "Dec 2026",
-    excerpt: "Unit tests tell you the code runs. Evals tell you the agent still does the right thing. Here is how I think about building them in from day one.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "Agents fail quietly. The code compiles, the API returns 200, and the answer is still wrong. Evals are how you catch that before your users do." },
-      { t: "p", text: "Gartner expects eval-driven development to go from less than 20% of software engineering teams in 2026 to 70% by 2028. That matches what I see: as soon as an agent does something that matters, people start asking how you know it still works after the next prompt change." },
-      { t: "h2", text: "Tests versus evals" },
-      { t: "p", text: "A unit test checks a fixed input against a fixed output. An eval checks behaviour across a set of realistic cases where more than one answer can be right. You need both. Tests protect the plumbing; evals protect the judgement." },
-      { t: "h2", text: "Building the first eval set" },
-      { t: "ul", items: ["Collect 20 to 50 real tasks the agent must handle, including the awkward ones.", "Write down what a good result looks like for each, as checks rather than one exact string.", "Grade with code where you can: did it call the right tool, with valid arguments, in the right order?", "Use a model as a grader only for the parts code cannot judge, and spot-check its grades."] },
-      { t: "h2", text: "Make it part of the loop" },
-      { t: "p", text: "Run the evals on every change to a prompt, a tool description or a model version, the same way CI runs tests on every commit. Track the score over time. A drop of a few points is a regression, even if every unit test is green." },
-      { t: "quote", text: "If you cannot measure an agent, you are not changing it. You are gambling with it." },
-      { t: "p", text: "The goal is not a perfect score. It is knowing, before you ship, whether today's change made things better or worse." },
+    published: "2026-12",
+    updated: "2026-12-23",
+    excerpt: "Unit tests tell you the code runs. Evals tell you the agent still does the right thing. Here is how to build them in from day one.",
+    answer:
+      "Eval-driven development means you test an AI agent against a set of realistic tasks and let the score decide whether a change ships. Start with 20 to 50 tasks taken from real failures, check the outcome instead of the exact steps, run each task several times, and run the set on every prompt, tool or model change.",
+    faq: [
+      { q: "What is the difference between an eval and a unit test?", a: "A unit test checks a fixed input against one exact result. An eval checks behaviour on realistic tasks where several answers can be right, runs each task more than once and gives you a success rate." },
+      { q: "How many eval cases do I need?", a: "20 to 50 simple tasks drawn from real failures are a good start. Add new cases whenever a user finds a problem." },
+      { q: "Can a language model grade another model?", a: "Yes, for things code cannot judge, such as tone or completeness. Give it a clear rubric and compare its grades with a person's on a sample." },
     ],
+    sources: [
+      { title: "Anthropic: Demystifying evals for AI agents", url: "https://anthropic.com/engineering/demystifying-evals-for-ai-agents" },
+      { title: "Gartner: Top Strategic Technology Trends in Software Engineering for 2026 and Beyond", url: "https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond" },
+    ],
+    related: ["harness-engineering-coding-agents", "mcp-connecting-agents-to-real-systems", "shipping-faster-with-ai-assisted-workflows"],
+    cover: { kind: "image" },
+    body: evalDrivenDevelopmentAiAgents,
   },
   {
     slug: "mcp-connecting-agents-to-real-systems",
     title: "MCP in Practice: Connecting AI Agents to Real Systems",
+    metaTitle: "MCP in Practice: Connect AI Agents to Real Systems",
+    metaDescription: "How to design MCP tools an AI agent can use, what changed in the stateless 2026-07-28 spec, when you need MCP at all, and how to keep a server safe.",
+    keywords: ["Model Context Protocol", "MCP server", "MCP 2026-07-28", "AI agent tools", "MCP security"],
     category: "AI Engineering",
     date: "Dec 2026",
-    excerpt: "The Model Context Protocol has become the common way to give agents tools and data. Some practical notes on designing servers that agents can actually use.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "Every agent I build eventually needs to reach something real: a database, a CRM, a calendar, an internal API. The Model Context Protocol gives that connection one shape, so a tool built once works across many clients." },
-      { t: "p", text: "Anthropic released MCP in November 2024. It connects clients, such as chat apps, IDEs and coding agents, to servers that expose data and tools. It is often described as the USB-C port for AI apps, and in 2026 it has become the default way most tools plug into agents." },
-      { t: "h2", text: "Design tools for an agent, not a human" },
-      { t: "p", text: "A human can skim a messy API and guess. An agent reads your tool names and descriptions literally. Clear names, tight argument schemas and short, precise descriptions do more for reliability than any prompt trick." },
-      { t: "ul", items: ["One tool per clear action, rather than one tool with ten modes.", "Return only what the agent needs next, not the whole record.", "Make errors readable, so the agent can fix its own call and retry.", "Prefer read tools first; add write tools once you trust the flow."] },
-      { t: "h2", text: "Start inside your own walls" },
-      { t: "p", text: "Most real MCP use today is internal. When you control both the server and the client, you can build for what that client supports. Public servers have to work with the weakest client, and some newer features are still not supported everywhere." },
-      { t: "h2", text: "Treat security as part of the design" },
-      { t: "p", text: "An MCP server is a door into your systems. Scope credentials per user, log every call, keep destructive actions behind a confirmation, and run servers inside a boundary you trust. The protocol makes connecting easy; deciding what should be connected is still your job." },
-      { t: "quote", text: "The hard part is rarely the protocol. It is deciding what the agent should see and what it should be allowed to do." },
+    published: "2026-12",
+    updated: "2026-12-23",
+    excerpt: "The Model Context Protocol has become the common way to give agents tools and data. Practical notes on designing servers that agents can actually use.",
+    answer:
+      "The Model Context Protocol (MCP) is an open standard that connects AI apps to tools and data through one common interface. A good MCP server offers a few tools built around real jobs, returns short and readable results, gives errors the agent can act on, and checks the user's permissions on the server.",
+    faq: [
+      { q: "What is MCP used for?", a: "MCP lets AI apps such as chat tools, IDEs and agents use external systems, for example databases, CRMs and internal APIs, through one shared protocol instead of a custom integration for each app." },
+      { q: "What changed in the 2026-07-28 MCP specification?", a: "MCP became stateless. The initialize handshake and the session header were removed, requests describe themselves, and lists can be cached. Roots, Sampling, Logging and the HTTP+SSE transport are deprecated but keep working for at least twelve months." },
+      { q: "Is MCP better than function calling?", a: "They solve different problems. Function calling is simpler for one agent in one codebase. MCP is worth it when several clients or teams need the same tools." },
     ],
+    sources: [
+      { title: "Model Context Protocol blog: the 2026-07-28 specification", url: "https://blog.modelcontextprotocol.io/posts/2026-07-28/" },
+      { title: "Anthropic: Writing effective tools for agents", url: "https://anthropic.com/engineering/writing-tools-for-agents" },
+      { title: "MCP specification version timeline", url: "https://hidekazu-konishi.com/entry/mcp_specification_version_timeline.html" },
+    ],
+    related: ["harness-engineering-coding-agents", "eval-driven-development-ai-agents", "multi-tenant-architecture-healthcare-saas"],
+    cover: { kind: "image" },
+    body: mcpConnectingAgentsToRealSystems,
   },
   {
     slug: "nextjs-16-4-cache-components",
     title: "Next.js 16.4 and Cache Components: What Changes in the App Router",
+    metaTitle: "Next.js 16.4 Cache Components: A Practical Guide",
+    metaDescription: "What changes in Next.js 16.4: use cache and cacheLife, ensureStatic, navigation() and prefetch(), with code examples and a safe migration order.",
+    keywords: ["Next.js 16.4", "Cache Components", "use cache", "ensureStatic", "App Router caching"],
     category: "Frontend",
     date: "Dec 2026",
-    excerpt: "Caching in the App Router is becoming opt-in and explicit. A short guide to use cache, ensureStatic and the new prefetch controls.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "Implicit caching was the part of the App Router that surprised people most. With Next.js 16.4, released in October 2026, the Next.js team now recommends Cache Components for every app, and says it will become the default in Next.js 17." },
-      { t: "h2", text: "The idea in one line" },
-      { t: "p", text: "You mark the parts of your component tree that may be cached with the use cache directive, and decide how long with cacheLife. The Next.js team describes it as a component-level version of the Cache-Control header. Everything you do not mark renders at request time." },
-      { t: "p", text: "That means one page can mix a cached, prerendered article with a personal, request-time avatar, streamed in the same response. Caching stops being something that happens to you and becomes something you write." },
-      { t: "h2", text: "New in 16.4" },
-      { t: "ul", items: ["ensureStatic: a route or layout setting that fails the build if dynamic content sneaks into a page you want fully static.", "navigation() and prefetch(): ways to keep heavy cached content out of a prefetch until the user actually navigates.", "next upgrade --agent: guidance that lets a coding agent upgrade an app step by step and check that it still works.", "React 19.3, with stable View Transitions, plus smaller Turbopack bundles and caches."] },
-      { t: "h2", text: "How I would adopt it" },
-      { t: "p", text: "New apps from create-next-app already have it on, so start there. For an existing app, turn it on in a branch, mark your slow data functions with use cache first, and add ensureStatic to marketing and blog layouts so a stray dynamic call cannot quietly raise your server costs." },
-      { t: "quote", text: "Explicit caching is more typing on day one and far less debugging on day ninety." },
+    published: "2026-12",
+    updated: "2026-12-23",
+    excerpt: "Caching in the App Router is becoming opt-in and explicit. A guide to use cache, ensureStatic and the new prefetch controls, with a migration plan.",
+    answer:
+      "Cache Components make caching in the Next.js App Router explicit: nothing is cached until you mark it with the \"use cache\" directive and choose a lifetime with cacheLife. Since version 16.4 the Next.js team recommends them for every app, new projects have them on by default, and they become the default in Next.js 17.",
+    faq: [
+      { q: "What are Cache Components in Next.js?", a: "Cache Components are a caching model where you mark components or functions with \"use cache\" and set how long the result may be reused. Everything else renders at request time, and one page can mix both." },
+      { q: "How do I enable Cache Components?", a: "Set cacheComponents: true and partialPrefetching: true in next.config.ts. New apps made with create-next-app on 16.4 or later already have the model enabled." },
+      { q: "What does ensureStatic do?", a: "It makes the build fail when dynamic content appears in a route that must stay static. You can set it on a page or on a layout to cover every page below it." },
     ],
+    sources: [
+      { title: "Next.js 16.4 release post", url: "https://nextjs.org/blog/next-16-4" },
+    ],
+    related: ["structuring-nestjs-nextjs-for-scale", "multi-tenant-architecture-healthcare-saas", "real-time-at-scale-socketio-redis-bullmq"],
+    cover: { kind: "image" },
+    body: nextjs164CacheComponents,
   },
   {
     slug: "multi-tenant-architecture-healthcare-saas",
     title: "Designing Multi-Tenant Architecture for Healthcare SaaS",
+    metaTitle: "Multi-Tenant Architecture for Healthcare SaaS",
+    metaDescription: "Compare silo, bridge and pool models for healthcare SaaS, enforce tenant isolation with PostgreSQL row-level security, and avoid three common mistakes.",
+    keywords: ["multi-tenant architecture", "healthcare SaaS", "row-level security", "tenant isolation", "PostgreSQL RLS"],
     category: "Architecture",
     date: "Oct 2026",
-    excerpt:
-      "How to isolate tenants, share schemas safely, and keep clinical data secure as a platform scales across many hospital clients.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "Building SaaS for hospitals means two things are always true at once: every client wants it to feel like their own system, and none of them can ever see another's data. Multi-tenancy is how you deliver both from a single codebase." },
-      { t: "p", text: "When I started working on hospital systems, each deployment was effectively its own install. That works for a handful of sites, but it does not scale: every fix has to be rolled out everywhere by hand, and the cost of onboarding a new client stays high. Multi-tenant architecture flips that — one application, one deployment, many isolated tenants." },
-      { t: "h2", text: "Choosing an isolation model" },
-      { t: "p", text: "There are three common approaches, and the right answer depends on how strict your data boundaries need to be and how many tenants you expect." },
-      { t: "ul", items: ["Shared schema with a tenant ID on every row — simplest, cheapest, needs disciplined query filters.", "Schema per tenant — stronger isolation, more migration overhead.", "Database per tenant — maximum isolation, highest operational cost."] },
-      { t: "h2", text: "Keeping clinical data secure" },
-      { t: "p", text: "Healthcare raises the stakes. Row-level filtering has to be enforced at the data layer, not left to individual queries, and every API call must resolve the tenant from a trusted source — never from client input alone." },
-      { t: "quote", text: "The safest tenant filter is the one a developer cannot forget to write." },
-      { t: "h2", text: "Where I'd start today" },
-      { t: "p", text: "For most new healthcare SaaS, a shared schema with rigorously enforced tenant scoping and room to promote large tenants to their own database later gives the best balance of speed and safety. Build the isolation into the framework once, and every feature after that inherits it for free." },
+    published: "2026-10",
+    updated: "2026-12-23",
+    excerpt: "How to isolate tenants, share schemas safely, and keep clinical data secure as a platform scales across many hospital clients.",
+    answer:
+      "For most new healthcare SaaS products, start with shared tables that carry a tenant ID, and let the database enforce the separation with row-level security. Take the tenant only from the signed-in session, log every access to patient data, and keep the option to move a large hospital to its own database later.",
+    faq: [
+      { q: "Which multi-tenant model is best for healthcare?", a: "There is no single best one. Shared tables with row-level security are the cheapest to run and update. A separate database per hospital gives the strongest separation and suits clients whose rules demand it." },
+      { q: "Is row-level security enough to isolate tenants?", a: "It is a strong safety net, but only if the app connects with a role that is subject to the policies and sets the tenant for each transaction. You also have to cover files, caches, search indexes and background jobs." },
+      { q: "Can one tenant move to its own database later?", a: "Yes, if you plan for it: use IDs that are unique across tenants and never join data between tenants." },
     ],
+    sources: [
+      { title: "AWS: Multi-tenant data isolation with PostgreSQL row-level security", url: "https://aws.amazon.com/blogs/database/multi-tenant-data-isolation-with-postgresql-row-level-security" },
+      { title: "AWS Prescriptive Guidance: Row-level security recommendations", url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/saas-multitenant-managed-postgresql/rls.html" },
+      { title: "45 CFR 164.312: Technical safeguards", url: "https://www.law.cornell.edu/cfr/text/45/164.312" },
+    ],
+    related: ["optimizing-oracle-queries-clinical-workflows", "structuring-nestjs-nextjs-for-scale", "from-implementation-engineer-to-lead"],
+    cover: { kind: "image" },
+    body: multiTenantArchitectureHealthcareSaas,
   },
   {
     slug: "real-time-at-scale-socketio-redis-bullmq",
-    title: "Real-Time at Scale with Socket.IO, Redis & BullMQ",
+    title: "Real-Time at Scale with Socket.IO, Redis and BullMQ",
+    metaTitle: "Real-Time Node.js: Socket.IO, Redis and BullMQ",
+    metaDescription: "Build real-time Node.js apps that scale: Socket.IO rooms, Redis Streams or Pub/Sub, lost connections, safe BullMQ jobs and bids that arrive together.",
+    keywords: ["Socket.IO scaling", "Redis Streams adapter", "BullMQ", "real-time Node.js", "background jobs"],
     category: "Real-Time",
     date: "Sep 2026",
+    published: "2026-09",
+    updated: "2026-12-23",
     excerpt: "Wiring live updates and reliable background workers without overloading the main request path.",
-    cover: { kind: "video" },
-    content: [
-      { t: "lead", text: "Real-time features feel like magic to users and like a scaling problem to engineers. The trick is to keep the live layer thin and push the heavy work off the request path." },
-      { t: "p", text: "A reliable real-time stack usually has three parts: a socket layer for pushing updates, a cache / pub-sub layer so multiple server instances stay in sync, and a job queue so slow work never blocks a response." },
-      { t: "h2", text: "Socket.IO for the live layer" },
-      { t: "p", text: "Socket.IO handles the connection lifecycle and rooms. The key discipline is to emit small, specific events to specific rooms — not broadcast everything to everyone." },
-      { t: "h2", text: "Redis to keep instances in sync" },
-      { t: "p", text: "Once you run more than one server instance, in-memory state is a trap. Redis as a pub/sub backplane (and cache) lets every instance see the same events and state." },
-      { t: "h2", text: "BullMQ for the heavy lifting" },
-      { t: "ul", items: ["Offload emails, PDFs, and syncs to background workers", "Retry with backoff instead of failing a request", "Keep the API fast and predictable under load"] },
-      { t: "p", text: "Put together, the request path stays fast, the live layer stays light, and the slow work happens where it belongs." },
+    answer:
+      "To scale real-time features in Node.js, save to the database first, send small Socket.IO events to specific rooms, connect your server instances through a Redis adapter, and move slow work to BullMQ workers. Treat the database as the truth, so a lost event never means lost data.",
+    faq: [
+      { q: "Do I need Redis to use Socket.IO?", a: "Not with a single server. As soon as you run two or more instances, you need an adapter such as Redis so that events reach users connected to the other instances." },
+      { q: "Should I use the Redis adapter or the Redis Streams adapter?", a: "For new projects the Streams adapter is the safer choice. It resumes after a short Redis outage without losing packets and supports connection state recovery." },
+      { q: "Why should BullMQ jobs be idempotent?", a: "A worker can crash after doing the work but before marking the job as done, and then the job runs again. An idempotent job gives the same result when it runs twice, so nobody gets two emails or two charges." },
     ],
+    sources: [
+      { title: "Socket.IO: Redis Streams adapter", url: "https://socket.io/docs/v4/redis-streams-adapter/" },
+      { title: "Socket.IO: Connection state recovery", url: "https://socket.io/docs/v4/connection-state-recovery/" },
+      { title: "BullMQ: Going to production", url: "https://docs.bullmq.io/guide/going-to-production" },
+    ],
+    related: ["structuring-nestjs-nextjs-for-scale", "nextjs-16-4-cache-components", "multi-tenant-architecture-healthcare-saas"],
+    cover: { kind: "video" },
+    body: realTimeAtScaleSocketioRedisBullmq,
   },
   {
     slug: "optimizing-oracle-queries-clinical-workflows",
     title: "Optimizing Oracle Queries for Clinical Workflows",
+    metaTitle: "Oracle Query Optimization for Hospital Systems",
+    metaDescription: "A step-by-step way to fix slow Oracle queries in hospital ERP data: read the real plan, repair ignored indexes, correct statistics and measure again.",
+    keywords: ["Oracle query optimization", "execution plan", "DBMS_XPLAN", "Oracle index not used", "hospital ERP"],
     category: "Databases",
     date: "Aug 2026",
+    published: "2026-08",
+    updated: "2026-12-23",
     excerpt: "Indexing, execution plans, and where the real bottlenecks hide in hospital ERP data.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "Clinical and billing data grows fast, and the queries behind a hospital ERP have to stay quick even as tables reach millions of rows." },
-      { t: "p", text: "Most slow queries are not slow because of the database — they are slow because of how they ask for data. Reading the execution plan is the single most useful habit." },
-      { t: "h2", text: "Start with the plan, not the guess" },
-      { t: "p", text: "Before adding an index, look at what the optimizer is actually doing: full scans where you expected a seek, nested loops over huge sets, or sorts that spill to disk." },
-      { t: "h2", text: "Index with intent" },
-      { t: "ul", items: ["Composite indexes matched to real filter + sort patterns", "Avoid over-indexing write-heavy tables", "Watch for implicit type conversions that disable indexes"] },
-      { t: "p", text: "Tuning is iterative: measure, change one thing, measure again. The bottleneck is rarely where you first think it is." },
+    answer:
+      "To speed up a slow Oracle query, look at the plan that really ran with DBMS_XPLAN.DISPLAY_CURSOR and compare estimated rows with actual rows. The biggest gap shows the cause, which is usually a function or a hidden type conversion on an indexed column, stale statistics, or an application that sends too many queries.",
+    faq: [
+      { q: "Why is Oracle not using my index?", a: "The most common reasons are a function around the column, a hidden type conversion such as comparing a text column with a number, a search that starts with a wildcard, or a query that reads so many rows that a full scan is cheaper." },
+      { q: "What is the difference between EXPLAIN PLAN and DISPLAY_CURSOR?", a: "EXPLAIN PLAN shows what the optimizer would choose. DBMS_XPLAN.DISPLAY_CURSOR shows the plan that was really used, and with row statistics it also shows actual row counts." },
+      { q: "When should I gather statistics again?", a: "After large data loads, and whenever the estimated rows in a plan are far from the actual rows." },
     ],
+    sources: [
+      { title: "Oracle: Generating and Displaying Execution Plans", url: "https://docs.oracle.com/en/database/oracle/oracle-database/23/tgsql/generating-and-displaying-execution-plans.html" },
+      { title: "Oracle: Data type comparison rules", url: "https://docs.oracle.com/cd/B28359%5F01/server.111/b28286/sql_elements002.htm" },
+      { title: "Oracle: Common causes for poorly performing SQL", url: "https://blogs.oracle.com/connect/post/a-higher-level-perspective-on-sql-tuning-part-4" },
+    ],
+    related: ["multi-tenant-architecture-healthcare-saas", "from-implementation-engineer-to-lead", "real-time-at-scale-socketio-redis-bullmq"],
+    cover: { kind: "image" },
+    body: optimizingOracleQueriesClinicalWorkflows,
   },
   {
     slug: "structuring-nestjs-nextjs-for-scale",
     title: "Structuring a NestJS + Next.js Project for Scale",
+    metaTitle: "NestJS and Next.js Project Structure That Scales",
+    metaDescription: "A folder structure for NestJS and Next.js in one repo: feature modules, shared Zod contracts, one error format and rules that a machine can enforce.",
+    keywords: ["NestJS project structure", "Next.js monorepo", "shared types", "Zod contracts", "Turborepo"],
     category: "Backend",
     date: "Jul 2026",
+    published: "2026-07",
+    updated: "2026-12-23",
     excerpt: "How I organize modules, shared types, and APIs across a full-stack TypeScript codebase.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "A full-stack TypeScript codebase is a gift — one language, shared types — but only if you structure it so the two halves help each other instead of drifting apart." },
-      { t: "p", text: "I lean on feature modules in NestJS, a shared types package the frontend imports, and a clear API contract so Next.js always knows the shape of its data." },
-      { t: "h2", text: "Feature modules over layers" },
-      { t: "p", text: "Grouping by feature (not by technical layer) keeps related code together and makes ownership obvious as a team grows." },
-      { t: "ul", items: ["Shared DTO / types package for end-to-end safety", "Thin controllers, rich services", "Consistent error and response envelopes"] },
-      { t: "p", text: "The payoff is velocity: new features slot in predictably, and the frontend rarely breaks on a backend change." },
+    answer:
+      "Put NestJS and Next.js in one repository with two apps and a few small packages. Group the API by feature, share Zod schemas through a contracts package so both sides validate the same shape, use one error format, and let the linter and the compiler enforce the boundaries.",
+    faq: [
+      { q: "Should NestJS and Next.js be in the same repository?", a: "For one product and one team, usually yes. Shared contracts stay in sync, and one pull request can change the API and the screen that uses it." },
+      { q: "Do I need NestJS if I already use Next.js?", a: "Not always. Next.js server actions can be enough when your website is the only client. A separate NestJS API helps with mobile apps, partner APIs, long-running jobs and webhooks." },
+      { q: "How do I share types between NestJS and Next.js?", a: "Create a contracts package with Zod schemas and export the inferred types. The API uses the schema to validate requests, and the forms use the same schema in the browser." },
     ],
+    sources: [
+      { title: "NestJS: Modules", url: "https://docs.nestjs.com/modules" },
+      { title: "NestJS: Exception filters", url: "https://docs.nestjs.com/exception-filters" },
+      { title: "Turborepo: Internal packages", url: "https://turborepo.dev/docs/core-concepts/internal-packages" },
+    ],
+    related: ["nextjs-16-4-cache-components", "real-time-at-scale-socketio-redis-bullmq", "multi-tenant-architecture-healthcare-saas"],
+    cover: { kind: "image" },
+    body: structuringNestjsNextjsForScale,
   },
   {
     slug: "from-implementation-engineer-to-lead",
     title: "From Implementation Engineer to Lead: What Changed",
+    metaTitle: "From Implementation Engineer to Lead Engineer",
+    metaDescription: "What hospital ERP rollouts teach you about software, what changes when you move into development and then lead, and five steps to make the same move.",
+    keywords: ["implementation engineer", "lead software engineer", "engineering career", "tech lead", "ERP rollout"],
     category: "Career",
     date: "Jun 2026",
+    published: "2026-06",
+    updated: "2026-12-23",
     excerpt: "Lessons from moving from on-site ERP rollouts to leading engineering delivery.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "Starting close to the user — implementing and training hospital staff on a live ERP — shaped how I lead engineering today." },
-      { t: "p", text: "Implementation teaches you that software is judged by the workflow it enables, not the code it contains. Carrying that into a lead role keeps the team focused on outcomes." },
-      { t: "h2", text: "What actually changed" },
-      { t: "ul", items: ["Thinking in delivery, not just features", "Protecting quality through PR reviews and standards", "Breaking ambiguous asks into shippable tasks"] },
-      { t: "p", text: "The through-line is the same: understand the real problem, then build the simplest reliable thing that solves it." },
+    answer:
+      "Moving from implementation to lead engineer is less a change of direction than a wider view of the same question: does this work for the person who depends on it? Implementation teaches you users and workflows, development adds technical depth, and leading means making sure a whole team delivers.",
+    faq: [
+      { q: "What does a software implementation engineer do?", a: "They make finished software work inside an organization: they configure it, move data, connect systems, train the staff and solve problems on site." },
+      { q: "Can an implementation engineer become a software developer?", a: "Yes. Knowing the users and the failures is an advantage. Start with bugs you already understand, learn one stack properly and build one complete small product." },
+      { q: "What is the main difference between a senior engineer and a lead?", a: "A senior engineer is judged by the quality of their own work. A lead is judged by whether the team delivers the right thing, reliably." },
     ],
+    sources: [],
+    related: ["shipping-faster-with-ai-assisted-workflows", "optimizing-oracle-queries-clinical-workflows", "multi-tenant-architecture-healthcare-saas"],
+    cover: { kind: "image" },
+    body: fromImplementationEngineerToLead,
   },
   {
     slug: "shipping-faster-with-ai-assisted-workflows",
     title: "Shipping Faster with AI-Assisted Workflows",
+    metaTitle: "AI-Assisted Development: Ship Faster, Safely",
+    metaDescription: "A workflow for coding with AI tools: what to hand over, what to keep, five steps that protect quality, and what the DORA and METR studies really show.",
+    keywords: ["AI-assisted development", "Cursor", "Claude", "AI code review", "developer productivity"],
     category: "AI Engineering",
     date: "May 2026",
+    published: "2026-05",
+    updated: "2026-12-23",
     excerpt: "How I use Cursor, Claude, and OpenAI APIs to boost velocity without losing code quality.",
-    cover: { kind: "image" },
-    content: [
-      { t: "lead", text: "AI tools are a force multiplier when you treat them as a fast pair, not an autopilot. Velocity goes up; the bar for quality stays exactly where it was." },
-      { t: "p", text: "I use AI to scaffold, refactor, and explore options quickly — then review everything with the same rigor as any other code." },
-      { t: "ul", items: ["Scaffolding boilerplate and tests", "Exploring alternative designs fast", "Reviewing — never blindly accepting — generated code"] },
-      { t: "p", text: "The engineer stays accountable for what ships. AI just removes the friction between an idea and a reviewable draft." },
+    answer:
+      "AI-assisted development speeds you up when you give the tool work you can check quickly and keep the decisions that are hard to undo. Write the task with a clear definition of done, ask for a plan first, keep changes small, let the tool run your checks, and review the result like code from someone new.",
+    faq: [
+      { q: "Does AI really make developers more productive?", a: "Many developers say so: more than 80% in the 2025 DORA report. The same report links AI adoption to lower delivery stability, and controlled studies show mixed results, so good tests and small changes decide the outcome." },
+      { q: "Which tasks should I not give to AI?", a: "Keep decisions that are expensive to reverse: the data model, tenant boundaries, permissions, payments and the final review." },
+      { q: "Is it safe to paste company code into AI tools?", a: "Only if your employer and client allow it and the plan you use has suitable data rules. Never paste secrets or real customer data." },
     ],
+    sources: [
+      { title: "Google Cloud: Announcing the 2025 DORA Report", url: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" },
+      { title: "METR: Uplift update, February 2026", url: "https://metr.org/blog/2026-02-24-uplift-update/" },
+    ],
+    related: ["harness-engineering-coding-agents", "eval-driven-development-ai-agents", "from-implementation-engineer-to-lead"],
+    cover: { kind: "image" },
+    body: shippingFasterWithAiAssistedWorkflows,
   },
 ];
 
-/** reading time at 200 words a minute, so it always matches the text */
-function readTime(blocks: Block[]) {
-  const text = blocks.map((b) => (b.t === "ul" ? b.items.join(" ") : b.t === "embed" ? (b.caption ?? "") : b.text)).join(" ");
-  return `${Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200))} min`;
-}
-
-export const POSTS: Post[] = DRAFTS.map((p) => ({ ...p, read: readTime(p.content) }));
+export const POSTS: Post[] = DRAFTS.map(({ body, ...p }) => {
+  const words = countWords([p.answer, body, ...p.faq.map((f) => `${f.q} ${f.a}`)].join(" "));
+  // 200 words a minute, so the reading time always matches the text
+  return { ...p, words, read: `${Math.max(1, Math.round(words / 200))} min`, content: parseArticle(body) };
+});
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
+/** the three posts picked for each article, newest ones as a fallback */
+export const relatedPosts = (p: Post) =>
+  [...p.related.map(getPost).filter((x): x is Post => !!x), ...POSTS.filter((x) => x.slug !== p.slug && !p.related.includes(x.slug))].slice(0, 3);

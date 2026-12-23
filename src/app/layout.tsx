@@ -3,17 +3,18 @@ import "./globals.css";
 import "./scenes.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SITE_URL } from "@/data/seo";
+import { PAGE_META } from "@/data/meta";
 import { ScrollFX } from "@/components/ScrollFX";
 import { BotBuddy } from "@/components/BotBuddy";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Safayat Hossen Alif — Software Engineer",
+    default: "Safayat Hossen Alif, Software Engineer",
     template: "%s · Safayat Hossen Alif",
   },
   description:
-    "Software Engineer building enterprise HIS/ERP systems, multi-tenant SaaS platforms, and real-time web applications — from requirements to cloud production.",
+    PAGE_META.home.description,
   keywords: [
     "Safayat Hossen Alif",
     "Software Engineer",
@@ -40,6 +41,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* without scripts, every section is visible from the start */}
+        <noscript><style>{`.reveal,.reveal li,.feat-anim li{opacity:1!important;transform:none!important}`}</style></noscript>
       </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />

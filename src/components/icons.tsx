@@ -7,7 +7,7 @@ export type IconName =
   | "building" | "user" | "arrowUpRight" | "arrowRight" | "chevronLeft"
   | "chevronRight" | "mail" | "phone" | "mapPin" | "menu" | "x" | "leaf"
   | "mountain" | "sun" | "cloudTheme" | "grad" | "award" | "send" | "image"
-  | "video" | "play" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff";
+  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff";
 
 const S = (props: SVGProps<SVGSVGElement>) => ({
   viewBox: "0 0 24 24",
@@ -69,6 +69,7 @@ export function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGEle
     case "image": return <svg {...S(props)}><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="M21 15l-5-5L5 21" /></svg>;
     case "link": return <svg {...S(props)}><path d="M7 17L17 7M8 7h9v9" /></svg>;
     case "video": return <svg {...F(props)}><polygon points="5 3 19 12 5 21 5 3" /></svg>;
+    case "pause": return <svg {...F(props)}><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>;
     case "play": return <svg {...F(props)}><polygon points="6 4 20 12 6 20 6 4" /></svg>;
     case "star": return <svg {...F(props)}><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" /></svg>;
     case "github": return <svg {...F(props)}><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 3.9-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2z" /></svg>;
