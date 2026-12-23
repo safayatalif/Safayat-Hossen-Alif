@@ -90,7 +90,7 @@ button{font-family:inherit}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto;padding:0 28px}
 .nav-in>*{pointer-events:auto}
 .nav-pill,.nav-round,.nav .themebar,.nav-cta{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);box-shadow:0 8px 26px -12px rgba(21,35,28,.28);transition:box-shadow .3s ease,background .3s ease,transform .3s ease}
-.nav.scrolled .nav-pill,.nav.scrolled .nav-round,.nav.scrolled .themebar{background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 12px 32px -12px rgba(21,35,28,.35)}
+.nav.scrolled .nav-pill,.nav.scrolled .nav-round,.nav.scrolled .themebar{background:var(--card);box-shadow:0 12px 32px -12px rgba(21,35,28,.35)}
 .nav-pill{border-radius:999px;height:50px;display:flex;align-items:center}
 .logo{display:flex;align-items:center;color:var(--ink)}
 .nav-pill.logo{padding:0 22px}
@@ -720,7 +720,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @media (max-width:1180px) and (min-width:901px){.nav-soc{display:none}}
 @media (max-width:900px){
   .nav-in{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}
-  .nav-pill,.nav-round,.nav-social{background:color-mix(in srgb,var(--card) 94%,transparent)}
+  .nav-pill,.nav-round,.nav-social{background:var(--card)}
   .nav-pill.logo{min-width:0;overflow:hidden;padding:0 14px}
   .wm{font-size:clamp(10px,2.95vw,12.5px);overflow:hidden;text-overflow:ellipsis}
   .nav-social{display:flex;align-items:center;gap:2px;height:46px;padding:0 6px;border-radius:999px;border:1px solid var(--line);box-shadow:0 8px 26px -12px rgba(21,35,28,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -1412,7 +1412,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
 /* ═════════════ round 8 ═════════════ */
 /* floating header: a soft blurred band behind it once the page scrolls, so text slides under it cleanly */
-.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--paper) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent);opacity:0;transition:opacity .3s ease}
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent);opacity:0;transition:opacity .3s ease}
 .nav.scrolled::before{opacity:1}
 
 /* hero: no counters; code floats as plain text (no dark cards) and fills the space around the photo */
@@ -1678,11 +1678,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .fx-panel{border-radius:22px}
   .fx-wrap{padding:0 22px}
   .fx-top{padding:44px 0 36px;gap:24px}
-  .fx-dir{grid-template-columns:1fr 1fr;gap:28px 20px;padding:36px 0 32px}
-  .fx-col-wide{grid-column:1 / -1;order:3}
-  .fx-col:last-child{order:4;grid-column:1 / -1}
-  .fx-base{justify-content:center;text-align:center}
-  .fx-brand{justify-content:center}
   .fx-legal{flex-direction:column;align-items:center;text-align:center;gap:6px}
 }
 
@@ -1744,9 +1739,9 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .fx-soc a:hover{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ink)}
 .fx .tbtn{color:var(--ink2)}
 .fx .tbtn.on{color:var(--ink);border-color:var(--line2);background:color-mix(in srgb,var(--ac) 14%,transparent)}
-.fx-giant{margin:6px 0 0;font-family:var(--font-unbounded);font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(34px,6.3vw,90px);white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--line2);text-align:center;user-select:none;overflow:hidden}
+.fx-giant{margin:6px 0 0;font-family:var(--font-unbounded);font-weight:700;letter-spacing:-.02em;line-height:1.1;font-size:clamp(34px,6vw,86px);white-space:nowrap;color:var(--paper);-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 24%,var(--paper));paint-order:stroke fill;text-align:center;user-select:none;overflow:hidden}
 .fx-legal{color:var(--ink3);padding:22px 0 30px}
-@media (max-width:900px){.fx{padding:0}.fx-giant{font-size:clamp(18px,7.1vw,60px)}}
+@media (max-width:900px){.fx{padding:0}.fx-giant{font-size:clamp(18px,6.7vw,58px)}}
 
 /* core stack: two moving rows of icons, no box and no chips */
 .core-stack{background:none;border:none;box-shadow:none;border-radius:0;padding:8px 0;gap:18px}
@@ -2107,3 +2102,29 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){.js .pagehead .reveal{animation:none}}
 @media (max-width:480px){.hero-top .eyebrow::before{display:none}}
+
+/* ===== footer menus: four columns, then a tidy two by two on phones; every row starts and ends on the same edges ===== */
+.fx-dir{grid-template-columns:1fr 1fr 1.5fr 1.1fr}
+.fx-col h2{margin-bottom:14px}
+.fx-col ul{gap:9px;justify-items:start}
+.fx-col p{margin-bottom:9px}
+.fx-col .fx-avail{margin:0!important}
+.fx-avail .livedot{flex:none}
+.fx-soc{margin-right:-10px}
+.fx-theme{display:flex;align-items:center;gap:10px}
+.fx-theme>span{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.fx .themebar{padding:0;gap:4px}
+/* a free strip under the small print, so the robot never walks over it */
+.fx-legal{padding:18px 0 112px}
+@media (max-width:900px){
+  .fx-dir{gap:28px 22px;padding:34px 0 30px}
+  .fx-base{padding:20px 0;gap:10px 20px}
+  .fx-legal{padding:14px 0 92px;align-items:flex-start;text-align:left}
+}
+@media (max-width:680px){
+  .fx-dir{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+  .fx-col a,.fx-col p,.fx-bot{font-size:14px}
+  .fx-base{flex-direction:column;align-items:stretch}
+  .fx-brand,.fx-theme{justify-content:space-between;flex-wrap:nowrap}
+  .fx .wm{font-size:15px}
+}
