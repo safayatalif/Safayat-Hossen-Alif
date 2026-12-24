@@ -11,8 +11,10 @@ import { Cta } from "@/components/Cta";
 import { Icon, type IconName } from "@/components/icons";
 import { Scene, type SceneKind } from "@/components/Scene";
 import { CV_URL } from "@/data/cv";
-import { EXPERIENCE, EDUCATION, CERTS, VENTURES } from "@/data/site";
-import { LIVE_COUNT } from "@/data/projects";
+import { EXPERIENCE, CERTS, VENTURES } from "@/data/site";
+import { LIVE_COUNT, getProject } from "@/data/projects";
+import { StudyPath } from "@/components/StudyPath";
+import { VentureDeck } from "@/components/VentureDeck";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.experience, path: "/experience", image: "experience" });
 
@@ -32,10 +34,7 @@ const GRAPH = [
   { x: 600, y: 30, label: "Lead Software Engineer", when: "Gigabit · now" },
 ];
 
-function cgpa(score: string) {
-  const m = score.match(/([\d.]+)\s*\/\s*([\d.]+)/);
-  return m ? Math.round((parseFloat(m[1]) / parseFloat(m[2])) * 100) : 0;
-}
+const DECK = VENTURES.map((v) => ({ ...v, img: getProject(v.slug)!.cover.src! }));
 
 export default function ExperiencePage() {
   return (
@@ -50,9 +49,9 @@ export default function ExperiencePage() {
               <Reveal>
                 <div>
                   <h1 className="ph-title xp-title">
-                    <span>3+ years,</span> <span className="ac">rollout to lead</span>
+                    <span>From rollout</span> <span className="ac">to lead</span>
                   </h1>
-                  <p className="ph-desc">I started with hospital ERP rollouts. Now I lead product work at Gigabit and build for its sister companies.</p>
+                  <p className="ph-desc">3+ years: hospital ERP first, now product work at Gigabit and its sister companies.</p>
                   {CV_URL && <a className="btn btn-primary" style={{ marginTop: 22 }} href={CV_URL} download>Download CV</a>}
                 </div>
               </Reveal>
@@ -98,7 +97,7 @@ export default function ExperiencePage() {
                       )}
                       <div className="xp-co"><Icon name="building" /> {e.company} · {e.meta.split(" · ")[0]}</div>
                       <ul>
-                        {e.points.slice(0, 3).map((p, j) => (
+                        {e.brief.map((p, j) => (
                           <li key={j} style={{ ["--j" as string]: j }}>{p}</li>
                         ))}
                       </ul>
@@ -120,23 +119,8 @@ export default function ExperiencePage() {
             <Reveal>
               <div className="eyebrow">Gigaverse companies</div>
               <h2 className="sec-title">My role in each company</h2>
-              <p className="sec-desc">Gigabit is one of the companies in the Gigaverse studio. I work across all of them, with a title in each.</p>
             </Reveal>
-            <ol className="srows">
-              {VENTURES.map((v, i) => (
-                <li key={v.slug}>
-                  <Reveal delay={i * 50}>
-                    <Link className="srow" href={`/projects/${v.slug}`}>
-                      <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="srow-t">{v.role}</h3>
-                      <p className="srow-d"><b>{v.company}</b><br />{v.what}</p>
-                      <span className="srow-ic" aria-hidden="true"><Icon name={v.icon} /></span>
-                      <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
-                    </Link>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+            <Reveal delay={80}><VentureDeck items={DECK} /></Reveal>
           </div>
         </section>
 
@@ -166,21 +150,7 @@ export default function ExperiencePage() {
               <div className="eyebrow">Education</div>
               <h2 className="sec-title">Where I studied</h2>
             </Reveal>
-            <div className="xp-edu">
-              <i className="xp-edu-rail" aria-hidden="true" />
-              {EDUCATION.map((e, i) => (
-                <Reveal key={e.title} delay={i * 90}>
-                  <div className="xp-e" style={{ ["--cg" as string]: `${cgpa(e.score)}%` }}>
-                    <span className="xp-e-ic"><Icon name="grad" /></span>
-                    <span className="xp-e-when">{e.when}</span>
-                    <h3>{e.title}</h3>
-                    <p>{e.sub}</p>
-                    <div className="xp-e-bar"><i /></div>
-                    <b>{e.score}</b>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <StudyPath />
           </div>
         </section>
 

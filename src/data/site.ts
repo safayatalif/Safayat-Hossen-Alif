@@ -47,34 +47,34 @@ export const FOCUS: { scene: SceneKind; title: string; desc: string }[] = [
   { scene: "hospital", title: "Hospital systems", desc: "ERP for OPD, IPD, pharmacy, lab and billing." },
 ];
 
-/** group: the section of the Services page. fit: what the service suits. proof: projects on this site that show it. */
-export const SERVICES_FULL: { id: string; group: "main" | "ai" | "seo" | "build"; scene: SceneKind; title: string; desc: string; fit: string; points: string[]; proof?: string[] }[] = [
-  { id: "ai-agents", group: "main", scene: "agent", title: "AI Agent Development", desc: "Agents that work with your tools and data, handle multi-step tasks and check the result before they reply.", fit: "support answers, document checks and internal tasks with clear rules.", points: ["Tool calling & guardrails", "Evaluation harness", "OpenAI & Claude"], proof: ["formbridge", "giga-commerce"] },
-  { id: "automation", group: "main", scene: "flow", title: "AI Automation & Workflows", desc: "Repetitive work that runs on its own and stops to ask a person when a decision is needed.", fit: "teams that copy the same data between forms, sheets, email and a CRM.", points: ["Forms to CRM and Slack", "Email & document flows", "Scheduled jobs"], proof: ["psw-energy", "get-project"] },
-  { id: "voice", group: "ai", scene: "call", title: "Voice & Calling Agents", desc: "Phone agents that pick up, answer questions, book slots and pass hot calls to your team.", fit: "businesses that miss calls while the team is busy or closed.", points: ["Inbound & outbound", "Live transcripts", "Calendar booking"] },
-  { id: "chat", group: "ai", scene: "inbox", title: "Chatbots & Chat Automation", desc: "WhatsApp, Instagram, Messenger and web chat answered from one inbox, day and night.", fit: "shops and services that answer the same questions every day.", points: ["Unified inbox", "Auto-replies", "Human hand-off"], proof: ["giga-commerce", "techno-care"] },
-  { id: "leads", group: "ai", scene: "leads", title: "Lead Capture & CRM Automation", desc: "Leads captured from every channel, scored by AI and routed to the right person.", fit: "sales teams that lose leads between the form and the first call.", points: ["Lead scoring", "CRM sync", "Follow-up sequences"], proof: ["get-project", "perth-solar-warehouse"] },
-  { id: "assistants", group: "ai", scene: "assistant", title: "Personal AI Assistants", desc: "A private assistant that keeps your calendar, inbox and to-dos moving.", fit: "founders and small teams whose day is spread over too many apps.", points: ["Calendar & mail", "Reminders", "Daily briefs"], proof: ["pengu"] },
-  { id: "rag", group: "ai", scene: "docs", title: "Answers From Your Documents (RAG)", desc: "A chat or search box that answers from your own files and shows where each answer came from.", fit: "teams that keep asking each other where something is written down.", points: ["Document indexing", "Answers with sources", "Access by role"] },
-  { id: "ai-ops", group: "ai", scene: "evals", title: "AI Evals & Upkeep", desc: "Tests, logs and alerts for an agent that is already running, so a model change doesn't quietly break it.", fit: "teams with an AI feature in production and no way to tell if it got worse.", points: ["Eval suites", "Run logs", "Model upgrades"], proof: ["formbridge"] },
-  { id: "fullstack", group: "main", scene: "code", title: "Full-Stack Web Development", desc: "Web apps in TypeScript or Laravel, including the database, the API and the interface.", fit: "new products, customer portals and admin dashboards.", points: ["Next.js & React", "NestJS & Laravel", "PostgreSQL"], proof: ["giga-sourcing", "top-dentistry"] },
-  { id: "custom", group: "main", scene: "erp", title: "Custom Software & ERP", desc: "Business and hospital systems that follow the steps your team already uses.", fit: "work that no ready-made tool fits without workarounds.", points: ["Hospital ERP / HIS", "Inventory & HR", "Reports"], proof: ["h360-hospital-erp", "giga-sourcing"] },
-  { id: "saas", group: "main", scene: "saas", title: "Multi-Tenant SaaS", desc: "One codebase for many customers, each with separate data, users and branding.", fit: "one product sold to many businesses, each with its own users and data.", points: ["Tenant isolation", "Billing & plans", "Roles & access"], proof: ["giga-rental-system", "vectorwiz"] },
-  { id: "design", group: "build", scene: "design", title: "UI/UX Design", desc: "Wireframes, finished screens and a design system your developers can build from.", fit: "products that work well but feel hard to use.", points: ["Wireframes", "Design systems", "Prototypes"], proof: ["guardian-life-insurance", "rizqara-restaurant"] },
-  { id: "wordpress", group: "build", scene: "migrate", title: "WordPress to Custom Development", desc: "WordPress care and fixes, or a clean move to custom code without losing SEO.", fit: "sites slowed down by plugins, or ready to grow past WordPress.", points: ["Care & fixes", "Safe migration", "SEO kept"], proof: ["wp-ministry"] },
-  { id: "scraping", group: "build", scene: "browser", title: "Web Scraping & Site Automation", desc: "Bots that log in, click through sites, collect data and fill forms for you.", fit: "research, price checks and forms that someone fills in by hand today.", points: ["Playwright bots", "Data extraction", "Form filling"] },
-  { id: "solar", group: "build", scene: "solar", title: "Solar & Energy Software", desc: "Quote tools, client portals and energy dashboards for solar businesses.", fit: "installers who want quotes, documents and customers in one place.", points: ["Quote calculators", "Client portals", "Energy charts"], proof: ["psw-energy", "perth-solar-warehouse"] },
-  { id: "hospital", group: "main", scene: "hospital", title: "Healthcare Systems", desc: "Clinical and billing software. The hospital ERP I worked on runs in five hospitals.", fit: "hospitals and clinics that still move between paper and separate tools.", points: ["OPD / IPD / LIS", "Pharmacy & billing", "EMR"], proof: ["h360-hospital-erp", "divine-mercy-hospital"] },
-  { id: "api", group: "build", scene: "api", title: "API & Integrations", desc: "APIs that connect your apps, payments and data.", fit: "systems that should share data without anyone exporting a file.", points: ["REST APIs", "Stripe & PayPal", "Webhooks"], proof: ["divine-mercy-hospital", "psw-energy"] },
-  { id: "devops", group: "build", scene: "deploy", title: "DevOps & Cloud", desc: "Docker builds, automated releases and monitoring.", fit: "teams whose releases are manual, slow or stressful.", points: ["Docker & Dokploy", "CI/CD", "Monitoring"], proof: ["perth-solar-warehouse", "giga-rental-system"] },
-  { id: "ecommerce", group: "build", scene: "shop", title: "E-commerce & Payments", desc: "Online stores and checkouts, with product catalogs that AI assistants can read.", fit: "stores that need a faster checkout or a catalog AI assistants can read.", points: ["Shopify & WooCommerce", "Checkout", "Payments"], proof: ["giga-commerce", "rizqara-shop"] },
-  { id: "mvp", group: "build", scene: "mvp", title: "MVP Development", desc: "A first version with only the features your early customers need, built in short releases you can try.", fit: "founders who want to test an idea before paying for the full product.", points: ["Scope cut to the core", "Working releases", "Room to grow"], proof: ["giga-rental-system", "get-project"] },
-  { id: "app-rescue", group: "build", scene: "rescue", title: "AI-Built App Review & Fixes", desc: "I read the code an AI builder wrote, list what would fail in production, then fix it.", fit: "apps made in an AI builder that now need real users, payments or private data.", points: ["Security & access rules", "Database & errors", "Tests & deploys"] },
-  { id: "modernize", group: "build", scene: "modernize", title: "Legacy Modernization", desc: "An old system replaced one part at a time, while people keep working in it.", fit: "software that still runs the business but is slow or risky to change.", points: ["Step-by-step rewrite", "Data migration", "No long freeze"], proof: ["perth-solar-warehouse"] },
-  { id: "technical-seo", group: "seo", scene: "audit", title: "Technical SEO", desc: "I find what stops Google from crawling and indexing your pages, then fix it in the code.", fit: "sites with pages missing from Google, slow templates or Search Console errors.", points: ["Crawling & indexing", "Speed & Core Web Vitals", "Redirects & sitemaps"], proof: ["wp-ministry", "perth-solar-warehouse"] },
-  { id: "on-page-seo", group: "seo", scene: "serp", title: "On-Page SEO & Content Structure", desc: "Titles, descriptions, headings and internal links that match what people type into search.", fit: "good pages that rank for nothing because search engines can't tell what they answer.", points: ["Titles & descriptions", "Headings & links", "Structured data"], proof: ["wp-ministry", "gigaverse"] },
-  { id: "ai-search", group: "seo", scene: "answer", title: "AI Search: GEO & AEO", desc: "Pages written and marked up so ChatGPT, Gemini and Google's AI answers can read and quote them.", fit: "businesses whose buyers now ask an assistant before they open a search page.", points: ["Answer-first pages", "Schema & llms.txt", "Citation checks"], proof: ["giga-commerce"] },
-  { id: "local-seo", group: "seo", scene: "places", title: "Local & Programmatic SEO", desc: "Pages for every area, service or category you cover, built from your data and not copied by hand.", fit: "businesses that serve many towns, and directories with many listings.", points: ["Service-area pages", "Directory pages", "Local schema"], proof: ["giga-rental-system", "top-dentistry"] },
+/** group: the section of the Services page. proof: projects on this site that show it. */
+export const SERVICES_FULL: { id: string; group: "main" | "ai" | "seo" | "build"; scene: SceneKind; title: string; desc: string; points: string[]; proof?: string[] }[] = [
+  { id: "ai-agents", group: "main", scene: "agent", title: "AI Agent Development", desc: "Agents that work with your tools and data, handle multi-step tasks and check the result before they reply.", points: ["Tool calling & guardrails", "Evaluation harness", "OpenAI & Claude"], proof: ["formbridge", "giga-commerce"] },
+  { id: "automation", group: "main", scene: "flow", title: "AI Automation & Workflows", desc: "Repetitive work that runs on its own and stops to ask a person when a decision is needed.", points: ["Forms to CRM and Slack", "Email & document flows", "Scheduled jobs"], proof: ["psw-energy", "get-project"] },
+  { id: "voice", group: "ai", scene: "call", title: "Voice & Calling Agents", desc: "Phone agents that pick up, answer questions, book slots and pass hot calls to your team.", points: ["Inbound & outbound", "Live transcripts", "Calendar booking"] },
+  { id: "chat", group: "ai", scene: "inbox", title: "Chatbots & Chat Automation", desc: "WhatsApp, Instagram, Messenger and web chat answered from one inbox, day and night.", points: ["Unified inbox", "Auto-replies", "Human hand-off"], proof: ["giga-commerce", "techno-care"] },
+  { id: "leads", group: "ai", scene: "leads", title: "Lead Capture & CRM Automation", desc: "Leads captured from every channel, scored by AI and routed to the right person.", points: ["Lead scoring", "CRM sync", "Follow-up sequences"], proof: ["get-project", "perth-solar-warehouse"] },
+  { id: "assistants", group: "ai", scene: "assistant", title: "Personal AI Assistants", desc: "A private assistant that keeps your calendar, inbox and to-dos moving.", points: ["Calendar & mail", "Reminders", "Daily briefs"], proof: ["pengu"] },
+  { id: "rag", group: "ai", scene: "docs", title: "Answers From Your Documents (RAG)", desc: "A chat or search box that answers from your own files and shows where each answer came from.", points: ["Document indexing", "Answers with sources", "Access by role"] },
+  { id: "ai-ops", group: "ai", scene: "evals", title: "AI Evals & Upkeep", desc: "Tests, logs and alerts for an agent that is already running, so a model change doesn't quietly break it.", points: ["Eval suites", "Run logs", "Model upgrades"], proof: ["formbridge"] },
+  { id: "fullstack", group: "main", scene: "code", title: "Full-Stack Web Development", desc: "Web apps in TypeScript or Laravel, including the database, the API and the interface.", points: ["Next.js & React", "NestJS & Laravel", "PostgreSQL"], proof: ["giga-sourcing", "top-dentistry"] },
+  { id: "custom", group: "main", scene: "erp", title: "Custom Software & ERP", desc: "Business and hospital systems that follow the steps your team already uses.", points: ["Hospital ERP / HIS", "Inventory & HR", "Reports"], proof: ["h360-hospital-erp", "giga-sourcing"] },
+  { id: "saas", group: "main", scene: "saas", title: "Multi-Tenant SaaS", desc: "One codebase for many customers, each with separate data, users and branding.", points: ["Tenant isolation", "Billing & plans", "Roles & access"], proof: ["giga-rental-system", "vectorwiz"] },
+  { id: "design", group: "build", scene: "design", title: "UI/UX Design", desc: "Wireframes, finished screens and a design system your developers can build from.", points: ["Wireframes", "Design systems", "Prototypes"], proof: ["guardian-life-insurance", "rizqara-restaurant"] },
+  { id: "wordpress", group: "build", scene: "migrate", title: "WordPress to Custom Development", desc: "WordPress care and fixes, or a clean move to custom code without losing SEO.", points: ["Care & fixes", "Safe migration", "SEO kept"], proof: ["wp-ministry"] },
+  { id: "scraping", group: "build", scene: "browser", title: "Web Scraping & Site Automation", desc: "Bots that log in, click through sites, collect data and fill forms for you.", points: ["Playwright bots", "Data extraction", "Form filling"] },
+  { id: "solar", group: "build", scene: "solar", title: "Solar & Energy Software", desc: "Quote tools, client portals and energy dashboards for solar businesses.", points: ["Quote calculators", "Client portals", "Energy charts"], proof: ["psw-energy", "perth-solar-warehouse"] },
+  { id: "hospital", group: "main", scene: "hospital", title: "Healthcare Systems", desc: "Clinical and billing software. The hospital ERP I worked on runs in five hospitals.", points: ["OPD / IPD / LIS", "Pharmacy & billing", "EMR"], proof: ["h360-hospital-erp", "divine-mercy-hospital"] },
+  { id: "api", group: "build", scene: "api", title: "API & Integrations", desc: "APIs that connect your apps, payments and data.", points: ["REST APIs", "Stripe & PayPal", "Webhooks"], proof: ["divine-mercy-hospital", "psw-energy"] },
+  { id: "devops", group: "build", scene: "deploy", title: "DevOps & Cloud", desc: "Docker builds, automated releases and monitoring.", points: ["Docker & Dokploy", "CI/CD", "Monitoring"], proof: ["perth-solar-warehouse", "giga-rental-system"] },
+  { id: "ecommerce", group: "build", scene: "shop", title: "E-commerce & Payments", desc: "Online stores and checkouts, with product catalogs that AI assistants can read.", points: ["Shopify & WooCommerce", "Checkout", "Payments"], proof: ["giga-commerce", "rizqara-shop"] },
+  { id: "mvp", group: "build", scene: "mvp", title: "MVP Development", desc: "A first version with only the features your early customers need, built in short releases you can try.", points: ["Scope cut to the core", "Working releases", "Room to grow"], proof: ["giga-rental-system", "get-project"] },
+  { id: "app-rescue", group: "build", scene: "rescue", title: "AI-Built App Review & Fixes", desc: "I read the code an AI builder wrote, list what would fail in production, then fix it.", points: ["Security & access rules", "Database & errors", "Tests & deploys"] },
+  { id: "modernize", group: "build", scene: "modernize", title: "Legacy Modernization", desc: "An old system replaced one part at a time, while people keep working in it.", points: ["Step-by-step rewrite", "Data migration", "No long freeze"], proof: ["perth-solar-warehouse"] },
+  { id: "technical-seo", group: "seo", scene: "audit", title: "Technical SEO", desc: "I find what stops Google from crawling and indexing your pages, then fix it in the code.", points: ["Crawling & indexing", "Speed & Core Web Vitals", "Redirects & sitemaps"], proof: ["wp-ministry", "perth-solar-warehouse"] },
+  { id: "on-page-seo", group: "seo", scene: "serp", title: "On-Page SEO & Content Structure", desc: "Titles, descriptions, headings and internal links that match what people type into search.", points: ["Titles & descriptions", "Headings & links", "Structured data"], proof: ["wp-ministry", "gigaverse"] },
+  { id: "ai-search", group: "seo", scene: "answer", title: "AI Search: GEO & AEO", desc: "Pages written and marked up so ChatGPT, Gemini and Google's AI answers can read and quote them.", points: ["Answer-first pages", "Schema & llms.txt", "Citation checks"], proof: ["giga-commerce"] },
+  { id: "local-seo", group: "seo", scene: "places", title: "Local & Programmatic SEO", desc: "Pages for every area, service or category you cover, built from your data and not copied by hand.", points: ["Service-area pages", "Directory pages", "Local schema"], proof: ["giga-rental-system", "top-dentistry"] },
 ];
 
 /** Shown in full on the Services page: the work with the most live projects behind it. */
@@ -114,17 +114,18 @@ export const SKILLS: { icon: IconName; title: string; items: string[] }[] = [
 ];
 
 /** Safayat's title at each Gigaverse company, as its own site writes it (Top Dentistry names no team, so that one comes from the studio's list). slug: the project on this site. */
-export const VENTURES: { company: string; role: string; what: string; icon: IconName; slug: string }[] = [
-  { company: "Gigaverse", role: "AI Product Engineer", what: "The venture studio behind all of these companies", icon: "rocket", slug: "gigaverse" },
-  { company: "Gigabit", role: "AI Software Engineer", what: "Software and AI agents for clients", icon: "code", slug: "gigabit-agency" },
-  { company: "GigaCommerce", role: "Storefront & Automation Engineer", what: "AI commerce for Shopify and Amazon stores", icon: "sparkles", slug: "giga-commerce" },
-  { company: "VectorWiz", role: "Product Engineer, Vector Studio", what: "Hand-drawn vector files, sold online", icon: "layout", slug: "vectorwiz" },
-  { company: "FormBridge", role: "Product Engineer", what: "US company formation with an AI back office", icon: "building", slug: "formbridge" },
-  { company: "Giga Rental System", role: "Rental Product Engineer", what: "Booking software for party rental companies", icon: "boxes", slug: "giga-rental-system" },
-  { company: "WP Ministry", role: "WordPress Engineer", what: "WordPress care, fixes and guides", icon: "globe", slug: "wp-ministry" },
-  { company: "Top Dentistry", role: "Directory Product Engineer", what: "Dentist search and tools for practices", icon: "search", slug: "top-dentistry" },
+export const VENTURES: { company: string; role: string; slug: string }[] = [
+  { company: "Gigaverse", role: "AI Product Engineer", slug: "gigaverse" },
+  { company: "Gigabit", role: "AI Software Engineer", slug: "gigabit-agency" },
+  { company: "GigaCommerce", role: "Storefront & Automation Engineer", slug: "giga-commerce" },
+  { company: "VectorWiz", role: "Product Engineer, Vector Studio", slug: "vectorwiz" },
+  { company: "FormBridge", role: "Product Engineer", slug: "formbridge" },
+  { company: "Giga Rental System", role: "Rental Product Engineer", slug: "giga-rental-system" },
+  { company: "WP Ministry", role: "WordPress Engineer", slug: "wp-ministry" },
+  { company: "Top Dentistry", role: "Directory Product Engineer", slug: "top-dentistry" },
 ];
 
+/** brief: the three lines the timeline shows. points: the full story, used by the robot. */
 export const EXPERIENCE = [
   {
     role: "Lead Software Engineer",
@@ -132,6 +133,7 @@ export const EXPERIENCE = [
     company: "Gigabit",
     period: "Jan 2026 – Present",
     meta: "Dhaka, Bangladesh · Promoted from Software Engineer L2",
+    brief: ["Delivery of several products at once", "Multi-tenant SaaS and secure APIs", "Mentoring and pull request reviews"],
     points: [
       "Promoted from Software Engineer L2 to Lead. I run delivery for several products at the same time, from requirements to release.",
       "Built rental SaaS, a sourcing portal and company sites that are live today.",
@@ -147,6 +149,7 @@ export const EXPERIENCE = [
     company: "Nextgen Innovation Ltd.",
     period: "Dec 2024 – Jan 2026",
     meta: "Dhaka, Bangladesh",
+    brief: ["Hospital ERP in Laravel and Oracle", "Web apps in React and Next.js", "Faster database queries"],
     points: [
       "Developed and enhanced a Hospital Information Management System (ERP) using Laravel and Oracle Database.",
       "Built web applications with JavaScript, React, Next.js, and Node.js.",
@@ -160,6 +163,7 @@ export const EXPERIENCE = [
     company: "Nextgen Innovation Ltd.",
     period: "Aug 2023 – Dec 2024",
     meta: "Dhaka, Bangladesh",
+    brief: ["H360 ERP rolled out in five hospitals", "Training for the staff who use it", "Two corporate websites"],
     points: [
       "Implemented and managed H360 ERP across five hospitals (DMHL, KPJ, Unico, Allied and CPH), covering OPD to HRMS.",
       "Led deployment, integration and end-user training.",
@@ -169,9 +173,10 @@ export const EXPERIENCE = [
   },
 ];
 
+/** years: finished years out of four, drawn as lit floors on the Experience page */
 export const EDUCATION = [
-  { title: "B.Sc. in CSE", when: "3rd Year · Ongoing", sub: "Southeast University · Tejgaon, Dhaka", score: "Current CGPA 3.60 / 4.00" },
-  { title: "Diploma in CSE", when: "Jun 2019 – Nov 2023", sub: "Shariatpur Polytechnic Institute", score: "CGPA 3.75 / 4.00" },
+  { title: "B.Sc. in CSE", when: "3rd Year · Ongoing", sub: "Southeast University · Tejgaon, Dhaka", score: "Current CGPA 3.60 / 4.00", years: 2 },
+  { title: "Diploma in CSE", when: "Jun 2019 – Nov 2023", sub: "Shariatpur Polytechnic Institute", score: "CGPA 3.75 / 4.00", years: 4 },
 ];
 
 export const CERTS = [
