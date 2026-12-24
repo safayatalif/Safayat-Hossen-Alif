@@ -7,21 +7,21 @@ type Meta = { title: string; description: string; absolute?: boolean };
 export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "projects" | "tech" | "blog" | "contact", Meta> = {
   home: {
     title: "Safayat Hossen Alif, Software Engineer in Dhaka",
-    description: "Software Engineer in Dhaka who builds AI agents, multi-tenant SaaS and hospital ERP. See live products, services and practical engineering articles.",
+    description: "Software Engineer in Dhaka building AI agents, SaaS products, custom software and SEO-ready websites. See live products, services and articles.",
     absolute: true,
   },
   about: {
     title: "About Safayat Hossen Alif, Software Engineer",
-    description: "Meet Safayat Hossen Alif, a Software Engineer at Gigabit in Dhaka who builds AI agents, SaaS products and hospital ERP, and how those projects are run.",
+    description: "Meet Safayat Hossen Alif, a Software Engineer in Dhaka who builds AI agents, SaaS, custom software and search-ready websites for the Gigaverse companies.",
     absolute: true,
   },
   experience: {
     title: "Software Engineer Experience",
-    description: "The career of Safayat Hossen Alif: hospital ERP rollouts and development at Nextgen Innovation, then product delivery at Gigabit, plus education.",
+    description: "The career of Safayat Hossen Alif: hospital ERP at Nextgen Innovation, then Gigabit, with roles at GigaCommerce, VectorWiz, FormBridge and more.",
   },
   services: {
-    title: "AI, SaaS and Web Development Services",
-    description: "AI agents, workflow automation, multi-tenant SaaS, custom ERP, WordPress migration, APIs and DevOps, with links to projects that show the work.",
+    title: "AI, Software and SEO Services",
+    description: "AI agents, automation, SaaS, custom software and MVPs, plus technical SEO, on-page SEO and AI search (GEO), with links to projects that show the work.",
   },
   projects: {
     title: "Projects: SaaS, AI and ERP Work",
@@ -37,7 +37,7 @@ export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "p
   },
   contact: {
     title: "Contact for Software Projects",
-    description: "Contact Safayat Hossen Alif, a Software Engineer in Dhaka working worldwide, about AI agents, SaaS products, ERP systems or web development.",
+    description: "Contact Safayat Hossen Alif, a Software Engineer in Dhaka working worldwide, about AI agents, SaaS, custom software, websites or SEO.",
   },
 };
 

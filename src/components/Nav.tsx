@@ -72,7 +72,7 @@ export function Nav() {
                 {NAV.map((n, i) => (
                   <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} onClick={() => setMega(false)} tabIndex={mega ? 0 : -1} style={{ ["--dl" as string]: `${20 + i * 18}ms` }}>
                     <em>{String(i + 1).padStart(2, "0")}</em>
-                    <span className="ml-t">{n.label}<small>{n.desc}</small></span>
+                    <span className="ml-t">{n.label}</span>
                     <Icon name="arrowUpRight" />
                   </Link>
                 ))}

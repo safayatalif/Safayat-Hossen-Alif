@@ -18,7 +18,7 @@ export const personLd = {
   description: SITE.bio,
   worksFor: { "@type": "Organization", name: "Gigabit" },
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-  knowsAbout: ["AI agents", "Multi-tenant SaaS", "Hospital ERP", "Next.js", "NestJS", "Laravel", "PostgreSQL", "Oracle Database"],
+  knowsAbout: ["AI agents", "Multi-tenant SaaS", "Custom software", "Technical SEO", "Generative engine optimization", "Hospital ERP", "Next.js", "NestJS", "Laravel", "PostgreSQL", "Oracle Database"],
   sameAs: [SITE.github, SITE.linkedin],
 };
 
