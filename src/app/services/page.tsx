@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { WorkProcess } from "@/components/WorkProcess";
 import { Cta } from "@/components/Cta";
 import { Scene } from "@/components/Scene";
+import { Icon } from "@/components/icons";
 import { MoreServices } from "@/components/MoreServices";
 import { ServiceProof } from "@/components/ServiceProof";
 import { getProject } from "@/data/projects";
@@ -67,7 +68,6 @@ export default function ServicesPage() {
                         <span className="svx-n">{String(i + 1).padStart(2, "0")}</span>
                         <h2 className="svx-t">{s.title}</h2>
                         <p className="svx-d">{s.desc}</p>
-                        <p className="svx-fit"><b>Good for:</b> {s.fit}</p>
                         <ul className="svx-pts">
                           {s.points.map((p) => <li key={p}>{p}</li>)}
                         </ul>
@@ -111,10 +111,10 @@ export default function ServicesPage() {
             </Reveal>
             <div className="qa">
               {SERVICE_FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3>{f.q}</h3>
+                <details key={f.q} name="faq">
+                  <summary><h3>{f.q}</h3><Icon name="chevronRight" /></summary>
                   <p>{f.a}</p>
-                </div>
+                </details>
               ))}
             </div>
           </div>

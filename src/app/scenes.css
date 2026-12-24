@@ -383,17 +383,17 @@
 
 /* AI answer with a source */
 .scn-answer,.scn-docs{--cy2:6s}
-.an{left:9%;top:7%;width:72%;height:78%;padding:1.2em;display:flex;flex-direction:column;gap:1.1em}
+.an{left:9%;top:14%;width:72%;padding:1.2em;display:flex;flex-direction:column;gap:1.1em}
 .an-a{display:grid;gap:.8em;padding:1.1em;border-radius:1.1em;background:var(--tint2)}
 .an-h{display:flex;align-items:center;gap:.5em;font-size:1.05em}
 .an-h svg{width:1.3em;height:1.3em;color:var(--ac)}
 .an-a>i{display:block;height:.6em;width:var(--w);border-radius:4px;background:color-mix(in srgb,var(--ink) 20%,transparent);transform-origin:left;animation:scnType 6s var(--d) steps(18) infinite both}
 .an-s{justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;gap:.5em;padding:.35em .9em .35em .4em;border-radius:999px;background:var(--card);font-family:var(--font-mono);font-size:.95em;font-weight:600;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
-.an-s b{width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--dark);font-size:.9em}
-.an-c{right:4%;top:82%}
+.an-s b{width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--card);font-size:.9em}
+.an-c{right:4%;top:74%}
 
 /* pages for every area */
-.pl-map{position:absolute;left:9%;top:16%;width:82%;height:64%;border-radius:18px;background:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.5px,transparent 1.5px) 0 0/100% 25%,linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1.5px,transparent 1.5px) 0 0/20% 100%,linear-gradient(115deg,transparent 46%,color-mix(in srgb,var(--ac) 45%,transparent) 46% 52%,transparent 52%),var(--card);box-shadow:0 26px 44px -24px rgba(18,30,24,.5);transform:rotateX(38deg)}
+.pl-map{position:absolute;left:9%;top:16%;width:82%;height:64%;border-radius:18px;background:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.5px,transparent 1.5px) 0 0/100% 25%,linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1.5px,transparent 1.5px) 0 0/20% 100%,linear-gradient(115deg,transparent 46%,color-mix(in srgb,var(--ac) 45%,transparent) 46% 52%,transparent 52%),var(--card);box-shadow:0 26px 44px -24px rgba(18,30,24,.5);transform:translateZ(-130px) rotateX(38deg) scale(1.1)}
 .pl-p{position:absolute;display:grid;justify-items:center;gap:.2em;translate:-50% -100%;animation:plPin 7s var(--d) cubic-bezier(.3,1.4,.5,1) infinite both}
 .pl-p svg{width:2.6em;height:2.6em;color:var(--dark);fill:var(--ac)}
 .pl-p b{order:-1;padding:.4em .8em;border-radius:999px;background:var(--card);font-family:var(--font-mono);font-size:.95em;white-space:nowrap;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 10px 20px -12px rgba(18,30,24,.5)}
@@ -408,7 +408,7 @@
 .dc-f i{height:.5em;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .dc-f i.hit{height:1em;background:var(--ac);animation:scnBlinkSoft 3s ease-in-out infinite}
 @keyframes scnBlinkSoft{50%{opacity:.45}}
-.dc-a{left:46%;top:26%;width:50%;height:58%;padding:1.1em;display:flex;flex-direction:column;gap:.8em}
+.dc-a{left:46%;top:28%;width:50%;min-height:44%;padding:1.1em;display:flex;flex-direction:column;gap:.8em}
 .dc-a .sx-b{max-width:94%}
 
 /* three versions, each a bit bigger */
