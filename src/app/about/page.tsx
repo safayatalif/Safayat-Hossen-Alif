@@ -48,7 +48,7 @@ export default function AboutPage() {
                     and websites that Google and AI assistants can read.
                   </p>
                   <div className="ab-now">
-                    <b>Now</b> Building products at Gigabit and the Gigaverse companies
+                    <b>Now</b> Building products at Gigabit and Gigaverse
                   </div>
                   <div className="about-actions">
                     <Link className="btn btn-primary" href="/contact">Get in Touch <Icon name="arrowUpRight" /></Link>

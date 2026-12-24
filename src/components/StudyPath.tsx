@@ -23,11 +23,11 @@ function School({ e }: { e: (typeof EDUCATION)[number] }) {
       <path className="sp-cloud" d="M44 92 a13 13 0 0 1 13 -13 a18 18 0 0 1 34 -3 a14 14 0 0 1 11 16 Z" />
       <path className="sp-cloud b" d="M352 62 a11 11 0 0 1 11 -11 a15 15 0 0 1 28 -2 a12 12 0 0 1 9 13 Z" />
 
-      <circle className="sp-rays" cx="200" cy="86" r="72" />
-      <circle className="sp-ring-bg" cx="200" cy="86" r="56" />
-      <circle className="sp-ring" cx="200" cy="86" r="56" pathLength={100} style={{ ["--to" as string]: 100 - (Number(gpa) / Number(max)) * 100 } as CSSProperties} />
-      <text className="sp-gpa" x="200" y="92">{gpa}</text>
-      <text className="sp-of" x="200" y="111">{studying ? "CGPA so far" : `CGPA of ${max}`}</text>
+      <circle className="sp-rays" cx="230" cy="86" r="72" />
+      <circle className="sp-ring-bg" cx="230" cy="86" r="56" />
+      <circle className="sp-ring" cx="230" cy="86" r="56" pathLength={100} style={{ ["--to" as string]: 100 - (Number(gpa) / Number(max)) * 100 } as CSSProperties} />
+      <text className="sp-gpa" x="230" y="92">{gpa}</text>
+      <text className="sp-of" x="230" y="111">{studying ? "CGPA so far" : `CGPA of ${max}`}</text>
 
       <g className="sp-tree"><path d="M66 300 V262" /><circle cx="66" cy="246" r="22" /></g>
       <g className="sp-tree b"><path d="M404 300 V274" /><circle cx="404" cy="262" r="16" /></g>
@@ -37,9 +37,9 @@ function School({ e }: { e: (typeof EDUCATION)[number] }) {
         const state = f < e.years ? "done" : f === e.years ? "now" : "next";
         return (
           <g key={f} className={`sp-floor ${state}`} style={{ ["--f" as string]: f } as CSSProperties}>
-            <rect className="sp-wall" x="112" y={y} width="222" height={FLOOR} rx="2" />
+            <rect className="sp-wall" x="119" y={y} width="222" height={FLOOR} rx="2" />
             {state !== "next" && WINDOWS.map((w) => (
-              <rect key={w} className="sp-win" x={126 + w * 34} y={y + 9} width="24" height="16" rx="2" style={{ ["--w" as string]: w } as CSSProperties} />
+              <rect key={w} className="sp-win" x={133 + w * 34} y={y + 9} width="24" height="16" rx="2" style={{ ["--w" as string]: w } as CSSProperties} />
             ))}
           </g>
         );
@@ -53,9 +53,9 @@ function School({ e }: { e: (typeof EDUCATION)[number] }) {
         </g>
       ) : (
         <>
-          <path className="sp-pole" d="M320 164 V118" />
-          <path className="sp-flag" d="M320 120 C330 114 338 126 350 120 V138 C338 144 330 132 320 138 Z" />
-          <g transform="translate(278 146)"><g className="sp-cap toss"><Cap /></g></g>
+          <path className="sp-pole" d="M328 164 V118" />
+          <path className="sp-flag" d="M328 120 C338 114 346 126 358 120 V138 C346 144 338 132 328 138 Z" />
+          <g transform="translate(132 146)"><g className="sp-cap toss"><Cap /></g></g>
         </>
       )}
       <path className="sp-ground" d="M0 300 H460" />
