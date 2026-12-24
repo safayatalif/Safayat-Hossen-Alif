@@ -125,30 +125,6 @@ export const PROJECTS: Project[] = [
     gallery: [],
   },
   {
-    slug: "tts-academy",
-    title: "TTS Academy",
-    category: "Platforms",
-    cat: "Online course platform (LMS)",
-    excerpt: "An online learning platform for continuing-education courses: catalog, checkout, lessons, quizzes and certificates.",
-    tags: ["Next.js 16", "Prisma", "Zod", "Playwright"],
-    tech: ["nextjs", "react", "typescript", "tailwind", "prisma", "postgresql", "zod", "stripe", "resend", "playwright", "github"],
-    featured: true,
-    live: true,
-    role: "Full-stack engineer",
-    year: "2026",
-    link: "https://ttsacademy.net",
-    cover: { kind: "image", src: "/work/ttsacademy.webp" },
-    overview:
-      "A course platform where learners buy a course, work through lessons and download a certificate when they finish. I built much of the admin side and the checkout, and hardened the app for production.",
-    features: [
-      "Admin for users, courses, enrollments, refunds and reviews",
-      "Secure checkout with strict security headers and rate limits",
-      "Certificate PDFs generated on completion",
-      "End-to-end tests with Playwright",
-    ],
-    gallery: [],
-  },
-  {
     slug: "giga-sourcing",
     title: "Giga Sourcing",
     category: "Platforms",
@@ -190,28 +166,6 @@ export const PROJECTS: Project[] = [
       "Client stories with lightweight click-to-play video",
       "Email-signature generator for the whole team",
       "Internal dashboard with sortable tables and a shared inbox",
-    ],
-    gallery: [],
-  },
-  {
-    slug: "expat-tax-abroad",
-    title: "Expat Tax Abroad",
-    category: "Websites",
-    cat: "Tax-service website & admin",
-    excerpt: "A website for a US expat tax service, with an admin area for form submissions and email templates.",
-    tags: ["Next.js", "Dokploy"],
-    tech: ["nextjs", "react", "typescript", "tailwind", "resend", "dokploy", "github"],
-    live: true,
-    role: "Full-stack engineer",
-    year: "2026",
-    link: "https://expattaxabroad.com",
-    cover: { kind: "image", src: "/work/expattaxabroad.webp" },
-    overview:
-      "A tax-service website with its own back office. I built the admin dashboard for incoming forms, editable email templates and an outbound email log, and set up deployment.",
-    features: [
-      "Dashboard for form submissions",
-      "Editable email templates and an email log",
-      "Mobile-friendly navigation and self-hosted deploys",
     ],
     gallery: [],
   },
@@ -331,29 +285,6 @@ export const PROJECTS: Project[] = [
       "AI agents with a full audit trail",
       "Postgres job queue for long-running work",
       "Role-based dashboards and email",
-    ],
-    gallery: [],
-  },
-  {
-    slug: "ncpho",
-    title: "NCPHO",
-    category: "Platforms",
-    cat: "Public health records hub",
-    excerpt: "A public hub for healthcare records and complaints, with dashboards for admins, journalists and providers.",
-    tags: ["Next.js", "Supabase", "Stripe"],
-    tech: ["nextjs", "react", "typescript", "supabase", "postgresql", "stripe", "vercel"],
-    live: true,
-    role: "Software engineer",
-    year: "2026",
-    link: "https://ncpho.org",
-    cover: { kind: "image", src: "/work/ncpho.webp" },
-    overview:
-      "NCPHO is a public healthcare accountability platform. People file and follow complaints, and admins, journalists and providers each work from their own dashboard.",
-    features: [
-      "Public complaints portal with tracking",
-      "Role-based dashboards",
-      "Row-level security on every table",
-      "Online donations",
     ],
     gallery: [],
   },
@@ -653,7 +584,7 @@ export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug
 export const PROJECT_CATEGORIES = ["All", "Live", "SaaS", "Platforms", "Websites", "Hospital ERP", "Open Source"];
 export const hasImage = (p: Project) => p.cover.kind === "image" && !!p.cover.src;
 /** home carousel: only projects with a screenshot, strongest designs first */
-const HOME_ORDER = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "vectorwiz", "gigabit-agency", "formbridge", "perth-solar-warehouse", "tts-academy", "psw-energy", "giga-sourcing", "expat-tax-abroad", "top-dentistry", "ncpho"];
+const HOME_ORDER = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "vectorwiz", "gigabit-agency", "formbridge", "perth-solar-warehouse", "psw-energy", "giga-sourcing", "top-dentistry"];
 const rank = (p: Project) => { const i = HOME_ORDER.indexOf(p.slug); return i < 0 ? 99 : i; };
 export const HOME_PROJECTS = PROJECTS.filter(hasImage).sort((a, b) => rank(a) - rank(b));
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
@@ -663,7 +594,7 @@ export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !has
 export const LIVE_COUNT = PROJECTS.filter((p) => p.live).length;
 
 /** in-house products built at Gigabit */
-const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "tts-academy", "giga-sourcing", "gigabit-agency", "expat-tax-abroad", "vectorwiz", "psw-energy", "perth-solar-warehouse", "top-dentistry", "formbridge", "ncpho"];
+const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency", "vectorwiz", "psw-energy", "perth-solar-warehouse", "top-dentistry", "formbridge"];
 const GIGABIT_LABEL = "Built at Gigabit";
 const builtAtGigabit = (p: Project) => GIGABIT_SLUGS.includes(p.slug);
 

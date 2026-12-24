@@ -19,6 +19,13 @@ test("every project and article address is used once", () => {
   assert.equal(new Set(postSlugs).size, postSlugs.length);
 });
 
+test("removed projects redirect and are gone from the data", () => {
+  const removed = all(read("next.config.mjs").match(/REMOVED_PROJECTS = \[([^\]]*)\]/)[1], /"([^"]+)"/g);
+  assert.ok(removed.length > 0);
+  const data = projects + read("src/data/site.ts") + read("src/data/meta.ts");
+  for (const s of removed) assert.ok(!data.includes(s), s);
+});
+
 test("every picture in the data files exists", () => {
   const data = (projects + read("src/data/site.ts")).replace(/\/\*[\s\S]*?\*\//g, "");
   for (const src of all(data, /"(\/(?:work|certs)\/[^"]+)"/g)) {
