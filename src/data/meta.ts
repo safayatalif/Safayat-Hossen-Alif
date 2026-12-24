@@ -7,21 +7,21 @@ type Meta = { title: string; description: string; absolute?: boolean };
 export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "projects" | "tech" | "blog" | "contact", Meta> = {
   home: {
     title: "Safayat Hossen Alif, Software Engineer in Dhaka",
-    description: "Software Engineer in Dhaka who builds AI agents, multi-tenant SaaS and hospital ERP. See live products, services and practical engineering articles.",
+    description: "Software Engineer in Dhaka building AI agents, SaaS products, custom software and SEO-ready websites. See live products, services and articles.",
     absolute: true,
   },
   about: {
     title: "About Safayat Hossen Alif, Software Engineer",
-    description: "Meet Safayat Hossen Alif, a Software Engineer at Gigabit in Dhaka who builds AI agents, SaaS products and hospital ERP, and how those projects are run.",
+    description: "Meet Safayat Hossen Alif, a Software Engineer in Dhaka who builds AI agents, SaaS, custom software and search-ready websites for the Gigaverse companies.",
     absolute: true,
   },
   experience: {
     title: "Software Engineer Experience",
-    description: "The career of Safayat Hossen Alif: hospital ERP rollouts and development at Nextgen Innovation, then product delivery at Gigabit, plus education.",
+    description: "The career of Safayat Hossen Alif: hospital ERP at Nextgen Innovation, then Gigabit, with roles at GigaCommerce, VectorWiz, FormBridge and more.",
   },
   services: {
-    title: "AI, SaaS and Web Development Services",
-    description: "AI agents, workflow automation, multi-tenant SaaS, custom ERP, WordPress migration, APIs and DevOps, with links to projects that show the work.",
+    title: "AI, Software and SEO Services",
+    description: "AI agents, automation, SaaS, custom software and MVPs, plus technical SEO, on-page SEO and AI search (GEO), with links to projects that show the work.",
   },
   projects: {
     title: "Projects: SaaS, AI and ERP Work",
@@ -37,7 +37,7 @@ export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "p
   },
   contact: {
     title: "Contact for Software Projects",
-    description: "Contact Safayat Hossen Alif, a Software Engineer in Dhaka working worldwide, about AI agents, SaaS products, ERP systems or web development.",
+    description: "Contact Safayat Hossen Alif, a Software Engineer in Dhaka working worldwide, about AI agents, SaaS, custom software, websites or SEO.",
   },
 };
 
@@ -46,16 +46,13 @@ export const PROJECT_META: Record<string, Meta> = {
   "giga-commerce": { title: "GigaCommerce: AI Commerce Agency Site", description: "GigaCommerce helps Shopify and Amazon stores sell inside AI assistants, with a live brand-agent demo, in-chat checkout and a free readiness score." },
   "wp-ministry": { title: "WP Ministry: WordPress Care & Fixes", description: "WP Ministry offers WordPress care plans, emergency fixes, error guides and free tools. See the SEO guides, tools and structured data behind it." },
   "giga-rental-system": { title: "Giga Rental System: Rental Booking SaaS", description: "Multi-tenant booking SaaS for party and inflatable rental companies: branded storefronts, live availability, contracts, payments and delivery zones." },
-  "tts-academy": { title: "TTS Academy: Online Course Platform", description: "TTS Academy is an online course platform with a catalog, secure checkout, lessons, quizzes and PDF certificates, tested end to end with Playwright." },
   "giga-sourcing": { title: "Giga Sourcing: Apparel Sourcing Portal", description: "A buyer portal and operations app for an apparel buying house, with quotes, order tracking, server-made tech-pack PDFs and a site in five languages." },
   "gigabit-agency": { title: "Gigabit: Software Agency Website", description: "The website of a software and AI-agent studio, with client stories, click-to-play video case studies and an email-signature generator for the team." },
-  "expat-tax-abroad": { title: "Expat Tax Abroad: Tax Service Site", description: "A website for a US expat tax service with an admin dashboard for form submissions, editable email templates, an email log and self-hosted deploys." },
   vectorwiz: { title: "VectorWiz: Vector Conversion SaaS", description: "VectorWiz turns uploaded artwork into hand-drawn vector files. One Next.js app runs orders, Stripe subscriptions, credits and a designer workspace." },
   "psw-energy": { title: "PSW Energy: Solar Customer Portal", description: "A website and customer portal for a solar and battery installer in Perth, with an installation timeline, documents, support tickets and live updates." },
   "perth-solar-warehouse": { title: "Perth Solar Warehouse: Site Rebuild", description: "A full rebuild of a solar retailer's website in Western Australia, with an editable CMS on every page, lead forms, structured data and fast pages." },
   "top-dentistry": { title: "Top Dentistry: Global Dental Platform", description: "A dental platform for the US, UK and Australia with localized sites, find-a-dentist search, growth tools for practices and a background worker." },
   formbridge: { title: "FormBridge: US Company Formation & AI", description: "FormBridge helps founders form a US company, while auditable AI agents prepare bookkeeping, tax and compliance work and log every step for review." },
-  ncpho: { title: "NCPHO: Public Health Records Hub", description: "A public hub for healthcare records and complaints, with case tracking, dashboards for admins, journalists and providers, and row-level security." },
   "rizqara-solution": { title: "RizQara Solution: POS for Retail", description: "RizQara Solution is a point-of-sale and retail app for shops, with quick counter checkout, product and stock tracking, sales overview and staff login." },
   rsiclub: { title: "RizQara Science & Innovation Club", description: "The website and member portal of a student science and innovation club, with programs, projects, events, achievements, a gallery and online sign-up." },
   "rizqara-restaurant": { title: "Rizqara Restaurant: Online Ordering", description: "A restaurant website where guests browse the menu by category, fill a cart, reserve a table, ask about catering and find opening hours and location." },

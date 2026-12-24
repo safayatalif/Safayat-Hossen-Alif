@@ -99,10 +99,10 @@ def main():
     for old in OUT.glob("*.jpg"):
         old.unlink()
     pages = {
-        "home": ("Portfolio", "Safayat Hossen Alif", "I build AI agents, SaaS products and hospital ERP."),
+        "home": ("Portfolio", "Safayat Hossen Alif", "I build AI agents, SaaS products and custom software."),
         "about": ("About", "Who I am and how I work", "Software Engineer in Dhaka."),
-        "experience": ("Experience", "Roles and what I shipped", "Hospital ERP first, now product work at Gigabit."),
-        "services": ("Services", "What I can build for you", "AI agents, web apps, custom software and cloud."),
+        "experience": ("Experience", "Roles and what I shipped", "Hospital ERP first, now the Gigaverse companies."),
+        "services": ("Services", "What I can build for you", "AI agents, SaaS, custom software and SEO."),
         "projects": ("Projects", "Selected work", "Live products, hospital systems and open source."),
         "tech": ("Tech stack", "Tools I build with", "Languages, frameworks, databases and AI tools."),
         "blog": ("Blog", "Articles on building software", "Architecture, AI engineering, databases and careers."),

@@ -25,7 +25,7 @@ export default function AboutPage() {
   ];
   const drives = [
     { kind: "agent" as const, t: "Agents for repetitive work", d: "I build AI agents and automations that answer, sort and follow up. A person still approves anything that is hard to undo." },
-    { kind: "deploy" as const, t: "Small releases", d: "Every change goes through a pull request and CI/CD, and stays small enough to review properly." },
+    { kind: "serp" as const, t: "Pages people can find", d: "Search titles, structured data and speed are part of the build, not something added after launch." },
     { kind: "hospital" as const, t: "Uptime and clear screens", d: "Hospital ERP taught me that these two matter more than clever code." },
   ];
   return (
@@ -44,11 +44,11 @@ export default function AboutPage() {
                     <span>Safayat</span> <span>Hossen</span> <span className="ac">Alif</span>
                   </h1>
                   <p className="lead">
-                    <strong>Software Engineer</strong> in Dhaka. I build AI agents, automation, SaaS products and
-                    hospital ERP.
+                    <strong>Software Engineer</strong> in Dhaka. I build AI agents, SaaS products and custom software,
+                    and websites that Google and AI assistants can read.
                   </p>
                   <div className="ab-now">
-                    <b>Now</b> Building products at Gigabit
+                    <b>Now</b> Building products at Gigabit and the Gigaverse companies
                   </div>
                   <div className="about-actions">
                     <Link className="btn btn-primary" href="/contact">Get in Touch <Icon name="arrowUpRight" /></Link>
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 <div>
                   <div className="eyebrow">Experience</div>
                   <h2 className="sec-title">From hospital rollouts to product work</h2>
-                  <p className="sec-desc">I started on site, rolling out a hospital ERP and training the staff who use it. Then I moved into building that kind of software, and today I lead product delivery at Gigabit.</p>
+                  <p className="sec-desc">I started on site, rolling out a hospital ERP and training the staff who use it. Then I moved into building that kind of software, and today I lead product delivery at Gigabit and work across the other Gigaverse companies.</p>
                 </div>
                 <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
               </div>

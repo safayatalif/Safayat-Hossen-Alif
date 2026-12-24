@@ -11,7 +11,7 @@ import { Scene } from "@/components/Scene";
 import { MoreServices } from "@/components/MoreServices";
 import { ServiceProof } from "@/components/ServiceProof";
 import { getProject } from "@/data/projects";
-import { MAIN_SERVICES, OTHER_SERVICES, SERVICE_FAQ } from "@/data/site";
+import { MAIN_SERVICES, SERVICES_FULL, SERVICE_FAQ, SERVICE_GROUPS } from "@/data/site";
 import { breadcrumbLd, faqLd, personLd, servicesLd, websiteLd } from "@/data/schema";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -22,6 +22,15 @@ const proofOf = (slugs: string[] = []) =>
     const p = getProject(slug);
     return p ? [{ slug, title: p.title }] : [];
   });
+
+/** numbers run on from the main services through every group */
+let next = MAIN_SERVICES.length + 1;
+const GROUPS = SERVICE_GROUPS.map((g) => {
+  const items = SERVICES_FULL.filter((s) => s.group === g.group).map((s) => ({ ...s, proof: proofOf(s.proof) }));
+  const start = next;
+  next += items.length;
+  return { ...g, items, start };
+});
 
 export default function ServicesPage() {
   return (
@@ -35,17 +44,18 @@ export default function ServicesPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
               <h1 className="ph-title">What I can build for you</h1>
-              <p className="ph-desc">AI agents, automation, custom software, design and cloud. Most services link to a project that shows the work.</p>
-              <nav className="svx-jump" aria-label="Jump to a service">
-                {[...MAIN_SERVICES, ...OTHER_SERVICES].map((s) => (
-                  <a key={s.id} href={`#${s.id}`}>{s.title}</a>
+              <p className="ph-desc">AI agents, SaaS, custom software and SEO. Most services link to a project that shows the work.</p>
+              <nav className="svx-jump" aria-label="Jump to a group of services">
+                <a href="#main">Main services</a>
+                {SERVICE_GROUPS.map((g) => (
+                  <a key={g.id} href={`#${g.id}`}>{g.title}</a>
                 ))}
               </nav>
             </Reveal>
           </div>
         </header>
 
-        <section className="sec" style={{ paddingTop: 30 }}>
+        <section className="sec" id="main" style={{ paddingTop: 30 }}>
           <div className="wrap">
             <ol className="svx">
               {MAIN_SERVICES.map((s, i) => (
@@ -71,15 +81,17 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="sec">
-          <div className="wrap">
-            <Reveal>
-              <div className="eyebrow">Also on the list</div>
-              <h2 className="sec-title">More I can help with</h2>
-            </Reveal>
-            <MoreServices items={OTHER_SERVICES.map((s) => ({ ...s, proof: proofOf(s.proof) }))} start={MAIN_SERVICES.length + 1} />
-          </div>
-        </section>
+        {GROUPS.map((g) => (
+          <section className="sec svx-group" id={g.id} key={g.id}>
+            <div className="wrap">
+              <Reveal>
+                <div className="eyebrow">{g.eyebrow}</div>
+                <h2 className="sec-title">{g.title}</h2>
+              </Reveal>
+              <MoreServices items={g.items} start={g.start} />
+            </div>
+          </section>
+        ))}
 
         <section className="sec" style={{ background: "var(--tint2)" }}>
           <div className="wrap">

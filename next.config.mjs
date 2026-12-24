@@ -1,5 +1,8 @@
 const isStatic = !!process.env.STATIC_EXPORT;
 
+// Projects taken off the site: their old addresses open the Projects page.
+const REMOVED_PROJECTS = ["ncpho", "tts-academy", "expat-tax-abroad"];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -7,7 +10,9 @@ const nextConfig = {
   // and the robot answers from its prepared answers instead.
   pageExtensions: [...(isStatic ? [] : ["api.ts"]), "tsx", "ts", "jsx", "js"],
   // `STATIC_EXPORT=1 npm run build` writes a fully static site to ./out (for any static host)
-  ...(isStatic ? { output: "export", images: { unoptimized: true } } : {}),
+  ...(isStatic ? { output: "export", images: { unoptimized: true } } : {
+    redirects: async () => REMOVED_PROJECTS.map((slug) => ({ source: `/projects/${slug}`, destination: "/projects", permanent: true })),
+  }),
 };
 
 export default nextConfig;
