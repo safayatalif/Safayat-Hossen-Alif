@@ -11,7 +11,7 @@ import { Cta } from "@/components/Cta";
 import { Icon, type IconName } from "@/components/icons";
 import { Scene, type SceneKind } from "@/components/Scene";
 import { CV_URL } from "@/data/cv";
-import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+import { EXPERIENCE, EDUCATION, CERTS, VENTURES } from "@/data/site";
 import { LIVE_COUNT } from "@/data/projects";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.experience, path: "/experience", image: "experience" });
@@ -50,9 +50,9 @@ export default function ExperiencePage() {
               <Reveal>
                 <div>
                   <h1 className="ph-title xp-title">
-                    <span>3+ years,</span> <span className="ac">4 roles</span>
+                    <span>3+ years,</span> <span className="ac">rollout to lead</span>
                   </h1>
-                  <p className="ph-desc">I started with hospital ERP rollouts and now lead product work at Gigabit.</p>
+                  <p className="ph-desc">I started with hospital ERP rollouts. Now I lead product work at Gigabit and build for its sister companies.</p>
                   {CV_URL && <a className="btn btn-primary" style={{ marginTop: 22 }} href={CV_URL} download>Download CV</a>}
                 </div>
               </Reveal>
@@ -112,6 +112,31 @@ export default function ExperiencePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="sec" id="ventures">
+          <div className="wrap">
+            <Reveal>
+              <div className="eyebrow">Gigaverse companies</div>
+              <h2 className="sec-title">My role in each company</h2>
+              <p className="sec-desc">Gigabit is one of the companies in the Gigaverse studio. I work across all of them, with a title in each.</p>
+            </Reveal>
+            <ol className="srows">
+              {VENTURES.map((v, i) => (
+                <li key={v.slug}>
+                  <Reveal delay={i * 50}>
+                    <Link className="srow" href={`/projects/${v.slug}`}>
+                      <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="srow-t">{v.role}</h3>
+                      <p className="srow-d"><b>{v.company}</b><br />{v.what}</p>
+                      <span className="srow-ic" aria-hidden="true"><Icon name={v.icon} /></span>
+                      <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
