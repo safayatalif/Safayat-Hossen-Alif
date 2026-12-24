@@ -1949,21 +1949,21 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 /* the button and the mail address share one line down to the narrowest phones */
 @media (max-width:420px){
   .fx-btn{padding:0 14px;height:42px;font-size:13.5px;gap:6px}
-  .fx-mail{font-size:clamp(11px,3.4vw,13px)}
+  .fx-mail{font-size:clamp(11.5px,3.2vw,13px)}
   .fx-col a,.fx-col p,.fx-bot{font-size:13.5px}
 }
 
-/* nav on tablets and phones: the desktop pills and panel, with fewer pills in the bar.
-   What leaves the bar waits at the foot of the panel: socials first, then the themes, then Let's talk. */
-.mega-foot{display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}
-.nav .mega-foot .nav-pill,.nav .mega-foot .nav-cta{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-.nav .mega-foot .nav-pill{background:transparent}
+/* nav on tablets and phones: the desktop pills, and the very same panel opening the same way.
+   What leaves the bar waits under the links as plain icons in one line: socials left, themes right, Let's talk below. */
+.nav-menu{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mega-foot{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 0;margin-top:8px;border-top:1px solid var(--line)}
+.nav .mega-foot .nav-pill{height:auto;padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .mega-foot .nav-bsoc{display:flex}
-.mega-foot .nav-bsoc a{width:44px;height:44px}
-.mega-foot .nav-cta{display:none!important;flex:1;justify-content:center}
-.mega-foot .nav-btheme{display:none;flex:1 1 230px;justify-content:space-between;padding:0 4px 0 18px}
-.mega-foot .nav-btheme>span{font-family:var(--font-space);font-weight:600;font-size:14px}
-.mega-foot .nav-btheme .tbtn{width:40px;height:40px}
+.mega-foot .nav-bsoc a{width:40px;height:40px}
+.mega-foot .nav-btheme{display:none}
+.mega-foot .nav-btheme>span{display:none}
+.mega-foot .nav-btheme .tbtn{width:36px;height:36px}
+.nav .mega-foot .nav-cta{display:none!important;order:3;flex:1 0 100%;height:44px;justify-content:center;border-radius:16px;font-size:15px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media (max-width:1060px){.mega-foot{display:flex}}
 /* wide touch screens: a tap outside closes the panel, with nothing dimmed */
 @media (hover:none) and (min-width:901px){.nav-scrim{display:block;position:fixed;inset:0;z-index:-1;background:none;border:none;pointer-events:auto}}
@@ -1975,7 +1975,8 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .nav-pill.logo{padding:0 18px}
   .nav-pill.logo .wm{font-size:15px}
   .nav-mega-wrap{position:static}
-  .mega{right:24px;top:calc(100% + 8px);max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav-scrim{background:none}
+  .mega{right:24px;max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 @media (max-width:760px){
   .nav-desk>.nav-btheme{display:none}
@@ -1987,12 +1988,12 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .nav-pill.logo .wm{font-size:clamp(12.5px,3.9vw,15px)}
   .nav-menu{padding:0 7px 0 16px;gap:10px}
   .nav-desk>.nav-cta{display:none!important}
-  .mega-foot .nav-cta{display:inline-flex!important}
-  .mega{left:12px;right:12px;width:auto;padding:8px}
-  .mega-link{gap:9px;padding:0 12px;min-height:46px}
-  .mega-link em{font-size:11.5px}
-  .mega-link svg{display:none}
+  .nav .mega-foot .nav-cta{display:inline-flex!important}
+  .mega{right:12px;width:min(440px,calc(100vw - 24px))}
 }
+/* the arrow only shows under a mouse, so narrow phones give its room to the names */
+@media (max-width:460px){.mega-link svg{display:none}}
+@media (max-width:350px){.fx-mail{display:none}.mega-link{padding-inline:10px;gap:9px}.mega-foot .nav-bsoc a{width:36px;height:36px}.mega-foot .nav-btheme .tbtn{width:32px;height:32px}}
 
 /* my role in each company: a deck of product screens with the title beside it, and every company below */
 .vd{margin-top:38px}
