@@ -11,7 +11,7 @@ const LINKS = NAV.filter((n) => n.href !== "/" && n.href !== "/tech");
 export function Footer() {
   return (
     <footer className="fx">
-      <div className="fx-wrap">
+      <div className="wrap">
         <div className="fx-top">
           <p className="fx-line">
             Need something built? <span>Tell me what it should do.</span>

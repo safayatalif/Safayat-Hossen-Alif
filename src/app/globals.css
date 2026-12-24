@@ -1878,7 +1878,6 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 
 /* footer: call to action, one row of links, small print. Phones get a three by two grid of links. */
 .fx{position:relative;z-index:1;border-top:1px solid var(--line2)}
-.fx-wrap{max-width:1200px;margin:0 auto;padding:0 48px}
 .fx-top{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;padding:38px 0 34px;flex-wrap:wrap}
 .fx-line{font-family:var(--font-space);font-weight:600;font-size:clamp(24px,2.7vw,34px);line-height:1.12;letter-spacing:-.03em;margin:0;color:var(--ink)}
 .fx-line span{color:var(--ink3)}
@@ -1902,13 +1901,15 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 .fx-bot{padding:0;border:0;background:none;color:var(--ink2);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:4px}
 .fx-bot:hover{color:var(--ac)}
 @media (max-width:900px){
-  .fx-wrap{padding:0 22px}
   .fx-top{padding:26px 0 24px}
   .fx-row{display:grid;grid-template-columns:1fr auto;padding:10px 0 12px;gap:4px 20px}
   .fx-soc{grid-column:2;grid-row:1}
   .fx-menu{grid-column:1/-1}
   .fx-nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 16px}
   .fx-legal{padding:12px 0 84px}
+  /* the page has just asked the same thing */
+  main:has(.cta-sec)+.fx .fx-top{display:none}
+  main:has(.cta-sec)+.fx .fx-row{border-top:0}
 }
 @media (max-width:680px){
   .fx-line{font-size:23px}
@@ -1998,7 +1999,7 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 }
 
 /* where I studied: two schools on one street. A lit floor is a finished year, the ring is the CGPA. */
-.study{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:26px;text-align:center}
+.study{position:relative;container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;margin-top:26px;text-align:center}
 .sp-art{display:block;width:100%;height:auto;overflow:visible}
 .sp-when{display:block;margin-top:14px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 .sp-s h3{margin-top:6px;font-family:var(--font-unbounded);font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.03em}
@@ -2038,13 +2039,13 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 .sp-cap .sp-cap-b{fill:color-mix(in srgb,var(--ink) 78%,var(--card))}
 .sp-cap .sp-cap-t{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round}
 .sp-cap.toss{display:none}
-.sp-arc{position:absolute;left:32%;width:36%;top:4%;height:128px;overflow:visible;z-index:1}
+.sp-arc{position:absolute;left:33.5%;width:30.5%;top:2.6cqw;height:14cqw;overflow:visible;z-index:1}
 .sp-arc path{fill:none;stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sp-fly{position:absolute;z-index:2;left:32%;top:calc(4% + 128px);width:58px;margin:-40px 0 0 -29px;animation:spFlyX 9s linear infinite}
+.sp-fly{position:absolute;z-index:2;left:33.5%;top:17.8cqw;width:58px;margin:-38px 0 0 -29px;animation:spFlyX 9s linear infinite}
 .sp-fly>span{display:block;animation:spFlyY 9s infinite}
 .sp-fly svg{display:block;width:100%;animation:spFlyR 9s ease-in-out infinite}
-@keyframes spFlyX{0%,10%{left:32%;opacity:1}62%,90%{left:68%;opacity:1}95%{left:68%;opacity:0}96%{left:32%;opacity:0}100%{left:32%;opacity:1}}
-@keyframes spFlyY{0%,10%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}36%{transform:translateY(-124px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}62%,100%{transform:none}}
+@keyframes spFlyX{0%,10%{left:33.5%;opacity:1}62%,90%{left:64%;opacity:1}95%{left:64%;opacity:0}96%{left:33.5%;opacity:0}100%{left:33.5%;opacity:1}}
+@keyframes spFlyY{0%,10%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}36%{transform:translateY(-13.5cqw);animation-timing-function:cubic-bezier(.6,0,.8,.4)}62%,100%{transform:none}}
 @keyframes spFlyR{0%,10%{rotate:0deg}36%{rotate:16deg}62%,100%{rotate:0deg}}
 @media (max-width:760px){
   .study{grid-template-columns:1fr;gap:44px}
