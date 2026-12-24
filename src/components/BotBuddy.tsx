@@ -12,7 +12,7 @@ const store = {
   set: (k: string, v: string | null) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
-type Engine = { settle: () => void; toChat: () => void; place: () => void; calm: (on: boolean) => void; feel: () => void };
+type Engine = { settle: () => void; toChat: () => void; place: () => void; calm: (on: boolean) => void; feel: () => void; covers: () => boolean };
 
 /** iPhones ask before a page may read the tilt, and only from a tap. */
 type AskTilt = { requestPermission?: () => Promise<"granted" | "denied"> };
@@ -59,7 +59,7 @@ export function BotBuddy() {
     store.set("bot:hidden", null); // an earlier version let visitors hide the robot for good
     calmRef.current = !!store.get("bot:calm");
     setCalm(calmRef.current);
-    setCanAsk(!!askTilt() && !store.get("bot:tilt"));
+    setCanAsk(!!askTilt() && !store.get("bot:tilt") && matchMedia("(pointer: coarse)").matches);
     setReady(true);
     const call = () => setOpen(true);
     window.addEventListener("bot:open", call);
@@ -249,6 +249,16 @@ export function BotBuddy() {
       }
       return spots;
     };
+    /** Whether its message is on top of a button, link or field. */
+    const covers = () => {
+      const q = bubble.current?.getBoundingClientRect();
+      if (!q) return false;
+      for (let x = q.left + 4; x < q.right; x += 20) for (let y = q.top + 4; y < q.bottom; y += 14) {
+        const hit = document.elementsFromPoint(x, y).find((n) => !n.closest(".bb-stage,.bc,.nav"));
+        if (hit?.closest("a,button,input,textarea,select,label,[role=button],[role=tab]")) return true;
+      }
+      return false;
+    };
     const nearest = (spots: number[], p: number) => spots.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
 
     const peek = () => {
@@ -351,6 +361,7 @@ export function BotBuddy() {
     const onTilt = (e: DeviceOrientationEvent) => {
       if (e.beta === null || e.gamma === null || still || calmRef.current) return;
       const down = downOnScreen(e.beta, e.gamma, screen.orientation?.angle ?? 0);
+      if (!s.tilt) setCanAsk(false);
       s.tilt = true;
       const edge = lowestEdge(down) ?? s.edge;
       const lean = flat(s.edge) ? down.x : -down.y;
@@ -387,13 +398,13 @@ export function BotBuddy() {
     const onGrab = (e: PointerEvent) => {
       if (e.button || openRef.current) return;
       grab = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: s.at.x - e.clientX, dy: s.at.y - e.clientY };
+      handle.setPointerCapture(e.pointerId); // a quick mouse leaves the robot before the first move arrives
     };
     const onDrag = (e: PointerEvent) => {
       if (!grab || e.pointerId !== grab.id) return;
       if (!s.drag) {
         if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 8) return;
         s.drag = true;
-        handle.setPointerCapture(grab.id);
         cancelAnimationFrame(s.raf);
         clearTimeout(idle);
         Object.assign(s, { raf: 0, jump: null, arrive: null, v: 0, scrolling: false });
@@ -454,7 +465,12 @@ export function BotBuddy() {
     const onPress = () => { s.keys = false; };
     const onResize = () => {
       if (openRef.current) return toChat();
+      // a smaller screen must not leave it outside, even while it is held or focused
+      const inside = (e: Edge, p: number) => Math.min(p, start(e) + span(e));
+      if (s.jump) s.jump.p = inside(s.jump.edge, s.jump.p);
       if (s.jump || s.drag) return;
+      s.p = inside(s.edge, s.p);
+      s.tp = inside(s.edge, s.tp);
       s.at = spot(s.edge, s.p, s.sink);
       draw();
       push(0);
@@ -468,7 +484,7 @@ export function BotBuddy() {
     if (!still && matchMedia("(pointer: coarse)").matches) feel();
 
     engine.current = {
-      settle, toChat, place: draw, feel,
+      settle, toChat, place: draw, feel, covers,
       calm: (on) => {
         calmRef.current = on;
         if (on) s.tilt = false;
@@ -505,8 +521,11 @@ export function BotBuddy() {
     };
   }, [ready, speak]);
 
-  // the bubble's width changes with its text, so place it again
-  useEffect(() => engine.current?.place(), [say]);
+  // the bubble's width changes with its text, so place it again; only the hello may cover a button
+  useEffect(() => {
+    engine.current?.place();
+    if (say && !root.current?.classList.contains("hi") && engine.current?.covers()) setSay("");
+  }, [say]);
 
   useEffect(() => {
     const was = openRef.current;
