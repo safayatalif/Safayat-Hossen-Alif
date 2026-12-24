@@ -65,7 +65,6 @@ export function MoreServices({ items, start }: { items: Service[]; start: number
           <div className="ms-panel" id={`${s.id}-panel`}>
             <div className="ms-art"><Scene kind={s.scene} /></div>
             <p className="svx-d">{s.desc}</p>
-            <p className="svx-fit"><b>Good for:</b> {s.fit}</p>
             <ul className="svx-pts">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
             <ServiceProof items={s.proof} />
           </div>
