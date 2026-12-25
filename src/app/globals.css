@@ -2204,7 +2204,7 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 @keyframes flBob{50%{transform:translateX(5px) rotate(4deg)}}
 @media (max-width:900px){
   .flight>svg path{stroke-width:1.6}
-  .fl-plane svg{left:-15px;top:-10px;width:25px;height:20px;filter:none}
+  .fl-plane svg{left:-12px;top:-8px;width:20px;height:16px;filter:none}
 }
 
 @media (prefers-reduced-motion:no-preference){
@@ -2243,3 +2243,4 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .ts-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .ts-item .tlogo{width:46px;height:46px;border-radius:13px}
 }
+.tb-copy .sec-title+p{margin-top:16px}
