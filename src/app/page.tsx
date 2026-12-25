@@ -10,6 +10,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
+import { LiveStage } from "@/components/LiveStage";
 import { Sx } from "@/components/Sx";
 import { WorkProcess } from "@/components/WorkProcess";
 import { FocusShowcase } from "@/components/FocusShowcase";
@@ -188,7 +189,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Sx kind="fan" items={sxItems(HOME_PROJECTS.slice(HOME_FEATURED).filter((p) => p.live))} label="Live products" delay={4200} />
+              <LiveStage items={sxItems(HOME_PROJECTS.slice(HOME_FEATURED).filter((p) => p.live))} />
             </Reveal>
           </div>
         </section>

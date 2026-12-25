@@ -890,8 +890,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .cx-s .cx-cap{z-index:2}
 .cx-s.far{opacity:0;pointer-events:none}
 /* fan: slides hang from a pivot below and swing out */
-.cx-fan{--h:460px}
-.cx-fan .cx-s{--w:min(440px,62vw);top:10px;transform-origin:50% 290%;transform:rotate(calc(var(--o)*11deg)) scale(calc(1 - var(--a)*.06));filter:saturate(calc(1 - var(--a)*.18))}
 /* stair: the next slides step back to the right */
 .cx-stair{--h:440px;perspective:1600px}
 .cx-stair .cx-s{--w:min(560px,70vw);top:20px;left:44%;transform:translate3d(calc(max(var(--o),0)*15% + min(var(--o),0)*70%),calc(max(var(--o),0)*-7%),calc(var(--a)*-160px)) rotateY(calc(max(var(--o),0)*-6deg));opacity:calc(1 - max(var(--o),0)*.22 - max(calc(var(--o)*-1),0)*1)}
@@ -916,8 +914,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @keyframes cxProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cx-ctrl .cx-nav:first-child{order:0}
 @media (max-width:900px){
-  .cx-fan{--h:clamp(260px,62vw,420px)}
-  .cx-fan .cx-s{--w:68vw;transform-origin:50% 330%}
   .cx-stair{--h:clamp(230px,58vw,400px)}
   .cx-stair .cx-s{--w:72vw;left:42%}
   .cx-curve{--h:clamp(220px,52vw,380px);--R:600px}
@@ -1138,14 +1134,11 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .cx{padding-top:34px}
 .cx-cap,.cx-s.on .cx-img::before{display:none}
 .cx-ctrl{margin-top:50px}
-.cx-fan{--h:480px}
-.cx-fan .cx-s{top:34px;transform-origin:50% 330%;transform:rotate(calc(var(--o)*7deg)) scale(calc(1 - var(--a)*.06))}
 .cx-stair .cx-s{top:24px;transform:translate3d(calc(max(var(--o),0)*15% + min(var(--o),0)*70%),0,calc(var(--a)*-160px)) rotateY(calc(max(var(--o),0)*-6deg))}
 .sfx-on .cx.sfx .cx-stage{transform:none}
 @media (max-width:900px){
   .cx{padding-top:20px}
   .cx-ctrl{margin-top:34px}
-  .cx-fan{--h:clamp(290px,66vw,440px)}
 }
 
 /* projects page: image-led gallery, details under each picture */
@@ -1357,7 +1350,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .cx-ctrl{z-index:70;margin-top:40px}
 @media (max-width:900px){
   .cx-ctrl{margin-top:44px;gap:10px}
-  .cx-fan{--h:clamp(320px,82vw,460px)}
   .cx-stair{--h:clamp(280px,70vw,420px)}
   .cx-curve{--h:clamp(260px,62vw,400px)}
 }
@@ -2143,3 +2135,59 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 }
 @keyframes spToss{0%,40%,100%{transform:none}65%{transform:translateY(-46px) rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){.study *,.vd *{animation:none!important;transition:none!important}.sp-floor.now .sp-win{fill:var(--ac-lite)}}
+
+/* live products: open browser windows on one floor, turned towards the one in front (LiveStage.tsx).
+   --x is how far a window is from the front, and moves with the hand while dragging */
+.live-sec .wrap{overflow:visible}
+.ls{position:relative;container-type:inline-size;margin-top:18px;user-select:none;-webkit-user-select:none;--w:min(620px,66cqw)}
+.ls-name{height:clamp(54px,12cqw,128px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}
+.ls-name span{font-family:var(--font-unbounded);font-weight:700;letter-spacing:-.04em;line-height:1.1;white-space:nowrap;font-size:min(112px,calc(118cqw / var(--len)));color:var(--paper);-webkit-text-stroke:2px color-mix(in srgb,var(--ac) 42%,var(--paper));paint-order:stroke fill;animation:lsName .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lsName{from{transform:translateY(100%)}}
+.ls-stage{--d:0;position:relative;height:calc(var(--w)*.625 + 34px);margin-top:-14px;perspective:1500px;touch-action:pan-y;cursor:grab}
+.ls-stage.drag{cursor:grabbing}
+.ls-stage::after{content:"";position:absolute;left:50%;bottom:-1px;width:min(100vw,1400px);height:2px;translate:-50% 0;background:linear-gradient(90deg,transparent,var(--line2) 18%,var(--line2) 82%,transparent)}
+.ls-win{--x:calc(var(--o) + var(--d));--side:clamp(-1,var(--x),1);--far:max(var(--x),-1*var(--x));position:absolute;left:50%;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);transform:translate3d(calc(var(--side)*42% + var(--x)*26%),0,calc(var(--far)*-190px)) rotateY(calc(var(--side)*-34deg));transform-origin:50% 100%;opacity:calc(1.35 - var(--far)*.35);transition:transform .95s cubic-bezier(.2,.8,.2,1),opacity .7s ease;-webkit-box-reflect:below 2px linear-gradient(transparent 84%,rgba(0,0,0,.16));will-change:transform}
+.ls-stage.drag .ls-win{transition:none}
+.ls-win.far{opacity:0;pointer-events:none}
+.ls-frame{display:block;border-radius:12px 12px 0 0;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-bottom:0;transition:border-color .5s}
+.ls-win:not(.on) .ls-frame{border-color:color-mix(in srgb,var(--ink) 46%,var(--paper))}
+.ls-bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-bottom:2px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.ls-bar i{width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.ls-bar i:nth-child(2){background:var(--ac-lite)}
+.ls-bar i:nth-child(3){background:var(--tint)}
+.ls-bar em{flex:1;margin:0 33px 0 6px;text-align:center;font-style:normal;font-family:var(--font-mono);font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-frame img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.ls-foot{position:relative;z-index:30;display:flex;align-items:center;gap:14px;margin-top:clamp(56px,8cqw,84px)}
+.ls-now{flex:1;min-width:0;animation:lsNow .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes lsNow{from{opacity:0;transform:translateX(18px)}}
+.ls-now b{display:block;font-family:var(--font-unbounded);font-size:17px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-now span{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.ls-dock{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:5px;height:44px}
+.ls-dock button{position:relative;display:flex;align-items:flex-end;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.ls-dock span{display:block;width:30px;height:20px;border-radius:3px;background:var(--tint2) top center/cover;opacity:.55;outline:1px solid var(--line2);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ls-dock button:hover span{opacity:1;height:26px}
+.ls-dock .on span{width:58px;height:37px;opacity:1;outline:2px solid var(--ac)}
+.ls-dock .on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:3px;border-radius:2px;background:var(--ac);transform-origin:left;animation:lsFill var(--t) linear both}
+@keyframes lsFill{from{transform:scaleX(0)}}
+.ls.paused .ls-dock .on::after{animation-play-state:paused}
+@media (max-width:900px){
+  .ls{--w:78cqw}
+  .ls-foot{flex-wrap:wrap;gap:14px 10px}
+  .ls-now{order:-2;flex:1 1 60%}
+  .ls-now span{font-size:11.5px;letter-spacing:.03em}
+  .ls-dock{order:3;flex:1 0 100%;gap:4px}
+  .ls-dock li{flex:1}
+  .ls-dock li:has(.on){flex:2.2}
+  .ls-dock button,.ls-dock span,.ls-dock .on span{width:100%}
+  .ls-foot .cx-nav:first-child{order:-1}
+}
+@media (max-width:560px){
+  .ls-bar{height:26px;padding:0 9px;gap:5px}
+  .ls-bar i{width:7px;height:7px}
+  .ls-bar em{font-size:11px;margin-right:26px}
+  .ls-frame{border-radius:9px 9px 0 0}
+  .ls-dock span{height:14px;border-radius:2px}
+  .ls-dock .on span{height:24px}
+  .ls-foot .cx-play{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ls-name span,.ls-now,.ls-dock .on::after{animation:none}.ls-win{transition:none}}
