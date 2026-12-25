@@ -6,7 +6,8 @@ const since = EXPERIENCE.at(-1)!.period.match(/\d{4}/)![0];
 const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
 const [now, before] = [EXPERIENCE[0].company, EXPERIENCE[1].company];
 
-type Answer = { keys: string[]; en: string; bn: string };
+/** general: used only when no topic matches, since many questions about a topic also say his name */
+type Answer = { keys: string[]; en: string; bn: string; general?: true };
 
 const ANSWERS: Answer[] = [
   {
@@ -50,12 +51,12 @@ const ANSWERS: Answer[] = [
     bn: "বেশির ভাগ কাজ TypeScript, Next.js, NestJS আর PostgreSQL দিয়ে। সাথে Laravel, Docker আর এআই টুল। পুরো তালিকা /tech পেজে।",
   },
   {
-    keys: ["education", "study", "studies", "university", "degree", "college", "cgpa", "certificate", "পড়াশোনা", "পড়াশোনা", "বিশ্ববিদ্যালয়", "ডিগ্রি"],
+    keys: ["education", "study", "studies", "university", "degree", "college", "cgpa", "certificate", "পড়াশোনা", "বিশ্ববিদ্যালয়", "ডিগ্রি"],
     en: `${EDUCATION[0].title} at Southeast University, Dhaka, still ongoing, after a ${EDUCATION[1].title} at Shariatpur Polytechnic Institute. More on /experience.`,
     bn: "সাফায়াত ঢাকার সাউথইস্ট বিশ্ববিদ্যালয়ে CSE-তে বি.এসসি. পড়ছেন। তার আগে শরীয়তপুর পলিটেকনিক থেকে CSE-তে ডিপ্লোমা করেছেন। আরও আছে /experience পেজে।",
   },
   {
-    keys: ["where", "location", "based", "live", "country", "city", "remote", "timezone", "কোথায়", "কোথায়", "ঠিকানা", "থাকে"],
+    keys: ["where", "location", "based", "live", "country", "city", "remote", "timezone", "কোথায়", "ঠিকানা", "থাকে"],
     en: `Safayat is based in ${SITE.shortLocation}, and works with teams worldwide.`,
     bn: "সাফায়াত থাকেন ঢাকা, বাংলাদেশে, আর কাজ করেন সারা দুনিয়ার টিমের সাথে।",
   },
@@ -70,11 +71,13 @@ const ANSWERS: Answer[] = [
     bn: "আমি একটা রোবট। এই সাইটেই থাকি, আর সাইটের তথ্য থেকে সাফায়াতের কাজ নিয়ে প্রশ্নের উত্তর দিই।",
   },
   {
-    keys: ["who", "safayat", "alif", "about", "introduce", "সাফায়াত", "সাফায়াত", "আলিফ", "কে "],
+    general: true,
+    keys: ["who", "safayat", "alif", "about", "introduce", "সাফায়াত", "আলিফ", "কে "],
     en: `${SITE.name} is a Software Engineer from Dhaka who builds AI agents, multi-tenant SaaS and hospital ERP. There's more on /about.`,
     bn: "সাফায়াত হোসেন আলিফ ঢাকার একজন সফটওয়্যার ইঞ্জিনিয়ার। এআই এজেন্ট, SaaS আর হাসপাতালের ERP বানান। আরও আছে /about পেজে।",
   },
   {
+    general: true,
     keys: ["hello", "hi ", "hey", "salam", "হাই", "হ্যালো", "সালাম"],
     en: "Hi there! Ask me about Safayat's projects, skills or how to start working together.",
     bn: "হাই! সাফায়াতের প্রজেক্ট, স্কিল বা একসাথে কাজ শুরু করা নিয়ে জিজ্ঞাসা করুন।",
@@ -90,7 +93,7 @@ export function preparedAnswer(question: string) {
   let top = 0;
   for (const a of ANSWERS) {
     // Latin words must start at a word boundary ("app" but not "happy"); Bangla words take endings, so any place counts
-    const score = a.keys.filter((k) => q.includes(isBangla(k) || k.startsWith(" ") ? k.normalize("NFC") : ` ${k}`)).length;
+    const score = a.keys.filter((k) => q.includes(isBangla(k) || k.startsWith(" ") ? k.normalize("NFC") : ` ${k}`)).length * (a.general ? 0.1 : 1);
     if (score > top) [best, top] = [a, score];
   }
   if (best) return bn ? best.bn : best.en;
