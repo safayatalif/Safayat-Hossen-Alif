@@ -4,11 +4,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import Link from "next/link";
 import { Icon } from "./icons";
 
-export type SxItem = { key: string; href: string; img: string; title: string; sub: string; org?: string };
-export type SxKind = "fan" | "stair" | "curve";
+export type SxItem = { key: string; href: string; img: string; title: string; sub: string; org?: string; host?: string };
+export type SxKind = "stair" | "curve";
 
 /** offset of slide i from the active one, wrapped the shortest way round */
-function offsetOf(i: number, active: number, n: number) {
+export function offsetOf(i: number, active: number, n: number) {
   let o = i - active;
   if (o > n / 2) o -= n;
   if (o < -n / 2) o += n;
@@ -16,8 +16,7 @@ function offsetOf(i: number, active: number, n: number) {
 }
 
 /**
- * One slider engine, three looks (all pure CSS 3D, driven by --o = offset from the active slide):
- * fan: screenshots fanned on an arc that swings to the active one
+ * One slider engine, two looks (all pure CSS 3D, driven by --o = offset from the active slide):
  * stair: a diagonal stack stepping back into the distance
  * curve: a concave wall, as if standing inside a curved screen
  * Autoplay, swipe, keys and arrows.

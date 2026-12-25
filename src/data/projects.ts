@@ -608,7 +608,7 @@ export const orgLabel = (p: Project) => (builtAtGigabit(p) ? GIGABIT_LABEL : bui
 
 /** screenshot, title and category for the Sx carousels */
 export const sxItems = (list: Project[]) =>
-  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p) }));
+  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p), host: p.link && hostOf(p.link) }));
 
 /** tall full-page screenshots of the live home page (public/work/<slug>-full.webp) */
 const FULL_SHOTS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency"];
