@@ -10,9 +10,9 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
+import { Billboard } from "@/components/Billboard";
 import { FlightLine } from "@/components/FlightLine";
 import { LiveStage } from "@/components/LiveStage";
-import { Sx } from "@/components/Sx";
 import { WorkProcess } from "@/components/WorkProcess";
 import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
@@ -114,7 +114,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Sx kind="stair" items={sxItems(HOME_PROJECTS.slice(0, HOME_FEATURED))} label="Selected projects" />
+              <Billboard items={sxItems(HOME_PROJECTS.slice(0, HOME_FEATURED))} />
             </Reveal>
           </div>
         </section>
