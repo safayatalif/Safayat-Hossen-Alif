@@ -38,6 +38,8 @@ export function Billboard({ items }: { items: SxItem[] }) {
   const raf = useRef(0);
   const drag = useRef<{ x: number; dx: number; w: number } | null>(null);
   const moved = useRef(false);
+  /** the turn the hand is making, known at once, before React has drawn it */
+  const mine = useRef<Turn | null>(null);
   const go = useCallback((i: number) => setOn(((i % n) + n) % n), [n]);
 
   useEffect(() => {
@@ -127,12 +129,13 @@ export function Billboard({ items }: { items: SxItem[] }) {
   }, [shown, turn]);
 
   const pull = (dx: number, w: number) => {
-    if (calm() || (turn && !turn.hand)) return;
+    if (calm() || (turn && !mine.current)) return;
     const dir = dx < 0 ? 1 : -1;
     const v = Math.min(1, Math.abs(dx) / (w * 0.75));
-    if (!turn || turn.dir !== dir) {
+    if (mine.current?.dir !== dir) {
       k.current = 0;
-      setTurn({ from: shown, to: (shown + dir + n) % n, dir, hand: true });
+      mine.current = { from: shown, to: (shown + dir + n) % n, dir, hand: true };
+      setTurn(mine.current);
     } else paint(v, dir);
   };
   const release = () => {
@@ -140,10 +143,12 @@ export function Billboard({ items }: { items: SxItem[] }) {
     if (!d) return;
     drag.current = null;
     if (!moved.current) return;
-    if (turn?.hand) {
-      const yes = k.current > 0.2;
-      if (yes) setOn(turn.to);
-      play(turn, yes ? 1 : 0);
+    const t = mine.current;
+    mine.current = null;
+    if (t) {
+      const yes = Math.abs(d.dx) > d.w * 0.15;
+      if (yes) setOn(t.to);
+      play(t, yes ? 1 : 0);
     } else if (Math.abs(d.dx) > d.w * 0.12) go(on + (d.dx < 0 ? 1 : -1));
   };
 
