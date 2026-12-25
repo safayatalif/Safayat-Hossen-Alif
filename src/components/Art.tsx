@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { TechGroup } from "@/data/tech";
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 
@@ -86,6 +87,86 @@ const SERVICE: Record<string, ReactNode> = {
 };
 
 export const ServiceArt = ({ id }: { id: string }) => <svg className="art" viewBox="0 0 150 84" aria-hidden="true">{SERVICE[id]}</svg>;
+
+const BASE = <path className="k" d="M4 80 H146" />;
+
+/* one drawing for each part of the stack on the Tech page */
+const TECH: Record<TechGroup, ReactNode> = {
+  Languages: (
+    <>
+      <rect className="c" x="34" y="8" width="82" height="60" rx="6" />
+      <path className="k" d="M34 20 H116 M42 14 H43 M49 14 H50 M56 14 H57" />
+      {[[42, 30], [50, 40], [50, 24], [58, 30], [42, 14]].map(([x, w], i) => (
+        <rect key={i} className={`type ${i % 2 ? "t2" : "a"}`} x={x} y={27 + i * 7.6} width={w} height="4" rx="2" style={v({ "--i": i })} />
+      ))}
+      <path className="ka sway" d="M25 22 C17 22 17 26 17 32 C17 38 17 42 10 42 C17 42 17 46 17 52 C17 58 17 62 25 62" />
+      <path className="ka sway b" d="M125 22 C133 22 133 26 133 32 C133 38 133 42 140 42 C133 42 133 46 133 52 C133 58 133 62 125 62" />
+      <path className="c" d="M28 68 H122 L128 80 H22 Z" />
+      {BASE}
+    </>
+  ),
+  Frontend: SERVICE.fullstack,
+  Backend: (
+    <>
+      <path className="ka flow in" d="M4 26 H42 M36 21 L42 26 L36 31" />
+      <path className="k flow in" d="M108 46 H146 M140 41 L146 46 L140 51" />
+      <path className="ka flow in" d="M4 64 H42 M36 59 L42 64 L36 69" />
+      <rect className="c" x="50" y="6" width="50" height="74" rx="4" />
+      <path className="k" d="M50 31 H100 M50 56 H100" />
+      {[18.5, 43.5, 68].map((y, r) => (
+        <g key={y}>
+          <circle className="lit" cx="60" cy={y} r="3.4" style={v({ "--i": r * 3 })} /><circle className="lit" cx="70" cy={y} r="3.4" style={v({ "--i": r * 3 + 1 })} />
+          <path className="k thin" d={`M80 ${y - 3} H92 M80 ${y + 3} H92`} />
+        </g>
+      ))}
+      {BASE}
+    </>
+  ),
+  Data: (
+    <>
+      <path className="k" d="M20 80 V62" /><circle className="leaf" cx="20" cy="53" r="10" />
+      {[0, 1, 2].map((i) => <rect key={i} className={`fall ${i === 1 ? "a" : "al"}`} x={56 + i * 14} y="16" width="10" height="10" rx="2" style={v({ "--i": i })} />)}
+      <path className="c" d="M44 26 V68 C44 75 58 80 75 80 C92 80 106 75 106 68 V26" />
+      <ellipse className="ct" cx="75" cy="26" rx="31" ry="9" />
+      <path className="k" d="M44 40 C44 47 58 51 75 51 C92 51 106 47 106 40 M44 54 C44 61 58 65 75 65 C92 65 106 61 106 54" />
+      {[0, 1, 2, 3].map((i) => <rect key={i} className={`type ${i % 2 ? "t2" : "a"}`} x="118" y={36 + i * 11} width={i % 2 ? 18 : 26} height="4" rx="2" style={v({ "--i": i })} />)}
+      {BASE}
+    </>
+  ),
+  "Realtime & Jobs": (
+    <>
+      <path className="ka flow" d="M50 30 H100" /><path className="k flow in" d="M100 52 H50" />
+      {[12, 102].map((x, k) => (
+        <g key={x}>
+          <rect className="c" x={x} y="8" width="36" height="66" rx="7" />
+          <path className="k" d={`M${x + 14} 68 H${x + 22}`} />
+          <rect className={`pop ${k ? "t2" : "a"}`} x={x + 6} y="17" width="20" height="9" rx="4.5" style={v({ "--i": k * 2 })} />
+          <rect className={`pop ${k ? "a" : "t2"}`} x={x + 11} y="31" width="19" height="9" rx="4.5" style={v({ "--i": 1 + k * 2 })} />
+          <rect className="pop al" x={x + 6} y="45" width="15" height="9" rx="4.5" style={v({ "--i": 4 + k })} />
+        </g>
+      ))}
+      {[64, 75, 86].map((x, i) => <circle key={x} className="pulse al" cx={x} cy="41" r="3.4" style={v({ "--i": i * 0.4 })} />)}
+      {BASE}
+    </>
+  ),
+  DevOps: SERVICE.api,
+  Integrations: (
+    <>
+      <path className="ka spark" d="M75 14 V24 M75 60 V70 M63 18 L67 26 M87 18 L83 26 M63 66 L67 58 M87 66 L83 58" />
+      <g className="plug">
+        <path className="k" d="M26 42 C8 42 14 80 -4 80" /><path className="k" d="M58 34 H69 M58 50 H69" />
+        <rect className="cal" x="26" y="26" width="32" height="32" rx="7" />
+      </g>
+      <g className="plug b">
+        <path className="k" d="M124 42 C142 42 136 80 154 80" />
+        <rect className="c" x="92" y="26" width="32" height="32" rx="7" /><path className="k" d="M92 34 H102 M92 50 H102" />
+      </g>
+    </>
+  ),
+  AI: SERVICE["ai-agents"],
+};
+
+export const TechArt = ({ group }: { group: TechGroup }) => <svg className="art" viewBox="-4 0 158 84" aria-hidden="true">{TECH[group]}</svg>;
 
 const GROUND = <path className="k" d="M0 160 H260" />;
 const Check = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => <path className="ka" transform={`translate(${x} ${y}) scale(${s})`} d="M-6 0 L-1.5 5 L7 -5" />;

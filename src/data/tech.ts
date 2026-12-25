@@ -60,7 +60,11 @@ export const TECH: Tech[] = [
 
 export const TECH_GROUPS: TechGroup[] = ["Languages", "Frontend", "Backend", "Data", "Realtime & Jobs", "DevOps", "Integrations", "AI"];
 
-/** the core stack shown as icons on Home and About */
-export const CORE_SLUGS = ["nextjs", "react", "typescript", "nodejs", "nestjs", "laravel", "postgresql", "prisma", "redis", "docker", "tailwind", "ai-workflows"];
+/** the core stack on Home and About, from what people see down to what it runs on */
+export const CORE_LAYERS = [
+  { name: "What you see", slugs: ["nextjs", "react", "typescript", "tailwind"] },
+  { name: "What does the work", slugs: ["nestjs", "nodejs", "laravel", "ai-workflows"] },
+  { name: "What it stands on", slugs: ["postgresql", "prisma", "redis", "docker"] },
+];
 
 export const getTech = (slug: string) => TECH.find((t) => t.slug === slug);
