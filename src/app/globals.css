@@ -2238,3 +2238,8 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 @keyframes dpIn{from{transform-origin:50% 0;transform:perspective(1300px) rotateX(calc(var(--dp,1)*11deg)) translateY(calc(var(--dp,1)*64px)) scale(calc(1 - var(--dp,1)*.05))}to{transform-origin:50% 0;transform:perspective(1300px) rotateX(0) translateY(0) scale(1)}}
 @keyframes dpOut{from{transform-origin:50% 100%;transform:perspective(1300px) rotateX(0) scale(1);opacity:1}to{transform-origin:50% 100%;transform:perspective(1300px) rotateX(calc(var(--dp,1)*-9deg)) scale(calc(1 - var(--dp,1)*.07));opacity:.35}}
 @media (max-width:900px){.home{--dp:.55}.sfx-on .home .hero-word.sfx{translate:calc(var(--v,0)*-24px) 0}.sfx-on .home .reveal:not(.in){filter:none}}
+/* on phones the sphere shows logos alone; the names stand under each logo further down, and stay in the link for screen readers */
+@media (max-width:760px){
+  .ts-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ts-item .tlogo{width:46px;height:46px;border-radius:13px}
+}

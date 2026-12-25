@@ -80,7 +80,7 @@ export function TechSphere() {
       {TECH.map((t) => (
         <Link key={t.slug} href={`/tech#${t.slug}`} className="ts-item">
           <TechLogo slug={t.slug} name={t.name} />
-          {t.name}
+          <span className="ts-name">{t.name}</span>
         </Link>
       ))}
     </div>
