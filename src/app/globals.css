@@ -806,7 +806,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .t3-eyes{transform:translateX(calc(var(--ew)*round(clamp(0,8 + var(--t3)*8,16),1)))}
 }
 .t3-blink{opacity:0;animation:t3Blink 5.4s linear infinite}
-.t3-arm{transform-box:view-box;transform-origin:88.8% 66.5%;animation:tWave 1.5s ease-in-out infinite}
+.t3-arm{transform-box:view-box;transform-origin:87.5% 67.6%;animation:tWave 1.5s ease-in-out infinite}
 @keyframes t3Blink{0%,94%{opacity:0}94.4%,96.6%{opacity:1}97%,100%{opacity:0}}
 @keyframes tWave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
 

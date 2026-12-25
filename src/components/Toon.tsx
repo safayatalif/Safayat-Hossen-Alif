@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 const FRAMES = 17;
 const VIEW = {
-  stand: { w: 360, h: 600, eyes: { x: 100.5, y: 105, w: 158.25, h: 72 } },
-  wave: { w: 435, h: 600, eyes: { x: 138, y: 105, w: 158, h: 72 } },
+  stand: { w: 360, h: 600, eyes: { x: 76.5, y: 136.5, w: 207, h: 54 } },
+  wave: { w: 435, h: 600, eyes: { x: 114, y: 136, w: 207, h: 54 } },
 };
 
 /** Files are read only when they are needed; this gets the hero's ready before it is shown. */
@@ -17,7 +17,7 @@ export const loadToon = () =>
   })).then(() => { window.dispatchEvent(new Event("toon:show")); });
 
 /**
- * 3D cartoon of Safayat, modelled after the hero photo and rendered from 17 angles, left to right in one strip.
+ * 3D cartoon of Safayat, rendered from 17 angles, left to right in one strip.
  * globals.css (.t3) picks the angle from --lx (-1 … 1, set on <html> by ScrollFX), so the head turns with the scroll or the mouse.
  */
 export function Toon({ pose = "stand", className = "" }: { pose?: "stand" | "wave"; className?: string }) {
