@@ -29,8 +29,9 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-/* "js" lets sections wait for their entrance. If the page scripts have not started after 4 seconds, it is taken off and everything shows. */
-const noFlash = `var h=document.documentElement;h.classList.add('js');setTimeout(function(){h.classList.contains('sfx-on')||h.classList.remove('js')},4000);try{var t=localStorage.getItem('theme');var ok=['mint','sage','peach','butter','sky'];document.documentElement.dataset.theme=(t&&ok.indexOf(t)>-1)?t:'mint';}catch(e){document.documentElement.dataset.theme='mint';}`;
+/* "js" lets sections wait for their entrance. If the page scripts have not started after 4 seconds, it is taken off and everything shows.
+   A tap on the menu button before the scripts are ready is noted, and Nav opens the menu as soon as it can. */
+const noFlash = `var h=document.documentElement;h.classList.add('js');setTimeout(function(){h.classList.contains('sfx-on')||h.classList.remove('js')},4000);addEventListener('click',function(e){if(window.__menuTap!==null&&e.target.closest&&e.target.closest('.nav-menu'))window.__menuTap=1},true);try{var t=localStorage.getItem('theme');var ok=['mint','sage','peach','butter','sky'];document.documentElement.dataset.theme=(t&&ok.indexOf(t)>-1)?t:'mint';}catch(e){document.documentElement.dataset.theme='mint';}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
