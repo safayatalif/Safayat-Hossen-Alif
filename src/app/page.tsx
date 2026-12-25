@@ -10,6 +10,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
+import { FlightLine } from "@/components/FlightLine";
 import { LiveStage } from "@/components/LiveStage";
 import { Sx } from "@/components/Sx";
 import { WorkProcess } from "@/components/WorkProcess";
@@ -36,7 +37,7 @@ export default function HomePage() {
     <>
       <JsonLd data={[personLd, websiteLd]} />
       <Nav />
-      <main>
+      <main className="home">
         {/* HERO */}
         <header className="hero">
           <TechBackground />
@@ -52,7 +53,9 @@ export default function HomePage() {
               </span>
             </div>
             <div className="hero-stage">
-              <div className="hero-word" aria-hidden="true">PORTFOLIO</div>
+              <div className="hero-word" aria-hidden="true">
+                {[..."PORTFOLIO"].map((c, i) => <span key={i} style={{ ["--i" as string]: i }}>{c}</span>)}
+              </div>
               <div className="hero-circle" aria-hidden="true" />
               <div className="hero-photo">
                 <Hero3DBack />
@@ -89,6 +92,8 @@ export default function HomePage() {
             </div>
           </div>
         </header>
+
+        <FlightLine />
 
         {/* PROJECTS */}
         <section className="sec" id="projects">
