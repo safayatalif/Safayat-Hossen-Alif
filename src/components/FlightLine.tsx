@@ -53,7 +53,7 @@ export function FlightLine() {
       const ph = pos(photo, root), lt = pos(letter, root);
       const art = Math.min(lt.w, 340);
       const built = buildFlight({
-        start: [ph.x + (getComputedStyle(photo).position === "absolute" ? 0 : ph.w / 2), ph.y + ph.h * 0.5],
+        start: [ph.x + (getComputedStyle(photo).position === "absolute" ? 0 : ph.w / 2), ph.y + ph.h * 0.41],
         // the letter in the drawing starts here, so the plane hands over to it
         end: [lt.x + (lt.w - art) / 2 + art * (26 / 340), lt.y + art * (122 / 340)],
         gaps, left, right: w - left, vh,
@@ -75,15 +75,18 @@ export function FlightLine() {
       return true;
     };
 
-    /** how far the plane should be for the current scroll position */
-    const target = () => {
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
-      const y = window.scrollY;
-      const key = y + vh * (0.56 + 0.2 * Math.min(1, y / max));
+    /** how far along the line a given reading position is */
+    const along = (key: number) => {
       for (const s of segs) {
         if (key <= s.keys[1]) return s.from + s.len * Math.max(0, (key - s.keys[0]) / (s.keys[1] - s.keys[0] || 1));
       }
       return total;
+    };
+    /** where the plane should be for the current scroll position */
+    const target = () => {
+      const y = window.scrollY;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      return along(y + vh * (0.56 + 0.2 * Math.min(1, y / max)));
     };
 
     const draw = () => {
@@ -114,9 +117,11 @@ export function FlightLine() {
     };
 
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      const dt = Math.min(0.12, (now - last) / 1000 || 0.016);
       last = now;
       const to = target();
+      // after a long jump the plane joins at the edge of the screen instead of flying the whole way
+      if (begun) cur = Math.max(along(window.scrollY - vh * 0.1), Math.min(along(window.scrollY + vh * 1.1), cur));
       cur += (to - cur) * (1 - Math.exp(-dt * (begun ? 4.6 : 2.6)));
       if (Math.abs(to - cur) < 0.6) { cur = to; begun = true; raf = 0; } else raf = requestAnimationFrame(tick);
       draw();

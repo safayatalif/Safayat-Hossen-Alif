@@ -19,39 +19,36 @@ export type Layout = {
   vh: number;
 };
 
-const K = 0.5523;
-
-const circle = ([cx, cy]: Pt, r: number, dir: 1 | -1): Cubic[] => {
-  // starts at the bottom, flying towards `dir`, and comes back to the bottom
-  const b: Pt = [cx, cy + r], f: Pt = [cx + dir * r, cy], t: Pt = [cx, cy - r], o: Pt = [cx - dir * r, cy];
-  const k = K * r;
-  return [
-    [b, [cx + dir * k, cy + r], [cx + dir * r, cy + k], f],
-    [f, [cx + dir * r, cy - k], [cx + dir * k, cy - r], t],
-    [t, [cx - dir * k, cy - r], [cx - dir * r, cy - k], o],
-    [o, [cx - dir * r, cy + k], [cx - dir * k, cy + r], b],
-  ];
-};
-
-/** down one gutter with a light sway */
+/** down one gutter with a light sway; it always leaves and arrives straight down */
 const down = (x: number, y0: number, y1: number, sway: number): Cubic[] => {
-  const n = Math.max(1, Math.round((y1 - y0) / 420));
+  const n = Math.max(2, 2 * Math.round((y1 - y0) / 640));
   const h = (y1 - y0) / n;
   return Array.from({ length: n }, (_, i): Cubic => {
-    const a = y0 + i * h, s = (i % 2 ? -1 : 1) * sway;
-    return [[x, a], [x + s, a + h * 0.36], [x + s, a + h * 0.64], [x, a + h]];
+    const a = y0 + i * h, out = i % 2 === 0, s = i % 4 < 2 ? sway : -sway;
+    const from = out ? x : x + s, to = out ? x + s : x;
+    return [[from, a], [from, a + h * 0.45], [to, a + h * 0.55], [to, a + h]];
   });
 };
 
-/** across the page in the gap between two sections, every other time with a loop */
+/** across the page in the gap between two sections, every other time with a loop in the middle */
 const cross = (x0: number, x1: number, y: number, r: number, loop: boolean): Cubic[] => {
   const dir = x1 > x0 ? 1 : -1, w = Math.abs(x1 - x0), m = (x0 + x1) / 2;
-  if (!loop) return [[[x0, y - r], [x0, y + r * 1.1], [x1, y - r * 1.1], [x1, y + r]]];
-  const mid: Pt = [m, y + r * 0.35], lr = Math.min(r * 0.55, 32);
+  const rx = Math.min(w * 0.2, r * 2.4); // how wide the two corners are
+  const lift = r * (loop ? 0.2 : 0.55);
+  const a: Pt = [x0 + dir * rx, y + lift], b: Pt = [x1 - dir * rx, y - lift];
+  const into: Cubic = [[x0, y - r], [x0, y - r * 0.2], [x0 + dir * rx * 0.4, a[1]], a];
+  const off: Cubic = [b, [x1 - dir * rx * 0.4, b[1]], [x1, y + r * 0.2], [x1, y + r]];
+  if (!loop) return [into, [a, [a[0] + dir * w * 0.28, a[1]], [b[0] - dir * w * 0.28, b[1]], b], off];
+  // the curl is one curve with its handles crossed; the lines on both sides meet it at its own angle
+  const s = Math.min(r * 0.62, w * 0.09), f = 4.2, up = r * 1.45, base = y + r * 0.5;
+  const p: Pt = [m - dir * s, base], q: Pt = [m + dir * s, base];
+  const slope = up / ((1 + f) * s), l = Math.min(w * 0.14, r * 1.9);
   return [
-    [[x0, y - r], [x0, y + r * 0.5], [m - dir * w * 0.22, mid[1]], mid],
-    ...circle([m, mid[1] - lr], lr, dir),
-    [mid, [m + dir * w * 0.22, mid[1]], [x1, y - r * 0.6], [x1, y + r]],
+    into,
+    [a, [a[0] + dir * w * 0.12, a[1]], [p[0] - dir * l, base + l * slope * 0.8], p],
+    [p, [m + dir * f * s, base - up], [m - dir * f * s, base - up], q],
+    [q, [q[0] + dir * l, base + l * slope * 0.8], [b[0] - dir * w * 0.12, b[1]], b],
+    off,
   ];
 };
 
@@ -77,7 +74,7 @@ export function buildFlight(L: Layout): Segment[] {
   const [ex, ey] = L.end;
   const bend = Math.max(y, ey - 150), kb = Math.max(bend, key + 1);
   out.push({ curves: down(at, y, bend, sway), keys: [key, kb] });
-  out.push({ curves: [[[at, bend], [at, ey - 40], [ex - 40, ey - 70], [ex, ey]]], keys: [kb, kb + 150] });
+  out.push({ curves: [[[at, bend], [at, ey - 40], [ex - 46, ey + 6], [ex, ey]]], keys: [kb, kb + 150] });
   return out;
 }
 
