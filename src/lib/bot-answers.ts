@@ -15,6 +15,11 @@ const ANSWERS: Answer[] = [
     bn: `সাফায়াত নতুন কাজ নিচ্ছেন। ${SITE.email} ঠিকানায় লিখতে পারেন, অথবা /contact পেজ থেকে চিঠি পাঠান।`,
   },
   {
+    keys: ["seo", "search engine", "google rank", "rank on google", "এসইও"],
+    en: "Safayat does technical SEO, on-page SEO and content structure, local SEO, and getting sites found in AI answers. The details are on /services.",
+    bn: "সাফায়াত টেকনিক্যাল SEO, অন-পেজ SEO ও কনটেন্ট সাজানো, লোকাল SEO, আর এআই উত্তরে সাইট আনার কাজ করেন। বিস্তারিত /services পেজে।",
+  },
+  {
     keys: ["project", "portfolio", "best work", "example", "built", "made", "app", "website", "saas", "প্রজেক্ট", "প্রোজেক্ট", "বানিয়েছে", "ওয়েবসাইট"],
     en: "VectorWiz turns artwork into vector files at /projects/vectorwiz, and Giga Rental System runs rental businesses at /projects/giga-rental-system. The full wall is on /projects.",
     bn: "VectorWiz ছবি থেকে ভেক্টর ফাইল বানিয়ে দেয়, দেখুন /projects/vectorwiz পেজে। ভাড়ার ব্যবসার জন্য আছে /projects/giga-rental-system, আর সব কাজ /projects পেজে।",
@@ -26,8 +31,8 @@ const ANSWERS: Answer[] = [
   },
   {
     keys: ["service", "offer", "can he build", "build for me", "help me", "can you build", "do for me", "সার্ভিস", "সেবা", "কী করতে পারে", "কি করতে পারে"],
-    en: "AI agents and automation, full-stack web apps, multi-tenant SaaS, custom ERP, UI/UX design and moving WordPress sites to custom code. Everything is on /services.",
-    bn: "এআই এজেন্ট ও অটোমেশন, ফুল-স্ট্যাক ওয়েব অ্যাপ, SaaS, কাস্টম ERP, UI/UX ডিজাইন, আর WordPress থেকে কাস্টম কোডে যাওয়া। সব আছে /services পেজে।",
+    en: "AI agents and automation, full-stack web apps, multi-tenant SaaS, custom ERP, UI/UX design, technical SEO and moving WordPress sites to custom code. Everything is on /services.",
+    bn: "এআই এজেন্ট ও অটোমেশন, ফুল-স্ট্যাক ওয়েব অ্যাপ, SaaS, কাস্টম ERP, UI/UX ডিজাইন, টেকনিক্যাল SEO, আর WordPress থেকে কাস্টম কোডে যাওয়া। সব আছে /services পেজে।",
   },
   {
     keys: ["hospital", "erp", "health", "h360", "হাসপাতাল"],
