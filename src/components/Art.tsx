@@ -198,21 +198,6 @@ const STAT = {
       })}
     </>
   ),
-  /* one window for each live product */
-  live: (n: number) => (
-    <>
-      {Array.from({ length: Math.min(n, 24) }, (_, i) => {
-        const x = 9 + (i % 6) * 42, y = 20 + Math.floor(i / 6) * 34;
-        return (
-          <g key={i} className="win" style={v({ "--i": (i % 6) + Math.floor(i / 6) })}>
-            <rect className="c" x={x} y={y} width="33" height="25" rx="3" />
-            <path className="k thin" d={`M${x} ${y + 7} H${x + 33}`} />
-            <rect className={i % 4 === 1 ? "a" : i % 3 ? "t2" : "al"} x={x + 5} y={y + 11} width={i % 2 ? 23 : 14} height="9" rx="1.5" />
-          </g>
-        );
-      })}
-    </>
-  ),
   reviews: () => (
     <>
       <path className="k" d="M130 146 V160" />
@@ -231,6 +216,6 @@ const STAT = {
 };
 
 export type StatKind = keyof typeof STAT;
-export const StatArt = ({ kind, n = 0 }: { kind: StatKind; n?: number }) => (
-  <svg className="art" viewBox="0 0 260 162" aria-hidden="true">{STAT[kind](n)}{GROUND}</svg>
+export const StatArt = ({ kind }: { kind: StatKind }) => (
+  <svg className="art" viewBox="0 0 260 162" aria-hidden="true">{STAT[kind]()}{GROUND}</svg>
 );

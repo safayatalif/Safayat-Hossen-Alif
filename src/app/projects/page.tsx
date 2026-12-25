@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
-import { HOME_PROJECTS, LIVE_COUNT, sxItems } from "@/data/projects";
+import { HOME_PROJECTS, sxItems } from "@/data/projects";
 import { Sx } from "@/components/Sx";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.projects, path: "/projects", image: "projects" });
@@ -26,7 +26,7 @@ export default function ProjectsPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Projects</div>
               <h1 className="ph-title">Selected work</h1>
-              <p className="ph-desc">{LIVE_COUNT} products live on the web today, plus hospital systems and open-source work. Swipe the wall, or pick one from the list.</p>
+              <p className="ph-desc">Products that are live on the web today, hospital systems and open-source work. Swipe the wall, or pick one from the list.</p>
             </Reveal>
           </div>
           <Reveal delay={80}>

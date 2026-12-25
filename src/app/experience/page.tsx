@@ -13,7 +13,7 @@ import { StatArt, type StatKind } from "@/components/Art";
 import { Scene, type SceneKind } from "@/components/Scene";
 import { CV_URL } from "@/data/cv";
 import { EXPERIENCE, CERTS, VENTURES } from "@/data/site";
-import { LIVE_COUNT, getProject } from "@/data/projects";
+import { getProject } from "@/data/projects";
 import { StudyPath } from "@/components/StudyPath";
 import { VentureDeck } from "@/components/VentureDeck";
 
@@ -24,7 +24,6 @@ const ART: SceneKind[] = ["agent", "code", "hospital"];
 const HIGHLIGHTS: { art: StatKind; n: string; t: string }[] = [
   { art: "lead", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
   { art: "hospitals", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
-  { art: "live", n: String(LIVE_COUNT), t: "Live products I worked on" },
   { art: "reviews", n: "100%", t: "Pull requests reviewed for the team I lead" },
 ];
 
@@ -135,7 +134,7 @@ export default function ExperiencePage() {
               {HIGHLIGHTS.map((h, i) => (
                 <Reveal key={h.t} delay={i * 90}>
                   <div className="xp-h">
-                    <StatArt kind={h.art} n={LIVE_COUNT} />
+                    <StatArt kind={h.art} />
                     <b>{h.n}</b>
                     <p>{h.t}</p>
                   </div>
