@@ -67,4 +67,15 @@ export const CORE_LAYERS = [
   { name: "What it stands on", slugs: ["postgresql", "prisma", "redis", "docker"] },
 ];
 
+/** the same three layers for the tools of one project; a layer with nothing in it is left out */
+const ON_TOP = ["typescript", "javascript"], BELOW = ["sql", "redis"];
+export const layersOf = (slugs: string[]) => {
+  const at = (s: string) => {
+    const g = getTech(s)?.group;
+    if (g === "Frontend" || ON_TOP.includes(s)) return 0;
+    return g === "Data" || g === "DevOps" || BELOW.includes(s) ? 2 : 1;
+  };
+  return CORE_LAYERS.map((l, k) => ({ name: l.name, slugs: slugs.filter((s) => getTech(s) && at(s) === k) })).filter((l) => l.slugs.length);
+};
+
 export const getTech = (slug: string) => TECH.find((t) => t.slug === slug);
