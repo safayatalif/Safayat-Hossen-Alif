@@ -9,8 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { TechSphere } from "@/components/TechSphere";
-import { TechMarquee } from "@/components/TechMarquee";
-import { TechGrid } from "@/components/TechGrid";
+import { TechStations } from "@/components/TechStations";
 import { TECH } from "@/data/tech";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.tech, path: "/tech", image: "tech" });
@@ -36,16 +35,9 @@ export default function TechPage() {
             </div>
           </div>
         </header>
-        <section className="sec tech-marq-sec">
+        <section className="sec">
           <div className="wrap">
-            <div className="tmq-card">
-              <TechMarquee rows={3} />
-            </div>
-          </div>
-        </section>
-        <section className="sec" style={{ paddingTop: 10 }}>
-          <div className="wrap">
-            <TechGrid />
+            <TechStations />
           </div>
         </section>
         <Reveal><Cta title="Need this stack on your product?" text="I'm available for SaaS products, portals and real-time features." /></Reveal>
