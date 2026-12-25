@@ -5,6 +5,7 @@ import { PAGE_META } from "@/data/meta";
 import { personLd, websiteLd } from "@/data/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PostRow } from "@/components/PostRow";
+import { ServiceArt } from "@/components/Art";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
@@ -126,7 +127,7 @@ export default function HomePage() {
         </section>
 
         {/* SERVICES */}
-        <section className="sec" id="services" style={{ background: "var(--tint2)" }}>
+        <section className="sec" id="services">
           <div className="wrap">
             <Reveal>
               <div className="sec-head-row">
@@ -147,7 +148,7 @@ export default function HomePage() {
                       <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
                       <h3 className="srow-t">{s.title}</h3>
                       <p className="srow-d">{s.desc}</p>
-                      <span className="srow-ic" aria-hidden="true"><Icon name={s.icon} /></span>
+                      <span className="srow-art"><ServiceArt id={s.id} /></span>
                       <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
                     </Link>
                   </Reveal>

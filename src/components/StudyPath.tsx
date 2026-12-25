@@ -14,12 +14,12 @@ const Cap = () => (
   </>
 );
 
-/** One school: a floor per year, lit when the year is finished. The CGPA is the ring above the roof. */
+/** One school: a floor per year, lit when the year is finished. Its seal hangs on the front, the CGPA is the ring above the roof. */
 function School({ e }: { e: (typeof EDUCATION)[number] }) {
   const [gpa, max] = e.score.match(/[\d.]+/g)!;
   const studying = e.years < 4;
   return (
-    <svg className={`sp-art${studying ? " now" : ""}`} viewBox="0 0 460 326" role="img" aria-label={`${e.title}: ${e.score}`}>
+    <svg className={`sp-art${studying ? " now" : ""}`} viewBox="0 0 460 326" role="img" aria-label={`${e.title}, ${e.sub.split(" · ")[0]}: ${e.score}`}>
       <path className="sp-cloud" d="M44 92 a13 13 0 0 1 13 -13 a18 18 0 0 1 34 -3 a14 14 0 0 1 11 16 Z" />
       <path className="sp-cloud b" d="M352 62 a11 11 0 0 1 11 -11 a15 15 0 0 1 28 -2 a12 12 0 0 1 9 13 Z" />
 
@@ -38,12 +38,17 @@ function School({ e }: { e: (typeof EDUCATION)[number] }) {
         return (
           <g key={f} className={`sp-floor ${state}`} style={{ ["--f" as string]: f } as CSSProperties}>
             <rect className="sp-wall" x="119" y={y} width="222" height={FLOOR} rx="2" />
-            {state !== "next" && WINDOWS.map((w) => (
+            {state !== "next" && WINDOWS.filter((w) => f % 3 === 0 || w < 2 || w > 3).map((w) => (
               <rect key={w} className="sp-win" x={133 + w * 34} y={y + 9} width="24" height="16" rx="2" style={{ ["--w" as string]: w } as CSSProperties} />
             ))}
           </g>
         );
       })}
+
+      <g className="sp-seal">
+        <circle cx="230" cy="232" r="41" />
+        <image href={e.logo} x="192" y="194" width="76" height="76" />
+      </g>
 
       {studying ? (
         <g className="sp-crane">

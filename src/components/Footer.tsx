@@ -49,11 +49,12 @@ export function Footer() {
           </nav>
           <div className="fx-col fx-hello">
             <h2>Say hello</h2>
-            <p className="fx-strong">{SITE.shortLocation}</p>
-            <p className="fx-world">Working worldwide</p>
-            <p className="fx-tel"><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></p>
-            <p className="fx-bot-p"><BotCall /></p>
-            <p className="fx-avail">Available for work</p>
+            <ul>
+              <li className="fx-place">{SITE.shortLocation}</li>
+              <li className="fx-tel"><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
+              <li className="fx-bot-p"><BotCall /></li>
+              <li className="fx-avail">Available for work</li>
+            </ul>
           </div>
         </div>
         <div className="fx-base">
