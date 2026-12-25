@@ -36,12 +36,22 @@ export function Nav() {
     if (closeT.current) clearTimeout(closeT.current);
     closeT.current = setTimeout(() => setMega(false), 140);
   };
-  // a click that lands just after the hover opened the panel should not shut it again
+  // a click that lands just after the hover opened the panel keeps it open. The time decides and not `mega`:
+  // a quick click comes before the hover has been drawn, and `mega` would still say closed
   const toggleMega = () => {
-    if (mega && Date.now() - hoveredAt.current < 1000) return;
-    setMega((v) => !v);
+    if (Date.now() - hoveredAt.current < 1000) setMega(true);
+    else setMega((v) => !v);
   };
   useEffect(() => setMega(false), [path]);
+  // a tap from before the scripts were ready was noted by the small script in the layout: open the panel now
+  useEffect(() => {
+    const w = window as Window & { __menuTap?: number | null };
+    if (w.__menuTap) {
+      hoveredAt.current = Date.now();
+      setMega(true);
+    }
+    w.__menuTap = null;
+  }, []);
   useEffect(() => {
     if (!mega) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMega(false);
