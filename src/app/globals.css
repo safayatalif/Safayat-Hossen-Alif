@@ -728,7 +728,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .hero{min-height:100svh;display:flex;flex-direction:column}
 .hero>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
 .hero-stage{height:auto;flex:1;min-height:440px;max-height:720px}
-.hero-word{font-size:clamp(84px,12.5vh,150px)}
+.hero-word{font-size:clamp(40px,min(12.5vh,13.5vw),150px)}
 .hero-photo{height:calc(100% - 8px);display:flex;justify-content:center;align-items:flex-end}
 .hero-photo .hero-toon{height:100%;width:auto;display:block;position:relative;z-index:0;filter:drop-shadow(0 24px 34px color-mix(in srgb,var(--ink) 25%,transparent));transition:opacity .5s ease,transform .5s ease}
 .hero-photo .hero-real{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;width:auto;max-height:none;opacity:0;transition:opacity .5s ease;pointer-events:none}
@@ -1058,7 +1058,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .xp-i,.xp-i.r{grid-template-columns:1fr;gap:16px}
   .xp-i .xp-txt,.xp-i.r .xp-txt{grid-column:1;grid-row:1;text-align:left}
   .xp-i .xp-art,.xp-i.r .xp-art{grid-column:1;grid-row:2;max-width:320px;justify-self:start}
-  .xp-dot{position:absolute;left:-34px;top:2px;width:22px;height:22px;margin-left:1px}
+  .xp-dot{position:absolute;grid-column:1;justify-self:start;left:-34px;top:2px;width:22px;height:22px;margin-left:1px}
   .xp-i.l .xp-tags{justify-content:flex-start}
   .xp-certs{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}
 }
