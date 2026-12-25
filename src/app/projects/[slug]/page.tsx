@@ -101,7 +101,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </div>
           <Reveal delay={80}>
             <div className="wrap">
-              <ProjectStage host={host} title={p.title} main={main} tall={!!full} sides={sides} art={<CoverArt title={p.title} tags={p.tags.slice(0, 3)} sub={p.cat} />} />
+              <ProjectStage host={host} alt={p.cover.src ? `${p.title} home page` : (d.shots[0]?.alt ?? p.title)} main={main} tall={!!full} sides={sides} art={<CoverArt title={p.title} tags={p.tags.slice(0, 3)} sub={p.cat} />} />
             </div>
           </Reveal>
         </header>

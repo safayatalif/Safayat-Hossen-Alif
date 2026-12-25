@@ -15,7 +15,7 @@ export const Win = ({ url, children, className = "" }: { url: string; children: 
 );
 
 /** Top of the page: the home page in front, two inner pages fan out behind it as you scroll. */
-export function ProjectStage({ host, title, main, tall, sides, art }: { host: string; title: string; main?: string; tall?: boolean; sides: Shot[]; art?: ReactNode }) {
+export function ProjectStage({ host, alt, main, tall, sides, art }: { host: string; alt: string; main?: string; tall?: boolean; sides: Shot[]; art?: ReactNode }) {
   return (
     <div className={`pj-stage n${sides.length}`}>
       {sides.map((x, i) => (
@@ -29,7 +29,7 @@ export function ProjectStage({ host, title, main, tall, sides, art }: { host: st
       <div className="pj-main">
         <Win url={host} className={tall ? "tall" : ""}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {main ? <img src={main} alt={`${title} home page`} /> : art}
+          {main ? <img src={main} alt={alt} /> : art}
         </Win>
       </div>
     </div>
