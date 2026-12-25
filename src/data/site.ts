@@ -26,14 +26,14 @@ export const NAV = [
   { label: "Contact", href: "/contact", desc: "Email, phone and a short form" },
 ];
 
-export const SERVICES: { id: string; icon: IconName; title: string; desc: string }[] = [
-  { id: "ai-agents", icon: "sparkles", title: "AI Agents & Automation", desc: "Agents that call your tools and finish multi-step tasks." },
-  { id: "fullstack", icon: "code", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },
-  { id: "custom", icon: "building", title: "Custom Software & ERP", desc: "Hospital and business systems for the way you work." },
-  { id: "design", icon: "layout", title: "UI/UX Design", desc: "Wireframes, prototypes and design systems." },
-  { id: "technical-seo", icon: "search", title: "SEO & AI Search", desc: "Pages that Google can index and AI assistants can quote." },
-  { id: "wordpress", icon: "globe", title: "WordPress to Custom", desc: "Replace a plugin-heavy site with custom code." },
-  { id: "api", icon: "boxes", title: "APIs, Cloud & DevOps", desc: "Integrations, Docker and CI/CD to production." },
+export const SERVICES: { id: string; title: string; desc: string }[] = [
+  { id: "ai-agents", title: "AI Agents & Automation", desc: "Agents that call your tools and finish multi-step tasks." },
+  { id: "fullstack", title: "Full-Stack Web Apps", desc: "Next.js, NestJS & Laravel, from UI to database." },
+  { id: "custom", title: "Custom Software & ERP", desc: "Hospital and business systems for the way you work." },
+  { id: "design", title: "UI/UX Design", desc: "Wireframes, prototypes and design systems." },
+  { id: "technical-seo", title: "SEO & AI Search", desc: "Pages that Google can index and AI assistants can quote." },
+  { id: "wordpress", title: "WordPress to Custom", desc: "Replace a plugin-heavy site with custom code." },
+  { id: "api", title: "APIs, Cloud & DevOps", desc: "Integrations, Docker and CI/CD to production." },
 ];
 
 export const FOCUS: { scene: SceneKind; title: string; desc: string }[] = [
@@ -173,10 +173,10 @@ export const EXPERIENCE = [
   },
 ];
 
-/** years: finished years out of four, drawn as lit floors on the Experience page */
+/** years: finished years out of four, drawn as lit floors on the Experience page. logo: the school's own seal, unaltered. */
 export const EDUCATION = [
-  { title: "B.Sc. in CSE", when: "3rd Year · Ongoing", sub: "Southeast University · Tejgaon, Dhaka", score: "Current CGPA 3.60 / 4.00", years: 2 },
-  { title: "Diploma in CSE", when: "Jun 2019 – Nov 2023", sub: "Shariatpur Polytechnic Institute", score: "CGPA 3.75 / 4.00", years: 4 },
+  { title: "B.Sc. in CSE", when: "3rd Year · Ongoing", sub: "Southeast University · Tejgaon, Dhaka", score: "Current CGPA 3.60 / 4.00", years: 2, logo: "/edu/southeast-university.webp" },
+  { title: "Diploma in CSE", when: "Jun 2019 – Nov 2023", sub: "Shariatpur Polytechnic Institute", score: "CGPA 3.75 / 4.00", years: 4, logo: "/edu/shariatpur-polytechnic.webp" },
 ];
 
 export const CERTS = [

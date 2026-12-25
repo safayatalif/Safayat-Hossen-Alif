@@ -93,7 +93,7 @@ export default function ServicesPage() {
           </section>
         ))}
 
-        <section className="sec" style={{ background: "var(--tint2)" }}>
+        <section className="sec">
           <div className="wrap">
             <Reveal>
               <div className="eyebrow">Work Process</div>

@@ -8,7 +8,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
-import { Icon, type IconName } from "@/components/icons";
+import { Icon } from "@/components/icons";
+import { StatArt, type StatKind } from "@/components/Art";
 import { Scene, type SceneKind } from "@/components/Scene";
 import { CV_URL } from "@/data/cv";
 import { EXPERIENCE, CERTS, VENTURES } from "@/data/site";
@@ -20,11 +21,11 @@ export const metadata: Metadata = pageMeta({ ...PAGE_META.experience, path: "/ex
 
 const ART: SceneKind[] = ["agent", "code", "hospital"];
 
-const HIGHLIGHTS: { icon: IconName; n: string; t: string }[] = [
-  { icon: "rocket", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
-  { icon: "building", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
-  { icon: "globe", n: String(LIVE_COUNT), t: "Live products I worked on" },
-  { icon: "user", n: "100%", t: "Pull requests reviewed for the team I lead" },
+const HIGHLIGHTS: { art: StatKind; n: string; t: string }[] = [
+  { art: "lead", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
+  { art: "hospitals", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
+  { art: "live", n: String(LIVE_COUNT), t: "Live products I worked on" },
+  { art: "reviews", n: "100%", t: "Pull requests reviewed for the team I lead" },
 ];
 
 const GRAPH = [
@@ -124,7 +125,7 @@ export default function ExperiencePage() {
           </div>
         </section>
 
-        <section className="sec xp-hl-sec">
+        <section className="sec">
           <div className="wrap">
             <Reveal>
               <div className="eyebrow">Highlights</div>
@@ -132,9 +133,9 @@ export default function ExperiencePage() {
             </Reveal>
             <div className="xp-hl">
               {HIGHLIGHTS.map((h, i) => (
-                <Reveal key={h.t} delay={i * 70} className="xp-h-w">
+                <Reveal key={h.t} delay={i * 90}>
                   <div className="xp-h">
-                    <span className="xp-h-ic"><Icon name={h.icon} /></span>
+                    <StatArt kind={h.art} n={LIVE_COUNT} />
                     <b>{h.n}</b>
                     <p>{h.t}</p>
                   </div>
@@ -164,9 +165,13 @@ export default function ExperiencePage() {
               {CERTS.map((c, i) => (
                 <Reveal key={c.title} delay={i * 70}>
                   <div className="xp-c" style={{ ["--i" as string]: i }}>
-                    <span className="xp-logo">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={c.logo} alt={`${c.org} logo`} width={80} height={80} loading="lazy" />
+                    <svg className="xp-rope" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 C28 20 72 20 100 2" /></svg>
+                    <span className="xp-hang">
+                      <i aria-hidden="true" />
+                      <span className="xp-logo">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={c.logo} alt={`${c.org} logo`} width={80} height={80} loading="lazy" />
+                      </span>
                     </span>
                     <h3>{c.title}</h3>
                     <span>{c.sub}</span>
