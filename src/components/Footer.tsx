@@ -42,7 +42,7 @@ export function Footer() {
           <nav className="fx-col fx-posts" aria-label="Latest writing">
             <h2>Latest writing</h2>
             <ul>
-              {POSTS.slice(0, 3).map((p) => (
+              {POSTS.slice(0, 4).map((p) => (
                 <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title.split(":")[0]}</Link></li>
               ))}
             </ul>
@@ -53,7 +53,7 @@ export function Footer() {
               <li className="fx-place">{SITE.shortLocation}</li>
               <li className="fx-tel"><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></li>
               <li className="fx-bot-p"><BotCall /></li>
-              <li className="fx-avail">Available for work</li>
+              <li>Working worldwide</li>
             </ul>
           </div>
         </div>
@@ -76,7 +76,6 @@ export function Footer() {
         <p className="fx-giant" aria-hidden="true">Safayat Hossen Alif</p>
         <div className="fx-legal">
           <span>© 2026 {SITE.name}. {SITE.role}.</span>
-          <span>Built with Next.js and deployed on Vercel.</span>
         </div>
       </div>
     </footer>
