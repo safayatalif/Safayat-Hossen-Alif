@@ -39,7 +39,7 @@ export function FlightLine() {
     const measure = () => {
       vh = window.innerHeight;
       const photo = root.querySelector<HTMLElement>(".hero-photo");
-      const letter = root.querySelector<HTMLElement>(".cw li");
+      const letter = root.querySelector<HTMLElement>(".cw .cw-pic");
       const wraps = [...root.querySelectorAll<HTMLElement>(":scope > :is(header,section) > .wrap, :scope > .reveal > section > .wrap")];
       if (!photo || !letter || wraps.length < 3) return false;
       const w = root.clientWidth;
@@ -55,7 +55,7 @@ export function FlightLine() {
       const built = buildFlight({
         start: [ph.x + (getComputedStyle(photo).position === "absolute" ? 0 : ph.w / 2), ph.y + ph.h * 0.41],
         // the letter in the drawing starts here, so the plane hands over to it
-        end: [lt.x + (lt.w - art) / 2 + art * (26 / 340), lt.y + art * (122 / 340)],
+        end: [lt.x + (lt.w - art) / 2 + art * (26 / 340), lt.y + lt.h - art * (178 / 340)],
         gaps, left, right: w - left, vh,
       });
       svg.setAttribute("viewBox", `0 0 ${w} ${root.offsetHeight}`);
