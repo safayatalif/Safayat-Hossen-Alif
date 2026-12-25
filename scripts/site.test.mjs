@@ -33,6 +33,20 @@ test("every picture in the data files exists", () => {
   }
 });
 
+test("every project has its long story, with pictures that exist", () => {
+  const text = read("src/data/details.ts");
+  const parts = text.slice(text.indexOf("export const DETAILS")).split(/^  (?="?[\w-]+"?: \{$)/m).slice(1);
+  const slugs = parts.map((x) => x.match(/^"?([\w-]+)"?:/)[1]);
+  assert.deepEqual([...slugs].sort(), [...projectSlugs].sort());
+  parts.forEach((x, i) => {
+    const shots = all(x, /\bs\("([\w-]+)"/g);
+    for (const f of shots) assert.ok(existsSync(`${root}public/work/in/${f}.webp`), f);
+    if (shots.length > 1) for (const n of all(x, /shot: (\d+)/g)) assert.ok(Number(n) < shots.length, `${slugs[i]} points at picture ${n}`);
+    const steps = all(x, /(\{ icon: )/g).length;
+    assert.ok(steps >= 3 && steps <= 5, `${slugs[i]} has ${steps} steps`);
+  });
+});
+
 test("every page has its own share picture", () => {
   for (const s of projectSlugs) assert.ok(existsSync(`${root}public/og/project-${s}.jpg`), s);
   for (const s of postSlugs) assert.ok(existsSync(`${root}public/og/post-${s}.jpg`), s);
