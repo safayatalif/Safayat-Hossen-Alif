@@ -18,7 +18,7 @@ import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
-import { HOME_PROJECTS, LIVE_COUNT, sxItems } from "@/data/projects";
+import { HOME_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { CV_URL } from "@/data/cv";
 import { SERVICES } from "@/data/site";
@@ -69,7 +69,7 @@ export default function HomePage() {
                 <div className="hello">Hello, I&apos;m</div>
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Software Engineer</div>
-                <p className="d">I build AI agents, SaaS products, custom software and search-ready websites. {LIVE_COUNT} products I worked on are live today.</p>
+                <p className="d">I build AI agents, SaaS products, custom software and search-ready websites.</p>
                 <div className="hero-stack" aria-label="Main stack">
                   {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
                 </div>
