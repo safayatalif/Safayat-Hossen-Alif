@@ -74,7 +74,7 @@ export function buildFlight(L: Layout): Segment[] {
   const [ex, ey] = L.end;
   const bend = Math.max(y, ey - 150), kb = Math.max(bend, key + 1);
   out.push({ curves: down(at, y, bend, sway), keys: [key, kb] });
-  out.push({ curves: [[[at, bend], [at, ey - 40], [ex - 46, ey + 6], [ex, ey]]], keys: [kb, kb + 150] });
+  out.push({ curves: [[[at, bend], [at, ey + 48], [ex - 28, ey + 70], [ex, ey]]], keys: [kb, kb + 150] });
   return out;
 }
 

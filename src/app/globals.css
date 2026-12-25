@@ -2237,4 +2237,4 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 @keyframes ldText{from{transform:translateX(-34px);opacity:0}}
 @keyframes dpIn{from{transform-origin:50% 0;transform:perspective(1300px) rotateX(calc(var(--dp,1)*11deg)) translateY(calc(var(--dp,1)*64px)) scale(calc(1 - var(--dp,1)*.05))}to{transform-origin:50% 0;transform:perspective(1300px) rotateX(0) translateY(0) scale(1)}}
 @keyframes dpOut{from{transform-origin:50% 100%;transform:perspective(1300px) rotateX(0) scale(1);opacity:1}to{transform-origin:50% 100%;transform:perspective(1300px) rotateX(calc(var(--dp,1)*-9deg)) scale(calc(1 - var(--dp,1)*.07));opacity:.35}}
-@media (max-width:900px){.home{--dp:.55}.sfx-on .home .reveal:not(.in){filter:none}}
+@media (max-width:900px){.home{--dp:.55}.sfx-on .home .hero-word.sfx{translate:calc(var(--v,0)*-24px) 0}.sfx-on .home .reveal:not(.in){filter:none}}
