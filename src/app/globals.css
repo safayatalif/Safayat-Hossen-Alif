@@ -2156,6 +2156,9 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 .ts-list p{position:absolute;left:0;right:0;bottom:0;height:50px;font-size:16.5px;line-height:1.5;color:var(--ink2);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .4s,visibility 0s .3s}
 .ts-list .on p{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
 .ts-list em{font-style:normal;color:var(--ink3)}
+@media (min-width:901px){.ts-list:has(li:nth-child(7)){max-width:392px}.ts-list:has(li:nth-child(7)) p{right:-160px}}
+.ts-list p{transition:opacity .16s,transform .4s,visibility 0s .16s}
+.ts-list .on p{transition:opacity .3s .18s,transform .4s .18s}
 .art .sway{animation:aSway 4s ease-in-out infinite}.art .sway.b{--m:-1}
 @keyframes aSway{50%{transform:translateX(calc(var(--m,1)*-3px))}}
 .art .fall{animation:aFall 4.2s calc(var(--i)*.5s) cubic-bezier(.5,0,.8,.6) infinite both}
@@ -2181,3 +2184,57 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .ts-list p{font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){.ts-core::before,.ts-core::after{animation:none}}
+
+/* home page: one flight from the photo to the mailbox.
+   The line lies between the hero's background and everything the page says, so it never covers a word. */
+.home{position:relative}
+.home :is(.hero,.sec,.techband){overflow:clip}
+.home .hero{z-index:auto}
+.flight{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip}
+.flight>svg{display:block;width:100%;height:100%;opacity:0}
+.flight.on>svg{opacity:1}
+.flight>svg path{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;opacity:.42;stroke-dasharray:1 1.02;transition:stroke .4s ease}
+.fl-plane{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .5s ease;will-change:transform}
+.flight.on .fl-plane{opacity:1}
+.flight .fl-plane.landed{opacity:0;transition-duration:.25s}
+.fl-plane svg{position:absolute;left:-26px;top:-17px;width:42px;height:34px;overflow:visible;filter:drop-shadow(0 7px 6px color-mix(in srgb,var(--ink) 20%,transparent));animation:flBob 3.4s ease-in-out infinite}
+.fl-plane path{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.fl-plane .w{fill:var(--card)}
+.fl-plane .f{fill:var(--ac)}
+@keyframes flBob{50%{transform:translateX(5px) rotate(4deg)}}
+@media (max-width:900px){
+  .flight>svg path{stroke-width:1.6}
+  .fl-plane svg{left:-15px;top:-10px;width:25px;height:20px;filter:none}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* landing: the name plate stands up letter by letter, the rings open, the photo steps forward, the words follow */
+  .hero-word{perspective:900px}
+  .hero-word span{display:inline-block;transform-origin:50% 100%;animation:ldLetter .95s calc(.08s + var(--i)*.055s) cubic-bezier(.2,.9,.25,1) backwards}
+  .home .h3d-orbits{animation:ldOpen 1.3s .2s cubic-bezier(.2,.9,.25,1) backwards}
+  .home .hero-photo :is(.hero-real,.hero-toon){animation:ldStep 1.1s .05s cubic-bezier(.2,.85,.25,1) backwards}
+  .home .h3d-screen{animation:scrFloat 7s ease-in-out infinite,ldPanel .9s .75s cubic-bezier(.2,.9,.25,1) backwards}
+  .home .h3d-screen.diff{animation-delay:-3s,.95s}
+  .home .hero-l>*{animation:ldText .8s calc(.4s + var(--n,0)*.08s) cubic-bezier(.2,.85,.25,1) backwards}
+  .home .hero-l>:nth-child(2){--n:1}.home .hero-l>:nth-child(3){--n:2}.home .hero-l>:nth-child(4){--n:3}.home .hero-l>:nth-child(5){--n:4}.home .hero-l>:nth-child(6){--n:5}
+  .home .hero-r>*{animation:ldText .8s 1s cubic-bezier(.2,.85,.25,1) backwards}
+
+  /* a section's title comes up from behind its own baseline */
+  .js .home .reveal .sec-title{transition:transform 1s .08s cubic-bezier(.2,.85,.2,1),clip-path 1s .08s cubic-bezier(.2,.85,.2,1);clip-path:inset(-15% -5% -25%)}
+  .js .home .reveal:not(.in) .sec-title{transform:translateY(105%);clip-path:inset(-15% -5% 105%)}
+
+  /* depth: a section tips up into place as it arrives and leans away as it leaves. Only where the browser runs this off the main thread. */
+  @supports (animation-timeline:view()){
+    .home :is(.sec,.techband)>.wrap{animation:dpIn linear backwards,dpOut linear forwards;animation-timeline:view(),view();animation-range:entry 0% entry 85%,exit 30% exit 100%}
+    .home .cta-sec>.wrap{animation:dpIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 85%}
+    .home .hero>.wrap{animation:dpOut linear forwards;animation-timeline:view();animation-range:exit 30% exit 100%}
+  }
+}
+@keyframes ldLetter{from{transform:translateY(38%) rotateX(-88deg);opacity:0}}
+@keyframes ldOpen{from{scale:.35;opacity:0}}
+@keyframes ldStep{from{transform:translateY(56px) scale(.94)}}
+@keyframes ldPanel{from{scale:.7;opacity:0}}
+@keyframes ldText{from{transform:translateX(-34px);opacity:0}}
+@keyframes dpIn{from{transform-origin:50% 0;transform:perspective(1300px) rotateX(calc(var(--dp,1)*11deg)) translateY(calc(var(--dp,1)*64px)) scale(calc(1 - var(--dp,1)*.05))}to{transform-origin:50% 0;transform:perspective(1300px) rotateX(0) translateY(0) scale(1)}}
+@keyframes dpOut{from{transform-origin:50% 100%;transform:perspective(1300px) rotateX(0) scale(1);opacity:1}to{transform-origin:50% 100%;transform:perspective(1300px) rotateX(calc(var(--dp,1)*-9deg)) scale(calc(1 - var(--dp,1)*.07));opacity:.35}}
+@media (max-width:900px){.home{--dp:.55}}
