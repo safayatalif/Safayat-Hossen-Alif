@@ -788,38 +788,20 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @keyframes dfIn{0%{opacity:0;transform:translateX(10px)}5%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
 @keyframes floatS{50%{translate:0 -10px}}
 
-/* the cartoon */
-.toon{overflow:visible}
-.toon .t-skin{fill:#ecb794}.toon .t-skin-d{fill:#d29a74}
-.toon .t-sh{fill:#1e2024}.toon .t-hem{stroke:#3a3d44;stroke-width:3;fill:none;stroke-linecap:round}
-.toon .t-fold{stroke:#2c2f35;stroke-width:2.5;fill:none;stroke-linecap:round}
-.toon .t-collar{fill:#2a2d33;stroke:#111215;stroke-width:1.5;stroke-linejoin:round}
-.toon .t-placket{fill:#24262b;stroke:#111215;stroke-width:1.2}
-.toon .t-btn{fill:#e6e6e6}
-.toon .t-watch{fill:#cfd2d7;stroke:#8d9198;stroke-width:1.2}.toon .t-watch-f{fill:#17181b;stroke:#cfd2d7;stroke-width:1.6}
-.toon .t-shadow{fill:rgba(21,35,28,.18)}
-.toon .t-beard{fill:#3b2a22;opacity:.4}.toon .t-stache{fill:#33241d;opacity:.8}.toon .t-chin{fill:#3b2a22;opacity:.45}
-.toon .t-brow{stroke:#1c1411;stroke-width:6.5;stroke-linecap:round;fill:none}
-.toon .t-white{fill:#fff}.toon .t-iris{fill:#5a3524}.toon .t-pupil{fill:#120b08}.toon .t-glint{fill:#fff}
-.toon .t-lid{stroke:#2a1d18;stroke-width:2.6;fill:none;stroke-linecap:round}
-.toon .t-nose{stroke:#b67c5b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.toon .t-mouth{stroke:#8f4f3d;stroke-width:3.4;fill:none;stroke-linecap:round}
-.toon .t-hair path,.toon .t-curls circle{fill:#1b1513}
-.toon .t-hair .t-hair-hi{fill:none;stroke:#43332c;stroke-width:3;stroke-linecap:round}
-.toon .t-line-s{stroke:#c78b66;stroke-width:2;fill:none;stroke-linecap:round}
-.toon .t-head,.toon .t-body,.toon .t-wave,.toon .t-eyes{transform-box:view-box}
-.toon .t-head{transform-origin:180px 312px;transform:rotate(calc(var(--lx,0)*4deg)) translate(calc(var(--lx,0)*4px),calc(var(--ly,0)*2px));transition:transform .55s cubic-bezier(.2,.8,.2,1);animation:tBob 4.6s ease-in-out infinite}
-.toon .t-feat{transform:translate(calc(var(--lx,0)*11px),calc(var(--ly,0)*5px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.toon .t-pupils{transform:translate(calc(var(--lx,0)*3.5px),calc(var(--ly,0)*1.8px));transition:transform .4s ease}
-.toon .t-ear{transform:translateX(calc(var(--lx,0)*-3px));transition:transform .55s ease}
-.toon .t-hair{transform:translateX(calc(var(--lx,0)*-2.5px));transition:transform .55s ease}
-.toon .t-eyes{transform-origin:180px 203px;animation:tBlink 5.4s infinite}
-.toon .t-body{transform-origin:180px 600px;animation:tBreath 4.6s ease-in-out infinite}
-.toon .t-wave{transform-origin:300px 396px;animation:tWave 1.5s ease-in-out infinite}
-@keyframes tBob{50%{translate:0 -2.5px}}
-@keyframes tBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-@keyframes tBreath{50%{transform:scaleY(1.008)}}
-@keyframes tWave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}
+/* the 3D cartoon: a strip of 17 angles, frame 8 looks straight ahead */
+@property --t3{syntax:"<number>";inherits:true;initial-value:0}
+.t3{overflow:visible}
+.t3-in{--t3:var(--lx,0);transition:--t3 .6s cubic-bezier(.2,.8,.2,1)}
+.t3-strip{transform:translateX(calc(var(--w)*8))}
+.t3-eyes{transform:translateX(calc(var(--ew)*8))}
+@supports (width:round(1px,1px)){
+  .t3-strip{transform:translateX(calc(var(--w)*round(clamp(0,8 + var(--t3)*8,16),1)))}
+  .t3-eyes{transform:translateX(calc(var(--ew)*round(clamp(0,8 + var(--t3)*8,16),1)))}
+}
+.t3-blink{opacity:0;animation:t3Blink 5.4s linear infinite}
+.t3-arm{transform-box:view-box;transform-origin:87.5% 67.6%;animation:tWave 1.5s ease-in-out infinite}
+@keyframes t3Blink{0%,94%{opacity:0}94.4%,96.6%{opacity:1}97%,100%{opacity:0}}
+@keyframes tWave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
 
 /* agent robot */
 .bot{position:relative;display:block;pointer-events:none}
@@ -1096,7 +1078,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @media (prefers-reduced-motion: reduce){
   .sfx-on .sfx,.sfx-on .sfx *{translate:none!important;scale:none!important;rotate:none!important}
   .sfx-on .reveal{filter:none!important}
-  .toon *,.bot *,.h3d-orbits *,.h3d-orbits *::after,.ag-steps li,.ag-ic::after,.df-ln,.ag-bar i,.ab-blob,.ab-orbit,.ab-tag,.xp-h-ic{animation:none!important}
+  .t3 *,.bot *,.h3d-orbits *,.h3d-orbits *::after,.ag-steps li,.ag-ic::after,.df-ln,.ag-bar i,.ab-blob,.ab-orbit,.ab-tag,.xp-h-ic{animation:none!important}
   .ag-steps li,.df-ln{opacity:1}
   .ag-ic::after{transform:rotate(42deg)}
   .hero-top .mark,.cx-count b{animation:none}
