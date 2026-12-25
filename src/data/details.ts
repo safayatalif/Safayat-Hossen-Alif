@@ -109,7 +109,7 @@ export const DETAILS: Record<string, Detail> = {
     go: "truck",
     what: "Giga Rental System runs a party rental business from one place. Every company gets its own branded storefront for customers and a back office for the team.",
     who: "Companies that rent out bounce houses, water slides, tents, tables and other event equipment.",
-    problem: "Rental owners often keep the calendar in one tool, the stock in a spreadsheet, and the contracts and payments somewhere else. That is how the same castle gets booked twice for one Saturday.",
+    problem: "Rental owners often keep the calendar in one tool, the stock in a spreadsheet, and the contracts and payments somewhere else. That is how the same bounce house gets booked twice for one Saturday.",
     route: "One booking, from click to return",
     steps: [
       { icon: "calendar", t: "Pick a date", d: "The storefront only offers what is free on that day." },
