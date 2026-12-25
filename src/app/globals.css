@@ -1333,7 +1333,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .ml-t{flex:1;font-family:var(--font-space);font-weight:600;font-size:15px;line-height:1.2}
 .mega-link svg{width:16px;height:16px;color:var(--ink2);opacity:0;transform:translate(-4px,4px);transition:opacity .2s ease,transform .25s ease}
 .mega-link:hover{background:var(--tint2)}
-.mega-link:hover svg{opacity:1;transform:none}
+.mega-link:hover svg,.mega-link:focus-visible svg,.mega-link:active svg{opacity:1;transform:none}
 .mega-link.active{background:var(--dark);color:var(--onDark)}
 .mega-link.active em,.mega-link.active svg{color:var(--onDark)}
 
@@ -1823,11 +1823,10 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .nav .mega-foot .nav-cta{display:inline-flex!important}
   .mega{right:12px;width:min(440px,calc(100vw - 24px))}
 }
-/* a mouse brings the arrow in on hover; a finger can't hover, so every link shows it as soon as the panel is open */
-@media (hover:none),(max-width:900px){
-  .nav-mega-wrap.open .mega-link svg{opacity:1;transform:none;transition-delay:calc(var(--dl,0ms) + 90ms)}
-  .nav-mega-wrap.open .mega-link:not(.active):active{background:var(--hov)}
-  .nav-mega-wrap.open .mega-link:active svg{transform:translate(2px,-2px);transition-delay:0s}
+/* a finger can't hover: the link being pressed answers the way a hovered one does, a little quicker */
+@media (hover:none){
+  .mega-link:not(.active):active{background:var(--hov)}
+  .mega-link:active svg{transition-duration:.1s}
 }
 @media (max-width:460px){.mega-link{padding-inline:11px;gap:8px}.mega-link svg{width:14px;height:14px}.mega-link .ml-t{font-size:14.5px}}
 @media (max-width:350px){.fx-mail{display:none}.mega-link{padding-inline:9px;gap:6px}.mega-link .ml-t{font-size:14px}.mega-foot .nav-bsoc a{width:36px;height:36px}.mega-foot .nav-btheme .tbtn{width:32px;height:32px}}
