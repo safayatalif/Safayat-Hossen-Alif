@@ -1823,9 +1823,14 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .nav .mega-foot .nav-cta{display:inline-flex!important}
   .mega{right:12px;width:min(440px,calc(100vw - 24px))}
 }
-/* the arrow only shows under a mouse, so narrow phones give its room to the names */
-@media (max-width:460px){.mega-link svg{display:none}}
-@media (max-width:350px){.fx-mail{display:none}.mega-link{padding-inline:10px;gap:9px}.mega-foot .nav-bsoc a{width:36px;height:36px}.mega-foot .nav-btheme .tbtn{width:32px;height:32px}}
+/* a mouse brings the arrow in on hover; a finger can't hover, so every link shows it as soon as the panel is open */
+@media (hover:none),(max-width:900px){
+  .nav-mega-wrap.open .mega-link svg{opacity:1;transform:none;transition-delay:calc(var(--dl,0ms) + 90ms)}
+  .nav-mega-wrap.open .mega-link:not(.active):active{background:var(--hov)}
+  .nav-mega-wrap.open .mega-link:active svg{transform:translate(2px,-2px);transition-delay:0s}
+}
+@media (max-width:460px){.mega-link{padding-inline:11px;gap:8px}.mega-link svg{width:14px;height:14px}.mega-link .ml-t{font-size:14.5px}}
+@media (max-width:350px){.fx-mail{display:none}.mega-link{padding-inline:9px;gap:6px}.mega-link .ml-t{font-size:14px}.mega-foot .nav-bsoc a{width:36px;height:36px}.mega-foot .nav-btheme .tbtn{width:32px;height:32px}}
 
 /* my role in each company: a deck of product screens with the title beside it, and every company below */
 .vd{margin-top:38px}
