@@ -12,19 +12,20 @@ import { Icon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 import { CoreStack } from "@/components/CoreStack";
+import { H360_MODULES } from "@/data/h360";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.about, path: "/about", image: "about" });
 
 export default function AboutPage() {
   const facts = [
     { v: "3+", l: "Years shipping" },
-    { v: "5", l: "Hospitals on my ERP" },
+    { v: String(H360_MODULES), l: "Hospital ERP modules" },
     { v: "4", l: "Certificates & courses" },
   ];
   const drives = [
     { kind: "agent" as const, t: "Agents for repetitive work", d: "I build AI agents and automations that answer, sort and follow up. A person still approves anything that is hard to undo." },
     { kind: "serp" as const, t: "Pages people can find", d: "Search titles, structured data and speed are part of the build, not something added after launch." },
-    { kind: "hospital" as const, t: "Uptime and clear screens", d: "Hospital ERP taught me that these two matter more than clever code." },
+    { kind: "hospital" as const, t: "Uptime and clear screens", d: "Training hospital staff on their new system taught me that these two matter more than clever code." },
   ];
   return (
     <>
@@ -109,7 +110,7 @@ export default function AboutPage() {
                 <div>
                   <div className="eyebrow">Experience</div>
                   <h2 className="sec-title">From hospital rollouts to product work</h2>
-                  <p className="sec-desc">I rolled out a hospital ERP on site, then learned to build that kind of software. Today I lead product delivery.</p>
+                  <p className="sec-desc">For about 20 months I worked on hospital software at multiple hospitals: I took requirements, developed modules, rolled the system out, trained the staff and gave IT services. I know every module of a hospital ERP, from registration to HR. Today I lead product delivery.</p>
                 </div>
                 <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
               </div>

@@ -99,3 +99,12 @@ test("the home page flight is one unbroken line in every width", async () => {
 test("grades stay in the CV, not on the site or in the robot's facts", () => {
   for (const f of ["src/data/site.ts", "src/components/StudyPath.tsx", "src/lib/bot-knowledge.ts"]) assert.doesNotMatch(read(f), /\bC?GPA\b|\d\.\d\d \/ 4/i, f);
 });
+
+test("the hospital ERP names all its modules, and no page counts the hospitals", async () => {
+  const { H360, H360_MODULES } = await import("../src/data/h360.ts");
+  assert.equal(H360_MODULES, 32);
+  assert.equal(new Set(H360.flatMap((x) => x.modules.map((m) => m.t))).size, 32);
+  for (const f of ["src/data/projects.ts", "src/data/meta.ts"]) assert.match(read(f), /32 modules/i, f);
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
+  for (const f of files) assert.doesNotMatch(read(`src/${f}`), /\b(5|five)[ -]hospitals?\b|11 modules/i, f);
+});

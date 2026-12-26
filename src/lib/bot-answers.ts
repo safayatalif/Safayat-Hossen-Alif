@@ -37,8 +37,8 @@ const ANSWERS: Answer[] = [
   },
   {
     keys: ["hospital", "erp", "health", "h360", "হাসপাতাল"],
-    en: "Safayat built modules and tuned reports for [H360](/projects/h360-hospital-erp), an ERP running in real hospitals, and rolled it out on-site.",
-    bn: "[H360](/projects/h360-hospital-erp) নামের একটা ERP কয়েকটা হাসপাতালে চলে। সাফায়াত তার মডিউল বানিয়েছেন, রিপোর্ট দ্রুত করেছেন আর হাসপাতালে গিয়ে চালু করেছেন।",
+    en: "Safayat worked on all the modules of [H360](/projects/h360-hospital-erp), a hospital ERP, from registration and lab to pharmacy, accounts and HR. That covered requirements, development, rollout at multiple hospitals and staff training.",
+    bn: "সাফায়াত [H360](/projects/h360-hospital-erp) নামের হাসপাতাল ERP-র সব মডিউল নিয়ে কাজ করেছেন, রেজিস্ট্রেশন আর ল্যাব থেকে ফার্মেসি, হিসাব আর HR পর্যন্ত। চাহিদা বোঝা, ডেভেলপমেন্ট, একাধিক হাসপাতালে চালু করা আর স্টাফদের ট্রেনিং, সবই এর মধ্যে ছিল।",
   },
   {
     keys: ["experience", "career", "job", "company", "work at", "years", "gigabit", "nextgen", "অভিজ্ঞতা", "চাকরি", "কোম্পানি", "কত বছর"],

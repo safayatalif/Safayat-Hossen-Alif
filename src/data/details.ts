@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icons";
+import { H360, type Department } from "./h360";
 
 /** A page inside the live product. `path` is what the address bar shows, `src` the picture of it. */
 export type Shot = { src: string; path: string; alt: string };
@@ -16,6 +17,8 @@ export type Detail = {
   route: string;
   steps: Step[];
   inside: Inside[];
+  /** every module by department, drawn as a building in place of `inside` */
+  modules?: Department[];
   shots: Shot[];
   /** what I did, only what is already known */
   mine: string;
@@ -576,8 +579,8 @@ export const DETAILS: Record<string, Detail> = {
   },
   "h360-hospital-erp": {
     go: "file",
-    what: "H360 is a hospital system. It connects the front desk, doctors, laboratory, pharmacy, billing and staff management, so a patient's record moves with the patient.",
-    who: "Hospital teams: reception, doctors and nurses, lab and radiology staff, pharmacists, accountants and HR.",
+    what: "H360 is a hospital system. It connects the front desk, doctors, laboratory, wards, pharmacy, stores, accounts and HR, so a patient's record moves with the patient and every department works from the same data.",
+    who: "Everyone who works in a hospital: reception, doctors and nurses, lab and radiology staff, pharmacists, store keepers, accountants, HR and the management.",
     problem: "When every department keeps its own paper or its own tool, the same details are written again at each desk, and the bill has to be put together by hand at the end.",
     route: "One patient, one record",
     steps: [
@@ -587,16 +590,10 @@ export const DETAILS: Record<string, Detail> = {
       { icon: "pill", t: "Pharmacy", d: "The medicine is handed out against the same record." },
       { icon: "card", t: "Billing", d: "Everything adds up to one bill." },
     ],
-    inside: [
-      { t: "Outpatients and inpatients", d: "OPD and IPD cover short visits as well as admitted patients." },
-      { t: "Medical records", d: "The EMR keeps the history of a patient in one place." },
-      { t: "Laboratory and radiology", d: "LIS and RIS follow a test from the order to the report." },
-      { t: "Pharmacy and billing", d: "What is dispensed and what is charged come from the same data." },
-      { t: "Staff management", d: "HRMS covers the people who work in the hospital." },
-      { t: "Fast reports", d: "Oracle queries tuned for the billing and clinical reports that are opened all day." },
-    ],
+    inside: [],
+    modules: H360,
     shots: [],
-    mine: "I first rolled H360 out in five hospitals and trained the staff on site. Later I built Laravel modules, REST APIs between them, and tuned the Oracle queries behind billing and clinical reports.",
+    mine: "I worked on H360 for about 20 months, in implementation and in software engineering. I took requirements from the hospitals, developed modules in Laravel, connected them with REST APIs and tuned the Oracle queries behind billing and clinical reports. I also set the system up at multiple hospitals, trained the staff and gave IT services during the rollout. That is how I know what each of these departments needs from its software.",
   },
   "divine-mercy-hospital": {
     go: "calendar",

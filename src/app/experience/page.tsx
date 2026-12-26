@@ -16,6 +16,10 @@ import { EXPERIENCE, CERTS, VENTURES } from "@/data/site";
 import { getProject } from "@/data/projects";
 import { StudyPath } from "@/components/StudyPath";
 import { VentureDeck } from "@/components/VentureDeck";
+import { ProjectRoute } from "@/components/ProjectParts";
+import { H360_MODULES } from "@/data/h360";
+import type { Step } from "@/data/details";
+import "../project.css";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.experience, path: "/experience", image: "experience" });
 
@@ -23,8 +27,16 @@ const ART: SceneKind[] = ["agent", "code", "hospital"];
 
 const HIGHLIGHTS: { art: StatKind; n: string; t: string }[] = [
   { art: "lead", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
-  { art: "hospitals", n: "5", t: "Hospitals running the H360 ERP I rolled out" },
+  { art: "hospital", n: String(H360_MODULES), t: "Modules of the H360 hospital ERP I worked on" },
   { art: "reviews", n: "100%", t: "Pull requests reviewed for the team I lead" },
+];
+
+const HOSPITAL: Step[] = [
+  { icon: "chat", t: "Requirements", d: "I talk to the hospital and write down what each department needs." },
+  { icon: "code", t: "Development", d: "I develop and improve the modules in Laravel and Oracle." },
+  { icon: "building", t: "Rollout", d: "I set the system up at the hospital and connect its departments." },
+  { icon: "users", t: "Training", d: "I train the staff who will use it every day." },
+  { icon: "wrench", t: "IT services", d: "I take care of the IT work that comes up during the switch." },
 ];
 
 const GRAPH = [
@@ -113,6 +125,22 @@ export default function ExperiencePage() {
             </div>
           </div>
         </section>
+
+        <ProjectRoute
+          go="heart"
+          eyebrow="Hospital software"
+          title="From the first request to a trained team"
+          steps={HOSPITAL}
+          lead={
+            <div className="xp-hosp">
+              <p className="sec-desc">
+                I worked on a hospital ERP for about 20 months, in implementation and in software engineering, at multiple hospitals. I did every one of these steps,
+                and I know what each department does with its module, from registration, wards and lab to pharmacy, accounts and HR.
+              </p>
+              <Link className="link-arrow" href="/projects/h360-hospital-erp#inside">See all {H360_MODULES} modules <Icon name="arrowRight" /></Link>
+            </div>
+          }
+        />
 
         <section className="sec" id="ventures">
           <div className="wrap">

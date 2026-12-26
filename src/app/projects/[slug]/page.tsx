@@ -12,6 +12,7 @@ import { CoverArt } from "@/components/CoverArt";
 import { CoreStack } from "@/components/CoreStack";
 import { ProjectIdea, ProjectNext, ProjectRoute, ProjectStage } from "@/components/ProjectParts";
 import { ProjectTour } from "@/components/ProjectTour";
+import { ModuleTower } from "@/components/ModuleTower";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { PROJECTS, getProject, hostOf, fullShotOf, builtAt, orgLabel } from "@/data/projects";
@@ -109,13 +110,15 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <ProjectIdea title={p.title} go={d.go} what={d.what} who={d.who} problem={d.problem} />
         <ProjectRoute go={d.go} title={d.route} steps={d.steps} />
 
-        <section className="sec pj-tour-sec">
+        <section className="sec pj-tour-sec" id="inside">
           <div className="wrap">
             <Reveal>
               <div className="eyebrow">Inside</div>
-              <h2 className="sec-title">What you find in it</h2>
+              <h2 className="sec-title">{d.modules ? "Every department, every module" : "What you find in it"}</h2>
             </Reveal>
-            {d.shots.length > 1 ? (
+            {d.modules ? (
+              <ModuleTower items={d.modules} />
+            ) : d.shots.length > 1 ? (
               <ProjectTour host={host} link={p.link} items={d.inside} shots={d.shots} />
             ) : (
               <ol className="pj-lines">

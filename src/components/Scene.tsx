@@ -183,7 +183,7 @@ function Body({ kind }: { kind: SceneKind }) {
           <svg className="sh-ecg2" viewBox="0 0 240 60" aria-hidden="true">
             <path d="M0 34 H60 L70 34 L78 12 L88 54 L96 26 L104 34 H150 L158 34 L166 16 L176 50 L184 30 L190 34 H240" />
           </svg>
-          <span className="sc-note sh-c">5 hospitals live</span>
+          <span className="sc-note sh-c">live in real hospitals</span>
         </>
       );
     case "code":

@@ -1,5 +1,5 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `I started on the hospital floor. As a Software Implementation Engineer I rolled out a hospital ERP across five hospitals, covering everything from outpatient desks to HR, and trained the staff who had to use it.
+export default `I started on the hospital floor. As a Software Implementation Engineer I rolled out a hospital ERP at multiple hospitals, covering everything from outpatient desks to HR, and trained the staff who had to use it.
 
 Today I lead software delivery. The path went from implementation, to software engineer, to Software Engineer L2, to lead. This article is about what changes along that path, what stays the same, and what I would tell someone who wants to make the same move.
 

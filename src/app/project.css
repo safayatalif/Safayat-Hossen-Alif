@@ -101,6 +101,32 @@
 .pj-lines h3{margin-top:6px;font-size:21px;letter-spacing:-.02em}
 .pj-lines p{margin-top:8px;color:var(--ink2);font-size:16px;line-height:1.62}
 
+/* all modules of a hospital system: a floor per department, the lift follows the list (ModuleTower.tsx) */
+.mt{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(36px,6vw,90px);align-items:start;margin-top:40px}
+.mt-see{position:sticky;top:max(100px,calc(50vh - 270px))}
+.mt-art{display:block;width:100%;max-width:390px;height:auto;overflow:visible}
+.mt-wall{fill:var(--card);stroke:var(--ink);stroke-width:2;transition:fill .5s}
+.mt-win{fill:var(--tint);transition:fill .45s calc(var(--w)*.07s)}
+.mt-ic{color:var(--ink3);transition:color .4s}
+.mt-floor.past .mt-win{fill:var(--ac-lite)}
+.mt-floor.on .mt-win{fill:var(--ac)}
+.mt-floor.on .mt-wall{fill:var(--tint2)}
+.mt-floor.on .mt-ic,.mt-floor.past .mt-ic{color:var(--ac)}
+.mt-plus{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round}
+.mt-lift{transform:translateY(var(--up));transition:transform .9s cubic-bezier(.5,0,.15,1)}
+.mt-wave{opacity:0;animation:mtWave 3s calc(var(--i)*.3s) ease-out infinite}
+@keyframes mtWave{0%{opacity:0}20%,50%{opacity:1}80%,100%{opacity:0}}
+.mt-d{padding:30px 0 34px;border-top:1px solid var(--line2);position:relative}
+.mt-d::before{content:"";position:absolute;left:0;right:0;top:-1.5px;height:2.5px;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.mt-d.on::before{transform:none}
+.mt-d h3{display:flex;align-items:center;gap:12px;font-size:23px;letter-spacing:-.025em;transition:color .3s}
+.mt-d h3 svg{flex:none;width:23px;height:23px;color:var(--ac)}
+.mt-d.on h3{color:var(--ac)}
+.mt-d>p{margin-top:6px;color:var(--ink2);font-size:16px}
+.mt-d dl{margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(24px,3vw,44px)}
+.mt-d dt{font-family:var(--font-space);font-size:16px;font-weight:600;line-height:1.35}
+.mt-d dd{margin:3px 0 0;color:var(--ink2);font-size:15px;line-height:1.55;text-wrap:pretty}
+
 /* my part, next to the stack */
 .pj-mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
 .pj-mine.solo{grid-template-columns:minmax(0,1fr)}
@@ -134,7 +160,16 @@
   .pj-see{display:none}
   .pj-inline{display:block;grid-column:1/-1;margin-bottom:22px}
   .pj-mine{grid-template-columns:minmax(0,1fr)}
+  .mt{grid-template-columns:minmax(0,1fr);gap:26px}
+  .mt-see{position:static}
+  .mt-art{max-width:300px;margin:0 auto}
+  .mt-lift{animation:mtLift 14s ease-in-out infinite alternate}
+  .mt-floor .mt-win,.mt-floor.on .mt-win,.mt-floor.past .mt-win{animation:mtLit 14s calc(var(--f)*1.6s + var(--w)*.12s) ease-in-out infinite alternate both}
+  .mt-floor .mt-wall,.mt-floor.on .mt-wall{fill:var(--card)}
+  .mt-floor .mt-ic{color:var(--ac)}
 }
+@keyframes mtLift{0%,6%{transform:none}94%,100%{transform:translateY(var(--top))}}
+@keyframes mtLit{0%{fill:var(--tint)}8%,100%{fill:var(--ac-lite)}}
 /* the route stands up: the rider goes down a straight line */
 @media (max-width:820px){
   .pj-route{margin-top:62px;padding-bottom:30px}
@@ -162,6 +197,8 @@
   .pj-stage{display:flex;flex-wrap:wrap;justify-content:space-between}
   .pj-main{order:-1}
   .pj-lines,.pj-mine.solo .pj-did{grid-template-columns:minmax(0,1fr)}
+  .mt-d dl{grid-template-columns:minmax(0,1fr);gap:14px}
+  .mt-d{padding:24px 0 28px}
   .pj-next{grid-template-columns:minmax(0,1fr);gap:26px}
   .pj-next-pic{order:-1}
 }
@@ -175,4 +212,6 @@
 @media (prefers-reduced-motion:reduce){
   .pj *,.pj *::before,.pj *::after{transition:none!important}
   .art .pj-sign,.art .ka.pj-knot,.pj-bar em{animation:none}
+  .mt *{animation:none!important;transition:none!important}
+  .mt-wave{opacity:1}
 }
