@@ -12,7 +12,7 @@ export const SITE = {
   github: "https://github.com/safayatalif",
   linkedin: "https://www.linkedin.com/in/safayatalif2021/",
   /** the line under the name on the home page */
-  intro: "You bring the messy idea. I build the AI agent, SaaS product or website that makes it work.",
+  intro: "I build AI agents, SaaS products, custom software and search-ready websites.",
   bio: "Software Engineer in Dhaka, Bangladesh, building AI agents, custom software, multi-tenant SaaS and websites that search engines and AI assistants can read.",
 };
 
