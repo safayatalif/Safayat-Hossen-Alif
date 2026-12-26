@@ -1222,7 +1222,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 }
 
 /* experience highlights: four drawings on one street, the number under each */
-.xp-hosp .sec-desc{max-width:74ch}.xp-hosp .link-arrow{margin-top:14px}
+.xp-hosp{padding-bottom:22px}.xp-hosp .sec-desc{max-width:74ch}.xp-hosp .link-arrow{margin-top:14px}
 .xp-hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;text-align:center}
 .xp-h{padding:0}
 .xp-h .art{max-width:290px;margin:0 auto}
