@@ -7,6 +7,8 @@ Anthropic released MCP in November 2024. Since December 2025 it has lived at the
 
 MCP is an agreement between two sides. A **client** is the app where the model runs: a chat app, an IDE or your own agent. A **server** sits in front of a system and says what it offers. It is often compared to USB-C: one plug instead of a different cable for each device.
 
+::draw one-plug
+
 A server can offer three things:
 
 - **Tools:** actions the model may call, such as "create invoice" or "search orders".
@@ -27,6 +29,8 @@ The short version: MCP became stateless. The main points for someone who runs a 
 
 If your server stored something per session, the new pattern is to return an explicit handle from one tool and accept it as an argument in the next. That is easier to debug too, because the state is visible in the call.
 
+::draw stateless
+
 ## How do you design tools an agent can use?
 
 A person can skim a messy API and guess. An agent reads your names and descriptions literally. Write for a new colleague who has no context.
@@ -34,6 +38,8 @@ A person can skim a messy API and guess. An agent reads your names and descripti
 ### Build tools around jobs
 
 Wrapping every REST endpoint as a tool is the most common mistake. The agent then needs five calls and three IDs to do one thing. [Anthropic's advice on writing tools](https://anthropic.com/engineering/writing-tools-for-agents) is to combine steps that always go together, and to offer search instead of "list everything".
+
+::draw job-tool
 
 ~~~ts
 server.registerTool(

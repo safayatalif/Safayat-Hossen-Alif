@@ -22,6 +22,8 @@ pnpm-workspace.yaml
 
 The rule that keeps it healthy: apps may import packages, packages never import apps, and the two apps never import each other. If web needs something from api, it goes through the contract.
 
+::draw import-rules
+
 You do not always need two apps. If the only consumer of your API is your own website, Next.js with server actions may be enough. A separate NestJS API makes sense when you have a mobile app or partner API, long-running jobs, webhooks, or business rules that should outlive the frontend.
 
 ## Group by feature
@@ -77,6 +79,8 @@ create(@Body(new ZodPipe(createInvoice)) body: CreateInvoice) {
 ~~~
 
 Rename a field in the contract, and both apps fail to compile until they agree again.
+
+::draw contract
 
 ### Do not share database types
 

@@ -37,6 +37,8 @@ The Next.js team describes it as a component-level version of the Cache-Control 
 
 In earlier App Router versions, caching was a side effect. A fetch might be cached, a route might be static, and reading a cookie three components down could turn the whole page dynamic. You had to know the rules to predict the result.
 
+::draw one-cookie
+
 With Cache Components the decision is in the code, next to the data it affects. One page can mix three kinds of content in a single response:
 
 | Content | How you write it | Example |
@@ -46,6 +48,8 @@ With Cache Components the decision is in the code, next to the data it affects. 
 | Per request | Inside Suspense | Cart, user menu, notifications |
 
 The visitor gets the static and cached parts at once, and the personal parts stream in when they are ready.
+
+::draw page-parts
 
 ## How do you turn it on?
 
@@ -91,6 +95,8 @@ async function Reviews({ id }: { id: string }) {
 ~~~
 
 The product page can be prefetched with its title and price, while two hundred reviews wait for a real visit. Its sibling, prefetch(), keeps content out of the route's shell until an explicit prefetch.
+
+::draw heavy-part
 
 ### Upgrades that a coding agent can run
 

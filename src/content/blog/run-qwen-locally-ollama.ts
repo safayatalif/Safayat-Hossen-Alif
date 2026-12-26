@@ -3,9 +3,13 @@ export default `Qwen is a family of AI models from Alibaba that you can download
 
 This guide goes from an empty computer to a Qwen model that answers in the terminal and from your own code. It uses [Ollama](https://ollama.com/download), because that is the shortest path on Windows, macOS and Linux. Model names and sizes were checked on 23 December 2026. They change often, so look at the model page before a large download.
 
+::draw stay-local
+
 ## Which Qwen model should you pick?
 
 Pick by memory, not by name. A model runs fast when all of it fits in the memory of your graphics card, or in the shared memory of an Apple silicon Mac. What does not fit goes to normal RAM and the processor, which is much slower.
+
+::draw memory-fit
 
 The newest open model, [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), came out in December 2026 and is made for big machines. For a normal laptop, the small sizes of Qwen3.5 are the right place to start.
 
@@ -83,6 +87,8 @@ Look at the PROCESSOR column. "100% GPU" means the whole model is on the graphic
 ## Step 4: Give it more context
 
 This is the setting that surprises people. Context is how much text the model can see at once, and Ollama sets it from your graphics memory. With less than 24 GB you get about 4,000 tokens, which is only a few pages. In a longer chat or document, the model loses part of the text.
+
+::draw context-window
 
 To raise it, make a file called Modelfile with two lines:
 

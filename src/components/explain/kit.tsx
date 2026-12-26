@@ -92,7 +92,7 @@ export const Bot = ({ x, y }: At) => (
 
 /** Database, centred */
 export const Db = ({ x, y, w = 76, h = 84, c = "b" }: At & { w?: number; h?: number; c?: string }) => {
-  const r = w * 0.17, a = w / 2;
+  const r = Math.min(w * 0.17, 17), a = w / 2;
   return (
     <Move x={x} y={y}>
       <path className={c} d={`M${-a} ${-h / 2 + r} V${h / 2 - r} C${-a} ${h / 2 + r * 0.35} ${a} ${h / 2 + r * 0.35} ${a} ${h / 2 - r} V${-h / 2 + r}`} />

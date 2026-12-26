@@ -17,6 +17,8 @@ A few words are worth fixing first. [Anthropic's guide to agent evals](https://a
 
 The outcome matters most, because an agent can say the right thing and do nothing.
 
+::draw said-done
+
 ## How is an eval different from a unit test?
 
 | | Unit test | Eval |
@@ -95,6 +97,8 @@ Because runs vary, a single green result says little. Two numbers help:
 
 An agent that succeeds 75% of the time will pass three times in a row only about 42% of the time. Your users notice the second number.
 
+::draw three-in-a-row
+
 ## Where evals fit in the release process
 
 Keep two sets:
@@ -103,6 +107,8 @@ Keep two sets:
 - **Regression evals** cover what already works. The score should stay close to 100%, and a drop blocks the release.
 
 When a capability eval becomes reliable, move it to the regression set. Then run that set on every change to a prompt, a tool description or a model version, the way CI runs tests on every commit.
+
+::draw two-sets
 
 ## Common mistakes
 

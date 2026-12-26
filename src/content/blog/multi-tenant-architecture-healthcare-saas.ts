@@ -19,11 +19,15 @@ There are three common models. AWS calls them [silo, bridge and pool](https://aw
 | Bridge: a schema per tenant | One database, one schema each | Good separation on shared hardware | Migrations multiply with every tenant |
 | Pool: shared tables | A tenant_id column on every row | Cheapest, simplest to run and to update | One missing filter can leak data |
 
+::draw three-models
+
 For most new healthcare products I would start with the pool model, enforce the isolation in the database, and keep the option to move a large or strictly regulated hospital to its own database later. Two decisions make that move possible: use IDs that are unique across all tenants, and never write a query that joins data between tenants.
 
 ## How do you stop one tenant from seeing another's data?
 
 Let the database do it. A where clause that every developer has to type will be forgotten at some point, and one time is enough for a leak.
+
+::draw row-guard
 
 PostgreSQL can enforce it with row-level security. Each table gets a policy, and the database applies it to every query:
 

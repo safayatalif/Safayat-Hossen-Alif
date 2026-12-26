@@ -17,6 +17,8 @@ DORA's summary is the one I keep in mind: AI does not fix a team, it amplifies w
 
 I sort tasks by one question: how quickly can I tell that the result is right?
 
+::draw three-lanes
+
 | Hand it over | Work together | Keep it yourself |
 |---|---|---|
 | Boilerplate and scaffolding | Refactoring with tests in place | What to build, and what to leave out |
@@ -27,6 +29,8 @@ I sort tasks by one question: how quickly can I tell that the result is right?
 The left column is safe because mistakes show up at once. The right column is yours because a mistake there can stay hidden for months.
 
 ## The workflow in five steps
+
+::draw five-steps
 
 ### 1. Write the task before the prompt
 
