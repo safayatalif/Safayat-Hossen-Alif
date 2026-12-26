@@ -11,48 +11,48 @@ type Answer = { keys: string[]; en: string; bn: string };
 const ANSWERS: Answer[] = [
   {
     keys: ["hire", "contact", "email", "e-mail", "phone", "call", "reach", "price", "pricing", "cost", "rate", "quote", "budget", "book", "meeting", "available", "availability", "freelance", "jogajog", "যোগাযোগ", "ইমেইল", "ফোন", "দাম", "খরচ", "কাজ দিতে", "কাজ করাতে"],
-    en: `Safayat is available for new work. Write to ${SITE.email}, or send a letter from /contact and I'll fly it over.`,
-    bn: `সাফায়াত নতুন কাজ নিচ্ছেন। ${SITE.email} ঠিকানায় লিখতে পারেন, অথবা /contact পেজ থেকে চিঠি পাঠান।`,
+    en: `Safayat is available for new work. Write to ${SITE.email}, or send a letter from the [contact page](/contact) and I'll fly it over.`,
+    bn: `সাফায়াত নতুন কাজ নিচ্ছেন। ${SITE.email} ঠিকানায় লিখতে পারেন, অথবা [Contact পেজ](/contact) থেকে চিঠি পাঠান।`,
   },
   {
     keys: ["seo", "search engine", "google rank", "rank on google", "এসইও"],
-    en: "Safayat does technical SEO, on-page SEO and content structure, local SEO, and getting sites found in AI answers. The details are on /services.",
-    bn: "সাফায়াত টেকনিক্যাল SEO, অন-পেজ SEO ও কনটেন্ট সাজানো, লোকাল SEO, আর এআই উত্তরে সাইট আনার কাজ করেন। বিস্তারিত /services পেজে।",
+    en: "Safayat does technical SEO, on-page SEO and content structure, local SEO, and getting sites found in AI answers. The details are on the [Services page](/services).",
+    bn: "সাফায়াত টেকনিক্যাল SEO, অন-পেজ SEO ও কনটেন্ট সাজানো, লোকাল SEO, আর এআই উত্তরে সাইট আনার কাজ করেন। বিস্তারিত [Services পেজে](/services)।",
   },
   {
     keys: ["project", "portfolio", "best work", "example", "built", "made", "app", "website", "saas", "প্রজেক্ট", "প্রোজেক্ট", "বানিয়েছে", "ওয়েবসাইট"],
-    en: "VectorWiz turns artwork into vector files at /projects/vectorwiz, and Giga Rental System runs rental businesses at /projects/giga-rental-system. The full wall is on /projects.",
-    bn: "VectorWiz ছবি থেকে ভেক্টর ফাইল বানিয়ে দেয়, দেখুন /projects/vectorwiz পেজে। ভাড়ার ব্যবসার জন্য আছে /projects/giga-rental-system, আর সব কাজ /projects পেজে।",
+    en: "[VectorWiz](/projects/vectorwiz) turns artwork into vector files, and [Giga Rental System](/projects/giga-rental-system) runs rental businesses. The full wall is on the [Projects page](/projects).",
+    bn: "[VectorWiz](/projects/vectorwiz) ছবি থেকে ভেক্টর ফাইল বানিয়ে দেয়। ভাড়ার ব্যবসার জন্য আছে [Giga Rental System](/projects/giga-rental-system), আর সব কাজ [Projects পেজে](/projects)।",
   },
   {
     keys: ["agent", "automation", "chatbot", "llm", "openai", "claude", " ai ", "এআই", "এজেন্ট", "অটোমেশন"],
-    en: "Safayat builds AI agents that call tools, check their work and finish real tasks, plus chat, voice and workflow automation. The details are on /services.",
-    bn: "সাফায়াত এমন এআই এজেন্ট বানান যারা টুল ব্যবহার করে, নিজের কাজ যাচাই করে আর কাজ শেষ করে। সাথে চ্যাট, ভয়েস আর কাজের অটোমেশনও আছে। বিস্তারিত /services পেজে।",
+    en: "Safayat builds AI agents that call tools, check their work and finish real tasks, plus chat, voice and workflow automation. The details are on the [Services page](/services).",
+    bn: "সাফায়াত এমন এআই এজেন্ট বানান যারা টুল ব্যবহার করে, নিজের কাজ যাচাই করে আর কাজ শেষ করে। সাথে চ্যাট, ভয়েস আর কাজের অটোমেশনও আছে। বিস্তারিত [Services পেজে](/services)।",
   },
   {
     keys: ["service", "offer", "can he build", "build for me", "help me", "can you build", "do for me", "সার্ভিস", "সেবা", "কী করতে পারে", "কি করতে পারে"],
-    en: "AI agents and automation, full-stack web apps, multi-tenant SaaS, custom ERP, UI/UX design, technical SEO and moving WordPress sites to custom code. Everything is on /services.",
-    bn: "এআই এজেন্ট ও অটোমেশন, ফুল-স্ট্যাক ওয়েব অ্যাপ, SaaS, কাস্টম ERP, UI/UX ডিজাইন, টেকনিক্যাল SEO, আর WordPress থেকে কাস্টম কোডে যাওয়া। সব আছে /services পেজে।",
+    en: "AI agents and automation, full-stack web apps, multi-tenant SaaS, custom ERP, UI/UX design, technical SEO and moving WordPress sites to custom code. Everything is on the [Services page](/services).",
+    bn: "এআই এজেন্ট ও অটোমেশন, ফুল-স্ট্যাক ওয়েব অ্যাপ, SaaS, কাস্টম ERP, UI/UX ডিজাইন, টেকনিক্যাল SEO, আর WordPress থেকে কাস্টম কোডে যাওয়া। সব আছে [Services পেজে](/services)।",
   },
   {
     keys: ["hospital", "erp", "health", "h360", "হাসপাতাল"],
-    en: "Safayat built modules and tuned reports for H360, an ERP running in real hospitals, and rolled it out on-site. See /projects/h360-hospital-erp.",
-    bn: "H360 নামের একটা ERP কয়েকটা হাসপাতালে চলে। সাফায়াত তার মডিউল বানিয়েছেন, রিপোর্ট দ্রুত করেছেন আর হাসপাতালে গিয়ে চালু করেছেন। দেখুন /projects/h360-hospital-erp।",
+    en: "Safayat built modules and tuned reports for [H360](/projects/h360-hospital-erp), an ERP running in real hospitals, and rolled it out on-site.",
+    bn: "[H360](/projects/h360-hospital-erp) নামের একটা ERP কয়েকটা হাসপাতালে চলে। সাফায়াত তার মডিউল বানিয়েছেন, রিপোর্ট দ্রুত করেছেন আর হাসপাতালে গিয়ে চালু করেছেন।",
   },
   {
     keys: ["experience", "career", "job", "company", "work at", "years", "gigabit", "nextgen", "অভিজ্ঞতা", "চাকরি", "কোম্পানি", "কত বছর"],
-    en: `Shipping software since ${since}. Safayat works at ${now} today, after building hospital systems at ${before} The whole line is on /experience.`,
-    bn: `সাফায়াত ${bnDigits(since)} সাল থেকে সফটওয়্যার বানাচ্ছেন। এখন কাজ করেন ${now}-এ, তার আগে ${before} কোম্পানিতে হাসপাতালের সিস্টেম বানিয়েছেন। পুরোটা /experience পেজে।`,
+    en: `Shipping software since ${since}. Safayat works at ${now} today, after building hospital systems at ${before} The whole line is on the [Experience page](/experience).`,
+    bn: `সাফায়াত ${bnDigits(since)} সাল থেকে সফটওয়্যার বানাচ্ছেন। এখন কাজ করেন ${now}-এ, তার আগে ${before} কোম্পানিতে হাসপাতালের সিস্টেম বানিয়েছেন। পুরোটা [Experience পেজে](/experience)।`,
   },
   {
     keys: ["tech", "stack", "skill", "language", "framework", "tool", "next.js", "nextjs", "react", "nest", "laravel", "python", "database", "স্কিল", "টেকনোলজি", "প্রযুক্তি"],
-    en: "Mostly TypeScript with Next.js, NestJS and PostgreSQL, plus Laravel, Docker and AI tools. Every tool has its own note on /tech.",
-    bn: "বেশির ভাগ কাজ TypeScript, Next.js, NestJS আর PostgreSQL দিয়ে। সাথে Laravel, Docker আর এআই টুল। পুরো তালিকা /tech পেজে।",
+    en: "Mostly TypeScript with Next.js, NestJS and PostgreSQL, plus Laravel, Docker and AI tools. Every tool has its own note on the [Tech page](/tech).",
+    bn: "বেশির ভাগ কাজ TypeScript, Next.js, NestJS আর PostgreSQL দিয়ে। সাথে Laravel, Docker আর এআই টুল। পুরো তালিকা [Tech পেজে](/tech)।",
   },
   {
     keys: ["education", "study", "studies", "university", "degree", "college", "cgpa", "certificate", "পড়াশোনা", "পড়াশোনা", "বিশ্ববিদ্যালয়", "ডিগ্রি"],
-    en: `${EDUCATION[0].title} at Southeast University, Dhaka, still ongoing, after a ${EDUCATION[1].title} at Shariatpur Polytechnic Institute. More on /experience.`,
-    bn: "সাফায়াত ঢাকার সাউথইস্ট বিশ্ববিদ্যালয়ে CSE-তে বি.এসসি. পড়ছেন। তার আগে শরীয়তপুর পলিটেকনিক থেকে CSE-তে ডিপ্লোমা করেছেন। আরও আছে /experience পেজে।",
+    en: `${EDUCATION[0].title} at Southeast University, Dhaka, still ongoing, after a ${EDUCATION[1].title} at Shariatpur Polytechnic Institute. More on the [Experience page](/experience).`,
+    bn: "সাফায়াত ঢাকার সাউথইস্ট বিশ্ববিদ্যালয়ে CSE-তে বি.এসসি. পড়ছেন। তার আগে শরীয়তপুর পলিটেকনিক থেকে CSE-তে ডিপ্লোমা করেছেন। আরও আছে [Experience পেজে](/experience)।",
   },
   {
     keys: ["where", "location", "based", "live", "country", "city", "remote", "timezone", "কোথায়", "কোথায়", "ঠিকানা", "থাকে"],
@@ -61,8 +61,8 @@ const ANSWERS: Answer[] = [
   },
   {
     keys: ["blog", "article", "post", "writing", "ব্লগ", "লেখা"],
-    en: "Safayat writes about coding agents, evals, MCP and Next.js. Pull up a chair at /blog.",
-    bn: "সাফায়াত কোডিং এজেন্ট, এআই পরীক্ষা, MCP আর Next.js নিয়ে লেখেন। পড়ুন /blog পেজে।",
+    en: "Safayat writes about coding agents, evals, MCP and Next.js. Pull up a chair at the [blog](/blog).",
+    bn: "সাফায়াত কোডিং এজেন্ট, এআই পরীক্ষা, MCP আর Next.js নিয়ে লেখেন। পড়ুন [Blog পেজে](/blog)।",
   },
   {
     keys: ["are you", "robot", "real person", "human", "your name", "তুমি কে", "আপনি কে", "রোবট"],
@@ -71,8 +71,8 @@ const ANSWERS: Answer[] = [
   },
   {
     keys: ["who", "safayat", "alif", "about", "introduce", "সাফায়াত", "সাফায়াত", "আলিফ", "কে "],
-    en: `${SITE.name} is a Software Engineer from Dhaka who builds AI agents, multi-tenant SaaS and hospital ERP. There's more on /about.`,
-    bn: "সাফায়াত হোসেন আলিফ ঢাকার একজন সফটওয়্যার ইঞ্জিনিয়ার। এআই এজেন্ট, SaaS আর হাসপাতালের ERP বানান। আরও আছে /about পেজে।",
+    en: `${SITE.name} is a Software Engineer from Dhaka who builds AI agents, multi-tenant SaaS and hospital ERP. There's more on the [About page](/about).`,
+    bn: "সাফায়াত হোসেন আলিফ ঢাকার একজন সফটওয়্যার ইঞ্জিনিয়ার। এআই এজেন্ট, SaaS আর হাসপাতালের ERP বানান। আরও আছে [About পেজে](/about)।",
   },
   {
     keys: ["hello", "hi ", "hey", "salam", "হাই", "হ্যালো", "সালাম"],
@@ -95,6 +95,6 @@ export function preparedAnswer(question: string) {
   }
   if (best) return bn ? best.bn : best.en;
   return bn
-    ? "এটা আমার জানা নেই। সাফায়াতকে সরাসরি জিজ্ঞাসা করতে পারেন /contact পেজ থেকে।"
-    : "I don't know that one. Ask Safayat directly from /contact and you'll get a real answer.";
+    ? "এটা আমার জানা নেই। সাফায়াতকে সরাসরি জিজ্ঞাসা করতে পারেন [Contact পেজ](/contact) থেকে।"
+    : "I don't know that one. Ask Safayat directly from the [contact page](/contact) and you'll get a real answer.";
 }

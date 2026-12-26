@@ -11,6 +11,8 @@ export const SITE = {
   shortLocation: "Dhaka, Bangladesh",
   github: "https://github.com/safayatalif",
   linkedin: "https://www.linkedin.com/in/safayatalif2021/",
+  /** the line under the name on the home page */
+  intro: "I teach machines the boring work, so people can do the interesting part.",
   bio: "Software Engineer in Dhaka, Bangladesh, building AI agents, custom software, multi-tenant SaaS and websites that search engines and AI assistants can read.",
 };
 

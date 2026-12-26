@@ -10,18 +10,18 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
+import { Billboard } from "@/components/Billboard";
 import { FlightLine } from "@/components/FlightLine";
 import { LiveStage } from "@/components/LiveStage";
-import { Sx } from "@/components/Sx";
 import { WorkProcess } from "@/components/WorkProcess";
 import { FocusShowcase } from "@/components/FocusShowcase";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
-import { HOME_PROJECTS, LIVE_COUNT, sxItems } from "@/data/projects";
+import { HOME_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { CV_URL } from "@/data/cv";
-import { SERVICES } from "@/data/site";
+import { SERVICES, SITE } from "@/data/site";
 import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
 import { POSTS } from "@/data/posts";
@@ -69,7 +69,7 @@ export default function HomePage() {
                 <div className="hello">Hello, I&apos;m</div>
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Software Engineer</div>
-                <p className="d">I build AI agents, SaaS products, custom software and search-ready websites. {LIVE_COUNT} products I worked on are live today.</p>
+                <p className="d">{SITE.intro}</p>
                 <div className="hero-stack" aria-label="Main stack">
                   {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
                 </div>
@@ -114,7 +114,7 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <Sx kind="stair" items={sxItems(HOME_PROJECTS.slice(0, HOME_FEATURED))} label="Selected projects" />
+              <Billboard items={sxItems(HOME_PROJECTS.slice(0, HOME_FEATURED))} />
             </Reveal>
           </div>
         </section>

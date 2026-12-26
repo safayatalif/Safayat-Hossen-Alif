@@ -590,8 +590,6 @@ export const HOME_PROJECTS = PROJECTS.filter(hasImage).sort((a, b) => rank(a) - 
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
 /** projects page: screenshots first (best designs first), the rest after */
 export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !hasImage(p))];
-/** every product marked live, with or without a screenshot: the one number shown across the site */
-export const LIVE_COUNT = PROJECTS.filter((p) => p.live).length;
 
 /** in-house products built at Gigabit */
 const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency", "vectorwiz", "psw-energy", "perth-solar-warehouse", "top-dentistry", "formbridge"];

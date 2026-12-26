@@ -62,12 +62,13 @@ export const postLd = (p: Post) => ({
   ...(p.sources.length ? { citation: p.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) } : {}),
 });
 
-export const projectLd = (p: Project, description: string) => ({
+export const projectLd = (p: Project, description: string, abstract?: string) => ({
   "@type": "CreativeWork",
   "@id": `${SITE_URL}/projects/${p.slug}#project`,
   name: p.title,
   headline: `${p.title}: ${p.cat}`,
   description,
+  ...(abstract ? { abstract } : {}),
   url: `${SITE_URL}/projects/${p.slug}`,
   image: `${SITE_URL}${ogImage(`project-${p.slug}`)}`,
   creator: { "@id": PERSON_ID },

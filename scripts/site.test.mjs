@@ -26,11 +26,36 @@ test("removed projects redirect and are gone from the data", () => {
   for (const s of removed) assert.ok(!data.includes(s), s);
 });
 
+test("earlier addresses redirect to the main one, and nothing else does", async () => {
+  const { default: config } = await import("../next.config.mjs");
+  const { SITE_URL, OLD_HOSTS } = await import("../src/data/site-url.mjs");
+  const main = new URL(SITE_URL).host;
+  const rules = (await config.redirects()).filter((r) => r.has);
+  const hit = (host) => rules.some((r) => new RegExp(`^${r.has[0].value}$`).test(host));
+  for (const h of OLD_HOSTS) assert.ok(hit(h), h);
+  for (const h of [main, "localhost", "safayat-hossen-alif-git-main-safayatalifs-projects.vercel.app", `x-${OLD_HOSTS[0]}`]) assert.ok(!hit(h), h);
+  for (const r of rules) assert.equal(r.destination, `${SITE_URL}/:path*`);
+});
+
 test("every picture in the data files exists", () => {
   const data = (projects + read("src/data/site.ts")).replace(/\/\*[\s\S]*?\*\//g, "");
   for (const src of all(data, /"(\/(?:work|certs)\/[^"]+)"/g)) {
     assert.ok(existsSync(`${root}public${src}`), src);
   }
+});
+
+test("every project has its long story, with pictures that exist", () => {
+  const text = read("src/data/details.ts");
+  const parts = text.slice(text.indexOf("export const DETAILS")).split(/^  (?="?[\w-]+"?: \{$)/m).slice(1);
+  const slugs = parts.map((x) => x.match(/^"?([\w-]+)"?:/)[1]);
+  assert.deepEqual([...slugs].sort(), [...projectSlugs].sort());
+  parts.forEach((x, i) => {
+    const shots = all(x, /\bs\("([\w-]+)"/g);
+    for (const f of shots) assert.ok(existsSync(`${root}public/work/in/${f}.webp`), f);
+    if (shots.length > 1) for (const n of all(x, /shot: (\d+)/g)) assert.ok(Number(n) < shots.length, `${slugs[i]} points at picture ${n}`);
+    const steps = all(x, /(\{ icon: )/g).length;
+    assert.ok(steps >= 3 && steps <= 5, `${slugs[i]} has ${steps} steps`);
+  });
 });
 
 test("every page has its own share picture", () => {
