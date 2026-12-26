@@ -32,11 +32,11 @@ const HIGHLIGHTS: { art: StatKind; n: string; t: string }[] = [
 ];
 
 const HOSPITAL: Step[] = [
-  { icon: "chat", t: "Requirements", d: "I talk to the hospital and write down what each department needs." },
-  { icon: "code", t: "Development", d: "I develop and improve the modules in Laravel and Oracle." },
-  { icon: "building", t: "Rollout", d: "I set the system up at the hospital and connect its departments." },
-  { icon: "users", t: "Training", d: "I train the staff who will use it every day." },
-  { icon: "wrench", t: "IT services", d: "I take care of the IT work that comes up during the switch." },
+  { icon: "chat", t: "Requirements", d: "I talked to the hospital and wrote down what each department needed." },
+  { icon: "code", t: "Development", d: "I developed and improved modules in Laravel and Oracle." },
+  { icon: "building", t: "Rollout", d: "I set the system up at the hospital and connected its departments." },
+  { icon: "users", t: "Training", d: "I trained the staff who use it every day." },
+  { icon: "wrench", t: "IT services", d: "I took care of the IT work that came up during the switch." },
 ];
 
 const GRAPH = [

@@ -165,7 +165,7 @@ export const EXPERIENCE = [
     company: "Nextgen Innovation Ltd.",
     period: "Aug 2023 – Dec 2024",
     meta: "Dhaka, Bangladesh",
-    brief: ["H360 hospital ERP set up at multiple hospitals", "Staff training, department by department", "IT services during the rollout", "Two corporate websites"],
+    brief: ["H360 hospital ERP set up at multiple hospitals", "Training for the staff who use it", "IT services during the rollout", "Two corporate websites"],
     points: [
       "Implemented and managed the H360 hospital ERP at multiple hospitals, including DMHL, KPJ, Unico, Allied and CPH, across all of its modules from registration to HR.",
       "Took customer requirements, led deployment, integration and staff training, and gave IT services during the rollouts.",

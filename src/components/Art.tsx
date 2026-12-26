@@ -185,13 +185,14 @@ const STAT = {
   hospital: () => (
     <>
       <path className="ka beat" pathLength={100} d="M0 30 H20 L27 14 L36 46 L44 24 L50 30 H210 L217 14 L226 46 L234 24 L240 30 H260" />
-      <g className="rise" style={v({ "--i": 0 })}><rect className="c" x="14" y="98" width="52" height="62" rx="2" /><rect className="c" x="194" y="98" width="52" height="62" rx="2" /></g>
+      <g className="rise" style={v({ "--i": 0 })}><rect className="c" x="14" y="98" width="52" height="62" rx="2" /><rect className="c" x="194" y="98" width="52" height="62" rx="2" />
+        {[22, 202].flatMap((x, k) => [0, 1].flatMap((r) => [0, 1].map((c) => <rect key={`s${x}${r}${c}`} className="lit" x={x + c * 20} y={108 + r * 22} width="15" height="13" rx="1.5" style={v({ "--i": 4 + k * 3 + r + c })} />)))}
+      </g>
       <g className="rise" style={v({ "--i": 1 })}>
         <rect className="c" x="66" y="44" width="128" height="116" rx="2" />
         <circle className="cal" cx="130" cy="44" r="19" /><path className="k" d="M130 34 V54 M120 44 H140" />
+        {[0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4, 5].map((c) => <rect key={`m${r}${c}`} className="lit" x={74 + c * 19.4} y={70 + r * 21} width="15" height="13" rx="1.5" style={v({ "--i": r * 2 + c })} />))}
       </g>
-      {[0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4, 5].map((c) => <rect key={`m${r}${c}`} className="lit" x={74 + c * 19.4} y={70 + r * 21} width="15" height="13" rx="1.5" style={v({ "--i": r * 2 + c })} />))}
-      {[22, 202].flatMap((x, k) => [0, 1].flatMap((r) => [0, 1].map((c) => <rect key={`s${x}${r}${c}`} className="lit" x={x + c * 20} y={108 + r * 22} width="15" height="13" rx="1.5" style={v({ "--i": 4 + k * 3 + r + c })} />)))}
     </>
   ),
   reviews: () => (
