@@ -69,6 +69,13 @@ test("services point at projects that exist", () => {
   }
 });
 
+test("the newest article names fit on one line in the footer", () => {
+  for (const b of posts.split(/^ {4}slug: "/m).slice(1, 5)) {
+    const name = b.match(/^ {4}short: "([^"]+)"/m)?.[1] ?? b.match(/^ {4}title: "([^"]+)"/m)[1].split(":")[0];
+    assert.ok(name.length <= 30, `"${name}" needs a short name`);
+  }
+});
+
 test("articles exist and link to pages that exist", () => {
   const files = readdirSync(`${root}src/content/blog`).map((f) => f.replace(".ts", ""));
   for (const s of postSlugs) assert.ok(files.includes(s), s);
