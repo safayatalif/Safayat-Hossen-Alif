@@ -1,5 +1,6 @@
 import type { Media } from "./projects";
 import { countWords, parseArticle, type Block } from "@/lib/article";
+import checkAiAgentSkillsBeforeInstall from "@/content/blog/check-ai-agent-skills-before-install";
 import runQwenLocallyOllama from "@/content/blog/run-qwen-locally-ollama";
 import harnessEngineeringCodingAgents from "@/content/blog/harness-engineering-coding-agents";
 import evalDrivenDevelopmentAiAgents from "@/content/blog/eval-driven-development-ai-agents";
@@ -43,6 +44,40 @@ export type Post = {
 type Draft = Omit<Post, "content" | "read" | "words"> & { body: string };
 
 const DRAFTS: Draft[] = [
+  {
+    slug: "check-ai-agent-skills-before-install",
+    title: "How to Check an AI Agent Skill Before You Install It",
+    metaTitle: "How to Check an AI Agent Skill Before You Install It",
+    metaDescription: "About 10,000 fake agent skills reached skills.sh in December 2026. See how the attack worked and check a skill in five steps before you install it.",
+    keywords: ["AI agent skills security", "malicious agent skills", "skills.sh malware", "SKILL.md", "Claude Code skills"],
+    category: "AI Engineering",
+    date: "Dec 2026",
+    published: "2026-12",
+    updated: "2026-12-27",
+    excerpt: "Thousands of fake skills for AI coding agents reached a popular directory this month, some with passing security badges. Five steps to check one yourself.",
+    answer:
+      "Find the author's real repository, clone it without installing, and read SKILL.md and every script in the folder. Stop if there is an order to run a script first, a node_modules folder or code you can't read. Then install the exact commit you read, and read the difference before each update. A high rank or a passed audit is not proof.",
+    faq: [
+      { q: "Are AI agent skills safe to use?", a: "Many are, but a skill runs with the permissions of your agent. Treat it like any other code from the internet: know the author, read it, and install a fixed version." },
+      { q: "Can a skill without scripts be harmful?", a: "Yes. SKILL.md is an instruction to your agent, so plain text can tell it to download something or to send data somewhere. Read the text as carefully as the code." },
+      { q: "Is a security scanner enough?", a: "No, though it helps. JFrog read the results for 6,247 listings in this campaign: Gen had rated 6,066 of them safe, Socket 4,212 and Snyk 3,383. Snyk says its own scans flagged every campaign skill it could recover, and that it is looking into the difference." },
+      { q: "Are Mac and Linux users affected?", a: "The password stealer in this campaign was made for Windows, and it could also reach a Windows drive that is connected to Linux, as in WSL. Remove the skill on every system, because later versions also sent details about Mac and Linux computers." },
+    ],
+    sources: [
+      { title: "JFrog Security Research: LeaderboardCoup, malicious skills on skills.sh (21 to 24 December 2026)", url: "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" },
+      { title: "Vercel: Security bulletin on malicious agent skills (21 December 2026)", url: "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" },
+      { title: "VentureBeat: Three passing audits nearly five hours after malware was added (23 December 2026)", url: "https://venturebeat.com/ai/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added" },
+      { title: "Snyk: LeaderboardCoup, malicious skills on skills.sh (22 December 2026)", url: "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/" },
+      { title: "StepSecurity: Fake AI agent skills topped skills.sh (22 December 2026)", url: "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer" },
+      { title: "skills.sh: Frequently asked questions", url: "https://skills.sh/docs/faq" },
+      { title: "Vercel: The skills command line tool", url: "https://github.com/vercel-labs/skills" },
+      { title: "Agent Skills: Specification", url: "https://agentskills.io/specification" },
+      { title: "Claude Code: Skills", url: "https://code.claude.com/docs/en/skills" },
+    ],
+    related: ["harness-engineering-coding-agents", "mcp-connecting-agents-to-real-systems", "run-qwen-locally-ollama"],
+    cover: { kind: "image" },
+    body: checkAiAgentSkillsBeforeInstall,
+  },
   {
     slug: "run-qwen-locally-ollama",
     title: "How to Run Qwen Locally: A Step-by-Step Setup With Ollama",
