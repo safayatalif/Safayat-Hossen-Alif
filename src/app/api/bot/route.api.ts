@@ -12,8 +12,12 @@ const PER_DAY = 60;
 const PAID_ONLY = new Set(
   "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB".split(" "),
 );
-const aiFor = (req: Request) =>
-  !!process.env.GEMINI_API_KEY && !PAID_ONLY.has(req.headers.get("x-vercel-ip-country") ?? "");
+const key = () => process.env.GEMINI_API_KEY?.trim() ?? "";
+const countryOf = (req: Request) => req.headers.get("x-vercel-ip-country") ?? "";
+const whyNot = (req: Request) => (!key() ? "no-key" : PAID_ONLY.has(countryOf(req)) ? "country" : null);
+
+/** How Gemini's last call from this server instance ended: "ok", an HTTP status, or the name of an error. */
+let last: string | null = null;
 
 /** Per-visitor limit. It lives in one server instance's memory: enough to stop a runaway script, with Google's own free limit behind it. */
 const hits = new Map<string, number[]>();
@@ -29,15 +33,30 @@ function tooMany(ip: string) {
 
 const no = (error: string, status: number) => Response.json({ error }, { status });
 
-/** Tells the chat whether answers come from the AI, so it can show the right note to visitors. */
+/**
+ * Tells the chat whether answers come from the AI, so it can show the right note to visitors.
+ * Opened in a browser it also says why not, and which Vercel project and environment answer. The key never shows.
+ */
 export function GET(req: Request) {
-  return Response.json({ ai: aiFor(req) }, { headers: { "cache-control": "no-store" } });
+  const why = whyNot(req);
+  return Response.json(
+    {
+      ai: !why,
+      why,
+      last,
+      country: countryOf(req) || null,
+      env: process.env.VERCEL_ENV ?? null,
+      site: process.env.VERCEL_PROJECT_PRODUCTION_URL ?? null,
+      commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
+    },
+    { headers: { "cache-control": "no-store" } },
+  );
 }
 
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && URL.parse(origin)?.host !== req.headers.get("host")) return no("origin", 403);
-  if (!aiFor(req)) return no("off", 503);
+  if (whyNot(req)) return no("off", 503);
 
   const body: unknown = await req.json().catch(() => null);
   const list = (body as { messages?: unknown } | null)?.messages;
@@ -55,7 +74,7 @@ export async function POST(req: Request) {
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+      headers: { "content-type": "application/json", "x-goog-api-key": key() },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: BOT_PROMPT }] },
         contents: turns,
@@ -63,6 +82,7 @@ export async function POST(req: Request) {
       }),
       signal: AbortSignal.timeout(15_000),
     });
+    last = res.ok ? "ok" : String(res.status);
     if (!res.ok) {
       // status only: the reason shows in Vercel's logs, and neither the key nor the visitor's words do
       console.error(`robot: Gemini answered ${res.status}`);
@@ -77,7 +97,8 @@ export async function POST(req: Request) {
       .trim();
     return text ? Response.json({ text: fixPaths(text).slice(0, 1200) }) : no("empty", 502);
   } catch (e) {
-    console.error(`robot: ${e instanceof Error ? e.name : "failed"}`);
+    last = e instanceof Error ? e.name : "failed";
+    console.error(`robot: ${last}`);
     return no("down", 502);
   }
 }
