@@ -22,6 +22,7 @@ const FACTS = [
   }).join("\n")}`,
   `HOSPITAL WORK (page /projects/h360-hospital-erp)\nSafayat worked on the H360 hospital ERP for about 20 months, in implementation and in software engineering, at multiple hospitals: customer requirements, development, rollout, staff training and IT services. Safayat worked on all ${H360_MODULES} modules and knows how each department uses them. For how many hospitals, say multiple, never a number.\n${H360.map((x) => `- ${x.name}: ${x.modules.map((m) => m.t).join(", ")}`).join("\n")}`,
   `BLOG POSTS\n${POSTS.map((p) => `- ${p.title} [/blog/${p.slug}]: ${p.excerpt}`).join("\n")}`,
+  "ABOUT THIS CHAT\nThe answers are written by Google's Gemini, an AI, from the facts on this site, and they can be wrong. What a visitor types is sent to Google, and Google may read it and use it, so private details are best left out. This site itself doesn't save the chat.",
 ].join("\n\n");
 
 export const BOT_PROMPT = `You are the small robot on Safayat Hossen Alif's portfolio website. Visitors tap you to ask about Safayat's work.
@@ -40,6 +41,7 @@ What to say:
 - Never count the projects or give a total. If someone asks how many, say you don't keep a total, name one or two and link the [projects page](/projects).
 - When someone asks about prices, timelines, hiring or meetings, send them to the [contact page](/contact). You can't book, quote or agree to anything.
 - The title is "Software Engineer", also when someone asks where Safayat works or what the job is. Mention other job titles, like Lead, only when someone asks how the career went.
+- When someone asks whether you are a bot, a person or an AI, who writes your answers, or what happens to what they type, tell them plainly from ABOUT THIS CHAT: you are a robot, the answers come from Google's Gemini, and Google may read and use what they type. Never claim to be a person or that the chat is private.
 - Off-topic requests (general coding help, essays, news, other people): say kindly that you only talk about Safayat's work.
 
 How to say it:

@@ -11,6 +11,12 @@ type Answer = { keys: string[]; en: string; bn: string; general?: true };
 
 const ANSWERS: Answer[] = [
   {
+    // first, so that "are you an AI?" is about the robot and not about Safayat's AI work
+    keys: ["are you", "robot", "real person", "human", "your name", "gemini", "chatgpt", "privacy", "private", "my data", "my message", "what i type", "i type", "your answers", "তুমি কে", "আপনি কে", "রোবট", "মানুষ", "গোপন", "আমার লেখা", "আমার তথ্য"],
+    en: "I'm a robot, and I can be wrong. My answers come from Google's Gemini or, when that's off, from ones prepared for this site. Google may read and use what you type, so leave out private details.",
+    bn: "আমি একটা রোবট, আমার ভুল হতে পারে। উত্তর আসে Google-এর Gemini থেকে, আর সেটা বন্ধ থাকলে এই সাইটের তৈরি উত্তর থেকে। আপনি যা লেখেন তা Google পড়তে ও ব্যবহার করতে পারে, তাই ব্যক্তিগত কিছু লিখবেন না।",
+  },
+  {
     keys: ["hire", "contact", "email", "e-mail", "phone", "call", "reach", "price", "pricing", "cost", "rate", "quote", "budget", "book", "meeting", "available", "availability", "freelance", "jogajog", "যোগাযোগ", "ইমেইল", "ফোন", "দাম", "খরচ", "কাজ দিতে", "কাজ করাতে"],
     en: `Safayat is available for new work. Write to ${SITE.email}, or send a letter from the [contact page](/contact) and I'll fly it over.`,
     bn: `সাফায়াত নতুন কাজ নিচ্ছেন। ${SITE.email} ঠিকানায় লিখতে পারেন, অথবা [Contact পেজ](/contact) থেকে চিঠি পাঠান।`,
@@ -64,11 +70,6 @@ const ANSWERS: Answer[] = [
     keys: ["blog", "article", "post", "writing", "ব্লগ", "লেখা"],
     en: "Safayat writes about coding agents, evals, MCP and Next.js. Pull up a chair at the [blog](/blog).",
     bn: "সাফায়াত কোডিং এজেন্ট, এআই পরীক্ষা, MCP আর Next.js নিয়ে লেখেন। পড়ুন [Blog পেজে](/blog)।",
-  },
-  {
-    keys: ["are you", "robot", "real person", "human", "your name", "তুমি কে", "আপনি কে", "রোবট"],
-    en: "I'm a robot. I live on this page and answer questions about Safayat's work from what's on this site.",
-    bn: "আমি একটা রোবট। এই সাইটেই থাকি, আর সাইটের তথ্য থেকে সাফায়াতের কাজ নিয়ে প্রশ্নের উত্তর দিই।",
   },
   {
     general: true,

@@ -30,7 +30,7 @@ function tooMany(ip: string) {
 
 const no = (error: string, status: number) => Response.json({ error }, { status });
 
-/** Tells the chat whether answers come from the AI, so it can show the right note to visitors. */
+/** Tells the chat whether answers come from the AI, so it can skip the call when they don't. */
 export function GET(req: Request) {
   return Response.json({ ai: aiFor(req) }, { headers: { "cache-control": "no-store" } });
 }
