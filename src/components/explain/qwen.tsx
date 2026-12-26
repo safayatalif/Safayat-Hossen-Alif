@@ -61,7 +61,7 @@ export const memoryFit: Drawing = {
           <T x={ram} y={y - 14} t={n ? "RAM" : "Normal RAM"} a="start" c="s" />
           <rect className="b" x={x0} y={y} width={card} height="72" rx="12" />
           <rect className="hole" x={ram} y={y} width={n ? 84 : 160} height="72" rx="12" />
-          <G on={on}>
+          <G on={on} dim>
             <rect className="bd" x={x0 + 6} y={y + 6} width={m - 6} height="60" rx="8" />
             <T x={x0 + m / 2} y={y + 41} t={name} c="m od" />
             <rect className="ba" x={x0 + m + 4} y={y + 6} width={inCard} height="60" rx="8" />
@@ -89,7 +89,7 @@ export const contextWindow: Drawing = {
     "A long chat is drawn as twelve sheets. A window of about 4,000 tokens covers only the last three, so the model no longer sees the first nine. A window of 16,384 tokens covers all twelve.",
   steps: [
     { say: "Context is how much text the model can see at once. A short chat fits in it." },
-    { say: "The chat grows. With about 4,000 tokens, the model only sees the end of it." },
+    { say: "The chat grows and the window moves along. With about 4,000 tokens, the start drops out." },
     { say: "Raise num_ctx to 16384, and the window covers the whole chat. It needs more memory." },
   ],
   h: [184, 280],
@@ -100,15 +100,18 @@ export const contextWindow: Drawing = {
     return (
       <>
         {Array.from({ length: 12 }, (_, i) => {
-          const [x, y] = at(i);
-          return i < 9 ? (
-            <g key={i}><G on="2"><rect className="hole" x={x} y={y} width={W} height="62" rx="5" /></G><G on="3-"><Doc x={x} y={y} w={W} h={62} /></G></g>
-          ) : <Doc key={i} x={x} y={y} w={W} h={62} />;
+          const [x, y] = at(i), full = i < 3 ? "1,3-" : i < 9 ? "3-" : "2-";
+          return (
+            <g key={i}>
+              {i < 9 && <G on="2"><rect className="hole" x={x} y={y} width={W} height="62" rx="5" /></G>}
+              <G on={full}><Doc x={x} y={y} w={W} h={62} /></G>
+            </g>
+          );
         })}
-        <G on="1,2"><rect className="fence" x={sx - 6} y={sy - 13} width={ex + W - sx + 15} height="88" rx="14" /><T x={(sx + ex + W) / 2} y={sy + 98} t="about 4,000 tokens" c="m acc" /></G>
+        <G on="1,2" at={`1:0,0 2:${sx - x0},${sy - at(0)[1]}`}><rect className="fence" x={x0 - 6} y={at(0)[1] - 13} width={ex - sx + W + 15} height="88" rx="14" /><T x={x0 + (ex - sx + W) / 2} y={at(0)[1] + 98} t="about 4,000 tokens" c="m acc" /></G>
         <G on="3-"><rect className="fence" x={x0 - 9} y={at(0)[1] - 13} width={per * (W + gap) - gap + 18} height={n ? 180 : 88} rx="14" /><T x={n ? 180 : 410} y={n ? 262 : 160} t="16,384 tokens" c="m acc" /></G>
-        <G on="2-"><T x={x0} y={n ? 28 : 30} t="Start of the chat" a="start" c="s" /></G>
-        <T x={n ? 339 : 776} y={n ? 28 : 30} t={n ? "" : "Now"} a="end" c="s" />
+        <T x={x0} y={n ? 28 : 30} t="Start of the chat" a="start" c="s" />
+        {!n && <G on="2-"><T x={776} y={30} t="Now" a="end" c="s" /></G>}
       </>
     );
   },
