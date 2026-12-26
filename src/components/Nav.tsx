@@ -58,7 +58,7 @@ export function Nav() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [mega]);
-  const current = NAV.find((n) => isActive(n.href))?.label ?? "Menu";
+  const current = NAV.find((n) => isActive(n.href))?.label ?? (path === "/privacy" ? "Privacy" : null);
 
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`}>
@@ -73,7 +73,7 @@ export function Nav() {
           </div>
           <div className={`nav-mega-wrap${mega ? " open" : ""}`} onPointerEnter={openMega} onPointerLeave={closeMega}>
             <button className="nav-pill nav-menu" aria-expanded={mega} aria-controls="nav-mega" aria-label={mega ? "Close site menu" : "Open site menu"} onClick={toggleMega}>
-              <span className="nm-cur">{current}</span>
+              {current && <span className="nm-cur">{current}</span>}
               <span className="nm-lbl">Menu</span>
               <span className="nm-burger" aria-hidden="true"><i /><i /></span>
             </button>
