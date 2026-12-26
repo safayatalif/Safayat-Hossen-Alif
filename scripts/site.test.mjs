@@ -78,6 +78,14 @@ test("articles exist and link to pages that exist", () => {
   }
 });
 
+test("every drawing in an article exists, and every drawing is used", () => {
+  const index = read("src/components/explain/index.tsx");
+  const names = all(index.slice(index.indexOf("DRAWINGS")), /^  "?([\w-]+)"?: \w+\.\w+,$/gm);
+  const used = readdirSync(`${root}src/content/blog`).flatMap((f) => all(read(`src/content/blog/${f}`), /^::draw (.*)$/gm));
+  assert.ok(names.length > 0);
+  assert.deepEqual([...used].sort(), [...names].sort());
+});
+
 test("search titles and descriptions stay within their limits", () => {
   execFileSync("python3", [`${root}scripts/check-seo.py`]);
 });

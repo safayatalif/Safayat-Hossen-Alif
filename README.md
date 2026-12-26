@@ -49,6 +49,7 @@ scripts/          tests, search text check, share picture maker
 - `projects.ts`: projects with overview, features and pictures.
 - `tech.ts`: the technologies on the Tech page.
 - `posts.ts`: title, search text, short answer, questions and sources of each article. The text is in `src/content/blog/<slug>.ts`, and `src/lib/article.ts` describes the format.
+- `src/components/explain/`: the drawings that play inside the articles. `kit.tsx` has the parts, one file per article has its drawings, `index.tsx` lists them, and a line `::draw name` in the text places one.
 - `site-url.mjs`: the site's address and the earlier ones that redirect to it.
 - `meta.ts`: search titles and descriptions. Run `python3 scripts/check-seo.py` after a change.
 

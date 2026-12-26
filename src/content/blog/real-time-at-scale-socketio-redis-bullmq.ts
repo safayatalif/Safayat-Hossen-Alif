@@ -12,6 +12,8 @@ Follow one event through the system. A user places a bid in a live auction:
 3. Redis carries the event to every other server instance, and each one passes it to its own connected users.
 4. Slow work, such as emails and invoices, goes to a BullMQ queue and runs in a separate worker.
 
+::draw one-bid
+
 The database holds the real state. The socket only tells people that something changed, and the queue does the slow work. Many real-time bugs come from mixing these up.
 
 ## Keep the socket layer small
