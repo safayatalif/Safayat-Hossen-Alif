@@ -222,7 +222,8 @@ export function BotBuddy() {
       const depth = D(), w = V(), h = H();
       const l = e === "right" ? w - depth : 0, r = e === "left" ? depth : w;
       const t = e === "bottom" ? h - depth : T(), b = e === "top" ? T() + depth : h;
-      const cell = w < 700 ? 24 : 44, across = [4, depth * 0.35, depth * 0.68, depth - 5];
+      // rows close enough together that a one-line link can't slip between two of them
+      const cell = !flat(e) ? depth / 3 : w < 700 ? 24 : 44, row = 10;
       const out: { rect: DOMRect; control: boolean }[] = [];
       const seen = new Set<Element>();
       const look = (x: number, y: number) => {
@@ -242,8 +243,7 @@ export function BotBuddy() {
           for (const rect of range.getClientRects()) out.push({ rect, control: false });
         }
       };
-      if (flat(e)) for (const o of across) for (let x = 6; x < w; x += cell) look(x, t + o);
-      else for (const o of across) for (let y = t + 6; y < h; y += cell) look(l + o, y);
+      for (let y = t + 4; y < b; y += row) for (let x = l + 6; x < r; x += cell) look(x, y);
       return out.filter(({ rect: q }) => q.bottom > t && q.top < b && q.right > l && q.left < r);
     };
     /** Places on an edge with nothing behind them. With `overText`, only controls count: fine for a moment after a fall. */
@@ -255,15 +255,19 @@ export function BotBuddy() {
       }
       return spots;
     };
-    /** Whether a message w by h would be on top of a button, link or field. */
-    const wouldCover = (at: { x: number; y: number }, w: number, h: number, e: Edge = s.edge) => {
-      const { x, y, hx, hy } = words(at, e, w, h);
+    /** Whether a box with this middle and half size is on top of a button, link or field. */
+    const onControl = (x: number, y: number, hx: number, hy: number) => {
       const across = Math.ceil((hx * 2) / 16), down = Math.ceil((hy * 2) / 10);
       for (let i = 0; i <= across; i++) for (let j = 0; j <= down; j++) {
         const hit = document.elementsFromPoint(x - hx + (hx * 2 * i) / across, y - hy + (hy * 2 * j) / down).find((n) => !n.closest(".bb-stage,.bc,.nav"));
         if (hit?.closest("a,button,input,textarea,select,label,[role=button],[role=tab]")) return true;
       }
       return false;
+    };
+    /** Whether a message w by h would be on top of one. */
+    const wouldCover = (at: { x: number; y: number }, w: number, h: number, e: Edge = s.edge) => {
+      const { x, y, hx, hy } = words(at, e, w, h);
+      return onControl(x, y, hx, hy);
     };
     const covers = () => !!bubble.current && wouldCover(s.at, bubble.current.offsetWidth, bubble.current.offsetHeight, s.jump?.edge ?? s.edge);
     /** While the robot or the page moves, a message that gets on top of a control goes away. */
@@ -305,6 +309,17 @@ export function BotBuddy() {
       try { sessionStorage.setItem("bot:hi", "1"); } catch { /* private mode */ }
       hello = window.setTimeout(() => el.classList.remove("hi"), 5200);
     };
+    /** The page can move while it walks. If it ends up on a control, it looks for a better place, a few times at most. */
+    let tries = 0;
+    const arrived = () => {
+      const [hx, hy] = flat(s.edge) ? [W() / 2 - 3, D() / 2] : [D() / 2, W() / 2 - 3];
+      if (tries < 3 && onControl(s.at.x, s.at.y, hx, hy)) {
+        tries++;
+        return soon(300);
+      }
+      tries = 0;
+      if (s.hi) greet();
+    };
     const settle = () => {
       if (openRef.current || s.hold || s.drag || s.jump) return;
       if (s.typing || calmRef.current) return peek();
@@ -313,7 +328,7 @@ export function BotBuddy() {
       lift();
       const size = s.hi ? sizeOf(hiText()) : null;
       const open = size ? spots.filter((p) => !wouldCover(spot(s.edge, p), ...size)) : spots;
-      go(nearest(open.length ? open : spots, clamp(s.edge, s.p)), 1.2, s.hi ? greet : null);
+      go(nearest(open.length ? open : spots, clamp(s.edge, s.p)), 1.2, arrived);
     };
     const soon = (ms: number) => {
       clearTimeout(idle);
@@ -347,7 +362,7 @@ export function BotBuddy() {
           if (others.length) fallTo(others[Math.floor(Math.random() * others.length)]);
           else if (far.length) {
             lift();
-            go(far[Math.floor(Math.random() * far.length)]);
+            go(far[Math.floor(Math.random() * far.length)], 1, arrived);
           }
         }
         wander();

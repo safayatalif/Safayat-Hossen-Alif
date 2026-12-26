@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
   const lang = languageOf(turns.at(-1)!.parts[0].text);
   const rule = lang === "bn" ? "Answer in Bangla script." : lang === "en" ? "Answer in English." : "Answer in the language of this question, or in English if you can't tell.";
-  turns.at(-1)!.parts.push({ text: `(${rule})` });
+  turns.at(-1)!.parts.push({ text: `(${rule} Answer every part of the question.)` });
 
   try {
     const signal = AbortSignal.timeout(15_000);
@@ -68,7 +68,8 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: BOT_PROMPT }] },
           contents: i ? turns.slice(-1) : turns,
-          generationConfig: { maxOutputTokens: 1000 },
+          // this model hardly thinks by default, and then it drops half of a two-part question; thoughts count as output
+          generationConfig: { maxOutputTokens: 2500, thinkingConfig: { thinkingLevel: "low" } },
         }),
         signal,
       });
