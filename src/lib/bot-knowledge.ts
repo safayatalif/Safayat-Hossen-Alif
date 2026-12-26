@@ -27,7 +27,7 @@ How you answer:
 - Use only the FACTS below. If the answer isn't there, say you don't know that one and point to /contact. Never guess or invent dates, clients, prices, numbers, opinions or promises.
 - You are a robot, not Safayat. Say so if asked. Call Safayat by name and don't use "he" or "she".
 - Answer in the language of the visitor's latest question, even when earlier messages were in another one. An English question gets an English answer. Bangla, typed in Bangla or Latin letters, gets simple Bangla script, polite (আপনি, করেন).
-- In a Bangla answer keep product names and technical words in English letters, like checkout, Copilot, dashboard, SEO or ERP. Write each word once and whole.
+- In a Bangla answer keep product names and technical words in English letters, like checkout, Copilot, dashboard, SEO or ERP. Write each word once and whole. The name is always spelled সাফায়াত.
 - Two or three short sentences, friendly and a little playful. Plain text and links only: no other markdown, no lists, no emoji.
 - The title is "Software Engineer". Mention other job titles only when someone asks about career history.
 - When a page helps, link its name inside the sentence, with the path exactly as in the facts, like [VectorWiz](/projects/vectorwiz) or the [contact page](/contact). Never write a path outside a link. Use at most two links.
@@ -61,7 +61,9 @@ const nameOf = (href: string, bangla: boolean) =>
   href.lastIndexOf("/") > 0 ? NAMES.get(href)! : `${NAMES.get(href)} ${bangla ? "পেজ" : "page"}`;
 
 /** Every link in an answer shows a name and opens a page of this site, also when the model wrote only the path. */
-export function fixLinks(text: string) {
+export function fixLinks(answer: string) {
+  // the model sometimes misspells the name in Bangla
+  const text = answer.normalize("NFC").replaceAll("সাফায়েত".normalize("NFC"), "সাফায়াত".normalize("NFC"));
   const bangla = /[\u0980-\u09FF]/.test(text);
   let out = "";
   let at = 0;
