@@ -95,3 +95,7 @@ test("the home page flight is one unbroken line in every width", async () => {
     });
   }
 });
+
+test("grades stay in the CV, not on the site or in the robot's facts", () => {
+  for (const f of ["src/data/site.ts", "src/components/StudyPath.tsx", "src/lib/bot-knowledge.ts"]) assert.doesNotMatch(read(f), /\bC?GPA\b|\d\.\d\d \/ 4/i, f);
+});

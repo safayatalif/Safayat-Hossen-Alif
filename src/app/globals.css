@@ -1863,7 +1863,7 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
   .vd-tabs span{font-size:13px}
 }
 
-/* where I studied: two schools on one street. A lit floor is a finished year, the ring is the CGPA. */
+/* where I studied: two schools on one street. A lit floor is a finished year, the ring is how far the degree is. */
 .study{position:relative;container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;margin-top:26px;text-align:center}
 .sp-art{display:block;width:100%;height:auto;overflow:visible}
 .sp-when{display:block;margin-top:14px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
@@ -1877,8 +1877,10 @@ html:not(.js) .ms-panel{position:static;opacity:1;visibility:visible}
 .sp-ring-bg{fill:var(--card);stroke:color-mix(in srgb,var(--ink) 10%,transparent);stroke-width:9}
 .sp-ring{fill:none;stroke:var(--ac);stroke-width:9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--to);rotate:-90deg;transform-box:fill-box;transform-origin:center;transition:stroke-dashoffset 1.8s cubic-bezier(.3,.7,.2,1) .5s}
 .js .reveal:not(.in) .sp-ring{stroke-dashoffset:100}
-.sp-gpa{font-family:var(--font-unbounded);font-size:27px;font-weight:700;letter-spacing:-.04em;fill:var(--ink);text-anchor:middle}
-.sp-of{font-family:var(--font-mono);font-size:10.5px;fill:var(--ink2);text-anchor:middle}
+.sp-nth{font-family:var(--font-unbounded);font-size:27px;font-weight:700;letter-spacing:-.04em;fill:var(--ink);text-anchor:middle}
+.sp-of{font-family:var(--font-mono);font-size:13px;fill:var(--ink2);text-anchor:middle}
+.sp-tick{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;transition:stroke-dashoffset .5s ease 2s}
+.js .reveal:not(.in) .sp-tick{stroke-dashoffset:100}
 .sp-tree path{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
 .sp-tree circle{fill:color-mix(in srgb,var(--ac) 55%,var(--card))}
 .sp-tree{transform-box:fill-box;transform-origin:50% 100%;animation:spSway 6s ease-in-out infinite alternate}

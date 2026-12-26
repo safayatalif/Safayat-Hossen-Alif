@@ -8,7 +8,7 @@ const FACTS = [
   `NAME: ${SITE.name}\nTITLE: ${SITE.role}\nBASED IN: ${SITE.shortLocation}\nSUMMARY: ${SITE.bio}\nAVAILABILITY: available for new work, works with teams worldwide\nEMAIL: ${SITE.email}\nPHONE AND CONTACT FORM: on /contact\nGITHUB: ${SITE.github}\nLINKEDIN: ${SITE.linkedin}`,
   `PAGES\n${NAV.map((n) => `${n.href}: ${n.desc}`).join("\n")}`,
   `EXPERIENCE (newest first, page /experience)\n${EXPERIENCE.map((e) => `- ${e.role}, ${e.company}, ${e.period}. ${e.meta}. ${e.points.join(" ")}`).join("\n")}`,
-  `EDUCATION\n${EDUCATION.map((e) => `- ${e.title}, ${e.sub}, ${e.when}, ${e.score}`).join("\n")}`,
+  `EDUCATION\n${EDUCATION.map((e) => `- ${e.title}, ${e.sub}, ${e.when}, ${e.stage}`).join("\n")}`,
   `CERTIFICATES AND COURSES\n${CERTS.map((c) => `- ${c.title}, ${c.sub}, ${c.when}`).join("\n")}`,
   `SERVICES (page /services)\n${SERVICES_FULL.map((s) => `- ${s.title}: ${s.desc} (${s.points.join(", ")})`).join("\n")}`,
   `HOW A PROJECT RUNS\n${PROCESS.map((p) => `${p.num} ${p.title}: ${p.desc}`).join("\n")}`,

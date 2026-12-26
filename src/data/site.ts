@@ -175,10 +175,10 @@ export const EXPERIENCE = [
   },
 ];
 
-/** years: finished years out of four, drawn as lit floors on the Experience page. logo: the school's own seal, unaltered. */
+/** stage: what the ring above the school says. years: finished years out of four, drawn as lit floors on the Experience page. logo: the school's own seal, unaltered. */
 export const EDUCATION = [
-  { title: "B.Sc. in CSE", when: "3rd Year · Ongoing", sub: "Southeast University · Tejgaon, Dhaka", score: "Current CGPA 3.60 / 4.00", years: 2, logo: "/edu/southeast-university.webp" },
-  { title: "Diploma in CSE", when: "Jun 2019 – Nov 2023", sub: "Shariatpur Polytechnic Institute", score: "CGPA 3.75 / 4.00", years: 4, logo: "/edu/shariatpur-polytechnic.webp" },
+  { title: "B.Sc. in CSE", when: "Ongoing", sub: "Southeast University · Tejgaon, Dhaka", stage: "3rd year", years: 2, logo: "/edu/southeast-university.webp" },
+  { title: "Diploma in CSE", when: "Jun 2019 – Nov 2023", sub: "Shariatpur Polytechnic Institute", stage: "Completed", years: 4, logo: "/edu/shariatpur-polytechnic.webp" },
 ];
 
 export const CERTS = [
