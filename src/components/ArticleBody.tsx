@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import type { Block } from "@/lib/article";
+import { Explain } from "./explain";
 
 /** `code`, **bold** and [text](url) inside a line of text */
 export function Rich({ text }: { text: string }) {
@@ -47,6 +48,8 @@ function BlockView({ b }: { b: Block }) {
           <pre tabIndex={0}><code>{b.code}</code></pre>
         </figure>
       );
+    case "draw":
+      return <Explain name={b.name} />;
     case "table":
       return (
         <div className="tbl" tabIndex={0} role="region" aria-label="Table">

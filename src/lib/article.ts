@@ -1,7 +1,7 @@
 /**
  * Small parser for the article files in src/content/blog.
  * Blocks: "## " and "### " headings, "- " and "1. " lists, "> " quotes, "| " tables,
- * "~~~lang" code fences, everything else is a paragraph (the first one is the lead).
+ * "~~~lang" code fences, "::draw name" for a drawing from src/components/explain, everything else is a paragraph (the first one is the lead).
  * Inline: `code`, **bold**, [text](url).
  */
 export type Block =
@@ -9,6 +9,7 @@ export type Block =
   | { t: "h2" | "h3"; text: string; id: string }
   | { t: "ul" | "ol"; items: string[] }
   | { t: "code"; lang: string; code: string }
+  | { t: "draw"; name: string }
   | { t: "table"; head: string[]; rows: string[][] };
 
 export const slugify = (s: string) =>
@@ -49,6 +50,11 @@ export function parseArticle(src: string): Block[] {
       i++;
       continue;
     }
+    if (line.startsWith("::draw ")) {
+      out.push({ t: "draw", name: line.slice(7).trim() });
+      i++;
+      continue;
+    }
     if (line.startsWith("|")) {
       const rows: string[][] = [];
       while (i < lines.length && lines[i].startsWith("|")) rows.push(cells(lines[i++]));
@@ -73,7 +79,7 @@ export function parseArticle(src: string): Block[] {
       continue;
     }
     const text: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#|\||~~~|> |- |\d+\. )/.test(lines[i])) text.push(lines[i++].trim());
+    while (i < lines.length && lines[i].trim() && !/^(#|\||~~~|::draw |> |- |\d+\. )/.test(lines[i])) text.push(lines[i++].trim());
     out.push({ t: out.length ? "p" : "lead", text: text.join(" ") });
   }
   return out;
@@ -82,4 +88,4 @@ export function parseArticle(src: string): Block[] {
 /** plain words of a text, without the link addresses and marks */
 export const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "");
 
-export const countWords = (src: string) => plain(src).split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+export const countWords = (src: string) => plain(src.replace(/^::draw .*$/gm, "")).split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
