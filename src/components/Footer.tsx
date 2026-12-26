@@ -43,7 +43,7 @@ export function Footer() {
             <h2>Latest writing</h2>
             <ul>
               {POSTS.slice(0, 4).map((p) => (
-                <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.title.split(":")[0]}</Link></li>
+                <li key={p.slug}><Link href={`/blog/${p.slug}`}>{p.short ?? p.title.split(":")[0]}</Link></li>
               ))}
             </ul>
           </nav>

@@ -16,6 +16,8 @@ import shippingFasterWithAiAssistedWorkflows from "@/content/blog/shipping-faste
 export type Post = {
   slug: string;
   title: string;
+  /** for the footer list, when the title up to its colon is too long for one line */
+  short?: string;
   /** browser and search title, 60 characters at most */
   metaTitle: string;
   /** search description, 120 to 160 characters */
@@ -47,6 +49,7 @@ const DRAFTS: Draft[] = [
   {
     slug: "check-ai-agent-skills-before-install",
     title: "How to Check an AI Agent Skill Before You Install It",
+    short: "Check an AI Agent Skill",
     metaTitle: "How to Check an AI Agent Skill Before You Install It",
     metaDescription: "About 10,000 fake agent skills reached skills.sh in December 2026. See how the attack worked and check a skill in five steps before you install it.",
     keywords: ["AI agent skills security", "malicious agent skills", "skills.sh malware", "SKILL.md", "Claude Code skills"],
