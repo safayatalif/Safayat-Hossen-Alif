@@ -4,7 +4,7 @@
  */
 type Meta = { title: string; description: string; absolute?: boolean };
 
-export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "projects" | "tech" | "blog" | "contact", Meta> = {
+export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "projects" | "tech" | "blog" | "contact" | "privacy", Meta> = {
   home: {
     title: "Safayat Hossen Alif, Software Engineer in Dhaka",
     description: "Software Engineer in Dhaka building AI agents, SaaS products, custom software and SEO-ready websites. See live products, services and articles.",
@@ -38,6 +38,10 @@ export const PAGE_META: Record<"home" | "about" | "experience" | "services" | "p
   contact: {
     title: "Contact for Software Projects",
     description: "Contact Safayat Hossen Alif, a Software Engineer in Dhaka working worldwide, about AI agents, SaaS, custom software, websites or SEO.",
+  },
+  privacy: {
+    title: "Privacy: What This Site Collects",
+    description: "What happens to what you type to the robot or in the contact form, what stays in your browser, and which services this site uses.",
   },
 };
 

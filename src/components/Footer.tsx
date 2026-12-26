@@ -75,7 +75,8 @@ export function Footer() {
         </div>
         <p className="fx-giant" aria-hidden="true">Safayat Hossen Alif</p>
         <div className="fx-legal">
-          <span>© 2026 {SITE.name}. {SITE.role}.</span>
+          <span>© 2026 {SITE.name}.<span className="fx-role"> {SITE.role}.</span></span>
+          <Link href="/privacy">Privacy</Link>
         </div>
       </div>
     </footer>

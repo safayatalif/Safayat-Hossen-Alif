@@ -108,3 +108,12 @@ test("the hospital ERP names all its modules, and no page counts the hospitals",
   const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /\b(5|five)[ -]hospitals?\b|11 modules/i, f);
 });
+
+test("the privacy page is linked, listed and still true", () => {
+  assert.match(read("src/components/Footer.tsx"), /href="\/privacy"/);
+  assert.match(read("src/app/sitemap.ts"), /"\/privacy"/);
+  assert.ok(existsSync(`${root}public/og/privacy.jpg`));
+  // it says there are no cookies and no analytics: adding either means changing src/data/privacy.ts first
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /^(app|components|lib)\/.*\.tsx?$/.test(f));
+  for (const f of files) assert.doesNotMatch(read(`src/${f}`), /document\.cookie|cookies\(\)|gtag\(|googletagmanager|@vercel\/(analytics|speed-insights)/, f);
+});
