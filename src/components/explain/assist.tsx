@@ -34,7 +34,7 @@ export const threeLanes: Drawing = {
 };
 
 export const fiveSteps: Drawing = {
-  title: "The workflow in five steps",
+  title: "Who does what, from the task to the review",
   label:
     "Five stops on one line. You write the task. The tool proposes a plan, and you correct it there. The change stays small. The tool runs the checks itself. Then you review it like code from someone new.",
   steps: [
