@@ -231,11 +231,7 @@ export function BotChat({
         />
         <button type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
       </form>
-      <p className="bc-note">
-        {note || (ai
-          ? "I'm a bot and can be wrong. Answers use Google's Gemini, and Google may read and use what you type, so leave out private details."
-          : "I'm a bot. My answers come from this site.")}
-      </p>
+      {note && <p className="bc-note">{note}</p>}
     </div>
   );
 }
