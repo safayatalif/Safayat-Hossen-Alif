@@ -26,6 +26,17 @@ test("removed projects redirect and are gone from the data", () => {
   for (const s of removed) assert.ok(!data.includes(s), s);
 });
 
+test("earlier addresses redirect to the main one, and nothing else does", async () => {
+  const { default: config } = await import("../next.config.mjs");
+  const { SITE_URL, OLD_HOSTS } = await import("../src/data/site-url.mjs");
+  const main = new URL(SITE_URL).host;
+  const rules = (await config.redirects()).filter((r) => r.has);
+  const hit = (host) => rules.some((r) => new RegExp(`^${r.has[0].value}$`).test(host));
+  for (const h of OLD_HOSTS) assert.ok(hit(h), h);
+  for (const h of [main, "localhost", "safayat-hossen-alif-git-main-safayatalifs-projects.vercel.app", `x-${OLD_HOSTS[0]}`]) assert.ok(!hit(h), h);
+  for (const r of rules) assert.equal(r.destination, `${SITE_URL}/:path*`);
+});
+
 test("every picture in the data files exists", () => {
   const data = (projects + read("src/data/site.ts")).replace(/\/\*[\s\S]*?\*\//g, "");
   for (const src of all(data, /"(\/(?:work|certs)\/[^"]+)"/g)) {

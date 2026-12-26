@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { SITE } from "./site";
+import { SITE_URL } from "./site-url.mjs";
 
-/** Address of the live site, used for canonical links, share previews and the sitemap. Change it here when a custom domain goes live. */
-export const SITE_URL = "https://safayat-hossen-alif-5hcm.vercel.app";
+export { SITE_URL };
 
 /** Share images live in public/og (made by scripts/make-og.py). A page without its own image uses the default one. */
 export function ogImage(key: string) {
