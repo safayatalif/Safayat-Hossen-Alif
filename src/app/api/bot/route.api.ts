@@ -60,14 +60,14 @@ export async function POST(req: Request) {
   try {
     const signal = AbortSignal.timeout(15_000);
     let text = "";
-    // a second try only when the answer came back in the wrong script
+    // a second try when Google is busy for a moment, or when the answer came back in the wrong script
     for (let i = 0; i < 2; i++) {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: BOT_PROMPT }] },
-          contents: i ? turns.slice(-1) : turns,
+          contents: text ? turns.slice(-1) : turns,
           // this model hardly thinks by default, and then it drops half of a two-part question; thoughts count as output
           generationConfig: { maxOutputTokens: 2500, thinkingConfig: { thinkingLevel: "low" } },
         }),
@@ -77,6 +77,10 @@ export async function POST(req: Request) {
         // status only: the reason shows in Vercel's logs, and neither the key nor the visitor's words do
         console.error(`robot: Gemini answered ${res.status}`);
         if (text) break;
+        if (!i && (res.status === 429 || res.status >= 500)) {
+          await new Promise((r) => setTimeout(r, 1200));
+          continue;
+        }
         return no(res.status === 429 ? "busy" : "down", res.status === 429 ? 429 : 502);
       }
       const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
