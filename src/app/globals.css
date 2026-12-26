@@ -628,7 +628,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
   .hero .techbg .g,.hero .techbg .ic{opacity:.035}
   .hero .techbg .g:nth-child(n+7),.hero .techbg .ic:nth-child(n+5){display:none}
-  .hero-l .d{max-width:34ch;margin-left:auto;margin-right:auto}
+  .hero-l .d{max-width:34ch;margin-left:auto;margin-right:auto;text-wrap:balance}
   .hero-r{display:flex;max-width:440px;margin:24px auto 0;padding:14px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);gap:0}
 
 }
