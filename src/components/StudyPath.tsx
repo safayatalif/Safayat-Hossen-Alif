@@ -14,20 +14,21 @@ const Cap = () => (
   </>
 );
 
-/** One school: a floor per year, lit when the year is finished. Its seal hangs on the front, the CGPA is the ring above the roof. */
+/** One school: a floor per year, lit when the year is finished. Its seal hangs on the front, the ring above the roof shows how far the degree is. */
 function School({ e }: { e: (typeof EDUCATION)[number] }) {
-  const [gpa, max] = e.score.match(/[\d.]+/g)!;
   const studying = e.years < 4;
+  const [nth, unit] = e.stage.split(" ");
+  const left = studying ? 100 - (e.years + 1) * 25 : 0;
   return (
-    <svg className={`sp-art${studying ? " now" : ""}`} viewBox="0 0 460 326" role="img" aria-label={`${e.title}, ${e.sub.split(" · ")[0]}: ${e.score}`}>
+    <svg className={`sp-art${studying ? " now" : ""}`} viewBox="0 0 460 326" role="img" aria-label={`${e.title}, ${e.sub.split(" · ")[0]}: ${e.stage}`}>
       <path className="sp-cloud" d="M44 92 a13 13 0 0 1 13 -13 a18 18 0 0 1 34 -3 a14 14 0 0 1 11 16 Z" />
       <path className="sp-cloud b" d="M352 62 a11 11 0 0 1 11 -11 a15 15 0 0 1 28 -2 a12 12 0 0 1 9 13 Z" />
 
       <circle className="sp-rays" cx="230" cy="86" r="72" />
       <circle className="sp-ring-bg" cx="230" cy="86" r="56" />
-      <circle className="sp-ring" cx="230" cy="86" r="56" pathLength={100} style={{ ["--to" as string]: 100 - (Number(gpa) / Number(max)) * 100 } as CSSProperties} />
-      <text className="sp-gpa" x="230" y="92">{gpa}</text>
-      <text className="sp-of" x="230" y="111">{studying ? "CGPA so far" : `CGPA of ${max}`}</text>
+      <circle className="sp-ring" cx="230" cy="86" r="56" pathLength={100} style={{ ["--to" as string]: left } as CSSProperties} />
+      {studying ? <text className="sp-nth" x="230" y="90">{nth}</text> : <path className="sp-tick" d="M213 76 L225 88 L248 64" pathLength={100} />}
+      <text className="sp-of" x="230" y="111">{studying ? unit : e.stage}</text>
 
       <g className="sp-tree"><path d="M66 300 V262" /><circle cx="66" cy="246" r="22" /></g>
       <g className="sp-tree b"><path d="M404 300 V274" /><circle cx="404" cy="262" r="16" /></g>
