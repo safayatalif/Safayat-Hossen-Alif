@@ -1,4 +1,5 @@
-import { BOT_PROMPT, fixPaths } from "@/lib/bot-knowledge";
+import { BOT_PROMPT, fixLinks } from "@/lib/bot-knowledge";
+import { languageOf, wrongScript } from "@/lib/bot-text";
 
 export const dynamic = "force-dynamic";
 
@@ -52,30 +53,41 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   if (tooMany(ip)) return no("busy", 429);
 
+  const lang = languageOf(turns.at(-1)!.parts[0].text);
+  const rule = lang === "bn" ? "Answer in Bangla script." : lang === "en" ? "Answer in English." : "Answer in the language of this question, or in English if you can't tell.";
+  turns.at(-1)!.parts.push({ text: `(${rule})` });
+
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: BOT_PROMPT }] },
-        contents: turns,
-        generationConfig: { maxOutputTokens: 1000 },
-      }),
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!res.ok) {
-      // status only: the reason shows in Vercel's logs, and neither the key nor the visitor's words do
-      console.error(`robot: Gemini answered ${res.status}`);
-      return no(res.status === 429 ? "busy" : "down", res.status === 429 ? 429 : 502);
+    const signal = AbortSignal.timeout(15_000);
+    let text = "";
+    // a second try only when the answer came back in the wrong script
+    for (let i = 0; i < 2; i++) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: BOT_PROMPT }] },
+          contents: i ? turns.slice(-1) : turns,
+          generationConfig: { maxOutputTokens: 1000 },
+        }),
+        signal,
+      });
+      if (!res.ok) {
+        // status only: the reason shows in Vercel's logs, and neither the key nor the visitor's words do
+        console.error(`robot: Gemini answered ${res.status}`);
+        if (text) break;
+        return no(res.status === 429 ? "busy" : "down", res.status === 429 ? 429 : 502);
+      }
+      const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
+      text = (data.candidates?.[0]?.content?.parts ?? [])
+        .filter((p) => !p.thought)
+        .map((p) => p.text ?? "")
+        .join("")
+        .replace(/\*\*|`/g, "")
+        .trim() || text;
+      if (text && !wrongScript(text, lang)) break;
     }
-    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
-    const text = (data.candidates?.[0]?.content?.parts ?? [])
-      .filter((p) => !p.thought)
-      .map((p) => p.text ?? "")
-      .join("")
-      .replace(/\*\*|`/g, "")
-      .trim();
-    return text ? Response.json({ text: fixPaths(text).slice(0, 1200) }) : no("empty", 502);
+    return text ? Response.json({ text: fixLinks(text.slice(0, 1200)) }) : no("empty", 502);
   } catch (e) {
     console.error(`robot: ${e instanceof Error ? e.name : "failed"}`);
     return no("down", 502);
