@@ -69,7 +69,7 @@ export default function HomePage() {
                 <div className="hello">Hello, I&apos;m</div>
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Software Engineer</div>
-                <p className="d">I build AI agents, SaaS products, custom software and search-ready websites.</p>
+                <p className="d">I turn ideas into working products, from AI agents and SaaS platforms to custom software and websites built to be found on Google.</p>
                 <div className="hero-stack" aria-label="Main stack">
                   {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
                 </div>

@@ -33,7 +33,6 @@ export function ProjectsGrid() {
                 <span className="pg-go"><Icon name="arrowUpRight" /></span>
               </span>
               <span className="pg-info">
-                <span className="pg-n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="pg-main">
                   <span className="pg-t">
                     {p.title}
