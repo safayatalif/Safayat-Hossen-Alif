@@ -1,0 +1,42 @@
+/* the Privacy page: each part tells what happens to your data, and a line shows the stops it passes */
+.pv{display:grid;gap:clamp(56px,8vw,104px);margin-top:clamp(36px,5vw,64px)}
+.pv-part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,88px);align-items:center}
+.pv-text h2{font-family:var(--font-space);font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.pv-text p{margin-top:14px;max-width:56ch;font-size:16px;line-height:1.7;color:var(--ink2)}
+.pv-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
+.pv-ask{margin-top:clamp(56px,8vw,104px);text-align:center}
+.pv-ask h2{font-family:var(--font-space);font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.03em}
+.pv-ask a{display:inline-block;margin-top:12px;font-size:clamp(15px,1.6vw,18px);border-bottom:1px solid var(--line2);padding-bottom:3px;transition:border-color .2s}
+.pv-ask a:hover{border-color:var(--ac)}
+
+.pv-path{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;padding:0;list-style:none;text-align:center}
+.pv-path li{position:relative;z-index:2;display:grid;justify-items:center;gap:14px;font-family:var(--font-space);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.pv-ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--ink);transition:scale .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.22s + .15s)}
+.pv-ic svg{width:27px;height:27px}
+.pv-path .on .pv-ic{background:var(--ac);color:var(--onDark)}
+.js .reveal:not(.in) .pv-ic{scale:0}
+/* the line and what travels on it run from the middle of the first stop to the middle of the last */
+.pv-path .pv-track{position:absolute;display:block;z-index:1;top:37px;left:calc(50%/var(--n));right:calc(50%/var(--n));height:2px;pointer-events:none}
+.pv-track::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--ac) 0 7px,transparent 7px 14px);transition:clip-path 1s ease .3s}
+.js .reveal:not(.in) .pv-track::before{clip-path:inset(0 50%)}
+.pv-go{position:absolute;inset:0;animation:pvGo calc(var(--hops)*2.4s) cubic-bezier(.5,.1,.4,1) 1.2s infinite both}
+.pv-go i{position:absolute;right:-13px;top:-12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:var(--onDark)}
+.pv-go svg{width:12px;height:12px}
+.pv-go.half{left:50%}
+.pv-go.half.back{left:0;right:50%;animation-name:pvBack}
+.pv-go.half.back i{right:auto;left:-13px}
+@keyframes pvGo{0%{transform:translateX(-100%)}78%,100%{transform:none}}
+@keyframes pvBack{0%{transform:translateX(100%)}78%,100%{transform:none}}
+
+@media (max-width:900px){
+  .pv-part{grid-template-columns:1fr;gap:28px}
+  .pv-path{max-width:460px;width:100%;margin-inline:auto}
+}
+@media (max-width:480px){
+  .pv-ic{width:62px;height:62px}
+  .pv-ic svg{width:23px;height:23px}
+  .pv-path .pv-track{top:30px}
+  .pv-path li{font-size:14px;gap:11px}
+  .pv-text p{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){.pv-go{display:none}}

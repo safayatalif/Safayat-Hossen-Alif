@@ -107,6 +107,7 @@ def main():
         "tech": ("Tech stack", "Tools I build with", "Languages, frameworks, databases and AI tools."),
         "blog": ("Blog", "Articles on building software", "Architecture, AI engineering, databases and careers."),
         "contact": ("Contact", "Tell me about your project", "What to build, who will use it and when you need it."),
+        "privacy": ("Privacy", "What this site does with your data", "The robot chat, the contact form and your browser."),
     }
     for key, (eyebrow, title, sub) in pages.items():
         im = base(eyebrow, title, sub, 640)
