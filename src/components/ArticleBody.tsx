@@ -5,7 +5,7 @@ import { Explain } from "./explain";
 
 /** `code`, **bold** and [text](url) inside a line of text */
 export function Rich({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  const parts = text.split(/(`[^`]+`|\*\*(?:[^*]|\*(?!\*))+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return (
     <>
       {parts.map((p, i): ReactNode => {

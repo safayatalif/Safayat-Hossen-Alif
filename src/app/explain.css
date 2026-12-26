@@ -4,8 +4,8 @@
 .ex-d{display:block;width:100%;height:auto;overflow:visible}
 .ex-n{display:none;max-width:440px;margin:0 auto}
 .ex figcaption{margin-top:20px}
-/* on a phone the words stand above the picture, so both are on screen together */
-@container (max-width:620px){.ex-w{display:none}.ex-n{display:block;order:1}.ex figcaption{margin:-8px 0 14px}}
+/* on a phone the words stand above the picture and stay in view while a tall one scrolls past below them */
+@container (max-width:620px){.ex-w{display:none}.ex-n{display:block;order:1}.ex figcaption{position:sticky;top:70px;z-index:2;margin:-12px 0 10px;padding:4px 0 6px;background:var(--paper);box-shadow:0 6px 8px var(--paper)}}
 
 /* shapes: b white, bt tinted, ba bright, bd dark, l line, g grey line, f… fills */
 .ex-d .b,.ex-d .bt,.ex-d .ba,.ex-d .l{stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:fill .45s,stroke .45s}
