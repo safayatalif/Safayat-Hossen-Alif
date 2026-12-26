@@ -11,6 +11,7 @@ import * as nextjs from "./nextjs";
 import * as oracle from "./oracle";
 import * as qwen from "./qwen";
 import * as realtime from "./realtime";
+import * as skills from "./skills";
 import * as tenants from "./tenants";
 
 /** Every drawing by the name an article uses for it: "::draw one-bid" on a line of its own */
@@ -44,6 +45,9 @@ export const DRAWINGS: Record<string, Drawing> = {
   "vague-request": lead.vagueRequest,
   "three-lanes": assist.threeLanes,
   "five-steps": assist.fiveSteps,
+  "skill-chain": skills.skillChain,
+  "old-badge": skills.oldBadge,
+  "read-first": skills.readFirst,
 };
 
 export function Explain({ name }: { name: string }) {
