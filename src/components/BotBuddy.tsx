@@ -104,19 +104,24 @@ export function BotBuddy() {
     let idle = 0, stroll = 0, hello = 0;
     const busy = () => openRef.current || s.hold || s.typing || s.drag;
 
+    /** Middle and half size of a message w by h, next to the robot when its middle is at a point on an edge. */
+    const words = (at: { x: number; y: number }, e: Edge, w: number, h: number) => {
+      const [nx, ny] = INWARD[e], turn = s.tilt ? TURN[e] : 0;
+      const side = !flat(e) && !turn, swap = Math.abs(turn) === 90;
+      const hx = (swap ? h : w) / 2, hy = (swap ? w : h) / 2;
+      const out = D() / 2 + 6 + (side ? w : h) / 2;
+      return {
+        x: Math.max(hx + 8, Math.min(V() - hx - 8, at.x + nx * out)),
+        y: Math.max(T() + hy, Math.min(H() - hy - 8, at.y + ny * out)),
+        hx, hy, turn,
+      };
+    };
     const draw = () => {
       el.style.transform = `translate3d(${(s.at.x - W() / 2).toFixed(1)}px,${(s.at.y - D() / 2).toFixed(1)}px,0) rotate(${s.a.toFixed(1)}deg)`;
       const b = bubble.current;
       if (!b) return;
       // the words stay level with the page, or with the phone once it has told us which way is down
-      const e = s.jump?.edge ?? s.edge, [nx, ny] = INWARD[e], turn = s.tilt ? TURN[e] : 0;
-      const side = !flat(e) && !turn;
-      const deep = (side ? b.offsetWidth : b.offsetHeight) / 2;
-      const swap = Math.abs(turn) === 90;
-      const hx = (swap ? b.offsetHeight : b.offsetWidth) / 2, hy = (swap ? b.offsetWidth : b.offsetHeight) / 2;
-      const out = D() / 2 + 6 + deep;
-      const x = Math.max(hx + 8, Math.min(V() - hx - 8, s.at.x + nx * out));
-      const y = Math.max(T() + hy, Math.min(H() - hy - 8, s.at.y + ny * out));
+      const { x, y, turn } = words(s.at, s.jump?.edge ?? s.edge, b.offsetWidth, b.offsetHeight);
       b.style.transform = `translate3d(${(x - b.offsetWidth / 2).toFixed(1)}px,${(y - b.offsetHeight / 2).toFixed(1)}px,0) rotate(${turn}deg)`;
     };
     const step = (now: number) => {
@@ -162,6 +167,7 @@ export function BotBuddy() {
         else el.style.removeProperty("--lx");
       }
       draw();
+      hush(now);
       if (moving) s.raf = requestAnimationFrame(step);
       else {
         s.raf = 0;
@@ -249,15 +255,34 @@ export function BotBuddy() {
       }
       return spots;
     };
-    /** Whether its message is on top of a button, link or field. */
-    const covers = () => {
-      const q = bubble.current?.getBoundingClientRect();
-      if (!q) return false;
-      for (let x = q.left + 4; x < q.right; x += 20) for (let y = q.top + 4; y < q.bottom; y += 14) {
-        const hit = document.elementsFromPoint(x, y).find((n) => !n.closest(".bb-stage,.bc,.nav"));
+    /** Whether a message w by h would be on top of a button, link or field. */
+    const wouldCover = (at: { x: number; y: number }, w: number, h: number, e: Edge = s.edge) => {
+      const { x, y, hx, hy } = words(at, e, w, h);
+      const across = Math.ceil((hx * 2) / 16), down = Math.ceil((hy * 2) / 10);
+      for (let i = 0; i <= across; i++) for (let j = 0; j <= down; j++) {
+        const hit = document.elementsFromPoint(x - hx + (hx * 2 * i) / across, y - hy + (hy * 2 * j) / down).find((n) => !n.closest(".bb-stage,.bc,.nav"));
         if (hit?.closest("a,button,input,textarea,select,label,[role=button],[role=tab]")) return true;
       }
       return false;
+    };
+    const covers = () => !!bubble.current && wouldCover(s.at, bubble.current.offsetWidth, bubble.current.offsetHeight, s.jump?.edge ?? s.edge);
+    /** While the robot or the page moves, a message that gets on top of a control goes away. */
+    let looked = 0;
+    const hush = (now: number) => {
+      if (now - looked < 140 || !bubble.current?.hasAttribute("data-says")) return;
+      looked = now;
+      if (covers()) setSay("");
+    };
+    /** Size of the bubble with a text in it, before anyone sees it. */
+    const sizeOf = (text: string) => {
+      const b = bubble.current!, g = b.cloneNode() as HTMLElement, p = g.appendChild(document.createElement("p"));
+      g.removeAttribute("data-says");
+      p.appendChild(document.createElement("span")).textContent = text;
+      p.appendChild(document.createElement("i")).className = "bb-x";
+      stage.append(g);
+      const size: [number, number] = [g.offsetWidth, g.offsetHeight];
+      g.remove();
+      return size;
     };
     const nearest = (spots: number[], p: number) => spots.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
 
@@ -269,11 +294,13 @@ export function BotBuddy() {
       el.classList.add("peek", left === (s.edge === "bottom") ? "from-l" : "from-r");
       go(left ? -W() * 0.56 : V() - W() * 0.44, 1.3, first);
     };
-    /** The first time it stops on a visit, it waves and says hi. */
+    /** The first time it stops on a visit, it waves and says hi. Over a button it keeps the hello for its next stop. */
+    const hiText = () => (store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me and ask anything.");
     const greet = () => {
+      if (wouldCover(s.at, ...sizeOf(hiText()))) return;
       s.hi = false;
       el.classList.add("hi");
-      speak(store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me and ask anything.", 5200);
+      speak(hiText(), 5200);
       store.set("bot:met", "1");
       try { sessionStorage.setItem("bot:hi", "1"); } catch { /* private mode */ }
       hello = window.setTimeout(() => el.classList.remove("hi"), 5200);
@@ -284,7 +311,9 @@ export function BotBuddy() {
       const spots = freeSpots(s.edge);
       if (!spots.length) return peek();
       lift();
-      go(nearest(spots, clamp(s.edge, s.p)), 1.2, s.hi ? greet : null);
+      const size = s.hi ? sizeOf(hiText()) : null;
+      const open = size ? spots.filter((p) => !wouldCover(spot(s.edge, p), ...size)) : spots;
+      go(nearest(open.length ? open : spots, clamp(s.edge, s.p)), 1.2, s.hi ? greet : null);
     };
     const soon = (ms: number) => {
       clearTimeout(idle);
@@ -333,6 +362,7 @@ export function BotBuddy() {
         s.ph = clamp(s.edge, s.p) - start(s.edge);
       }
       soon(420);
+      hush(performance.now());
       if (still || calmRef.current) return;
       lift();
       s.ph += d;
@@ -521,10 +551,10 @@ export function BotBuddy() {
     };
   }, [ready, speak]);
 
-  // the bubble's width changes with its text, so place it again; only the hello may cover a button
+  // the bubble's width changes with its text, so place it again; it never covers a button
   useEffect(() => {
     engine.current?.place();
-    if (say && !root.current?.classList.contains("hi") && engine.current?.covers()) setSay("");
+    if (say && engine.current?.covers()) setSay("");
   }, [say]);
 
   useEffect(() => {

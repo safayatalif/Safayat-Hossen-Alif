@@ -590,8 +590,6 @@ export const HOME_PROJECTS = PROJECTS.filter(hasImage).sort((a, b) => rank(a) - 
 export const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
 /** projects page: screenshots first (best designs first), the rest after */
 export const PROJECTS_SORTED = [...HOME_PROJECTS, ...PROJECTS.filter((p) => !hasImage(p))];
-/** every product marked live, with or without a screenshot: the one number shown across the site */
-export const LIVE_COUNT = PROJECTS.filter((p) => p.live).length;
 
 /** in-house products built at Gigabit */
 const GIGABIT_SLUGS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency", "vectorwiz", "psw-energy", "perth-solar-warehouse", "top-dentistry", "formbridge"];
@@ -608,7 +606,7 @@ export const orgLabel = (p: Project) => (builtAtGigabit(p) ? GIGABIT_LABEL : bui
 
 /** screenshot, title and category for the Sx carousels */
 export const sxItems = (list: Project[]) =>
-  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p) }));
+  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p), host: p.link && hostOf(p.link) }));
 
 /** tall full-page screenshots of the live home page (public/work/<slug>-full.webp) */
 const FULL_SHOTS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency"];

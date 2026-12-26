@@ -1,6 +1,6 @@
 # Safayat Hossen Alif: portfolio
 
-My personal site, live at [safayat-hossen-alif-5hcm.vercel.app](https://safayat-hossen-alif-5hcm.vercel.app/). It uses Next.js (App Router), React and TypeScript, with no CSS framework and no animation or icon packages. Every page is prerendered.
+My personal site, live at [safayat-hossen-alif.vercel.app](https://safayat-hossen-alif.vercel.app/). It uses Next.js (App Router), React and TypeScript, with no CSS framework and no animation or icon packages. Every page is prerendered.
 
 ## Run it
 
@@ -49,6 +49,7 @@ scripts/          tests, search text check, share picture maker
 - `projects.ts`: projects with overview, features and pictures.
 - `tech.ts`: the technologies on the Tech page.
 - `posts.ts`: title, search text, short answer, questions and sources of each article. The text is in `src/content/blog/<slug>.ts`, and `src/lib/article.ts` describes the format.
+- `site-url.mjs`: the site's address and the earlier ones that redirect to it.
 - `meta.ts`: search titles and descriptions. Run `python3 scripts/check-seo.py` after a change.
 
 After adding a project or an article, or changing a title, run `python3 scripts/make-og.py` (needs Pillow) to make its share picture.

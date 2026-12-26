@@ -7,7 +7,8 @@ export type IconName =
   | "building" | "user" | "arrowUpRight" | "arrowRight" | "chevronLeft"
   | "chevronRight" | "mail" | "phone" | "mapPin" | "menu" | "x" | "leaf"
   | "mountain" | "sun" | "cloudTheme" | "grad" | "award" | "send" | "image"
-  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff";
+  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff"
+  | "cart" | "calendar" | "card" | "upload" | "download" | "truck" | "file" | "heart" | "chat" | "book" | "clock" | "tag" | "users" | "chart" | "lock" | "wrench" | "home" | "gift" | "pen" | "pill" | "gavel" | "utensils";
 
 const S = (props: SVGProps<SVGSVGElement>) => ({
   viewBox: "0 0 24 24",
@@ -78,6 +79,28 @@ export function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGEle
     case "globe": return <svg {...S(props)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></svg>;
     case "volume": return <svg {...S(props)}><path d="M11 5L6 9H3v6h3l5 4zM15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" /></svg>;
     case "volumeOff": return <svg {...S(props)}><path d="M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5" /></svg>;
+    case "cart": return <svg {...S(props)}><path d="M3 4h2l2.4 11h10.4L20 7H6" /><circle cx="9" cy="19.5" r="1.4" /><circle cx="16.5" cy="19.5" r="1.4" /></svg>;
+    case "calendar": return <svg {...S(props)}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></svg>;
+    case "card": return <svg {...S(props)}><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20M6 15h4" /></svg>;
+    case "upload": return <svg {...S(props)}><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4" /></svg>;
+    case "download": return <svg {...S(props)}><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4" /></svg>;
+    case "truck": return <svg {...S(props)}><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z" /><circle cx="7" cy="18.5" r="2" /><circle cx="17.5" cy="18.5" r="2" /></svg>;
+    case "file": return <svg {...S(props)}><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5" /></svg>;
+    case "heart": return <svg {...S(props)}><path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0112 6.6a4.8 4.8 0 019 2.2c0 3.2-2 6.7-9 11.7z" /></svg>;
+    case "chat": return <svg {...S(props)}><path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.2A8 8 0 1121 12z" /></svg>;
+    case "book": return <svg {...S(props)}><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14" /></svg>;
+    case "clock": return <svg {...S(props)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>;
+    case "tag": return <svg {...S(props)}><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z" /><path d="M8 8h.01" /></svg>;
+    case "users": return <svg {...S(props)}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0113 0M16 5a3.3 3.3 0 010 6.4M18 14.5a6 6 0 013.5 5.5" /></svg>;
+    case "chart": return <svg {...S(props)}><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6" /></svg>;
+    case "lock": return <svg {...S(props)}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>;
+    case "wrench": return <svg {...S(props)}><path d="M14.5 6.5a4.5 4.5 0 015.6-1.1l-3 3 1.5 1.5 3-3a4.5 4.5 0 01-6.2 5.7L8 20a2.1 2.1 0 01-3-3l7.4-7.4a4.5 4.5 0 012.1-3.1z" /></svg>;
+    case "home": return <svg {...S(props)}><path d="M3 11l9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6" /></svg>;
+    case "gift": return <svg {...S(props)}><rect x="3" y="9" width="18" height="4" rx="1" /><path d="M5 13v8h14v-8M12 9v12M12 9C8 9 6.5 7.5 6.5 6S9 3.5 12 9c3-5.5 5.5-4.5 5.5-3S16 9 12 9z" /></svg>;
+    case "pen": return <svg {...S(props)}><path d="M4 20l1.2-4.6L16.6 4a2 2 0 012.9 0l.5.5a2 2 0 010 2.9L8.6 18.8zM14.5 6.1l3.4 3.4" /></svg>;
+    case "pill": return <svg {...S(props)}><path d="M4.6 12.4l7.8-7.8a4.95 4.95 0 017 7l-7.8 7.8a4.95 4.95 0 01-7-7zM8.5 8.5l7 7" /></svg>;
+    case "gavel": return <svg {...S(props)}><path d="M13.5 4l6.5 6.5M11 6.5l6.5 6.5M12.2 5.3L16 9l-4.2 4.2L8 9.4zM9.8 11.3L3.5 17.6l2.9 2.9 6.3-6.3M14 21h7" /></svg>;
+    case "utensils": return <svg {...S(props)}><path d="M6 3v7a2.5 2.5 0 005 0V3M8.5 3v18M17 21v-8M17 13c-2 0-3-2-3-5s1-5 3-5z" /></svg>;
     default: return null;
   }
 }

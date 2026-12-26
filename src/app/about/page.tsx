@@ -11,7 +11,6 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
-import { LIVE_COUNT } from "@/data/projects";
 import { CoreStack } from "@/components/CoreStack";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.about, path: "/about", image: "about" });
@@ -19,7 +18,6 @@ export const metadata: Metadata = pageMeta({ ...PAGE_META.about, path: "/about",
 export default function AboutPage() {
   const facts = [
     { v: "3+", l: "Years shipping" },
-    { v: String(LIVE_COUNT), l: "Live products" },
     { v: "5", l: "Hospitals on my ERP" },
     { v: "4", l: "Certificates & courses" },
   ];
