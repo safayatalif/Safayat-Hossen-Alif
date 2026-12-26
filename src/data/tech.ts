@@ -13,7 +13,7 @@ export type Tech = {
 export const TECH: Tech[] = [
   { slug: "typescript", name: "TypeScript", group: "Languages", since: 2023, short: "My default language, front to back, with shared types across apps." },
   { slug: "javascript", name: "JavaScript", group: "Languages", since: 2022, short: "The first language I used for the web." },
-  { slug: "php", name: "PHP", group: "Languages", since: 2023, short: "Laravel modules for a five-hospital ERP." },
+  { slug: "php", name: "PHP", group: "Languages", since: 2023, short: "Hospital ERP modules, written with Laravel." },
   { slug: "sql", name: "SQL", group: "Languages", since: 2022, short: "Hand-tuned queries, row locks and security policies." },
   { slug: "react", name: "React", group: "Frontend", since: 2023, short: "Dashboards, portals and fast, data-heavy UIs." },
   { slug: "nextjs", name: "Next.js", group: "Frontend", since: 2023, short: "My usual choice for SaaS and websites, now on Next.js 16." },

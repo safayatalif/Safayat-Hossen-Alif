@@ -181,21 +181,17 @@ const STAT = {
       <g className="hop"><circle className="a" cx="70" cy="111" r="12" /><circle className="cd" cx="66" cy="109" r="2" /><circle className="cd" cx="75" cy="109" r="2" /></g>
     </>
   ),
-  hospitals: () => (
+  /* one hospital, a window for each of its modules */
+  hospital: () => (
     <>
-      <path className="ka beat" pathLength={100} d="M0 26 H52 L60 12 L70 40 L79 20 L85 26 H150 L158 12 L168 40 L177 20 L183 26 H260" />
-      {[62, 80, 98, 80, 62].map((h, i) => {
-        const x = 9 + i * 50.5;
-        return (
-          <g key={i} className="rise" style={v({ "--i": i })}>
-            <rect className="c" x={x} y={160 - h} width="40" height={h} rx="2" />
-            <path className="ka" d={`M${x + 20} ${167 - h} V${179 - h} M${x + 14} ${173 - h} H${x + 26}`} />
-            {[0, 1, 2].slice(0, Math.floor((h - 30) / 17)).flatMap((r) => [0, 1].map((c) => (
-              <rect key={`${r}${c}`} className="lit" x={x + 7 + c * 15} y={188 - h + r * 17} width="11" height="9" rx="1.5" style={v({ "--i": i * 2 + r + c })} />
-            )))}
-          </g>
-        );
-      })}
+      <path className="ka beat" pathLength={100} d="M0 30 H20 L27 14 L36 46 L44 24 L50 30 H210 L217 14 L226 46 L234 24 L240 30 H260" />
+      <g className="rise" style={v({ "--i": 0 })}><rect className="c" x="14" y="98" width="52" height="62" rx="2" /><rect className="c" x="194" y="98" width="52" height="62" rx="2" /></g>
+      <g className="rise" style={v({ "--i": 1 })}>
+        <rect className="c" x="66" y="44" width="128" height="116" rx="2" />
+        <circle className="cal" cx="130" cy="44" r="19" /><path className="k" d="M130 34 V54 M120 44 H140" />
+      </g>
+      {[0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3, 4, 5].map((c) => <rect key={`m${r}${c}`} className="lit" x={74 + c * 19.4} y={70 + r * 21} width="15" height="13" rx="1.5" style={v({ "--i": r * 2 + c })} />))}
+      {[22, 202].flatMap((x, k) => [0, 1].flatMap((r) => [0, 1].map((c) => <rect key={`s${x}${r}${c}`} className="lit" x={x + c * 20} y={108 + r * 22} width="15" height="13" rx="1.5" style={v({ "--i": 4 + k * 3 + r + c })} />)))}
     </>
   ),
   reviews: () => (

@@ -1,6 +1,7 @@
 import { CERTS, EDUCATION, EXPERIENCE, NAV, PROCESS, SERVICES_FULL, SITE, SKILLS } from "@/data/site";
 import { PROJECTS, builtAt } from "@/data/projects";
 import { TECH } from "@/data/tech";
+import { H360, H360_MODULES } from "@/data/h360";
 import { POSTS } from "@/data/posts";
 
 /** Everything the robot may say about Safayat. Built from the same data as the pages, so it can't drift from the site. */
@@ -19,6 +20,7 @@ const FACTS = [
     const org = builtAt(p);
     return `- ${p.title} [/projects/${p.slug}]: ${p.cat}.${org ? ` Built at ${org}.` : ""} Role: ${p.role}.${p.year ? ` ${p.year}.` : ""}${p.live ? " Live." : ""} ${p.overview} Features: ${p.features.join("; ")}.${p.tags.length ? ` Main tech: ${p.tags.join(", ")}.` : ""}`;
   }).join("\n")}`,
+  `HOSPITAL WORK (page /projects/h360-hospital-erp)\nSafayat worked on the H360 hospital ERP for about 20 months, in implementation and in software engineering, at multiple hospitals: customer requirements, development, rollout, staff training and IT services. Safayat worked on all ${H360_MODULES} modules and knows how each department uses them. For how many hospitals, say multiple, never a number.\n${H360.map((x) => `- ${x.name}: ${x.modules.map((m) => m.t).join(", ")}`).join("\n")}`,
   `BLOG POSTS\n${POSTS.map((p) => `- ${p.title} [/blog/${p.slug}]: ${p.excerpt}`).join("\n")}`,
 ].join("\n\n");
 
