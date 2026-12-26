@@ -3,19 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { isBangla, preparedAnswer } from "@/lib/bot-answers";
+import { pieces, spoken, wordsOf } from "@/lib/bot-text";
 import { Icon } from "./icons";
 
 export type Msg = { role: "user" | "bot"; text: string };
 export type Mood = "idle" | "think" | "talk";
 
 const STARTERS = ["Who is Safayat?", "Show me the best projects", "What can Safayat build for me?", "সাফায়াত কী নিয়ে কাজ করেন?"];
-const PATH = /(\/(?:about|experience|services|projects|tech|blog|contact)(?:\/[a-z0-9-]+)?(?![a-z0-9/-]))/g;
 
-/** Site paths in an answer become links; everything else stays plain text. */
+/** Links in an answer open the page they name; everything else stays plain text. */
 function withLinks(text: string, onGo: () => void): ReactNode[] {
-  return text.split(PATH).map((part, i) =>
-    i % 2 ? <Link key={i} href={part} onClick={onGo}>{part}</Link> : part,
-  );
+  return pieces(text).map((p, i) => (typeof p === "string" ? p : <Link key={i} href={p.href} onClick={onGo}>{p.name}</Link>));
 }
 
 export function BotChat({
@@ -82,7 +80,7 @@ export function BotChat({
   }, []);
 
   const last = msgs.at(-1);
-  const words = last?.role === "bot" ? last.text.split(/(?<=\s)/) : [];
+  const words = last?.role === "bot" ? wordsOf(last.text) : [];
 
   // the robot "says" the newest answer word by word
   useEffect(() => {
@@ -111,7 +109,7 @@ export function BotChat({
       return;
     }
     setNote("");
-    const u = new SpeechSynthesisUtterance(text.replace(/\/([a-z]+)(?:\/[a-z0-9-]+)?/g, "$1"));
+    const u = new SpeechSynthesisUtterance(spoken(text));
     u.lang = v[0]?.lang ?? (lang === "bn" ? "bn-BD" : "en-US");
     if (v.length) u.voice = v.find((x) => x.default) ?? v[0];
     u.pitch = 1.25;
@@ -207,7 +205,7 @@ export function BotChat({
         {msgs.map((m, i) => {
           if (m.role === "user") return <p key={i} className="bc-u">{m.text}</p>;
           const live = i === msgs.length - 1 && shown !== null;
-          return <p key={i} className="bc-b">{live ? words.slice(0, shown).join("") : withLinks(m.text, onGo)}</p>;
+          return <p key={i} className="bc-b">{withLinks(live ? words.slice(0, shown).join("") : m.text, onGo)}</p>;
         })}
         {busy && <p className="bc-wait" aria-label="Thinking"><i /></p>}
         {!msgs.length && (
@@ -218,7 +216,7 @@ export function BotChat({
           </div>
         )}
       </div>
-      <div className="sr-only" aria-live="polite">{last?.role === "bot" ? last.text : ""}</div>
+      <div className="sr-only" aria-live="polite">{last?.role === "bot" ? spoken(last.text) : ""}</div>
 
       <form className="bc-form" onSubmit={submit}>
         <input
