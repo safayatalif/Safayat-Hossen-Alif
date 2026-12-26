@@ -26,6 +26,8 @@ Look at two columns first: **E-Rows**, what the optimizer expected, and **A-Rows
 
 When they are close, the optimizer understood your data, and the plan is probably reasonable. When it expected 3 rows and got 90,000, you have found the reason. Every choice after that line, such as the join method and the join order, was based on a wrong number.
 
+::draw wrong-guess
+
 Then look at **Buffers**. It counts the blocks the query read, and it is a more stable measure than time, because time depends on what else the server is doing.
 
 Three patterns to recognize:
@@ -49,6 +51,8 @@ WHERE TRUNC(b.bill_date) = :day
 -- the same result, and the index works
 WHERE b.bill_date >= :day AND b.bill_date < :day + 1
 ~~~
+
+::draw hidden-column
 
 If you need the function, for example for a search that ignores upper and lower case, create a function-based index on that exact expression.
 
@@ -97,6 +101,8 @@ If a query was fast yesterday, is slow today, and nobody deployed anything, look
 ## Sometimes the fix is in the application
 
 An index cannot help when the code sends 500 queries.
+
+::draw query-per-row
 
 - **One query per row.** A list that loads the doctor's name for each appointment turns one page into hundreds of queries. In Laravel, eager loading with "with" solves it.
 - **SELECT * on wide tables.** Clinical tables can have more than a hundred columns. Ask for what the screen shows.

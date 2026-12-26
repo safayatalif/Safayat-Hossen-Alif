@@ -48,6 +48,8 @@ io.on("connection", (socket) => {
 
 With one server, everything lives in memory and works. With two, half your users stop seeing half the events, because each instance only knows its own connections. An adapter fixes that by passing events between instances through Redis.
 
+::draw second-server
+
 Socket.IO has two Redis adapters, and the choice matters:
 
 | | Redis adapter (Pub/Sub) | Redis Streams adapter |
@@ -117,6 +119,8 @@ From the [BullMQ production guide](https://docs.bullmq.io/guide/going-to-product
 ## How do you handle two bids at the same moment?
 
 In the database. Two bids in the same millisecond may land on two different servers, and the database is the one place both of them go through.
+
+::draw two-bids
 
 ~~~sql
 UPDATE auctions

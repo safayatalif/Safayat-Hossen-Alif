@@ -14,11 +14,15 @@ I split it into four layers:
 - **Checks:** type checks, linters, tests and evals that every change must pass.
 - **Boundaries:** a sandbox, scoped credentials and hard limits on what can reach production.
 
+::draw harness-layers
+
 Good teams already expect most of this from human engineers. Here it is written down where a machine can follow it.
 
 ## Why does the harness matter more than the model?
 
 Because the harness is what catches wrong code. Think about what happens after the agent writes its first draft. Without a harness, that draft goes straight to a person, who becomes the test suite. With one, the agent runs the type check, reads the error, fixes it, runs the tests, reads the failure and tries again. By the time a reviewer sees the diff, the cheap mistakes are gone and the review can be about design.
+
+::draw first-draft
 
 Frontier models are also getting closer to each other. When the gap between the best and the second best is small, the thing you control is the setup, and it still works after you change models.
 
@@ -59,6 +63,8 @@ For a typical web product, I would start with these:
 ## Layer 3: Checks
 
 The speed of your feedback decides how many times the agent can correct itself. A test suite that takes twenty minutes gives it one chance. A focused check that takes twenty seconds gives it many.
+
+::draw check-speed
 
 | Check | What it catches | When it should run |
 |---|---|---|

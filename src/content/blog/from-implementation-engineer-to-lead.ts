@@ -37,6 +37,8 @@ The field experience stays useful. It lets you say "we do not need this" and exp
 
 The work moves from your keyboard to everything around it.
 
+::draw wider-circle
+
 | As an engineer | As a lead |
 |---|---|
 | Your task is done | The product is moving |
@@ -48,6 +50,8 @@ The work moves from your keyboard to everything around it.
 ### Breaking down vague requests
 
 "We need a customer portal" is not a task. A large part of leading is turning a sentence like that into pieces that one person can finish in a few days, in an order that shows something useful early. If a piece cannot be explained in two sentences, it is not ready.
+
+::draw vague-request
 
 ### Reviews as teaching
 
