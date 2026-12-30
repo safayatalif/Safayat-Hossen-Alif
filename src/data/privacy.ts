@@ -5,7 +5,7 @@ import { SITE } from "./site";
  * What the Privacy page says. Every line describes what the code does today, so change it together with the code:
  * the robot is src/app/api/bot/route.api.ts, the form is ContactForm.tsx, saved settings are ThemeProvider.tsx and BotBuddy.tsx.
  */
-export const PRIVACY_UPDATED = "27 December 2026";
+export const PRIVACY_UPDATED = "30 December 2026";
 
 export type Stop = { icon: IconName; t: string };
 export type PrivacyPart = {
@@ -66,16 +66,14 @@ export const PRIVACY: PrivacyPart[] = [
   },
   {
     id: "hosting",
-    title: "Hosting and fonts",
+    title: "Hosting",
     text: [
-      "The site runs on Vercel, and its fonts come from Google Fonts. When a page loads, both receive your IP address and basic details about your browser. Vercel also works out your country from it, which is how the robot knows which answers to use.",
+      "The site runs on Vercel. When a page loads, Vercel receives your IP address and basic details about your browser. It also works out your country from the address, which is how the robot knows which answers to use.",
+      "Pictures and fonts come from this site itself, so opening a page contacts nobody else.",
     ],
-    links: [
-      { t: "Vercel privacy", href: "https://vercel.com/legal/privacy-policy" },
-      { t: "Google privacy", href: "https://policies.google.com/privacy" },
-    ],
-    stops: [{ icon: "cloud", t: "Vercel" }, { icon: "monitor", t: "Your browser" }, { icon: "book", t: "Google Fonts" }],
-    from: 1,
+    links: [{ t: "Vercel privacy", href: "https://vercel.com/legal/privacy-policy" }],
+    stops: [{ icon: "monitor", t: "Your browser" }, { icon: "cloud", t: "Vercel" }],
+    from: 0,
   },
 ];
 

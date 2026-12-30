@@ -20,6 +20,7 @@ export function pageMeta({
   image,
   absolute = false,
   article,
+  markdown = false,
 }: {
   title: string;
   description: string;
@@ -28,6 +29,8 @@ export function pageMeta({
   /** use the title as it is, without the name added after it */
   absolute?: boolean;
   article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
+  /** the same address with .md gives this page as plain Markdown */
+  markdown?: boolean;
 }): Metadata {
   // the name goes after the title only when the whole title still fits in a search result (60 characters)
   const withName = `${title} · ${SITE.name}`;
@@ -37,7 +40,13 @@ export function pageMeta({
   return {
     title: { absolute: full },
     description,
-    alternates: { canonical: path, types: { "application/rss+xml": [{ url: "/feed.xml", title: `${SITE.name}: articles` }] } },
+    alternates: {
+      canonical: path,
+      types: {
+        "application/rss+xml": [{ url: "/feed.xml", title: `${SITE.name}: articles` }],
+        ...(markdown ? { "text/markdown": `${path}.md` } : {}),
+      },
+    },
     openGraph: {
       title: shareTitle,
       description,

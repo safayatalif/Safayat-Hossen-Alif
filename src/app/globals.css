@@ -1,11 +1,11 @@
 /* Safayat Hossen Alif, portfolio styles */
 
 :root {
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
-  --font-space: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-unbounded: "Unbounded", sans-serif;
-  --font-caveat: "Caveat", cursive;
+  --font-inter: var(--f-inter), system-ui, -apple-system, sans-serif;
+  --font-space: var(--f-space), sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+  --font-unbounded: var(--f-unbounded), sans-serif;
+  --font-caveat: var(--f-caveat), cursive;
 }
 
 /* Every colour a theme needs. Text, lines, shadows and buttons follow --ink and --dark, so nothing stays green in another theme. */
@@ -636,8 +636,11 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .hero-stack span{font-family:var(--font-mono);font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:color-mix(in srgb,var(--card) 60%,transparent)}
 @media (max-width:900px){.hero-stack{justify-content:center}}
 
+/* letters inside the technology logos */
+.tl-t{font-family:var(--font-inter)}
+
 /* logotype: bold Syne wordmark, never clipped */
-.wm{font-family:"Syne",var(--font-unbounded),sans-serif;font-weight:800;font-size:17px;letter-spacing:-.035em;color:var(--ink);display:inline-flex;align-items:baseline;gap:.28em;white-space:nowrap;line-height:1;overflow:visible;text-overflow:clip}
+.wm{font-family:var(--f-syne),var(--font-unbounded),sans-serif;font-weight:800;font-size:17px;letter-spacing:-.035em;color:var(--ink);display:inline-flex;align-items:baseline;gap:.28em;white-space:nowrap;line-height:1;overflow:visible;text-overflow:clip}
 .wm-a{font-weight:700}
 .wm strong{font-weight:800;color:var(--ac);display:inline-flex;align-items:baseline}
 .wm-dot{display:inline-block;width:.3em;height:.3em;border-radius:2px;background:var(--ink);margin-left:.12em}
