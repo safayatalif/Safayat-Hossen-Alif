@@ -1,4 +1,4 @@
-import { along, glazed, hex, lamp, matte, STEEL, type Kit, type Paint, type Skin } from "../kit";
+import { along, glazed, hex, lamp, matte, STEEL, type Kit, type Paint, type Scene, type Skin } from "../kit";
 import { hill, I, mix, mix3, move, mul, size, step, turn, wave, type V3 } from "../math";
 import { at, bar, len, pill, pointer, print, put, scene, show, slab, soft, words } from "../panels";
 import { rr, say } from "../pics";
@@ -148,7 +148,8 @@ export const erp = orbit(["Sales", "Stock", "HR", "Billing", "Reports", "Purchas
 
 const ECG: [number, number][] = [[0, 34], [60, 34], [70, 34], [78, 12], [88, 54], [96, 26], [104, 34], [150, 34], [158, 34], [166, 16], [176, 50], [184, 30], [190, 34], [240, 34]];
 const RED: Skin = glazed(hex("#e5484d"));
-export const hospital = orbit(["OPD", "IPD", "Pharmacy", "Lab", "Billing", "EMR"], 12, (s, t, c) => s.on(turn(-17, -20, 0), () => {
+/* a step further back than the other ring, so the sign under it stays in the picture */
+export const hospital: Scene = { ...orbit(["OPD", "IPD", "Pharmacy", "Lab", "Billing", "EMR"], 12, (s, t, c) => s.on(turn(-17, -20, 0), () => {
   const u = (t % 1.2) / 1.2, beat = 1 + hill(0, 0.12, 0.14, 0.34, u) * 0.09;
   s.on(size(beat), () => {
     s.box(I, 1.16, 1.16, 1.16, 0.58, glazed(c.card));
@@ -166,7 +167,7 @@ export const hospital = orbit(["OPD", "IPD", "Pharmacy", "Lab", "Billing", "EMR"
     }
     s.part(move(0, 0.2, 1.1), () => pill(s, c, 50, 79 + 0.08 / 0.043, 0, "live in real hospitals", true));
   });
-});
+}), dist: 9.5, to: [0, 1.4, 0] };
 
 const CELL = hex("#16305a"), SUN = hex("#f5a623");
 const CURVE: V3[] = ([[0, 62], [25, 56], [50, 42], [75, 24], [100, 12], [125, 9], [150, 20], [175, 40], [200, 58]] as const).map(([x, y]) => at(33 + x * 0.285, 57 + y * 0.25, 0.4));
