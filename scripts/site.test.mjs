@@ -132,3 +132,66 @@ test("the privacy page is linked, listed and still true", () => {
   const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /^(app|components|lib)\/.*\.tsx?$/.test(f));
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /document\.cookie|cookies\(\)|gtag\(|googletagmanager|@vercel\/(analytics|speed-insights)/, f);
 });
+
+const letter = { name: "Rahim Uddin", email: "rahim@example.com", topic: "A new website", message: "Hello,\nI need a site." };
+const sender = { name: "Safayat Hossen Alif", role: "Software Engineer", place: "Dhaka", github: "https://g.example", linkedin: "https://l.example", url: "https://site.example" };
+
+test("the contact form reads good letters and names what is wrong with others", async () => {
+  const { readLetter } = await import("../src/lib/contact.ts");
+  assert.deepEqual(readLetter(letter), letter);
+  assert.equal(readLetter({ ...letter, name: "Rahim\r\nBcc: x@y.com" }).name, "Rahim Bcc: x@y.com");
+  assert.equal(readLetter({ ...letter, name: " " }), "name");
+  for (const email of ["", "a@b", "a@b.com, c@d.com", "A <a@b.com>", "a@b.com\nBcc: c@d.com", ["a@b.com"], `${"a".repeat(65)}@b.com`]) assert.equal(readLetter({ ...letter, email }), "email");
+  assert.equal(readLetter({ ...letter, topic: "Cheap pills" }), "topic");
+  assert.equal(readLetter({ ...letter, message: "x".repeat(5001) }), "message");
+  assert.equal(readLetter(null), "name");
+});
+
+test("the confirmation carries nothing a stranger could use, and both emails escape what they show", async () => {
+  const { letterMail, confirmMail } = await import("../src/lib/mail.ts");
+  const bad = { ...letter, name: "<b>Win</b> evil.com", message: '<img src=x onerror="a()"> http://evil.com' };
+  const sent = confirmMail(bad, sender);
+  for (const part of [sent.subject, sent.html, sent.text]) assert.doesNotMatch(part, /evil|onerror|<b>Win/);
+  assert.match(sent.text, /^Hi there,/);
+  const mine = letterMail(bad, sender);
+  assert.doesNotMatch(mine.html, /<img src=x|<b>Win/);
+  assert.match(mine.html, /&lt;img src=x/);
+  assert.match(letterMail(letter, sender).html, /Hello,<br>I need a site\./);
+});
+
+test("the greeting uses one real first name or none", async () => {
+  const { greetingName } = await import("../src/lib/contact.ts");
+  for (const [name, hi] of [["Rahim Uddin", "Rahim"], ["Md. Karim", "Karim"], ["Dr Ana", "Ana"], ["সাফায়াত হোসেন", "সাফায়াত"], ["win.com now", ""], ["X", ""], ["$$$", ""], ["Md", ""]]) assert.equal(greetingName(name), hi, name);
+});
+
+test("a letter needs a pass that is a few seconds old and signed here", async () => {
+  const { makePass, passIsGood } = await import("../src/lib/contact.ts");
+  const at = 1_800_000_000_000, pass = makePass("k", at);
+  assert.ok(passIsGood(pass, "k", at + 5000));
+  assert.ok(!passIsGood(pass, "k", at + 1000));
+  assert.ok(!passIsGood(pass, "k", at + 13 * 3_600_000));
+  assert.ok(!passIsGood(pass, "other", at + 5000));
+  for (const x of [undefined, "", ".", `${at}`, `${at - 60000}.${pass.split(".")[1]}`]) assert.ok(!passIsGood(x, "k", at + 5000));
+});
+
+test("one inbox gets one confirmation a day, and one visitor can't send many letters", async () => {
+  const { confirmKey, letterKey, makeLimiter } = await import("../src/lib/contact.ts");
+  assert.equal(confirmKey("R.ahim+a@gmail.com"), confirmKey("rahim@googlemail.com"));
+  assert.notEqual(confirmKey("rahim@gmail.com"), confirmKey("karim@gmail.com"));
+  assert.equal(letterKey(letter), letterKey({ ...letter }));
+  assert.notEqual(letterKey(letter), letterKey({ ...letter, message: "Another" }));
+  const full = makeLimiter({ perTenMinutes: 2, perDay: 3, everyone: 5 });
+  const min = 60_000, a = "2001:db8:1:2:3::1", same = "2001:db8:1:2:9::9";
+  assert.deepEqual([full(a, 0), full(same, 1), full(a, 2), full(a, 11 * min), full(a, 30 * min)], [false, false, true, false, true]);
+  assert.deepEqual([full("1.1.1.1", 0), full("2.2.2.2", 0), full("3.3.3.3", 0)], [false, false, true]);
+});
+
+test("the mail key stays on the server", () => {
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
+  for (const f of files) {
+    const code = read(`src/${f}`);
+    if (/RESEND_API_KEY/.test(code)) assert.ok(["app/api/contact/route.api.ts", "data/privacy.ts"].includes(f), f);
+    if (/^"use client"/.test(code)) assert.doesNotMatch(code, /lib\/(contact|mail)"|data\/privacy"/, f);
+  }
+  for (const name of all(read("src/lib/mail.ts"), /picture\(s, "(\w+)"/g)) assert.ok(existsSync(`${root}public/mail/${name}.gif`), name);
+});

@@ -35,12 +35,12 @@ Vercel deploys `main`.
 ## Where things are
 
 ```
-src/app/          pages, globals.css, scenes.css, the robot's API route
+src/app/          pages, globals.css, scenes.css, the API routes of the robot and the contact form
 src/components/   Nav, Footer, Sx (carousels), Scene (animated drawings), BotBuddy (robot), ...
 src/data/         site.ts, projects.ts, tech.ts, posts.ts, meta.ts
 src/content/blog/ article texts
 public/           images, share pictures in og/
-scripts/          tests, search text check, share picture maker
+scripts/          tests, search text check, makers of the share pictures and the email picture
 ```
 
 ## Change the content
@@ -74,8 +74,7 @@ Put the PDF at `public/safayat-hossen-alif-cv.pdf`. The "Download CV" buttons on
 
 All are optional. `.env.example` lists them, and on Vercel they go under Settings > Environment Variables, followed by a redeploy.
 
-- `NEXT_PUBLIC_WEB3FORMS_KEY`: sends contact form messages by email. Create the free key at [web3forms.com](https://web3forms.com) with the inbox that should receive them.
-- `NEXT_PUBLIC_FORM_ENDPOINT`: any other service that accepts JSON. With neither set, the form opens the visitor's mail app.
+- `RESEND_API_KEY`: lets the contact form send its two emails through [Resend](https://resend.com), the message to me and a confirmation to the visitor. The texts and the design are in `src/lib/mail.ts`, the checks against misuse in `src/lib/contact.ts`. The sending domain has to be verified in Resend. Without the key the form opens the visitor's mail app.
 - `GEMINI_API_KEY`: lets the robot answer with Google's Gemini through `/api/bot`, using only the facts in `src/lib/bot-knowledge.ts`.
 
 The robot uses the prepared answers in `src/lib/bot-answers.ts` when there is no key, when the free limit is reached, in a static export, and for visitors in the EEA, Switzerland and the UK, where Google allows only its paid tier. Give a section a `data-bot-say="..."` line and the robot says it when that section is on screen.
