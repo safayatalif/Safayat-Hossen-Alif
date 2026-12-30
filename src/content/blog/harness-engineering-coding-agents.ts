@@ -11,7 +11,7 @@ I split it into four layers:
 
 - **Context:** the rules, architecture notes and conventions the agent reads before it starts.
 - **Tools:** a small set of well-described actions, such as running tests, reading a schema or opening a pull request.
-- **Checks:** type checks, linters, tests and evals that every change must pass.
+- **Checks:** type checks, linters, tests and [evals](/blog/eval-driven-development-ai-agents) that every change must pass.
 - **Boundaries:** a sandbox, scoped credentials and hard limits on what can reach production.
 
 ::draw harness-layers
@@ -51,7 +51,7 @@ Three habits keep this file healthy:
 
 ## Layer 2: Tools
 
-Agents choose tools from their names and descriptions. Ten overlapping tools make that choice harder. [Anthropic's guidance on tool design](https://anthropic.com/engineering/writing-tools-for-agents) says the same: start with a few well-scoped tools for high-impact work, and return the information the agent needs next instead of raw records.
+Agents choose tools from their [names and descriptions](/blog/mcp-connecting-agents-to-real-systems). Ten overlapping tools make that choice harder. [Anthropic's guidance on tool design](https://anthropic.com/engineering/writing-tools-for-agents) says the same: start with a few well-scoped tools for high-impact work, and return the information the agent needs next instead of raw records.
 
 For a typical web product, I would start with these:
 

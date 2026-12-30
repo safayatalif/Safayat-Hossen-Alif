@@ -1,7 +1,7 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `I started on the hospital floor. As a Software Implementation Engineer I rolled out a hospital ERP at multiple hospitals, covering everything from outpatient desks to HR, and trained the staff who had to use it.
+export default `I started on the hospital floor. As a Software Implementation Engineer I rolled out a [hospital ERP](/projects/h360-hospital-erp) at multiple hospitals, covering everything from outpatient desks to HR, and trained the staff who had to use it.
 
-Today I lead software delivery. The path went from implementation, to software engineer, to Software Engineer L2, to lead. This article is about what changes along that path, what stays the same, and what I would tell someone who wants to make the same move.
+Today I lead software delivery. The [path](/experience) went from implementation, to software engineer, to Software Engineer L2, to lead. This article is about what changes along that path, what stays the same, and what I would tell someone who wants to make the same move.
 
 ## What does a software implementation engineer do?
 
@@ -67,7 +67,7 @@ Decisions made in a call are gone by the next week. A few lines about what we ch
 
 ## What stays the same
 
-You still have to understand the problem and build the simplest thing that solves it, in a hospital rollout and in a multi-tenant product.
+You still have to understand the problem and build the simplest thing that solves it, in a hospital rollout and in a [multi-tenant product](/blog/multi-tenant-architecture-healthcare-saas).
 
 Writing code stays part of the job too. A lead who never touches the codebase slowly loses the ability to judge how hard something is. I pick work that does not block other people when a meeting gets in the way.
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/data/seo";
+import { SITE_URL, pageMeta } from "@/data/seo";
 import { PAGE_META } from "@/data/meta";
 import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -29,7 +29,7 @@ export default function AboutPage() {
   ];
   return (
     <>
-      <JsonLd data={[{ "@type": "ProfilePage", mainEntity: { "@id": personLd["@id"] } }, breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]), personLd, websiteLd]} />
+      <JsonLd data={[{ "@type": "ProfilePage", url: `${SITE_URL}/about`, name: PAGE_META.about.title, mainEntity: { "@id": personLd["@id"] } }, breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead ab-head">
@@ -61,7 +61,7 @@ export default function AboutPage() {
                   <i className="ab-orbit o2" aria-hidden="true" />
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/profile-about-cut.webp" width={941} height={1290} fetchPriority="high" alt="Safayat Hossen Alif" />
+                  <img src="/profile-about-cut.webp" width={941} height={1290} fetchPriority="high" alt="Portrait of Safayat Hossen Alif, Software Engineer in Dhaka" />
                   <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
                   <span className="ab-tag t2" aria-hidden="true"><Icon name="rocket" /> deployed</span>
                 </div>

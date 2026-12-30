@@ -1,5 +1,5 @@
 /** Article text. Format: see src/lib/article.ts */
-export default `Clinical and billing data grows fast, and the queries behind a hospital ERP have to stay quick while tables reach millions of rows. A slow report annoys an accountant. A slow patient search holds up a queue at the front desk.
+export default `Clinical and billing data grows fast, and the queries behind a [hospital ERP](/projects/h360-hospital-erp) have to stay quick while tables reach millions of rows. A slow report annoys an accountant. A slow patient search holds up a queue at the front desk.
 
 The cause is usually the way the query asks for data, or statistics that no longer match the tables. This is the order I work through, from the first complaint to a fix that lasts.
 

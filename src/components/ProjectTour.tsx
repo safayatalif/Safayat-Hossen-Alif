@@ -53,7 +53,7 @@ export function ProjectTour({ host, link, items, shots }: { host: string; link?:
           <span className="pj-view">
             {shots.map((x, i) => (
               /* eslint-disable-next-line @next/next/no-img-element */
-              <img key={x.src} className={i === pics.now ? "on" : i === pics.was ? "was" : undefined} src={x.src} alt={i === pics.now ? x.alt : ""} width={1200} height={750} loading="lazy" />
+              <img key={x.src} className={i === pics.now ? "on" : i === pics.was ? "was" : undefined} src={x.src} alt={x.alt} aria-hidden={i !== pics.now} width={1200} height={750} loading="lazy" />
             ))}
           </span>
         </a>

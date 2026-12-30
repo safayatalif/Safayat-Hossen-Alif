@@ -29,19 +29,19 @@ export function ProjectsGrid() {
           <div className="tilt pg-w" key={p.slug} style={{ ["--i" as string]: i }}>
             <Link href={`/projects/${p.slug}`} className="pcard pg">
               <span className="pg-shot">
-                <Media media={p.cover} alt={`${p.title} screenshot`} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
+                <Media media={p.cover} alt={p.cover.alt} art={{ title: p.title, tags: p.tags.slice(0, 3), sub: p.cat }} />
                 <span className="pg-go"><Icon name="arrowUpRight" /></span>
               </span>
-              <span className="pg-info">
-                <span className="pg-main">
-                  <span className="pg-t">
-                    {p.title}
+              <div className="pg-info">
+                <div className="pg-main">
+                  <div className="pg-t">
+                    <h2>{p.title}</h2>
                     {p.live && <span className="prow-live">live</span>}
-                  </span>
+                  </div>
                   <span className="pg-meta">{p.year ? `${p.cat} · ${p.year}` : p.cat}</span>
                   {orgLabel(p) && <span className="gb-tag gb-tag-soft">{orgLabel(p)}</span>}
-                </span>
-              </span>
+                </div>
+              </div>
             </Link>
           </div>
         ))}

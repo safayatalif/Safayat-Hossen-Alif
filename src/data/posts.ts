@@ -26,7 +26,7 @@ export type Post = {
   category: string;
   /** shown on the page */
   date: string;
-  /** the same month for search engines (YYYY-MM) */
+  /** the day it went live (YYYY-MM-DD), or only the month (YYYY-MM) where the day is not known */
   published: string;
   /** last real change to the text (YYYY-MM-DD) */
   updated: string;
@@ -38,12 +38,14 @@ export type Post = {
   related: string[];
   cover: Media;
   content: Block[];
+  /** projects the text links to */
+  projects: string[];
   /** reading time and word count, counted from the text */
   read: string;
   words: number;
 };
 
-type Draft = Omit<Post, "content" | "read" | "words"> & { body: string };
+type Draft = Omit<Post, "content" | "projects" | "read" | "words"> & { body: string };
 
 const DRAFTS: Draft[] = [
   {
@@ -55,7 +57,7 @@ const DRAFTS: Draft[] = [
     keywords: ["AI agent skills security", "malicious agent skills", "skills.sh malware", "SKILL.md", "Claude Code skills"],
     category: "AI Engineering",
     date: "Dec 2026",
-    published: "2026-12",
+    published: "2026-12-27",
     updated: "2026-12-27",
     excerpt: "Thousands of fake skills for AI coding agents reached a popular directory this month, some with passing security badges. Five steps to check one yourself.",
     answer:
@@ -89,7 +91,7 @@ const DRAFTS: Draft[] = [
     keywords: ["run Qwen locally", "Qwen Ollama", "Qwen3.5", "Qwen4", "local LLM setup"],
     category: "AI Engineering",
     date: "Dec 2026",
-    published: "2026-12",
+    published: "2026-12-23",
     updated: "2026-12-23",
     excerpt: "From an empty computer to a private AI model that answers in your terminal and your code. Which Qwen fits your memory, and every command you need.",
     answer:
@@ -125,7 +127,7 @@ const DRAFTS: Draft[] = [
     keywords: ["harness engineering", "AI coding agents", "AGENTS.md", "agent sandboxing", "coding agent setup"],
     category: "AI Engineering",
     date: "Dec 2026",
-    published: "2026-12",
+    published: "2026-12-16",
     updated: "2026-12-23",
     excerpt: "How to set up context, tools, checks and limits around a coding agent, so it finds its own mistakes before you review them.",
     answer:
@@ -151,7 +153,7 @@ const DRAFTS: Draft[] = [
     keywords: ["eval-driven development", "AI agent evaluation", "LLM evals", "agent testing", "pass@k"],
     category: "AI Engineering",
     date: "Dec 2026",
-    published: "2026-12",
+    published: "2026-12-16",
     updated: "2026-12-23",
     excerpt: "How to test an agent whose answers vary: pick real cases, choose a grader, and run the set on every prompt change.",
     answer:
@@ -177,7 +179,7 @@ const DRAFTS: Draft[] = [
     keywords: ["Model Context Protocol", "MCP server", "MCP 2026-07-28", "AI agent tools", "MCP security"],
     category: "AI Engineering",
     date: "Dec 2026",
-    published: "2026-12",
+    published: "2026-12-16",
     updated: "2026-12-23",
     excerpt: "How to design MCP tools an agent can use, keep the server safe, and decide when you do not need MCP.",
     answer:
@@ -204,7 +206,7 @@ const DRAFTS: Draft[] = [
     keywords: ["Next.js 16.4", "Cache Components", "use cache", "ensureStatic", "App Router caching"],
     category: "Frontend",
     date: "Dec 2026",
-    published: "2026-12",
+    published: "2026-12-16",
     updated: "2026-12-23",
     excerpt: "Caching in the App Router is becoming opt-in and explicit. A guide to use cache, ensureStatic and the new prefetch controls, with a migration plan.",
     answer:
@@ -383,9 +385,11 @@ const DRAFTS: Draft[] = [
 export const POSTS: Post[] = DRAFTS.map(({ body, ...p }) => {
   const words = countWords([p.answer, body, ...p.faq.map((f) => `${f.q} ${f.a}`)].join(" "));
   // 200 words a minute, so the reading time always matches the text
-  return { ...p, words, read: `${Math.max(1, Math.round(words / 200))} min`, content: parseArticle(body) };
+  return { ...p, words, read: `${Math.max(1, Math.round(words / 200))} min`, content: parseArticle(body), projects: [...body.matchAll(/\]\(\/projects\/([\w-]+)/g)].map((m) => m[1]) };
 });
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
+/** posts that talk about a project */
+export const postsAbout = (slug: string) => POSTS.filter((p) => p.projects.includes(slug));
 /** the three posts picked for each article, newest ones as a fallback */
 export const relatedPosts = (p: Post) =>
   [...p.related.map(getPost).filter((x): x is Post => !!x), ...POSTS.filter((x) => x.slug !== p.slug && !p.related.includes(x.slug))].slice(0, 3);
