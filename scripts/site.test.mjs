@@ -316,7 +316,11 @@ test("without WebGL every service picture gives way to its still, not only the f
 });
 
 test("IndexNow gets the pages whose words changed, and its key is on the site", async () => {
-  const { KEY, changedPages } = await import("./indexnow.mjs");
+  const { KEY, changedPages, isMainBuild } = await import("./indexnow.mjs");
+  const { SITE_URL } = await import("../src/data/site-url.mjs");
+  const build = (VERCEL_ENV, host) => isMainBuild({ VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL: host });
+  assert.ok(build("production", new URL(SITE_URL).host) && build("production", "safayat.me"));
+  for (const [env, host] of [["preview", "safayat.me"], ["production", "safayathossenalif.me"], ["production", undefined], [undefined, undefined]]) assert.ok(!build(env, host), `${env} ${host}`);
   assert.equal(read(`public/${KEY}.txt`), KEY);
   const [a, b] = postSlugs, p = projectSlugs.at(-1);
   const now = { "src/data/posts.ts": posts, "src/data/projects.ts": projects, "src/data/details.ts": read("src/data/details.ts") };

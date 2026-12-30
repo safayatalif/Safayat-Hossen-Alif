@@ -1,8 +1,9 @@
 // Tells Bing and the other IndexNow search engines which pages changed (indexnow.org). Google does not take part.
-//   node scripts/indexnow.mjs --all        every page in the live sitemap
-//   node scripts/indexnow.mjs <commit>     the pages that commit changed on main
-// .github/workflows/indexnow.yml runs it when a deploy of main is live. Add --dry to only print the list.
+// `npm run build` runs it at the end. It acts only in Vercel's production build of the main address, where a new version
+// goes live moments later, and it never stops a build. What it sent last is at /indexnow.json.
+// A change to this file sends every page again.
 import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
 import { SITE_URL } from "../src/data/site-url.mjs";
 
 /** Not a secret: search engines read the same key at /<key>.txt to see that the site itself is asking. */
@@ -54,37 +55,29 @@ const show = (rev, file) => {
   }
 };
 
-async function main() {
-  const dry = process.argv.includes("--dry");
-  const arg = process.argv.slice(2).find((a) => a !== "--dry");
-  if (!arg) throw new Error("Give a commit or --all");
-  let all = arg === "--all";
-  let pages = [];
-  if (!all) {
-    // only commits main itself moved to, so a preview of a branch sends nothing
-    if (!git("rev-list", "--first-parent", "origin/main").split("\n").includes(arg)) return console.log("Not a deploy of main, nothing to send");
-    const files = git("diff", "--name-only", `${arg}^1`, arg).split("\n").filter(Boolean);
-    // the first deploy with this key introduces the whole site
-    all = files.includes(`public/${KEY}.txt`);
-    pages = changedPages(files, (side, f) => show(side === "before" ? `${arg}^1` : arg, f));
-  }
-  if (!all && !pages.length) return console.log("No page changed its words, nothing to send");
-  const sitemap = await (await fetch(`${SITE_URL}/sitemap.xml`)).text();
-  const live = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const wanted = pages.map((p) => (p === "/" ? SITE_URL : SITE_URL + p));
-  const urlList = all ? live : live.filter((u) => wanted.includes(u));
-  console.log(urlList.join("\n"));
-  if (dry || !urlList.length) return;
-  const keyLocation = `${SITE_URL}/${KEY}.txt`;
-  if ((await (await fetch(keyLocation)).text()).trim() !== KEY) throw new Error("The key file is not live yet");
+async function send() {
+  const files = git("diff", "--name-only", "HEAD^1", "HEAD").split("\n").filter(Boolean);
+  const all = files.includes("scripts/indexnow.mjs");
+  const pages = changedPages(files, (side, f) => show(side === "before" ? "HEAD^1" : "HEAD", f)).map((p) => (p === "/" ? SITE_URL : SITE_URL + p));
+  // the sitemap of the version that was just built, so a new page is in it
+  const known = [...readFileSync(".next/server/app/sitemap.xml.body", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const urlList = all ? known : known.filter((u) => pages.includes(u));
+  if (!urlList.length) return { sent: [], answer: "No page changed its words" };
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
     headers: { "content-type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ host: new URL(SITE_URL).host, key: KEY, keyLocation, urlList }),
+    body: JSON.stringify({ host: new URL(SITE_URL).host, key: KEY, keyLocation: `${SITE_URL}/${KEY}.txt`, urlList }),
+    signal: AbortSignal.timeout(15_000),
   });
-  // 200: taken, 202: taken, the key is still being checked
-  if (res.status !== 200 && res.status !== 202) throw new Error(`IndexNow answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  console.log(`::notice title=IndexNow::Sent ${urlList.length} addresses, answer ${res.status}`);
+  // 200: taken, 202: taken, the key is still being checked, anything else: refused
+  return { sent: urlList, answer: res.status, ...(res.ok ? {} : { why: (await res.text()).slice(0, 300) }) };
 }
 
-if (import.meta.main ?? process.argv[1]?.endsWith("indexnow.mjs")) await main();
+/** Vercel names the shortest address of the project, so the www may be missing. The second Vercel project builds the same code and sends nothing. */
+export const isMainBuild = (env) => env.VERCEL_ENV === "production" && [SITE_URL, SITE_URL.replace("//www.", "//")].includes(`https://${env.VERCEL_PROJECT_PRODUCTION_URL}`);
+
+if (process.argv[1]?.endsWith("indexnow.mjs") && isMainBuild(process.env)) {
+  const result = await send().catch((e) => ({ sent: [], answer: "Failed", why: String(e.message).slice(0, 300) }));
+  writeFileSync("public/indexnow.json", JSON.stringify({ at: new Date().toISOString(), ...result }, null, 2));
+  console.log(`IndexNow: ${result.sent.length} addresses, answer ${result.answer}`);
+}
