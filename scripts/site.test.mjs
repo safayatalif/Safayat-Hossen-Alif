@@ -33,7 +33,7 @@ test("earlier addresses redirect to the main one, and nothing else does", async 
   const rules = (await config.redirects()).filter((r) => r.has);
   const hit = (host) => rules.some((r) => new RegExp(`^${r.has[0].value}$`).test(host));
   for (const h of OLD_HOSTS) assert.ok(hit(h), h);
-  for (const h of [main, "localhost", "safayat-hossen-alif-git-main-safayatalifs-projects.vercel.app", `x-${OLD_HOSTS[0]}`]) assert.ok(!hit(h), h);
+  for (const h of [main, "safayat.me", "www.safayat.me", "localhost", "safayat-hossen-alif-git-main-safayatalifs-projects.vercel.app", `x-${OLD_HOSTS[0]}`]) assert.ok(!hit(h), h);
   for (const r of rules) assert.equal(r.destination, `${SITE_URL}/:path*`);
 });
 
