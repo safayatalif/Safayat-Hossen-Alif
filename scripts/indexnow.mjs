@@ -3,7 +3,7 @@
 // goes live moments later, and it never stops a build. What it sent last is at /indexnow.json.
 // A change to this file sends every page again.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { SITE_URL } from "../src/data/site-url.mjs";
 
 /** Not a secret: search engines read the same key at /<key>.txt to see that the site itself is asking. */
@@ -55,13 +55,16 @@ const show = (rev, file) => {
   }
 };
 
+async function livePages() {
+  const res = await fetch(`${SITE_URL}/sitemap.xml`, { signal: AbortSignal.timeout(15_000) });
+  return [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+}
+
 async function send() {
   const files = git("diff", "--name-only", "HEAD^1", "HEAD").split("\n").filter(Boolean);
   const all = files.includes("scripts/indexnow.mjs");
   const pages = changedPages(files, (side, f) => show(side === "before" ? "HEAD^1" : "HEAD", f)).map((p) => (p === "/" ? SITE_URL : SITE_URL + p));
-  // the sitemap of the version that was just built, so a new page is in it
-  const known = [...readFileSync(".next/server/app/sitemap.xml.body", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const urlList = all ? known : known.filter((u) => pages.includes(u));
+  const urlList = all ? await livePages() : pages;
   if (!urlList.length) return { sent: [], answer: "No page changed its words" };
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
