@@ -316,21 +316,26 @@ test("without WebGL every service picture gives way to its still, not only the f
 });
 
 test("IndexNow gets the pages whose words changed, and its key is on the site", async () => {
-  const { KEY, changedPages, isMainBuild } = await import("./indexnow.mjs");
+  const { KEY, pageMarks, isMainBuild } = await import("./indexnow.mjs");
   const { SITE_URL } = await import("../src/data/site-url.mjs");
   const build = (VERCEL_ENV, host) => isMainBuild({ VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL: host });
   assert.ok(build("production", new URL(SITE_URL).host) && build("production", "safayat.me"));
   for (const [env, host] of [["preview", "safayat.me"], ["production", "safayathossenalif.me"], ["production", undefined], [undefined, undefined]]) assert.ok(!build(env, host), `${env} ${host}`);
   assert.equal(read(`public/${KEY}.txt`), KEY);
   const [a, b] = postSlugs, p = projectSlugs.at(-1);
-  const now = { "src/data/posts.ts": posts, "src/data/projects.ts": projects, "src/data/details.ts": read("src/data/details.ts") };
-  const cut = (text, slug) => text.replace(new RegExp(`(slug: "${slug}",\\n)`), "$1    was: 1,\n");
-  const before = { ...now, "src/data/posts.ts": cut(posts, a), "src/data/projects.ts": cut(projects, p) };
-  const pages = (files) => changedPages(files, (side, f) => (side === "before" ? before : now)[f]).sort();
-  assert.deepEqual(pages(["src/data/posts.ts"]), ["/blog", `/blog/${a}`]);
-  assert.deepEqual(pages(["src/data/projects.ts", "src/data/details.ts"]), ["/projects", `/projects/${p}`]);
-  assert.deepEqual(pages([`src/content/blog/${b}.ts`, "src/app/page.tsx"]), ["/", "/blog", `/blog/${b}`]);
-  assert.deepEqual(pages(["src/app/globals.css", "src/components/Nav.tsx", "README.md"]), []);
-  // a new article and a new project are found too
-  assert.deepEqual(changedPages(["src/data/details.ts"], (side) => (side === "before" ? "" : now["src/data/details.ts"])).length, projectSlugs.length + 1);
+  const folders = readdirSync(`${root}src/app`).filter((d) => existsSync(`${root}src/app/${d}/page.tsx`));
+  const now = pageMarks(read, folders);
+  // the same pages as the sitemap
+  const { NAV } = await import("../src/data/site.ts").catch(() => ({}));
+  const top = NAV ? NAV.map((n) => n.href) : all(read("src/data/site.ts").match(/NAV[^=]*= \[([\s\S]*?)\];/)[1], /href: "([^"]+)"/g);
+  assert.deepEqual(Object.keys(now).sort(), [...top, "/privacy", ...postSlugs.map((s) => `/blog/${s}`), ...projectSlugs.map((s) => `/projects/${s}`)].sort());
+  const news = (file, change) => {
+    const then = pageMarks((f) => (f === file ? change(read(f)) : read(f)), folders);
+    return Object.keys(now).filter((k) => now[k] !== then[k]).sort();
+  };
+  const touch = (slug) => (text) => text.replace(`slug: "${slug}",\n`, `$&    was: 1,\n`);
+  assert.deepEqual(news("src/data/posts.ts", touch(a)), ["/blog", `/blog/${a}`]);
+  assert.deepEqual(news("src/data/projects.ts", touch(p)), ["/projects", `/projects/${p}`]);
+  assert.deepEqual(news(`src/content/blog/${b}.ts`, (t) => `${t} `), [`/blog/${b}`]);
+  assert.deepEqual(news("src/data/details.ts", (t) => t.replace(/^ {2}gigaverse: \{$/m, "$&\n    was: 1,")), ["/projects/gigaverse"]);
 });
