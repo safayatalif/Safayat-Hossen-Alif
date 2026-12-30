@@ -153,7 +153,6 @@ export default function HomePage() {
                     <Link className="srow" href={`/services#${g.id}`}>
                       <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
                       <h3 className="srow-t">{g.name}</h3>
-                      <p className="srow-d">{g.desc}</p>
                       <span className="srow-art"><Stage3D kind={g.scene} mini /></span>
                       <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
                     </Link>

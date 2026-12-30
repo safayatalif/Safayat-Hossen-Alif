@@ -37,7 +37,7 @@ ${EDUCATION.map((e) => `- ${e.title}, ${e.sub} (${e.stage})`).join("\n")}
 
 ## Services
 
-${SERVICE_MAP.map((g) => `### ${g.name}\n\n${g.items.map((s) => link(s.title, `/services#${s.id}`, s.desc)).join("\n")}`).join("\n\n")}
+${SERVICE_MAP.map((g) => `### ${g.name}\n\n${g.items.map((s) => link(s.title, `/services#${s.id}`, `${s.desc} (${s.points.join(", ")})`)).join("\n")}`).join("\n\n")}
 
 ## Projects
 

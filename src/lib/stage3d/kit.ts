@@ -16,15 +16,10 @@ export type Skin = { c: V3; rough?: number; metal?: number; glow?: number; coat?
 /** materials: a colour in, a real surface out */
 export const glazed = (c: V3): Skin => ({ c, rough: 0.42, coat: 0.9 });
 export const matte = (c: V3): Skin => ({ c, rough: 0.72 });
-export const stone = (c: V3): Skin => ({ c, rough: 0.86, grain: 2 });
 export const rubber = (c: V3): Skin => ({ c, rough: 0.58 });
 export const lamp = (c: V3): Skin => ({ c, rough: 0.3, glow: 1 });
 export const glass = (c: V3, clear = 0.72): Skin => ({ c, rough: 0.05, clear });
 export const STEEL: Skin = { c: [0.62, 0.63, 0.64], rough: 0.27, metal: 1, grain: 3 };
-export const CHROME: Skin = { c: [0.78, 0.79, 0.8], rough: 0.1, metal: 1 };
-export const BRASS: Skin = { c: [0.95, 0.6, 0.2], rough: 0.24, metal: 1 };
-export const WOOD: Skin = { c: hex("#9A7550"), rough: 0.5, grain: 1, coat: 0.25 };
-export const PAPER: Skin = { c: [0.86, 0.855, 0.83], rough: 0.8, grain: 2 };
 
 export type Pic = [w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number, c: Css) => void];
 export type Rects = Record<string, [number, number, number, number]>;

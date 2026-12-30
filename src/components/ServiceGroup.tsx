@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SERVICE_MAP } from "@/data/site";
+import { Reveal } from "./Reveal";
 import { ServiceProof, type Proof } from "./ServiceProof";
 import { Stage3D } from "./Stage3D";
 
 type Group = Omit<(typeof SERVICE_MAP)[number], "items"> & { items: (Omit<(typeof SERVICE_MAP)[number]["items"][number], "proof"> & { proof: Proof })[] };
 
 /** One group of services: the list scrolls, the 3D picture stays in view and changes to the service being read. */
-export function ServiceGroup({ g, n }: { g: Group; n: number }) {
+export function ServiceGroup({ g }: { g: Group }) {
   const [on, setOn] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
@@ -41,14 +42,13 @@ export function ServiceGroup({ g, n }: { g: Group; n: number }) {
   }, []);
 
   return (
-    <section className={`sv${n % 2 ? "" : " flip"}`} id={g.id} aria-labelledby={`${g.id}-t`}>
+    <section className="sv" id={g.id} aria-labelledby={`${g.id}-t`}>
       {g.was?.map((id) => <span key={id} id={id} className="sv-was" />)}
       <div className="wrap">
-        <header className="sv-head">
-          <p className="sv-name"><span>{String(n).padStart(2, "0")}</span>{g.name}</p>
+        <Reveal>
+          <div className="eyebrow">{g.name}</div>
           <h2 className="sec-title" id={`${g.id}-t`}>{g.title}</h2>
-          <p className="sv-lead">{g.desc}</p>
-        </header>
+        </Reveal>
         <div className="sv-body">
           <div className="sv-stage"><Stage3D kind={g.items[on].scene} /></div>
           <ol className="sv-list" ref={list}>
@@ -56,7 +56,6 @@ export function ServiceGroup({ g, n }: { g: Group; n: number }) {
               <li key={s.id} id={s.id} className={i === on ? "on" : undefined} onPointerEnter={(e) => e.pointerType === "mouse" && window.innerWidth > 900 && setOn(i)}>
                 <h3>{s.title}</h3>
                 <p className="sv-d">{s.desc}</p>
-                <ul className="sv-pts">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 <ServiceProof items={s.proof} />
               </li>
             ))}

@@ -37,7 +37,7 @@ export default function ServicesPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
               <h1 className="ph-title">What I can build for you</h1>
-              <p className="ph-desc">Pick the job you need done. Most services link to a project that shows the work.</p>
+              <p className="ph-desc">Pick the job you need done.</p>
             </Reveal>
             <nav className="sv-map" aria-label="Groups of services">
               {GROUPS.map((g, i) => (
@@ -51,7 +51,7 @@ export default function ServicesPage() {
           </div>
         </header>
 
-        {GROUPS.map((g, i) => <ServiceGroup key={g.id} g={g} n={i + 1} />)}
+        {GROUPS.map((g) => <ServiceGroup key={g.id} g={g} />)}
 
         <section className="sec">
           <div className="wrap">
