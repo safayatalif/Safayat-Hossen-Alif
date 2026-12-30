@@ -17,8 +17,6 @@ export type Layout = {
   left: number;
   right: number;
   vh: number;
-  /** a loop in every other gap; left out where a 3D object stands there */
-  loops?: boolean;
 };
 
 /** down one gutter with a light sway; it always leaves and arrives straight down */
@@ -32,7 +30,7 @@ const down = (x: number, y0: number, y1: number, sway: number): Cubic[] => {
   });
 };
 
-/** across the page in the gap between two sections, if asked with a loop in the middle */
+/** across the page in the gap between two sections, every other time with a loop in the middle */
 const cross = (x0: number, x1: number, y: number, r: number, loop: boolean): Cubic[] => {
   const dir = x1 > x0 ? 1 : -1, w = Math.abs(x1 - x0), m = (x0 + x1) / 2;
   const rx = Math.min(w * 0.2, r * 2.4); // how wide the two corners are
@@ -69,7 +67,7 @@ export function buildFlight(L: Layout): Segment[] {
   L.gaps.forEach((g, i) => {
     const y0 = Math.max(g.y - g.r, y), k0 = Math.max(g.y - hold, key), k1 = Math.max(g.y + hold, k0 + 1);
     out.push({ curves: down(at, y, y0, sway), keys: [key, k0] });
-    out.push({ curves: cross(at, x(g.to), g.y, g.r, !!L.loops && i % 2 === 0), keys: [k0, k1] });
+    out.push({ curves: cross(at, x(g.to), g.y, g.r, i % 2 === 0), keys: [k0, k1] });
     at = x(g.to); y = g.y + g.r; key = k1;
   });
 

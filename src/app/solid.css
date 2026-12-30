@@ -1,0 +1,97 @@
+/* Depth. Scenes drawn in 3D lie on a canvas over (or under) the drawing they come from; the drawing stays where 3D can't run.
+   Everything has the same build: pale faces, an edge in the ink of the theme on the top and left, a soft shadow to the lower right. */
+:root{
+  --rim:color-mix(in srgb,var(--ink) 74%,var(--paper));
+  --slab-s:-1px -1px 0 var(--rim),-2px -2px 0 var(--rim),-3px -3px 0 var(--rim);
+  --slab:-1px -1px 0 var(--rim),-2px -2px 0 var(--rim),-3px -3px 0 var(--rim),-4px -4px 0 var(--rim),-5px -5px 0 var(--rim),-6px -6px 0 var(--rim),-7px -7px 0 var(--rim),-8px -8px 0 var(--rim);
+  --drop-s:5px 9px 12px -4px color-mix(in srgb,var(--ink) 34%,transparent);
+  --drop:14px 28px 40px -14px color-mix(in srgb,var(--ink) 42%,transparent);
+}
+.g3{position:relative}
+.g3c{position:absolute;left:-7%;top:-7%;width:114%;height:114%;opacity:0;transition:opacity .35s;pointer-events:none}
+.solid>.g3c{opacity:1}
+.g3>svg{position:relative}
+.g3.solid svg :is(path,rect,circle,ellipse){visibility:hidden}
+
+/* the drawings: the wrapper takes the size the drawing had */
+.cw-pic>.g3:not(.cw-lap){width:100%;max-width:340px;margin-bottom:-2px}
+.cw-pic>.cw-lap{position:absolute}
+.cw-lap>.g3c{left:-10%;top:-14%;width:120%;height:134%}
+.sp-s>.g3,.mt-see>.g3{margin:0 auto}
+.mt-see>.g3{max-width:390px}
+.xp-h .g3{max-width:290px;margin:0 auto}
+.xp-h .g3 .art{max-width:none}
+.xp-solid{max-width:900px;margin:40px auto 0}
+.xp-solid .xp-graph{margin-top:0}
+@media (max-width:900px){.mt-see>.g3{max-width:300px}}
+@media (max-width:760px){.sp-s>.g3{max-width:430px}}
+@media (max-width:620px){.xp-h .g3{max-width:240px}}
+
+/* rings: behind the photo, on the About page, and the lines of the globe */
+.h3d-orbits>.g3c{left:calc(-300px*var(--s));top:calc(-210px*var(--s));width:calc(600px*var(--s));height:calc(420px*var(--s))}
+.ab-rings{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ab-rings>.g3c{left:-18%;top:-4%;width:136%;height:104%}
+.ts-core>.g3c{left:-7%;top:-7%;width:114%;height:114%}
+.solid>:is(.ob,.ab-orbit){visibility:hidden}
+.ts-core.solid{border-color:transparent}
+.ts-core.solid::before,.ts-core.solid::after{display:none}
+
+/* the paper plane */
+.flight>canvas{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s ease;will-change:transform}
+.flight.gl>canvas{opacity:1}
+.flight.gl>canvas.landed{opacity:0;transition-duration:.25s}
+.flight.gl .fl-plane{display:none}
+
+/* work process: coins on a rail, the icons turn with them */
+.ship-graph>.g3c{z-index:0}
+.ship .ship-graph.solid .ship-node{background:none;border-color:transparent;transform:none}
+.ship .ship-graph.solid .ship-node::after{display:none}
+.ship .ship-graph.solid .ship-node svg{transform:perspective(300px) rotateX(var(--turn,0deg)) scale(var(--big,1))}
+.ship-graph.solid :is(.ship-rail,.ship-fork){visibility:hidden}
+
+/* core stack: slabs with a block under each logo */
+.iso-lift>.g3c{left:-20%;top:-42%;width:140%;height:190%}
+.iso-row .iso-lift.solid .iso-plate{background:none;border-color:transparent;box-shadow:none}
+.iso-row .iso-lift.solid .iso-t{background:none}
+.iso-row .iso-lift.solid .tlogo{animation:none;transform:translateZ(var(--z,4px))}
+
+/* contact: the envelope */
+.mailscene>.g3c{left:-6%;top:-20px;width:112%;height:calc(100% + 40px)}
+.mailscene.solid>:is(.ms-stage,.ms-shadow){visibility:hidden}
+
+/* footer: the name on its line */
+.fx-name{position:relative}
+.fx-giant span{display:inline-block}
+.fx-name canvas{position:absolute;left:-2%;top:-42%;width:104%;height:184%;opacity:0;transition:opacity .3s;pointer-events:none}
+.fx-name.on canvas{opacity:1}
+.fx-name.on .fx-giant{opacity:0}
+
+/* flat pieces of the page get the same edge */
+.ls-win{--e:clamp(-1,calc(var(--side)*6 - 1),1)}
+.ls-frame{box-shadow:calc(var(--e)*2px) -1px 0 var(--rim),calc(var(--e)*4px) -2px 0 var(--rim),calc(var(--e)*6px) -3px 0 var(--rim),calc(var(--e)*8px) -4px 0 var(--rim),calc(var(--e)*10px) -5px 0 var(--rim)}
+.pj-win.pj-win.pj-win{box-shadow:var(--slab),var(--drop)}
+.pj-next-pic .pj-win.pj-win.pj-win{box-shadow:-2px -1px 0 var(--rim),-4px -2px 0 var(--rim),-6px -3px 0 var(--rim),-8px -4px 0 var(--rim),-10px -5px 0 var(--rim),var(--drop)}
+.vd-c{box-shadow:var(--slab-s),-4px -4px 0 var(--rim),-5px -5px 0 var(--rim),var(--drop)}
+.vd-c:is([data-p="3"],[data-p="4"]){box-shadow:none}
+.pj-way+.pj-rider.pj-rider{box-shadow:var(--slab-s),var(--drop-s)}
+li>.pj-stop.pj-stop{box-shadow:var(--slab-s),-4px -4px 0 var(--rim),var(--drop-s)}
+.xp-dot,.ab-xp-dot{box-shadow:-1px -1px 0 var(--ac),-2px -2px 0 var(--ac),-3px -3px 0 var(--ac),var(--drop-s)}
+.xp-logo{border-color:var(--rim);box-shadow:var(--slab-s),-4px -4px 0 var(--rim),-5px -5px 0 var(--rim),var(--drop)}
+.ab-tag{box-shadow:var(--slab-s),var(--drop-s)}
+.ts-list .tlogo,.ts-item .tlogo{box-shadow:var(--slab-s),var(--drop-s)}
+.ts-list .on .tlogo{box-shadow:var(--slab-s),-4px -4px 0 var(--rim),-5px -5px 0 var(--rim),10px 20px 20px -8px color-mix(in srgb,var(--ink) 50%,transparent)}
+/* blog covers: the layers lie flat, so their edge shows towards the reader */
+.cover-art .ca-layer,.cover-art .ca-top{--c:color-mix(in srgb,var(--ac) 62%,var(--ink));box-shadow:-1px 1px 0 var(--c),-2px 2px 0 var(--c),-3px 3px 0 var(--c),-4px 4px 0 var(--c),-5px 5px 0 var(--c),-6px 6px 0 var(--c),-22px 22px 26px -10px color-mix(in srgb,var(--ink) 40%,transparent)}
+.cover-art .ca-layer{background:color-mix(in srgb,var(--card) 90%,var(--tint));border-color:var(--c)}
+.cover-art.v1 .ca-layer,.cover-art.v1 .ca-top{box-shadow:1px 1px 0 var(--c),2px 2px 0 var(--c),3px 3px 0 var(--c),4px 4px 0 var(--c),5px 5px 0 var(--c),6px 6px 0 var(--c),22px 22px 26px -10px color-mix(in srgb,var(--ink) 40%,transparent)}
+
+/* words: one scale and one weight for each level on every page */
+.sec-title.sec-title{font-weight:700}
+.ph-title.ph-title,.ct-title.ct-title{font-size:clamp(32px,4.6vw,56px);line-height:1.08;letter-spacing:-.04em}
+.eyebrow{font-weight:700}
+main :is(h3,.ts-h,.post-t,.srow-t,.ab-drv-c h3,.ship-step h3,.cw li>span){font-weight:700}
+main :is(.sec-desc,.ph-desc,.ct-desc,.lead,.tb-copy p,.cw-side p){font-size:17px;line-height:1.6;font-weight:500;max-width:56ch}
+main :is(.srow-d,.ship-step p,.ab-drv-c p,.xp-h p,.sp-s p,.fz-desc,.post-x,.xp-txt li,.pj-idea-i p,.ts-list p){font-weight:500}
+main .ph-desc.ph-desc,main .ct-desc.ct-desc{margin-top:18px}
+.prose .lead{font-weight:400;max-width:none}
+@media (max-width:620px){main :is(.sec-desc,.ph-desc,.ct-desc,.lead,.tb-copy p,.cw-side p){font-size:16px}}

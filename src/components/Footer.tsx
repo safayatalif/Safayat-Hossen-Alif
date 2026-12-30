@@ -12,7 +12,7 @@ const MENUS = [
   { title: "Work", links: NAV.slice(4) },
 ];
 
-/** The main action, the menus, then brand, socials and theme, the name in solid letters and the small print. */
+/** The main action, the menus, then brand, socials and theme, the name in outline and the small print. */
 export function Footer() {
   return (
     <footer className="fx">
@@ -74,9 +74,7 @@ export function Footer() {
             <ThemeSwitcher />
           </div>
         </div>
-      </div>
-      <NameStage />
-      <div className="wrap">
+        <NameStage />
         <div className="fx-legal">
           <span>© 2026 {SITE.name}.<span className="fx-role"> {SITE.role}.</span></span>
           <Link href="/privacy">Privacy</Link>

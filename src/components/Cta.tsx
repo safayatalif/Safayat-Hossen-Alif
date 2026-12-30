@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "./icons";
 import { SITE } from "@/data/site";
 import { Reveal } from "./Reveal";
+import { Solid } from "./Solid";
 import { Toon } from "./Toon";
 
 /** Your letter lands in the box and the flag goes up. */
@@ -47,7 +48,7 @@ const Site = () => (
 /** Closing call to action: the ask on top, and under it what happens next, on one street with the cartoon in the middle. */
 export function Cta({
   title = "Have a project in mind?",
-  text = "I'm available for SaaS products, business systems and AI automation.",
+  text = "SaaS products, business systems and AI automation.",
 }: {
   title?: string;
   text?: string;
@@ -75,7 +76,7 @@ export function Cta({
         <Reveal>
           <ol className="cw">
             <li>
-              <div className="cw-pic"><Letter /></div>
+              <div className="cw-pic"><Solid kind="mail"><Letter /></Solid></div>
               <span>You send the idea</span>
             </li>
             <li className="cw-me">
@@ -85,16 +86,16 @@ export function Cta({
                   <circle className="cw-rays" cx="100" cy="100" r="94" />
                 </svg>
                 <Toon pose="wave" className="cta-toon" />
-                <svg className="art cw-lap" viewBox="0 0 220 110" aria-hidden="true">
+                <Solid kind="laptop" className="cw-lap"><svg className="art" viewBox="0 0 220 110" aria-hidden="true">
                   <rect className="dk" x="40" y="6" width="140" height="92" rx="9" />
                   <path className="tick" d="M98 40 L84 52 L98 64 M122 40 L136 52 L122 64" />
                   <path className="c" d="M22 98 H198 L206 109 H14 Z" />
-                </svg>
+                </svg></Solid>
               </div>
               <span>I plan it and build it</span>
             </li>
             <li>
-              <div className="cw-pic"><Site /></div>
+              <div className="cw-pic"><Solid kind="site"><Site /></Solid></div>
               <span>It goes live</span>
             </li>
           </ol>

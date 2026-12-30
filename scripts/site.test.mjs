@@ -213,32 +213,34 @@ test("search engines and AI assistants get the feed, the site map for them and t
   for (const d of all(posts, /^ {4}published: "([^"]+)"/gm)) assert.match(d, /^20\d\d-\d\d(-\d\d)?$/);
 });
 
-test("the 3D scenes hold together: closed name, seven objects, nothing outside the picture", async () => {
+test("the 3D scenes hold together: the name on one line and inside its picture, drawings with their holes filled", async () => {
   // these files import each other without an ending, as the site's build allows
   const { registerHooks } = await import("node:module");
   registerHooks({ resolve: (s, c, next) => (s.startsWith("./") && c.parentURL?.includes("/src/lib/gl/") ? next(`${s}.ts`, c) : next(s, c)) });
   const { NameScene } = await import("../src/lib/gl/name-scene.ts");
-  const { Journey } = await import("../src/lib/gl/journey.ts");
   const { mul } = await import("../src/lib/gl/math.ts");
-  for (const [layout, aspect] of [["wide", 3.4], ["wide", 4.4], ["tall", 1.5]]) {
-    const s = new NameScene(layout);
-    s.step(0, 9, aspect);
-    assert.ok(s.frame.parts.slice(0, 17).every((p) => p.hidden), "letters start out of sight");
+  for (const aspect of [6, 8.4]) {
+    const s = new NameScene();
     s.step(1, 9, aspect);
-    assert.equal(s.frame.parts.filter((p) => !p.hidden).length, 19); // 17 letters, the dot, the plane
+    assert.equal(s.frame.parts.length, 17);
+    assert.equal(new Set(s.frame.parts.map((p) => p.m[14].toFixed(3))).size, 1, "one line");
     const vp = mul(s.frame.proj, s.frame.view);
     for (const { mesh, m } of s.frame.parts) {
       const a = mul(vp, m);
       for (let i = 0; i < mesh.v.length; i += 7) {
         const [x, y, z] = mesh.v.slice(i, i + 3), w = a[3] * x + a[7] * y + a[11] * z + a[15];
-        assert.ok(Math.abs((a[0] * x + a[4] * y + a[8] * z + a[12]) / w) < 1 && Math.abs((a[1] * x + a[5] * y + a[9] * z + a[13]) / w) < 1, `${layout} ${aspect}: cut off`);
+        assert.ok(Math.abs((a[0] * x + a[4] * y + a[8] * z + a[12]) / w) < 1 && Math.abs((a[1] * x + a[5] * y + a[9] * z + a[13]) / w) < 1, `${aspect}: cut off`);
       }
     }
   }
-  const j = new Journey();
-  let made = 0;
-  while (j.prepare()) made++;
-  assert.equal(made, 7);
+  const { readPath, triangles, area } = await import("../src/lib/gl/svg-shape.ts");
+  // arc flags may be written without spaces, and a shape cut into triangles keeps its size
+  assert.deepEqual(readPath("M0 0a5 5 0 0110 0V8H0Z")[0].pts.at(-1).map(Math.round), [0, 8]);
+  const cloud = readPath("M52 32 A11 11 0 0 1 56 11 A16 16 0 0 1 86 8 A14 14 0 0 1 98 32 Z")[0].pts.map(([x, y]) => [x, -y]);
+  const rim = area(cloud) < 0 ? [...cloud].reverse() : cloud, cut = triangles(rim);
+  let sum = 0;
+  for (let i = 0; i < cut.length; i += 3) sum += area([rim[cut[i]], rim[cut[i + 1]], rim[cut[i + 2]]]);
+  assert.ok(Math.abs(sum - area(rim)) < 0.5);
 });
 
 test("articles and projects open as Markdown, and pages still open as pages", async () => {

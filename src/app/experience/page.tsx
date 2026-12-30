@@ -14,6 +14,7 @@ import { Scene, type SceneKind } from "@/components/Scene";
 import { CV_URL } from "@/data/cv";
 import { EXPERIENCE, CERTS, VENTURES } from "@/data/site";
 import { getProject } from "@/data/projects";
+import { Solid } from "@/components/Solid";
 import { StudyPath } from "@/components/StudyPath";
 import { VentureDeck } from "@/components/VentureDeck";
 import { ProjectRoute } from "@/components/ProjectParts";
@@ -26,17 +27,17 @@ export const metadata: Metadata = pageMeta({ ...PAGE_META.experience, path: "/ex
 const ART: SceneKind[] = ["agent", "code", "hospital"];
 
 const HIGHLIGHTS: { art: StatKind; n: string; t: string }[] = [
-  { art: "lead", n: "L2 → Lead", t: "Promoted to Lead Software Engineer at Gigabit" },
-  { art: "hospital", n: String(H360_MODULES), t: "Modules of the H360 hospital ERP I worked on" },
-  { art: "reviews", n: "100%", t: "Pull requests reviewed for the team I lead" },
+  { art: "lead", n: "L2 → Lead", t: "Promoted to Lead at Gigabit" },
+  { art: "hospital", n: String(H360_MODULES), t: "H360 hospital ERP modules I worked on" },
+  { art: "reviews", n: "100%", t: "Pull requests reviewed in my team" },
 ];
 
 const HOSPITAL: Step[] = [
-  { icon: "chat", t: "Requirements", d: "I talked to the hospital and wrote down what each department needed." },
-  { icon: "code", t: "Development", d: "I developed and improved modules in Laravel and Oracle." },
-  { icon: "building", t: "Rollout", d: "I set the system up at the hospital and connected its departments." },
-  { icon: "users", t: "Training", d: "I trained the staff who use it every day." },
-  { icon: "wrench", t: "IT services", d: "I took care of the IT work that came up during the switch." },
+  { icon: "chat", t: "Requirements", d: "I wrote down what each department needed." },
+  { icon: "code", t: "Development", d: "Modules in Laravel and Oracle." },
+  { icon: "building", t: "Rollout", d: "System set up, departments connected." },
+  { icon: "users", t: "Training", d: "For the staff who use it every day." },
+  { icon: "wrench", t: "IT services", d: "IT work during the switch." },
 ];
 
 const GRAPH = [
@@ -66,13 +67,13 @@ export default function ExperiencePage() {
                   <h1 className="ph-title xp-title">
                     <span>From rollout</span> <span className="ac">to lead</span>
                   </h1>
-                  <p className="ph-desc">3+ years: hospital ERP first, now product work at Gigabit and its sister companies.</p>
+                  <p className="ph-desc">3+ years: hospital ERP first, now products at Gigabit.</p>
                   {CV_URL && <a className="btn btn-primary" style={{ marginTop: 22 }} href={CV_URL} download>Download CV</a>}
                 </div>
               </Reveal>
             </div>
             <Reveal delay={80}>
-              <svg className="xp-graph" viewBox="0 0 660 212" role="img" aria-label="Career path from Implementation Engineer to Software Engineer, Software Engineer L2 and Lead Software Engineer">
+              <Solid className="xp-solid"><svg className="xp-graph" viewBox="0 0 660 212" role="img" aria-label="Career path from Implementation Engineer to Software Engineer, Software Engineer L2 and Lead Software Engineer">
                 <path className="xp-g-base" d="M20 150 H640" />
                 <path className="xp-g-path" d="M20 150 H60 C150 150 150 110 240 110 C330 110 330 70 420 70 C510 70 510 30 600 30 H640" />
                 {GRAPH.map((g, i) => {
@@ -88,7 +89,7 @@ export default function ExperiencePage() {
                     </g>
                   );
                 })}
-              </svg>
+              </svg></Solid>
             </Reveal>
           </div>
         </header>
@@ -137,8 +138,7 @@ export default function ExperiencePage() {
           lead={
             <div className="xp-hosp">
               <p className="sec-desc">
-                I worked on a hospital ERP for about 20 months, in implementation and in software engineering, at multiple hospitals. I did every one of these steps,
-                and I know what each department does with its module, from registration, wards and lab to pharmacy, accounts and HR.
+                About 20 months on a hospital ERP, at multiple hospitals. I did every one of these steps.
               </p>
               <Link className="link-arrow" href="/projects/h360-hospital-erp#inside">See all {H360_MODULES} modules <Icon name="arrowRight" /></Link>
             </div>
@@ -213,7 +213,7 @@ export default function ExperiencePage() {
           </div>
         </section>
 
-        <Cta title="Looking for an engineer?" text="I'm open to engineering roles, product builds and AI automation projects." />
+        <Cta title="Looking for an engineer?" text="Open to engineering roles and product builds." />
       </main>
       <Footer />
     </>

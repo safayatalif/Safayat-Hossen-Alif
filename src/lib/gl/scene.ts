@@ -1,4 +1,4 @@
-import { lookAt, mat, mul, norm, ortho, type Mat4, type V3 } from "./math";
+import { frustum, lookAt, mat, mul, norm, ortho, type Mat4, type V3 } from "./math";
 import { Mesh } from "./mesh";
 
 /** one rigid piece: move it by writing to `m` */
@@ -36,3 +36,29 @@ export function orbit(to: V3, dist: number, turn: number, high: number, fov: num
   const n = dist * 0.1, t = n * Math.tan(fov / 2);
   return { eye, view: lookAt(eye, to), n, f: dist * 4, t, r: t * aspect };
 }
+
+/** a piece of the page in CSS pixels: left, top, width, height */
+export type Rect = { l: number; t: number; w: number; h: number };
+
+/**
+ * A camera for scenes that lie on the page: at depth 0 a unit is a CSS pixel (x to the right, y up, so page y is -y),
+ * and z comes out of the page. (cx, cy) is the point the reader looks at, D how far away the reader is.
+ */
+export function onPage(f: Frame, r: Rect, cx: number, cy: number, D: number, deep = 600) {
+  const q = 0.42;
+  f.eye = [cx, -cy, D];
+  f.view = lookAt(f.eye, [cx, -cy, 0]);
+  f.proj = frustum((r.l - cx) * q, (r.l + r.w - cx) * q, (cy - r.t - r.h) * q, (cy - r.t) * q, D * q, D + deep);
+}
+
+/** what a scene on the page can do; `step` moves it on and says whether it has to be drawn again */
+export type Model = {
+  frame: Frame;
+  /** t in seconds; look: where the mouse is, -1 to 1 both ways. `still`: no movement wanted, show the finished picture. */
+  step: (t: number, dt: number, look: readonly [number, number], still: boolean) => boolean;
+};
+
+/** a scene that is not looked at yet */
+export const blank = (o: Partial<Frame> = {}): Frame => ({
+  parts: [], floors: [], view: mat(), proj: mat(), eye: [0, 0, 1], key: [-0.5, 0.8, 1], up: [0, 1, 0], front: [0, 0, 1], around: { at: [0, 0, 0], r: 1 }, ...o,
+});

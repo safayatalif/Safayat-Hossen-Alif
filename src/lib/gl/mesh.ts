@@ -164,8 +164,8 @@ export class Mesh {
     return this;
   }
 
-  /** a flat outline given thickness along z, with a rounded edge on both faces. Outer rings run anticlockwise, holes clockwise. */
-  extrude(rings: readonly (readonly P2[])[], tris: readonly number[], depth: number, bevel = 0.03, steps = 3) {
+  /** a flat outline given thickness along z, with a rounded edge on both faces; `face` is the material of the two flat sides. `only` makes just those, or just the edge. Outer rings run anticlockwise, holes clockwise. */
+  extrude(rings: readonly (readonly P2[])[], tris: readonly number[], depth: number, bevel = 0.03, steps = 3, face?: Slot, only?: "cap" | "rim") {
     const D = depth / 2;
     const cap: P2[] = [];
     for (const ring of rings) {
@@ -182,6 +182,7 @@ export class Mesh {
       });
       const inset = (k: number, by: number): P2 => [ring[k][0] - mid[k].d[0] * mid[k].far * by, ring[k][1] - mid[k].d[1] * mid[k].far * by];
       ring.forEach((_, k) => cap.push(inset(k, bevel)));
+      if (only === "cap") continue;
       // from the front face round the edge, down the side, round the back edge
       const prof: { by: number; z: number; o: number; f: number }[] = [];
       for (let s = 0; s <= steps; s++) {
@@ -203,6 +204,8 @@ export class Mesh {
         }
       }
     }
+    if (only === "rim") return this;
+    if (face) this.use(face);
     for (const sg of [1, -1]) {
       const base = this.v.length / 7;
       for (const p of cap) this.put([p[0], p[1], sg * D], [0, 0, sg]);
@@ -214,6 +217,12 @@ export class Mesh {
       }
     }
     return this;
+  }
+
+  /** a filled shape without dents (its rim runs anticlockwise), given thickness along z */
+  plate(rim: readonly P2[], depth: number, bevel = 0.03, face?: Slot) {
+    const tris = rim.slice(2).flatMap((_, k) => [0, k + 1, k + 2]);
+    return this.extrude([rim], tris, depth, bevel, 3, face);
   }
 
   /** a disc with any rim and a round hole, both walked with the same number of points: gears, washers */

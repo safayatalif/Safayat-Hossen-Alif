@@ -27,7 +27,7 @@ export default function TechPage() {
               <Reveal>
                 <div className="eyebrow" style={{ marginTop: 22 }}>Tech stack</div>
                 <h1 className="ph-title">Tools I build with</h1>
-                <p className="ph-desc">{TECH.length} languages, frameworks and tools I have worked with. Move over the sphere to steer it.</p>
+                <p className="ph-desc">{TECH.length} languages, frameworks and tools I have worked with.</p>
               </Reveal>
               <Reveal delay={80}>
                 <TechSphere />
@@ -40,7 +40,7 @@ export default function TechPage() {
             <TechStations />
           </div>
         </section>
-        <Reveal><Cta title="Need this stack on your product?" text="I'm available for SaaS products, portals and real-time features." /></Reveal>
+        <Reveal><Cta title="Need this stack on your product?" text="SaaS products, portals and real-time features." /></Reveal>
       </main>
       <Footer />
     </>

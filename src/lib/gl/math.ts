@@ -69,3 +69,10 @@ export const ease = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
+/** the CSS timing curve cubic-bezier(a, b, c, d) at time t */
+export const bezier = (a: number, b: number, c: number, d: number, t: number) => {
+  const at = (p: number, q: number, u: number) => 3 * p * u * (1 - u) ** 2 + 3 * q * u * u * (1 - u) + u ** 3;
+  let lo = 0, hi = 1;
+  for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (at(a, c, m) < t) lo = m; else hi = m; }
+  return at(b, d, (lo + hi) / 2);
+};

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Department } from "@/data/h360";
 import { Icon } from "./icons";
+import { Solid } from "./Solid";
 
 const FLOOR = 48, GROUND = 418, LEFT = 34, WIDE = 196;
 const v = (o: Record<string, string | number>) => o as CSSProperties;
@@ -28,7 +29,7 @@ export function ModuleTower({ items }: { items: Department[] }) {
   return (
     <div className="mt">
       <div className="mt-see">
-        <svg className="art mt-art" viewBox="0 0 320 440" aria-hidden="true">
+        <Solid><svg className="art mt-art" viewBox="0 0 320 440" aria-hidden="true">
           <path className="k" d={`M18 ${GROUND} V384 M300 ${GROUND} V372`} />
           <circle className="leaf" cx="18" cy="370" r="15" /><circle className="leaf" cx="300" cy="355" r="18" />
 
@@ -60,7 +61,7 @@ export function ModuleTower({ items }: { items: Department[] }) {
             <path className="d" d={`M${LEFT + WIDE + 11} ${GROUND - 6} C${LEFT + WIDE + 11} ${GROUND - 24} ${LEFT + WIDE + 29} ${GROUND - 24} ${LEFT + WIDE + 29} ${GROUND - 6} Z`} />
           </g>
           <path className="k" d={`M4 ${GROUND} H316`} />
-        </svg>
+        </svg></Solid>
       </div>
 
       <div className="mt-list" ref={list}>

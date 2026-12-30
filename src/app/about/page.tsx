@@ -11,6 +11,7 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
+import { Rings } from "@/components/Solid";
 import { CoreStack } from "@/components/CoreStack";
 import { H360_MODULES } from "@/data/h360";
 
@@ -23,9 +24,9 @@ export default function AboutPage() {
     { v: "4", l: "Certificates & courses" },
   ];
   const drives = [
-    { kind: "agent" as const, t: "Agents for repetitive work", d: "I build AI agents and automations that answer, sort and follow up. A person still approves anything that is hard to undo." },
-    { kind: "serp" as const, t: "Pages people can find", d: "Search titles, structured data and speed are part of the build, not something added after launch." },
-    { kind: "hospital" as const, t: "Uptime and clear screens", d: "Training hospital staff on their new system taught me that these two matter more than clever code." },
+    { kind: "agent" as const, t: "Agents for repetitive work", d: "They answer, sort and follow up. A person approves what is hard to undo." },
+    { kind: "serp" as const, t: "Pages people can find", d: "Titles, structured data and speed are part of the build." },
+    { kind: "hospital" as const, t: "Uptime and clear screens", d: "Training hospital staff taught me that these beat clever code." },
   ];
   return (
     <>
@@ -43,8 +44,7 @@ export default function AboutPage() {
                     <span>Safayat</span> <span>Hossen</span> <span className="ac">Alif</span>
                   </h1>
                   <p className="lead">
-                    <strong>Software Engineer</strong> in Dhaka. I build AI agents, SaaS products and custom software,
-                    and websites that Google and AI assistants can read.
+                    <strong>Software Engineer</strong> in Dhaka. I build AI agents, SaaS products and custom software.
                   </p>
                   <div className="ab-now">
                     <b>Now</b> Building products at Gigabit and Gigaverse
@@ -57,8 +57,10 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={100}>
                 <div className="ah-photo ab-photo">
-                  <i className="ab-orbit o1" aria-hidden="true" />
-                  <i className="ab-orbit o2" aria-hidden="true" />
+                  <Rings className="ab-rings">
+                    <i className="ab-orbit o1" />
+                    <i className="ab-orbit o2" />
+                  </Rings>
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/profile-about-cut.webp" width={941} height={1290} fetchPriority="high" alt="Portrait of Safayat Hossen Alif, Software Engineer in Dhaka" />
@@ -110,7 +112,7 @@ export default function AboutPage() {
                 <div>
                   <div className="eyebrow">Experience</div>
                   <h2 className="sec-title">From hospital rollouts to product work</h2>
-                  <p className="sec-desc">For about 20 months I worked on hospital software at multiple hospitals: I took requirements, developed modules, rolled the system out, trained the staff and gave IT services. I know every module of a hospital ERP, from registration to HR. Today I lead product delivery.</p>
+                  <p className="sec-desc">About 20 months on hospital software at multiple hospitals, from requirements to training. Today I lead product delivery.</p>
                 </div>
                 <Link className="link-arrow" href="/experience">Full timeline <Icon name="arrowUpRight" /></Link>
               </div>
@@ -152,7 +154,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <Reveal><Cta title="Have something to build?" text="I'm open to engineering roles, freelance projects and collaborations." /></Reveal>
+        <Reveal><Cta title="Have something to build?" text="Open to roles, freelance projects and collaborations." /></Reveal>
       </main>
       <Footer />
     </>
