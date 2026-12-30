@@ -219,6 +219,15 @@ export function Listen() {
     };
   }, [ready, play]);
 
+  // the robot measures the screen again, because on a phone it walks on top of the player
+  const open = state !== "off";
+  useEffect(() => {
+    if (!open) return;
+    const again = () => window.dispatchEvent(new Event("resize"));
+    again();
+    return () => void setTimeout(again);
+  }, [open]);
+
   // the picture moves with the voice
   useEffect(() => {
     const art = btn.current?.closest(".a-art");

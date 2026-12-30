@@ -1,7 +1,12 @@
-import { Fragment, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import Link from "next/link";
 import { plain, type Block } from "@/lib/article";
 import { Explain } from "./explain";
+
+/** Plain words. A date such as 2026-07-28 stays on one line. */
+function Words({ text }: { text: string }) {
+  return <>{text.split(/(\b\d{4}-\d\d-\d\d\b)/).map((w, i) => (i % 2 ? <span key={i} className="nb">{w}</span> : w))}</>;
+}
 
 /** `code`, **bold** and [text](url) inside a line of text */
 export function Rich({ text }: { text: string }) {
@@ -14,12 +19,12 @@ export function Rich({ text }: { text: string }) {
         const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(p);
         if (m) {
           return m[2].startsWith("/") ? (
-            <Link key={i} href={m[2]}>{m[1]}</Link>
+            <Link key={i} href={m[2]}><Words text={m[1]} /></Link>
           ) : (
-            <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+            <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer"><Words text={m[1]} /></a>
           );
         }
-        return <Fragment key={i}>{p}</Fragment>;
+        return <Words key={i} text={p} />;
       })}
     </>
   );
