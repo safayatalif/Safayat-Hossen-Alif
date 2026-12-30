@@ -289,3 +289,19 @@ test("the robot and the article player share one voice", async () => {
     assert.doesNotMatch(read(`src/${f}`), /speechSynthesis\??\.(speak|cancel)|new SpeechSynthesisUtterance/, f);
   }
 });
+
+test("IndexNow gets the pages whose words changed, and its key is on the site", async () => {
+  const { KEY, changedPages } = await import("./indexnow.mjs");
+  assert.equal(read(`public/${KEY}.txt`), KEY);
+  const [a, b] = postSlugs, p = projectSlugs.at(-1);
+  const now = { "src/data/posts.ts": posts, "src/data/projects.ts": projects, "src/data/details.ts": read("src/data/details.ts") };
+  const cut = (text, slug) => text.replace(new RegExp(`(slug: "${slug}",\\n)`), "$1    was: 1,\n");
+  const before = { ...now, "src/data/posts.ts": cut(posts, a), "src/data/projects.ts": cut(projects, p) };
+  const pages = (files) => changedPages(files, (side, f) => (side === "before" ? before : now)[f]).sort();
+  assert.deepEqual(pages(["src/data/posts.ts"]), ["/blog", `/blog/${a}`]);
+  assert.deepEqual(pages(["src/data/projects.ts", "src/data/details.ts"]), ["/projects", `/projects/${p}`]);
+  assert.deepEqual(pages([`src/content/blog/${b}.ts`, "src/app/page.tsx"]), ["/", "/blog", `/blog/${b}`]);
+  assert.deepEqual(pages(["src/app/globals.css", "src/components/Nav.tsx", "README.md"]), []);
+  // a new article and a new project are found too
+  assert.deepEqual(changedPages(["src/data/details.ts"], (side) => (side === "before" ? "" : now["src/data/details.ts"])).length, projectSlugs.length + 1);
+});
