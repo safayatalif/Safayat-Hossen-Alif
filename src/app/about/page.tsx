@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
-import { Scene } from "@/components/Scene";
+import { Stage3D } from "@/components/Stage3D";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
 import { CoreStack } from "@/components/CoreStack";
 import { H360_MODULES } from "@/data/h360";
@@ -90,7 +90,7 @@ export default function AboutPage() {
               {drives.map((d, i) => (
                 <Reveal key={d.t} delay={i * 90}>
                   <li className="ab-drv-i">
-                    <div className="ab-drv-art"><Scene kind={d.kind} /></div>
+                    <div className="ab-drv-art"><Stage3D kind={d.kind} /></div>
                     <div className="ab-drv-c">
                       <span className="ab-drv-n">{String(i + 1).padStart(2, "0")}</span>
                       <h3>{d.t}</h3>
