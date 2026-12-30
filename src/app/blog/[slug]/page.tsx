@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: p.metaDescription,
       path: `/blog/${slug}`,
       image: `post-${slug}`,
+      markdown: true,
       article: { publishedTime: p.published, modifiedTime: p.updated, tags: p.keywords },
     }),
     keywords: p.keywords,

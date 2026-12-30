@@ -15,6 +15,8 @@ export function GET() {
 
 > ${SITE.bio}
 
+The project and article links below open plain Markdown. Without .md, the same address opens the page.
+
 - Role: ${SITE.role}
 - Based in: ${SITE.shortLocation}, working worldwide
 - Contact: ${SITE_URL}/contact
@@ -39,11 +41,11 @@ ${SERVICES_FULL.map((s) => link(s.title, `/services#${s.id}`, s.desc)).join("\n"
 
 ## Projects
 
-${PROJECTS_SORTED.map((p) => link(p.title, `/projects/${p.slug}`, p.excerpt)).join("\n")}
+${PROJECTS_SORTED.map((p) => link(p.title, `/projects/${p.slug}.md`, p.excerpt)).join("\n")}
 
 ## Articles
 
-${POSTS.map((p) => link(p.title, `/blog/${p.slug}`, p.answer)).join("\n")}
+${POSTS.map((p) => link(p.title, `/blog/${p.slug}.md`, p.answer)).join("\n")}
 `;
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
 }
