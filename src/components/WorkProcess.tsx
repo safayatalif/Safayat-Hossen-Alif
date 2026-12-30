@@ -60,7 +60,7 @@ export function WorkProcess() {
             >
               <span className="ship-node" aria-hidden="true"><Icon name={s.icon} /></span>
               <code className="ship-hash">{s.hash}</code>
-              <h4><em>{s.type}:</em> {s.title}</h4>
+              <h3><em>{s.type}:</em> {s.title}</h3>
               <p>{s.desc}</p>
               <span className="ship-st" aria-hidden="true">
                 <b className="q">queued</b>

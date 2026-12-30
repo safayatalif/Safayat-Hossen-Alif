@@ -22,11 +22,11 @@ async function send(mail: Mail, to: string, from: string, replyTo: string, key: 
     body: JSON.stringify({ from, to: [to], reply_to: replyTo, ...mail, headers }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (res.ok) return true;
+  if (res.ok) return 200;
   // the error's name only: the key, the addresses and the visitor's words stay out of the logs
   const why = (await res.json().catch(() => null)) as { name?: string } | null;
   console.error(`contact: Resend answered ${res.status} ${why?.name ?? ""}`);
-  return false;
+  return res.status;
 }
 
 /** Tells the form whether this site can send mail, and hands it the pass a letter needs. */
@@ -48,7 +48,10 @@ export async function POST(req: Request) {
   if (tooMany(ip)) return no("busy", 429);
 
   try {
-    if (!(await send(letterMail(letter, sender), TO, `Portfolio <${FROM}>`, letter.email, letterKey(letter)))) return no("down", 502);
+    const status = await send(letterMail(letter, sender), TO, `Portfolio <${FROM}>`, letter.email, letterKey(letter));
+    // a key or a domain that Resend doesn't accept (yet) is the same as no key: the form opens the visitor's email app
+    if (status === 401 || status === 403) return no("off", 503);
+    if (status !== 200) return no("down", 502);
   } catch (e) {
     console.error(`contact: ${e instanceof Error ? e.name : "failed"}`);
     return no("down", 502);
@@ -56,10 +59,10 @@ export async function POST(req: Request) {
 
   // The letter has arrived. A confirmation that fails, or was already sent to this address today, takes nothing away from that.
   // The changing header makes Resend refuse the second one instead of answering as if it had sent it.
-  const confirmed = await send(confirmMail(letter, sender), letter.email, `${SITE.name} <${FROM}>`, TO, confirmKey(letter.email), {
+  const status = await send(confirmMail(letter, sender), letter.email, `${SITE.name} <${FROM}>`, TO, confirmKey(letter.email), {
     "Auto-Submitted": "auto-replied",
     "X-Auto-Response-Suppress": "All",
     "X-Entity-Ref-ID": crypto.randomUUID(),
-  }).catch(() => false);
-  return Response.json({ ok: true, confirmed });
+  }).catch(() => 0);
+  return Response.json({ ok: true, confirmed: status === 200 });
 }

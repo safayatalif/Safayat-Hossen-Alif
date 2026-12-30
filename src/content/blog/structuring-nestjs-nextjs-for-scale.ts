@@ -24,7 +24,7 @@ The rule that keeps it healthy: apps may import packages, packages never import 
 
 ::draw import-rules
 
-You do not always need two apps. If the only consumer of your API is your own website, Next.js with server actions may be enough. A separate NestJS API makes sense when you have a mobile app or partner API, long-running jobs, webhooks, or business rules that should outlive the frontend.
+You do not always need two apps. If the only consumer of your API is your own website, Next.js with server actions may be enough. A separate NestJS API makes sense when you have a mobile app or partner API, [long-running jobs](/blog/real-time-at-scale-socketio-redis-bullmq), webhooks, or business rules that should outlive the frontend.
 
 ## Group by feature
 

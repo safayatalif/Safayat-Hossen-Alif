@@ -226,7 +226,7 @@ export function Billboard({ items }: { items: SxItem[] }) {
           onPointerCancel={release}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={base} src={items[shown].img} alt="" width={1280} height={800} decoding="async" draggable={false} />
+          <img ref={base} src={items[shown].img} alt={items[shown].alt} width={1280} height={800} decoding="async" draggable={false} />
           {turn && (
             <span className="bl-slats" ref={slats} key={`${turn.to}${turn.dir}`} aria-hidden="true">
               {Array.from({ length: SLATS }, (_, i) => (

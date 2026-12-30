@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import Link from "next/link";
 import { Icon } from "./icons";
 
-export type SxItem = { key: string; href: string; img: string; title: string; sub: string; org?: string; host?: string };
+export type SxItem = { key: string; href: string; img: string; alt: string; title: string; sub: string; org?: string; host?: string };
 export type SxKind = "curve";
 
 /** offset of slide i from the active one, wrapped the shortest way round */
@@ -97,7 +97,7 @@ export function Sx({ kind, items, label, delay = 4800 }: { kind: SxKind; items: 
             >
               <span className="cx-img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={it.img} alt="" loading={a < 3 ? "eager" : "lazy"} draggable={false} />
+                <img src={it.img} alt={it.alt} loading={a < 3 ? "eager" : "lazy"} draggable={false} />
               </span>
               <span className="cx-cap">
                 {it.org && <i className="gb-tag">{it.org}</i>}

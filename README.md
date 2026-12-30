@@ -55,14 +55,18 @@ scripts/          tests, search text check, makers of the share pictures and the
 
 After adding a project or an article, or changing a title, run `python3 scripts/make-og.py` (needs Pillow) to make its share picture.
 
+`/sitemap.xml`, `/feed.xml` (articles as RSS) and `/llms.txt` (a plain map of the site for AI assistants) are built from the same data, so they follow every change by themselves. Every article and project is also there as plain Markdown, at its address with `.md` or when a tool asks for `text/markdown` (`src/lib/markdown.ts`, rewrites in `next.config.mjs`).
+
 ### Pictures and videos
 
 Put the file in `public/work/` and set it as the project's `cover` or in its `gallery`:
 
 ```ts
-{ kind: "image", src: "/work/h360.webp" }
+{ kind: "image", src: "/work/h360.webp", alt: "H360 dashboard with today's admissions" }
 { kind: "video", src: "/work/h360.mp4" }
 ```
+
+`alt` says what the picture shows, for screen readers and image search. A test fails when a cover has none.
 
 A project without a `src` gets generated cover art. The profile photos are `public/profile-hero.webp` and `public/profile-about-cut.webp`.
 

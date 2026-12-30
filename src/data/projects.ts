@@ -1,4 +1,5 @@
-export type Media = { kind: "image" | "video"; src?: string };
+/** alt: what the picture shows, for people who cannot see it and for image search */
+export type Media = { kind: "image" | "video"; src?: string; alt?: string };
 
 export type Project = {
   slug: string;
@@ -43,7 +44,7 @@ export const PROJECTS: Project[] = [
     role: "Full-stack engineer",
     year: "2026",
     link: "https://gigaverse.global",
-    cover: { kind: "image", src: "/work/gigaverse.webp" },
+    cover: { kind: "image", src: "/work/gigaverse.webp", alt: "Gigaverse home page, “Build at AI speed”, with a business owner standing in a warehouse" },
     overview:
       "A venture studio site that presents each company the studio builds. I added the product pages for the rental, WordPress-care and AI products, and built a small email-signature generator the team uses every day.",
     features: [
@@ -66,7 +67,7 @@ export const PROJECTS: Project[] = [
     role: "Storefront & automation engineer",
     year: "2026",
     link: "https://gigacommerce.co",
-    cover: { kind: "image", src: "/work/giga-commerce.webp" },
+    cover: { kind: "image", src: "/work/giga-commerce.webp", alt: "GigaCommerce home page with a brand agent that sells a stroller inside a chat" },
     overview:
       "GigaCommerce helps online stores get found and bought from inside AI assistants. I work on the storefront and automation side: the admin, the live agent demo and keeping the app secure and up to date.",
     features: [
@@ -89,7 +90,7 @@ export const PROJECTS: Project[] = [
     role: "WordPress engineer",
     year: "2026",
     link: "https://wpministry.co",
-    cover: { kind: "image", src: "/work/wp-ministry.webp" },
+    cover: { kind: "image", src: "/work/wp-ministry.webp", alt: "WP Ministry home page, “WordPress answers, and the people who will fix it for you”" },
     overview:
       "A WordPress maintenance and repair service with a large self-help library. I build the SEO and Search Console error guides, cost guides and the structured data that helps them rank.",
     features: [
@@ -113,7 +114,7 @@ export const PROJECTS: Project[] = [
     role: "Lead engineer",
     year: "2026",
     link: "https://gigarentalsystem.com",
-    cover: { kind: "image", src: "/work/gigarentalsystem.webp" },
+    cover: { kind: "image", src: "/work/gigarentalsystem.webp", alt: "Giga Rental System home page with a sample storefront for bounce houses and water slides" },
     overview:
       "A SaaS that gives each rental company its own branded storefront and back office. Customers check dates, book and pay online; the owner runs inventory, contracts and deliveries from one dashboard. I led the product, writing most of the storefront, booking engine and billing.",
     features: [
@@ -136,7 +137,7 @@ export const PROJECTS: Project[] = [
     role: "Full-stack engineer",
     year: "2026",
     link: "https://gigasourcingbd.com",
-    cover: { kind: "image", src: "/work/gigasourcing.webp" },
+    cover: { kind: "image", src: "/work/gigasourcing.webp", alt: "Giga Sourcing home page with a garment worker at a sewing machine and an order that is 62% done" },
     overview:
       "A public site plus a portal where overseas buyers request quotes and follow orders, and the team runs sales and operations. I worked on the portal, the PDF documents and the translated site.",
     features: [
@@ -159,7 +160,7 @@ export const PROJECTS: Project[] = [
     role: "Full-stack engineer",
     year: "2026",
     link: "https://gigabit.agency",
-    cover: { kind: "image", src: "/work/gigabit.webp" },
+    cover: { kind: "image", src: "/work/gigabit.webp", alt: "Gigabit home page offering software and AI agents at a fixed price" },
     overview:
       "The public site of the studio I work at. I built client-story pages with click-to-play video, an email-signature generator for the team, and parts of an internal team dashboard.",
     features: [
@@ -182,7 +183,7 @@ export const PROJECTS: Project[] = [
     role: "Lead engineer",
     year: "2026",
     link: "https://vectorwiz.com",
-    cover: { kind: "image", src: "/work/vectorwiz.webp" },
+    cover: { kind: "image", src: "/work/vectorwiz.webp", alt: "VectorWiz home page with an upload box that turns a honey label into a hand-drawn vector" },
     overview:
       "A vector-conversion service sold as SaaS. One Next.js codebase runs the marketing site, the customer dashboard, the designer workspace and the back office. I designed the order flow, the credit and subscription billing and the admin CMS.",
     features: [
@@ -206,7 +207,7 @@ export const PROJECTS: Project[] = [
     role: "Technical lead",
     year: "2025 – 2026",
     link: "https://pswenergy.com.au",
-    cover: { kind: "image", src: "/work/pswenergy.webp" },
+    cover: { kind: "image", src: "/work/pswenergy.webp", alt: "PSW Energy home page with two installers carrying a solar panel to a house" },
     overview:
       "PSW Energy installs solar and batteries across Western Australia. I led the customer portal, where every customer follows their installation, sees documents and talks to the team, and worked on the public website.",
     features: [
@@ -230,7 +231,7 @@ export const PROJECTS: Project[] = [
     role: "Lead engineer",
     year: "2026",
     link: "https://perthsolarwarehouse.com.au",
-    cover: { kind: "image", src: "/work/perthsolarwarehouse.webp" },
+    cover: { kind: "image", src: "/work/perthsolarwarehouse.webp", alt: "Perth Solar Warehouse home page with installers and a van in front of a house" },
     overview:
       "Perth Solar Warehouse sells solar, batteries and EV chargers in Western Australia. I led the rebuild so the marketing team edits every page themselves and leads go straight to sales.",
     features: [
@@ -253,7 +254,7 @@ export const PROJECTS: Project[] = [
     role: "Core engineer",
     year: "2026",
     link: "https://topdentistry.co",
-    cover: { kind: "image", src: "/work/topdentistry.webp" },
+    cover: { kind: "image", src: "/work/topdentistry.webp", alt: "Top Dentistry start page where visitors choose the US, the UK or Australia" },
     overview:
       "Top Dentistry serves patients and dental practices in the US, the UK and Australia. I built product features across the web app and its background worker, on one shared typed schema.",
     features: [
@@ -277,7 +278,7 @@ export const PROJECTS: Project[] = [
     role: "Core engineer",
     year: "2026",
     link: "https://formbridge.co",
-    cover: { kind: "image", src: "/work/formbridge.webp" },
+    cover: { kind: "image", src: "/work/formbridge.webp", alt: "FormBridge home page, “Your US company, formed and kept in good standing”" },
     overview:
       "FormBridge helps founders form a US company and keeps it in good standing. AI agents prepare the recurring work and every step they take is logged for review. I worked on onboarding, payments, background jobs and the agent workflows.",
     features: [
@@ -301,7 +302,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "",
     link: "https://rizqarasolution.vercel.app/",
-    cover: { kind: "image", src: "/work/rq-rizqara-solution.webp" },
+    cover: { kind: "image", src: "/work/rq-rizqara-solution.webp", alt: "RizQara Solution sign-in page for shop owners, “Sell faster. Track smarter.”" },
     overview:
       "RizQara Solution gives a shop one place to sell and track: a quick checkout for the counter and a back office for products and sales.",
     features: ["Quick checkout for the counter", "Product and stock tracking", "Sales overview", "Secure staff sign-in"],
@@ -319,7 +320,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "2026",
     link: "https://rsiclub.vercel.app",
-    cover: { kind: "image", src: "/work/rq-rsiclub.webp" },
+    cover: { kind: "image", src: "/work/rq-rsiclub.webp", alt: "RizQara Science & Innovation Club home page, “Empowering Next-Gen Tech Leaders”" },
     overview:
       "The club's website. Students explore programs and projects, follow events and achievements, and join through a member portal.",
     features: ["Programs, projects and events pages", "Member sign-up and dashboard", "Achievements and gallery", "Support and sponsorship section"],
@@ -337,7 +338,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "2026",
     link: "https://rizqararestaurant.vercel.app/",
-    cover: { kind: "image", src: "/work/rq-rizqara-restaurant.webp" },
+    cover: { kind: "image", src: "/work/rq-rizqara-restaurant.webp", alt: "Rizqara Restaurant home page with spices on a wooden table and a button to book a table" },
     overview:
       "A full restaurant site where guests browse the menu by category, add dishes to a cart, book a table or ask about catering.",
     features: ["Menu by category with cart", "Table reservation form", "Catering and gallery pages", "Location map and opening hours"],
@@ -355,7 +356,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "2026",
     link: "https://www.rizqarashop.me/",
-    cover: { kind: "image", src: "/work/rq-rizqara-shop.webp" },
+    cover: { kind: "image", src: "/work/rq-rizqara-shop.webp", alt: "RizQara Shop home page in Bangla with potted succulents and a gift finder" },
     overview:
       "An online store for handmade gifts, clay art, wall art and plants. Shoppers can order custom sketches from their own photos and track orders by invoice number.",
     features: ["Search by text or by photo", "Custom sketch and custom design orders", "Wishlist, cart and offers", "Order tracking by invoice"],
@@ -373,7 +374,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "2025",
     link: "https://zerocodeacademy.vercel.app/",
-    cover: { kind: "image", src: "/work/rq-zero-code.webp" },
+    cover: { kind: "image", src: "/work/rq-zero-code.webp", alt: "Zero Code Academy home page in Bangla about learning to build apps with AI and no code" },
     overview:
       "Zero Code teaches people to build web apps, mobile apps and SaaS with AI tools. The site handles enrollment, the course curriculum, a student dashboard and a marketplace of ready-made websites.",
     features: ["Course enrollment and student dashboard", "Curriculum and pricing pages", "Website marketplace with cart", "Built-in AI help chat"],
@@ -391,7 +392,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "",
     link: "https://www.pengui.tech/",
-    cover: { kind: "image", src: "/work/rq-pengu.webp" },
+    cover: { kind: "image", src: "/work/rq-pengu.webp", alt: "Pengu home page with penguins in glasses working at computers" },
     overview:
       "Pengu brings a student's study help, scholarship search and career tools into one workspace. Pengu Co-Pilot, its AI assistant, lives on the same site.",
     features: ["Academic services and requests", "Scholarship finder", "Pengu Co-Pilot AI assistant", "Reviews and mini games"],
@@ -409,7 +410,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "2026",
     link: "https://getprojects.vercel.app/",
-    cover: { kind: "image", src: "/work/rq-get-project.webp" },
+    cover: { kind: "image", src: "/work/rq-get-project.webp", alt: "Get Project home page with a box to upload a CSV or Excel lead file" },
     overview:
       "Get Project helps agencies and freelancers turn a raw lead file into clients: it cleans emails, groups companies (no website, weak website and more), and tracks every send and reply.",
     features: ["CSV and Excel import with email clean-up", "Automatic lead categories", "Rate-limited sending with follow-ups", "Pipeline and reply tracking"],
@@ -427,7 +428,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "2025",
     link: "https://vocamessenger.vercel.app",
-    cover: { kind: "image", src: "/work/rq-voca.webp" },
+    cover: { kind: "image", src: "/work/rq-voca.webp", alt: "Voca Messenger home page with a phone that shows a chat" },
     overview:
       "Voca is a messenger that needs no phone number. People sign up with email, chat one-to-one or in groups, and call each other by voice or video.",
     features: ["Real-time chat and groups", "Audio and video calls", "Voice messages", "Edit sent messages"],
@@ -445,7 +446,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "",
     link: "https://technocareacademy.vercel.app",
-    cover: { kind: "image", src: "/work/rq-techno-care.webp" },
+    cover: { kind: "image", src: "/work/rq-techno-care.webp", alt: "Techno Care Academy home page in Bangla with a photo of Dhaka Polytechnic Institute" },
     overview:
       "An online home for a coaching center: students find courses, teachers and books, sign up, and get help from a chat assistant.",
     features: ["Course, teacher and book search", "Student sign-up and login", "Bangla-first content", "Chat assistant"],
@@ -463,7 +464,7 @@ export const PROJECTS: Project[] = [
     role: "Team build at Rizqara",
     year: "",
     link: "https://velvii.vercel.app",
-    cover: { kind: "image", src: "/work/rq-velvii.webp" },
+    cover: { kind: "image", src: "/work/rq-velvii.webp", alt: "Velvii home page, “Make the first swipe”, with a sample profile card" },
     overview:
       "Velvii is a dating app built around a simple loop: discover people nearby, match when the like is mutual, and say hello in Messages.",
     features: ["Swipe deck with nearby profiles", "Mutual matching", "In-app messages", "No-account demo"],
@@ -506,7 +507,7 @@ export const PROJECTS: Project[] = [
     role: "Frontend & integration",
     year: "2024",
     link: "https://divinemercyhospital.com/home",
-    cover: { kind: "image", src: "/work/divine-mercy-hospital.webp" },
+    cover: { kind: "image", src: "/work/divine-mercy-hospital.webp", alt: "Divine Mercy Hospital home page with a CT scan banner and a form to book a doctor" },
     overview: "The official hospital website, connected to the hospital ERP so patients book and pay against live data.",
     features: ["Online appointments", "Online payments", "Real-time ERP sync"],
     gallery: [{ kind: "image", src: "/work/divine-mercy-hospital-2.webp" }],
@@ -523,7 +524,7 @@ export const PROJECTS: Project[] = [
     role: "Frontend developer",
     year: "2024",
     link: "https://www.guardianlife.com.bd/",
-    cover: { kind: "image", src: "/work/guardian-life.webp" },
+    cover: { kind: "image", src: "/work/guardian-life.webp", alt: "Guardian Life Insurance home page, “Let’s talk about life. More!”, with a family at sunset" },
     overview: "I built and deployed the insurer's corporate website.",
     features: ["Responsive, fast pages", "Interface in the brand's own colors and style"],
     gallery: [],
@@ -558,7 +559,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     repo: `${GH}/SmartLMS`,
     link: "https://smart-lms-tawny.vercel.app",
-    cover: { kind: "image", src: "/work/smartlms.webp" },
+    cover: { kind: "image", src: "/work/smartlms.webp", alt: "SmartLMS home page with three library books, “Borrow a quiet hour. From anywhere.”" },
     overview: "A digital library for a university. Students browse and read online, and premium tiers unlock more titles.",
     features: ["In-app PDF reader", "Stripe membership tiers", "English and Bangla"],
     gallery: [],
@@ -575,7 +576,7 @@ export const PROJECTS: Project[] = [
     year: "2023",
     repo: `${GH}/medicare-point`,
     link: "https://medicare-point-1bbbf.web.app/",
-    cover: { kind: "image", src: "/work/medicare-point.webp" },
+    cover: { kind: "image", src: "/work/medicare-point.webp", alt: "Medicare Point home page in Bangla with a rider who delivers insulin at the right temperature" },
     overview: "Built with a small team in a bootcamp final program, where it ranked among the top projects.",
     features: ["Prescription upload", "Lab-test booking", "Online payments", "Real-time order updates"],
     gallery: [],
@@ -608,7 +609,7 @@ export const orgLabel = (p: Project) => (builtAtGigabit(p) ? GIGABIT_LABEL : bui
 
 /** screenshot, title and category for the Sx carousels */
 export const sxItems = (list: Project[]) =>
-  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, title: p.title, sub: p.cat, org: orgLabel(p), host: p.link && hostOf(p.link) }));
+  list.map((p) => ({ key: p.slug, href: `/projects/${p.slug}`, img: p.cover.src as string, alt: p.cover.alt ?? `${p.title} home page`, title: p.title, sub: p.cat, org: orgLabel(p), host: p.link && hostOf(p.link) }));
 
 /** tall full-page screenshots of the live home page (public/work/<slug>-full.webp) */
 const FULL_SHOTS = ["gigaverse", "giga-commerce", "wp-ministry", "giga-rental-system", "giga-sourcing", "gigabit-agency"];

@@ -37,7 +37,7 @@ export function MoreServices({ items, start }: { items: Service[]; start: number
     clearTimeout(timer.current);
     setOn(id);
     requestAnimationFrame(() => {
-      if (!WIDE() && el.getBoundingClientRect().top < 90) el.parentElement?.scrollIntoView({ block: "start" });
+      if (!WIDE() && el.getBoundingClientRect().top < 90) el.closest("li")?.scrollIntoView({ block: "start" });
     });
   };
 
@@ -45,23 +45,25 @@ export function MoreServices({ items, start }: { items: Service[]; start: number
     <ol className="ms" start={start} onPointerLeave={() => clearTimeout(timer.current)}>
       {items.map((s, i) => (
         <li key={s.id} id={s.id} className={s.id === on ? "on" : undefined}>
-          <button
-            type="button"
-            className="ms-b"
-            aria-expanded={s.id === on}
-            aria-controls={`${s.id}-panel`}
-            onClick={(e) => choose(s.id, e.currentTarget)}
-            onPointerEnter={(e) => {
-              if (e.pointerType !== "mouse" || !WIDE()) return;
-              // a short wait, so crossing other names on the way to the stage changes nothing
-              clearTimeout(timer.current);
-              timer.current = window.setTimeout(() => setOn(s.id), 140);
-            }}
-            onPointerLeave={() => clearTimeout(timer.current)}
-          >
-            <span>{String(start + i).padStart(2, "0")}</span>
-            <b>{s.title}</b>
-          </button>
+          <h3>
+            <button
+              type="button"
+              className="ms-b"
+              aria-expanded={s.id === on}
+              aria-controls={`${s.id}-panel`}
+              onClick={(e) => choose(s.id, e.currentTarget)}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse" || !WIDE()) return;
+                // a short wait, so crossing other names on the way to the stage changes nothing
+                clearTimeout(timer.current);
+                timer.current = window.setTimeout(() => setOn(s.id), 140);
+              }}
+              onPointerLeave={() => clearTimeout(timer.current)}
+            >
+              <span>{String(start + i).padStart(2, "0")}</span>
+              <b>{s.title}</b>
+            </button>
+          </h3>
           <div className="ms-panel" id={`${s.id}-panel`}>
             <div className="ms-art"><Scene kind={s.scene} /></div>
             <p className="svx-d">{s.desc}</p>

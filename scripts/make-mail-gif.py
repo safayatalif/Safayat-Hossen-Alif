@@ -1,35 +1,68 @@
-"""Makes the pictures at the top of the contact form's two emails: public/mail/letter.gif (to me) and landed.gif (to the visitor).
+"""Makes the pictures at the top of the contact form's two emails: public/mail/letter.gif (to me) and landed.gif (to the visitor),
+and edge.gif, the air mail edge at their foot.
 
     pip install pillow
     python3 scripts/make-mail-gif.py
 
 The first and last pictures are the same: the letter has arrived. Mail apps that show only one picture show that one.
 """
-from math import atan2, degrees
+from math import atan2, degrees, hypot, sin
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H, S = 1200, 420, 2  # twice the size it is shown at; drawn S times larger again for smooth edges
+W, H, S = 1200, 432, 2  # twice the size it is shown at; drawn S times larger again for smooth edges
 TINT, GRID, INK, AC, LITE, DARK, CARD = "#D9E8DA", "#CFE0D1", "#12241B", "#187449", "#46C58C", "#0F4A2F", "#FFFFFF"
+EDGE, PAPER = 16, "#F4F5F0"
 FLY = 34
-# the way in: up from the left edge, a loop's worth of curve, down into the envelope
-PATH = [((-60, 400), (180, 420), (330, 330), (470, 300)), ((610, 270), (690, 350), (610, 375)), ((520, 395), (560, 60), (760, 60)), ((890, 60), (950, 110), (962, 190))]
+# the way in: from the left edge, once around, and down into the envelope
+PATH = [((-60, 404), (200, 424), (330, 318), (480, 300)), ((620, 283), (690, 384), (596, 392)), ((478, 402), (540, 66), (748, 66)), ((890, 66), (952, 116), (962, 200))]
 
 
-def points():
-    out, start = [], PATH[0][0]
+def points(step=5):
+    """The path as points at even distances, so the dashes and the speed are even."""
+    raw, start = [], PATH[0][0]
     for i, seg in enumerate(PATH):
         a, b, c = seg[1:] if i == 0 else seg
-        for k in range(60):
-            t = k / 60
+        for k in range(400):
+            t = k / 400
             u = 1 - t
-            out.append(tuple(u**3 * start[j] + 3 * u * u * t * a[j] + 3 * u * t * t * b[j] + t**3 * c[j] for j in (0, 1)))
+            raw.append(tuple(u**3 * start[j] + 3 * u * u * t * a[j] + 3 * u * t * t * b[j] + t**3 * c[j] for j in (0, 1)))
         start = c
-    return out + [start]
+    out = [raw[0]]
+    for p in raw:
+        if hypot(p[0] - out[-1][0], p[1] - out[-1][1]) >= step:
+            out.append(p)
+    return out
 
 
 PTS = points()
+
+
+def stripes(d, y, h, bg):
+    """The slanted air mail edge of the form."""
+    d.rectangle([0, y * S, W * S, (y + h) * S], fill=bg)
+    for i, x in enumerate(range(-40, W, 40)):
+        d.polygon([(a * S, b * S) for a, b in ((x + h, y), (x + h + 24, y), (x + 24, y + h), (x, y + h))], fill=AC if i % 2 else LITE)
+
+
+def stamp(im):
+    """The stamp and the postmark of the form."""
+    f = lambda name, size: ImageFont.truetype(str(ROOT / "scripts/fonts" / name), size * S)
+    p = Image.new("RGBA", (120 * S, 130 * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(p)
+    d.rounded_rectangle([14 * S, 10 * S, 106 * S, 120 * S], 9 * S, fill=CARD)
+    d.rounded_rectangle([20 * S, 16 * S, 100 * S, 114 * S], 6 * S, fill=DARK)
+    d.text((60 * S, 56 * S), "SA", font=f("unbounded-latin-700-normal.woff", 26), fill="#F1F7F1", anchor="mm")
+    d.text((60 * S, 90 * S), "DHAKA", font=f("jetbrains-mono-latin-600-normal.woff", 15), fill=LITE, anchor="mm")
+    p = p.rotate(-6, resample=Image.BICUBIC, expand=True)
+    im.paste(p, (1048 * S, 42 * S), p)
+    d = ImageDraw.Draw(im)
+    for i in range(3):
+        d.arc([(966 + i * 8) * S, (50 + i * 8) * S, (1040 - i * 8) * S, (124 - i * 8) * S], 0, 360, fill="#8DBBA0", width=(3 if i != 1 else 2) * S)
+    for i in range(4):
+        y = 66 + i * 14
+        d.line([((1040 + k * 2) * S, (y + 4 * sin(k / 4)) * S) for k in range(16)], fill="#8DBBA0", width=3 * S)
 
 
 def background(words):
@@ -41,7 +74,9 @@ def background(words):
         d.line([(0, y * S), (W * S, y * S)], fill=GRID, width=S)
     f = ImageFont.truetype(str(ROOT / "scripts/fonts/unbounded-latin-700-normal.woff"), 62 * S)
     for i, line in enumerate(words):
-        d.text((56 * S, (62 + i * 76) * S), line, font=f, fill=INK)
+        d.text((56 * S, (72 + i * 76) * S), line, font=f, fill=INK)
+    stripes(d, 0, EDGE, PAPER)
+    stamp(im)
     return im
 
 
@@ -51,7 +86,7 @@ def poly(d, pts, **kw):
 
 def envelope(d, letter, tick):
     """letter: how far the paper sticks out (0 inside, 1 out). tick: size of the check mark."""
-    x, y, w, h = 838, 214, 248, 160
+    x, y, w, h = 838, 226, 248, 160
     d.rounded_rectangle([x * S, y * S, (x + w) * S, (y + h) * S], 14 * S, fill=DARK)
     if letter > 0:
         top = y + 24 - 84 * letter
@@ -70,7 +105,7 @@ def envelope(d, letter, tick):
 
 
 def trail(d, upto):
-    for i in range(0, upto, 6):
+    for i in range(0, upto, 5):
         a, b = PTS[i], PTS[min(i + 3, upto)]
         d.line([(a[0] * S, a[1] * S), (b[0] * S, b[1] * S)], fill="#7FB296", width=4 * S)
 
@@ -129,5 +164,9 @@ def make(name, words):
 
 
 if __name__ == "__main__":
+    edge = Image.new("RGB", (W * S, EDGE * S))
+    stripes(ImageDraw.Draw(edge), 0, EDGE, PAPER)
+    (ROOT / "public/mail").mkdir(exist_ok=True)
+    edge.resize((W, EDGE), Image.LANCZOS).quantize(16, dither=Image.Dither.NONE).save(ROOT / "public/mail/edge.gif", optimize=True)
     make("letter", ("New letter", "for you"))
     make("landed", ("Your letter", "landed"))

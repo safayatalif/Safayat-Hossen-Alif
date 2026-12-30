@@ -119,7 +119,7 @@ export function LiveStage({ items }: { items: SxItem[] }) {
               <span className="ls-frame">
                 <span className="ls-bar"><i /><i /><i /><em>{it.host}</em></span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={it.img} alt="" width={1280} height={800} loading="lazy" decoding="async" draggable={false} />
+                <img src={it.img} alt={it.alt} width={1280} height={800} loading="lazy" decoding="async" draggable={false} />
               </span>
             </Link>
           );

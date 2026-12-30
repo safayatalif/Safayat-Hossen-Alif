@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Caveat, Inter, JetBrains_Mono, Space_Grotesk, Syne, Unbounded } from "next/font/google";
 import "./globals.css";
 import "./scenes.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -6,6 +7,16 @@ import { SITE_URL } from "@/data/seo";
 import { PAGE_META } from "@/data/meta";
 import { ScrollFX } from "@/components/ScrollFX";
 import { BotBuddy } from "@/components/BotBuddy";
+
+/* The build downloads the fonts and the site serves them itself, so no visitor waits for another server. globals.css gives them their names.
+   Only the three seen first are loaded ahead. */
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-inter" });
+const unbounded = Unbounded({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-unbounded" });
+const syne = Syne({ subsets: ["latin"], weight: ["700", "800"], variable: "--f-syne" });
+const space = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-space", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-mono", preload: false });
+const caveat = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--f-caveat", preload: false });
+const FONTS = [inter, unbounded, syne, space, mono, caveat].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,8 +36,13 @@ export const metadata: Metadata = {
     "ERP",
     "Dhaka",
   ],
-  authors: [{ name: "Safayat Hossen Alif", url: "https://github.com/safayatalif" }],
-  icons: { icon: "/favicon.svg" },
+  authors: [{ name: "Safayat Hossen Alif", url: `${SITE_URL}/about` }],
+  // lets search results show a large picture and as much text as fits
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 /* "js" lets sections wait for their entrance. If the page scripts have not started after 4 seconds, it is taken off and everything shows.
@@ -35,15 +51,7 @@ const noFlash = `var h=document.documentElement;h.classList.add('js');setTimeout
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="mint" data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={FONTS} data-theme="mint" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
         <ThemeProvider>{children}</ThemeProvider>

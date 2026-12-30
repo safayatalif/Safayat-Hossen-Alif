@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: p.metaDescription,
       path: `/blog/${slug}`,
       image: `post-${slug}`,
+      markdown: true,
       article: { publishedTime: p.published, modifiedTime: p.updated, tags: p.keywords },
     }),
     keywords: p.keywords,
@@ -117,7 +118,7 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
 
             <div className="a-author">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/profile-about-cut.webp" alt="" width={941} height={1290} loading="lazy" />
+              <img src="/profile-about-cut.webp" alt="Safayat Hossen Alif, the author" width={941} height={1290} loading="lazy" />
               <div>
                 <p className="a-author-n">Safayat Hossen Alif</p>
                 <p>Software Engineer in Dhaka. I build AI agents, multi-tenant SaaS and hospital ERP, and I write about the problems I meet on the way.</p>

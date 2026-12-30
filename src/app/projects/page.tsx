@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/data/seo";
 import { PAGE_META } from "@/data/meta";
-import { breadcrumbLd, personLd, websiteLd } from "@/data/schema";
+import { breadcrumbLd, personLd, projectListLd, websiteLd } from "@/data/schema";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
-import { HOME_PROJECTS, sxItems } from "@/data/projects";
+import { HOME_PROJECTS, PROJECTS_SORTED, sxItems } from "@/data/projects";
 import { Sx } from "@/components/Sx";
 
 export const metadata: Metadata = pageMeta({ ...PAGE_META.projects, path: "/projects", image: "projects" });
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({ ...PAGE_META.projects, path: "/proj
 export default function ProjectsPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]), personLd, websiteLd]} />
+      <JsonLd data={[projectListLd(PROJECTS_SORTED), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]), personLd, websiteLd]} />
       <Nav />
       <main>
         <header className="pagehead">

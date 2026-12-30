@@ -193,5 +193,49 @@ test("the mail key stays on the server", () => {
     if (/RESEND_API_KEY/.test(code)) assert.ok(["app/api/contact/route.api.ts", "data/privacy.ts"].includes(f), f);
     if (/^"use client"/.test(code)) assert.doesNotMatch(code, /lib\/(contact|mail)"|data\/privacy"/, f);
   }
-  for (const name of all(read("src/lib/mail.ts"), /picture\(s, "(\w+)"/g)) assert.ok(existsSync(`${root}public/mail/${name}.gif`), name);
+  for (const name of ["edge", ...all(read("src/lib/mail.ts"), /picture\(s, "(\w+)"/g)]) assert.ok(existsSync(`${root}public/mail/${name}.gif`), name);
+});
+
+test("every picture says what it shows", () => {
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => f.endsWith(".tsx"));
+  for (const f of files) {
+    // the technology logos are hidden from screen readers and have their name beside them
+    if (f.endsWith("TechLogo.tsx")) continue;
+    for (const tag of read(`src/${f}`).match(/<img\b[\s\S]*?\/>/g) ?? []) assert.match(tag, /\balt=(\{|"[^"]+")/, `${f}: ${tag}`);
+  }
+  for (const line of projects.match(/cover: \{ kind: "image", src: .*/g)) assert.match(line, /alt: "[^"]{20,130}"/, line);
+  assert.equal(all(projects, /cover: \{ kind: "image", src: .*alt: "([^"]+)"/g).length, new Set(all(projects, /cover: \{ kind: "image", src: .*alt: "([^"]+)"/g)).size);
+});
+
+test("search engines and AI assistants get the feed, the site map for them and the icons", () => {
+  for (const f of ["src/app/feed.xml/route.ts", "src/app/llms.txt/route.ts", "public/favicon.ico", "public/apple-touch-icon.png"]) assert.ok(existsSync(root + f), f);
+  assert.match(read("src/data/seo.ts"), /application\/rss\+xml/);
+  for (const d of all(posts, /^ {4}published: "([^"]+)"/gm)) assert.match(d, /^20\d\d-\d\d(-\d\d)?$/);
+});
+
+test("articles and projects open as Markdown, and pages still open as pages", async () => {
+  const { default: config } = await import("../next.config.mjs");
+  const { beforeFiles } = await config.rewrites();
+  const to = (path, accept) => {
+    const rule = beforeFiles.find((r) => {
+      const re = new RegExp(`^${r.source.replace(/:\w+\(/g, "(")}$`);
+      return re.test(path) && (r.has ?? []).every((h) => h.key === "accept" && new RegExp(`^${h.value}$`).test(accept));
+    });
+    return rule?.destination;
+  };
+  const browser = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+  const tool = "text/markdown, text/html, */*";
+  for (const p of [`/blog/${postSlugs[0]}`, `/projects/${projectSlugs[0]}`]) {
+    assert.equal(to(p, browser), undefined);
+    assert.equal(to(p, tool), "/md/:kind/:slug");
+    assert.equal(to(`${p}.md`, browser), "/md/:kind/:slug");
+  }
+  assert.equal(to("/", browser), undefined);
+  assert.equal(to("/", tool), "/llms.txt");
+  for (const p of ["/blog", "/projects", "/about"]) assert.equal(to(p, tool), undefined, p);
+});
+
+test("fonts and other page files come from the site itself, as the privacy page says", () => {
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.(tsx|css)$/.test(f));
+  for (const f of files) assert.doesNotMatch(read(`src/${f}`), /fonts\.(googleapis|gstatic)\.com|<(script|iframe|link)[^>]+(src|href)="https?:/, f);
 });

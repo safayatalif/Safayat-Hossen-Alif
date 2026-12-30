@@ -53,14 +53,14 @@ export function ContactForm() {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...letter, pass: p }) });
       return { ok: res.ok, ...((await res.json().catch(() => ({}))) as { error?: string; confirmed?: boolean }) };
     };
+    const byHand = () => {
+      pass.current = null;
+      window.location.href = to;
+      setState("mail");
+    };
     try {
       const first = await (pass.current ??= getPass());
-      if (!first.on) {
-        pass.current = null;
-        window.location.href = to;
-        setState("mail");
-        return;
-      }
+      if (!first.on) return byHand();
       let out = await post(first.pass);
       if (out.error === "pass") {
         // the page was open for half a day, or the letter was very quick: a new pass has to be a few seconds old
@@ -68,6 +68,7 @@ export function ContactForm() {
         await wait(3500);
         out = await post(next.pass);
       }
+      if (out.error === "off") return byHand();
       await flight;
       if (!out.ok) {
         setWrong(WRONG[out.error ?? ""] ?? "");

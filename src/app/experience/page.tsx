@@ -46,7 +46,10 @@ const GRAPH = [
   { x: 600, y: 30, label: "Lead Software Engineer", when: "Gigabit · now" },
 ];
 
-const DECK = VENTURES.map((v) => ({ ...v, img: getProject(v.slug)!.cover.src! }));
+const DECK = VENTURES.map((v) => {
+  const { src, alt } = getProject(v.slug)!.cover;
+  return { ...v, img: src!, alt: alt! };
+});
 
 export default function ExperiencePage() {
   return (
