@@ -5,13 +5,14 @@ import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 import { BotCall } from "./BotCall";
+import { NameStage } from "./NameStage";
 
 const MENUS = [
   { title: "Explore", links: NAV.slice(0, 4) },
   { title: "Work", links: NAV.slice(4) },
 ];
 
-/** The main action, the menus, then brand, socials and theme, the name in outline and the small print. */
+/** The main action, the menus, then brand, socials and theme, the name in solid letters and the small print. */
 export function Footer() {
   return (
     <footer className="fx">
@@ -73,7 +74,9 @@ export function Footer() {
             <ThemeSwitcher />
           </div>
         </div>
-        <p className="fx-giant" aria-hidden="true">Safayat Hossen Alif</p>
+      </div>
+      <NameStage />
+      <div className="wrap">
         <div className="fx-legal">
           <span>© 2026 {SITE.name}.<span className="fx-role"> {SITE.role}.</span></span>
           <Link href="/privacy">Privacy</Link>
