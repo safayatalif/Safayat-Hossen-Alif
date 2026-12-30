@@ -305,6 +305,16 @@ test("every service has its group, a 3D picture with its words and a still for b
   for (const k of kinds) assert.ok(existsSync(`${root}public/services/${k}.webp`), k);
 });
 
+test("without WebGL every service picture gives way to its still, not only the first", async () => {
+  const src = read("src/components/Stage3D.tsx");
+  assert.match(src, /onFail: \(\) => setFlat\(true\)/);
+  assert.match(src, /\.catch\(\(\) => \{ if \(!gone\) setFlat\(true\); \}\)/);
+  const stage = read("src/lib/stage3d/stage.ts");
+  const start = stage.indexOf("constructor(private el: HTMLCanvasElement");
+  // the check comes on every picture, before anything else is set up
+  assert.match(stage.slice(start, start + 260), /boot\(\);\s+if \(broken\) throw/);
+});
+
 test("IndexNow gets the pages whose words changed, and its key is on the site", async () => {
   const { KEY, changedPages } = await import("./indexnow.mjs");
   assert.equal(read(`public/${KEY}.txt`), KEY);

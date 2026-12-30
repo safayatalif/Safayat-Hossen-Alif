@@ -27,7 +27,7 @@ export function Stage3D({ kind, mini = false, className = "" }: { kind: SceneKin
       Promise.all([import("@/lib/stage3d/stage"), import("@/lib/stage3d/scenes")])
         .then(([m, s]) => {
           if (gone) return;
-          const st = new m.Stage(cv, want.current, s.SCENES[want.current], { still: mini });
+          const st = new m.Stage(cv, want.current, s.SCENES[want.current], { still: mini, onFail: () => setFlat(true) });
           stage.current = st;
           if (!mini) return;
           const link = el.closest("a") ?? el;
@@ -63,7 +63,7 @@ export function Stage3D({ kind, mini = false, className = "" }: { kind: SceneKin
 
   return (
     <span ref={box} className={`st3${mini ? " mini" : ""} ${className}`.trim()} {...(mini ? { "aria-hidden": true } : { role: "img", "aria-label": SCENE_ALT[kind] })}>
-      <canvas ref={canvas} aria-hidden="true" />
+      <canvas ref={canvas} aria-hidden="true" hidden={flat} />
       {/* without WebGL the same picture is shown as it was drawn once */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {flat && <img src={`/services/${kind}.webp`} alt={SCENE_ALT[kind]} width={640} height={512} loading="lazy" />}
