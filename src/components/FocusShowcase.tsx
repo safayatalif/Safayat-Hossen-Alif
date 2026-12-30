@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FOCUS } from "@/data/site";
-import { Scene } from "./Scene";
+import { Stage3D } from "./Stage3D";
 
-const DELAY = 4500;
+const DELAY = 7500;
 
 /** Tabbed showcase of focus areas. Each area swaps in its own animated scene. */
 export function FocusShowcase() {
@@ -49,11 +49,7 @@ export function FocusShowcase() {
       </ol>
       <div>
         <div className="fz-stage">
-          {FOCUS.map((f, i) => (
-            <div key={f.title} className={`fz-scene${i === active ? " on" : ""}`}>
-              <Scene kind={f.scene} />
-            </div>
-          ))}
+          <Stage3D kind={FOCUS[active].scene} />
         </div>
         <p className="fz-desc">{FOCUS[active].desc}</p>
       </div>

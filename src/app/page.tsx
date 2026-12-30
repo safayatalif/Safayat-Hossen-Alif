@@ -5,7 +5,7 @@ import { PAGE_META } from "@/data/meta";
 import { personLd, websiteLd } from "@/data/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PostRow } from "@/components/PostRow";
-import { ServiceArt } from "@/components/Art";
+import { Stage3D } from "@/components/Stage3D";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { TechBackground } from "@/components/TechBackground";
@@ -21,7 +21,7 @@ import { Hero3DBack, Hero3DFront } from "@/components/Hero3D";
 import { HOME_PROJECTS, sxItems } from "@/data/projects";
 import { Icon } from "@/components/icons";
 import { CV_URL } from "@/data/cv";
-import { SERVICES, SITE } from "@/data/site";
+import { SERVICE_MAP, SITE } from "@/data/site";
 import { Toon } from "@/components/Toon";
 import { ToonFlip } from "@/components/ToonFlip";
 import { POSTS } from "@/data/posts";
@@ -147,14 +147,13 @@ export default function HomePage() {
               </div>
             </Reveal>
             <ol className="srows">
-              {SERVICES.map((s, i) => (
-                <li key={s.title}>
+              {SERVICE_MAP.map((g, i) => (
+                <li key={g.id}>
                   <Reveal delay={i * 70}>
-                    <Link className="srow" href={`/services#${s.id}`}>
+                    <Link className="srow" href={`/services#${g.id}`}>
                       <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="srow-t">{s.title}</h3>
-                      <p className="srow-d">{s.desc}</p>
-                      <span className="srow-art"><ServiceArt id={s.id} /></span>
+                      <h3 className="srow-t">{g.name}</h3>
+                      <span className="srow-art"><Stage3D kind={g.scene} mini /></span>
                       <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
                     </Link>
                   </Reveal>

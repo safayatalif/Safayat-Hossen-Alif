@@ -10,7 +10,8 @@ import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { StatArt, type StatKind } from "@/components/Art";
-import { Scene, type SceneKind } from "@/components/Scene";
+import { Stage3D } from "@/components/Stage3D";
+import type { SceneKind } from "@/lib/stage3d/alts";
 import { CV_URL } from "@/data/cv";
 import { EXPERIENCE, CERTS, VENTURES } from "@/data/site";
 import { getProject } from "@/data/projects";
@@ -123,7 +124,7 @@ export default function ExperiencePage() {
                     </div>
                   </Reveal>
                   <span className="xp-dot" aria-hidden="true"><i /></span>
-                  <div className="xp-art"><Scene kind={ART[i] ?? "code"} /></div>
+                  <div className="xp-art"><Stage3D kind={ART[i] ?? "code"} /></div>
                 </div>
               ))}
             </div>
