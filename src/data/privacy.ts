@@ -3,9 +3,10 @@ import { SITE } from "./site";
 
 /**
  * What the Privacy page says. Every line describes what the code does today, so change it together with the code:
- * the robot is src/app/api/bot/route.api.ts, the form is ContactForm.tsx and src/app/api/contact/route.api.ts, saved settings are ThemeProvider.tsx and BotBuddy.tsx.
+ * the robot is src/app/api/bot/route.api.ts, reading aloud is src/lib/voice.ts, the form is ContactForm.tsx and src/app/api/contact/route.api.ts,
+ * saved settings are ThemeProvider.tsx and BotBuddy.tsx.
  */
-export const PRIVACY_UPDATED = "30 December 2026";
+export const PRIVACY_UPDATED = "31 December 2026";
 
 export type Stop = { icon: IconName; t: string };
 export type PrivacyPart = {
@@ -57,7 +58,7 @@ export const PRIVACY: PrivacyPart[] = [
     title: "What stays in your browser",
     text: [
       "Your colour theme and a few notes for the robot, such as staying still or having met you, are saved in your browser, so the site remembers them. They aren't sent to me. Clearing this site's data in your browser removes them.",
-      "If you turn on reading aloud, your browser's own voice reads the answers. Some browsers use an online voice for that.",
+      "If you listen to an article or turn on reading aloud in the robot chat, your browser's own voice does the reading. Some browsers use an online voice for that, and then the text goes to that voice service.",
       "This site sets no cookies, shows no ads and uses no analytics.",
     ],
     stops: [{ icon: "sun", t: "Your theme" }, { icon: "monitor", t: "Your browser" }],
