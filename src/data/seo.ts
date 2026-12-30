@@ -37,7 +37,7 @@ export function pageMeta({
   return {
     title: { absolute: full },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: { "application/rss+xml": [{ url: "/feed.xml", title: `${SITE.name}: articles` }] } },
     openGraph: {
       title: shareTitle,
       description,

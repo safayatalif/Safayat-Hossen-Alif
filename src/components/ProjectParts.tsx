@@ -150,7 +150,7 @@ export function ProjectRoute({ go, title, steps, eyebrow = "How it works", lead 
 }
 
 /** The next project leans in from the side. */
-export function ProjectNext({ slug, title, cat, img, host }: { slug: string; title: string; cat: string; img?: string; host: string }) {
+export function ProjectNext({ slug, title, cat, img, alt, host }: { slug: string; title: string; cat: string; img?: string; alt: string; host: string }) {
   return (
     <section className="sec pj-next-sec">
       <div className="wrap">
@@ -164,7 +164,7 @@ export function ProjectNext({ slug, title, cat, img, host }: { slug: string; tit
           {img && (
             <span className="pj-next-pic" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <Win url={host}><img src={img} alt="" loading="lazy" /></Win>
+              <Win url={host}><img src={img} alt={alt} loading="lazy" /></Win>
             </span>
           )}
         </Link>

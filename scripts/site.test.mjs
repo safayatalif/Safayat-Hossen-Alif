@@ -132,3 +132,20 @@ test("the privacy page is linked, listed and still true", () => {
   const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /^(app|components|lib)\/.*\.tsx?$/.test(f));
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /document\.cookie|cookies\(\)|gtag\(|googletagmanager|@vercel\/(analytics|speed-insights)/, f);
 });
+
+test("every picture says what it shows", () => {
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => f.endsWith(".tsx"));
+  for (const f of files) {
+    // the technology logos are hidden from screen readers and have their name beside them
+    if (f.endsWith("TechLogo.tsx")) continue;
+    for (const tag of read(`src/${f}`).match(/<img\b[\s\S]*?\/>/g) ?? []) assert.match(tag, /\balt=(\{|"[^"]+")/, `${f}: ${tag}`);
+  }
+  for (const line of projects.match(/cover: \{ kind: "image", src: .*/g)) assert.match(line, /alt: "[^"]{20,130}"/, line);
+  assert.equal(all(projects, /cover: \{ kind: "image", src: .*alt: "([^"]+)"/g).length, new Set(all(projects, /cover: \{ kind: "image", src: .*alt: "([^"]+)"/g)).size);
+});
+
+test("search engines and AI assistants get the feed, the site map for them and the icons", () => {
+  for (const f of ["src/app/feed.xml/route.ts", "src/app/llms.txt/route.ts", "public/favicon.ico", "public/apple-touch-icon.png"]) assert.ok(existsSync(root + f), f);
+  assert.match(read("src/data/seo.ts"), /application\/rss\+xml/);
+  for (const d of all(posts, /^ {4}published: "([^"]+)"/gm)) assert.match(d, /^20\d\d-\d\d(-\d\d)?$/);
+});

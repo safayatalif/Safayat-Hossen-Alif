@@ -17,6 +17,8 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { PROJECTS, getProject, hostOf, fullShotOf, builtAt, orgLabel } from "@/data/projects";
 import { DETAILS } from "@/data/details";
+import { postsAbout } from "@/data/posts";
+import { SERVICES_FULL } from "@/data/site";
 import { layersOf } from "@/data/tech";
 import "../../project.css";
 
@@ -46,7 +48,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const team = builtAt(p) === "Rizqara";
   const layers = layersOf(p.tech);
   const stack = p.tech.length > 2 && layers.length > 1;
-  const nextImg = next.cover.src ?? DETAILS[next.slug].shots[0]?.src;
+  const nextShot = next.cover.src ? next.cover : DETAILS[next.slug].shots[0];
+  const services = SERVICES_FULL.filter((s) => s.proof?.includes(slug));
+  const articles = postsAbout(slug);
   const facts = [
     { k: "My role", v: p.role },
     { k: "Year", v: p.year },
@@ -102,7 +106,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </div>
           <Reveal delay={80}>
             <div className="wrap">
-              <ProjectStage host={host} alt={p.cover.src ? `${p.title} home page` : (d.shots[0]?.alt ?? p.title)} main={main} tall={!!full} sides={sides} art={<CoverArt title={p.title} tags={p.tags.slice(0, 3)} sub={p.cat} />} />
+              <ProjectStage host={host} alt={p.cover.alt ?? d.shots[0]?.alt ?? p.title} main={main} tall={!!full} sides={sides} art={<CoverArt title={p.title} tags={p.tags.slice(0, 3)} sub={p.cat} />} />
             </div>
           </Reveal>
         </header>
@@ -147,12 +151,24 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                   <li key={f} style={{ ["--i" as string]: i }}><Icon name="check" /> {f}</li>
                 ))}
               </ul>
+              {services.length > 0 && (
+                <p className="svx-proof">
+                  Services behind it
+                  {services.map((s) => <Link key={s.id} href={`/services#${s.id}`}>{s.title}</Link>)}
+                </p>
+              )}
+              {articles.length > 0 && (
+                <p className="svx-proof">
+                  I wrote about it in
+                  {articles.map((a) => <Link key={a.slug} href={`/blog/${a.slug}`}>{a.title}</Link>)}
+                </p>
+              )}
             </Reveal>
             {stack && <CoreStack layers={layers} />}
           </div>
         </section>
 
-        <ProjectNext slug={next.slug} title={next.title} cat={next.cat} img={nextImg} host={next.link ? hostOf(next.link) : next.title} />
+        <ProjectNext slug={next.slug} title={next.title} cat={next.cat} img={nextShot?.src} alt={nextShot?.alt ?? next.title} host={next.link ? hostOf(next.link) : next.title} />
 
         <Reveal><Cta /></Reveal>
       </main>

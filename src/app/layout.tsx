@@ -25,8 +25,11 @@ export const metadata: Metadata = {
     "ERP",
     "Dhaka",
   ],
-  authors: [{ name: "Safayat Hossen Alif", url: "https://github.com/safayatalif" }],
-  icons: { icon: "/favicon.svg" },
+  authors: [{ name: "Safayat Hossen Alif", url: `${SITE_URL}/about` }],
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 /* "js" lets sections wait for their entrance. If the page scripts have not started after 4 seconds, it is taken off and everything shows.

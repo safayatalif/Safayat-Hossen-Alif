@@ -106,7 +106,7 @@ Keep two sets:
 - **Capability evals** cover what the agent cannot do reliably yet. A low score is fine. It shows where to work.
 - **Regression evals** cover what already works. The score should stay close to 100%, and a drop blocks the release.
 
-When a capability eval becomes reliable, move it to the regression set. Then run that set on every change to a prompt, a tool description or a model version, the way CI runs tests on every commit.
+When a capability eval becomes reliable, move it to the regression set. Then run that set on every change to a prompt, a [tool description](/blog/mcp-connecting-agents-to-real-systems) or a model version, the way CI runs tests on every commit.
 
 ::draw two-sets
 

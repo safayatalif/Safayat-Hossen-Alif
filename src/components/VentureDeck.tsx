@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "./icons";
 
-type Item = { company: string; role: string; slug: string; img: string };
+type Item = { company: string; role: string; slug: string; img: string; alt: string };
 const DELAY = 3400;
 
 /** A deck of product screens that deals itself. The names below pick a company and show the title held there. */
@@ -52,7 +52,7 @@ export function VentureDeck({ items }: { items: Item[] }) {
           {items.map((it, i) => (
             <span key={it.slug} className="vd-c" data-p={place((i - on + n) % n)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={it.img} alt="" width={1280} height={800} loading="lazy" decoding="async" />
+              <img src={it.img} alt={it.alt} width={1280} height={800} loading="lazy" decoding="async" />
             </span>
           ))}
         </div>

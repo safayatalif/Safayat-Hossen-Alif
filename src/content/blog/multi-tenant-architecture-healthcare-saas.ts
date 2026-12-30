@@ -1,7 +1,7 @@
 /** Article text. Format: see src/lib/article.ts */
 export default `Every hospital wants its software to feel like its own system, and no hospital may ever see another one's data. A multi-tenant design has to give you both from a single codebase.
 
-I came to this from hospital ERP, where each deployment is effectively its own install. That works for a handful of sites, but every fix has to be rolled out by hand, and adding a new client stays expensive. A multi-tenant system has one application, one deployment and many isolated tenants.
+I came to this from [hospital ERP](/projects/h360-hospital-erp), where each deployment is effectively its own install. That works for a handful of sites, but every fix has to be rolled out by hand, and adding a new client stays expensive. A multi-tenant system has one application, one deployment and many isolated tenants.
 
 ## What is multi-tenant architecture?
 
