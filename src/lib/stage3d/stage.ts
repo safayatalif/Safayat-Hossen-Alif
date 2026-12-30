@@ -296,6 +296,15 @@ const stages = new Set<Stage>();
 let raf = 0, css: Css | null = null, from: Paint | null = null, paint: Paint | null = null, fade = 1;
 let quality = 1, skip = 1, frozen = false, slow = 0, before = 0, count = 0;
 let calm = false;
+let broken = false, waited = 0;
+
+/** no 3D on this device, or it stopped: every picture on the page is told, so none stays empty */
+function giveUp() {
+  if (broken) return;
+  broken = true;
+  engine = null;
+  [...stages].forEach((s) => s.fail());
+}
 
 function theme() {
   const now = readCss(), next = paintOf(now);
@@ -329,7 +338,18 @@ function loop(now: number) {
   if (!engine || !css || !paint) return;
   const live = [...stages].filter((s) => s.seen);
   if (!live.length || document.hidden) return;
-  if (!engine.warm()) { raf = requestAnimationFrame(loop); return; }
+  try {
+    if (!engine.warm()) {
+      // about ten seconds without an answer from the graphics card
+      if (++waited > 600) giveUp();
+      else raf = requestAnimationFrame(loop);
+      return;
+    }
+    waited = 0;
+  } catch {
+    giveUp();
+    return;
+  }
   if (++count % skip === 0) {
     if (live.some((s) => s.moving())) watch(now);
     if (fade < 1) {
@@ -349,7 +369,7 @@ let set = false;
 function boot() {
   if (set) return;
   set = true;
-  engine = new Engine();
+  try { engine = new Engine(); } catch { broken = true; return; }
   calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   theme();
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -386,9 +406,12 @@ export class Stage {
   private rests: boolean;
   private clock = 0;
   private was = 0;
+  private onFail?: () => void;
 
-  constructor(private el: HTMLCanvasElement, private name: string, private scene: Scene, o: { still?: boolean } = {}) {
+  constructor(private el: HTMLCanvasElement, private name: string, private scene: Scene, o: { still?: boolean; onFail?: () => void } = {}) {
     boot();
+    if (broken) throw new Error("no 3D");
+    this.onFail = o.onFail;
     this.rests = o.still ?? false;
     this.playing = !this.rests;
     this.clock = this.rests ? scene.still : 0;
@@ -433,6 +456,10 @@ export class Stage {
   }
   moving() {
     return !calm && !frozen && (this.playing || this.leaving > 0);
+  }
+  fail() {
+    this.destroy();
+    this.onFail?.();
   }
   destroy() {
     this.off.forEach((f) => f());
