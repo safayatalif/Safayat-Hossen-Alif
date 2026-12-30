@@ -43,6 +43,9 @@
 @keyframes aMark{from{background-size:0 .5em}}
 @keyframes aRise{from{opacity:.25;transform:translateY(28px)}}
 
+.prose .nb{white-space:nowrap}
+@media (max-width:900px){.prose .code figcaption{padding-inline:16px}}
+
 /* tables on a phone: each row on its own, with the column names above the values, so nothing has to be moved sideways */
 @media (max-width:640px){
   .prose .tbl{overflow:visible}
@@ -74,7 +77,7 @@
 @keyframes lnBar{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 
 /* the player, in the shape of the menu bar */
-.ln{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:54;display:flex;align-items:center;gap:4px;width:min(540px,calc(100vw - 20px));height:66px;padding:0 10px 0 9px;translate:-50% 0;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:0 18px 44px -16px color-mix(in srgb,var(--ink) 42%,transparent);animation:lnUp .45s cubic-bezier(.2,.9,.3,1.1) both}
+.ln{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:56;display:flex;align-items:center;gap:4px;width:min(540px,calc(100vw - 20px));height:66px;padding:0 10px 0 9px;translate:-50% 0;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:0 18px 44px -16px color-mix(in srgb,var(--ink) 42%,transparent);animation:lnUp .45s cubic-bezier(.2,.9,.3,1.1) both}
 @keyframes lnUp{from{opacity:0;transform:translateY(90px)}}
 .ln button{flex:none;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ln-main{position:relative;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%}
@@ -94,6 +97,12 @@
 .ln .ln-bars{height:11px;color:var(--ac)}
 @media (hover:none){.ln-at .tip>u{display:none}.ln-at .tip>em{display:inline}}
 @media (max-width:480px){.ln{gap:0;padding-right:4px}.ln-ic{width:34px}.ln-rate{width:46px;font-size:13px}.ln-at b{font-size:14px}.ln-at>span{font-size:11px}}
+
+/* the robot passes behind the player; where the player fills the width, the robot walks on top of it and its chat moves up */
+@media (max-width:900px){
+  body:has(.ln) .bb-stage{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  body:has(.ln) .bc:not(.kb){bottom:calc(176px + env(safe-area-inset-bottom,0px));height:min(470px,calc(100dvh - 268px))}
+}
 
 /* what is being read: the sentence is marked, with a line beside its paragraph */
 ::highlight(reading){background-color:color-mix(in srgb,var(--ac-lite) 40%,transparent);color:var(--ink)}
