@@ -93,7 +93,8 @@ export function show(view: View): Handle {
     view.onFail?.();
     return { wake: () => {}, stop: () => {} };
   }
-  if (!now) now = to = read();
+  // nothing was listening for theme changes while no scene was on the page
+  if (!now || !entries.size) { now = to = read(); faded = 1; }
   theme ??= new MutationObserver(() => {
     from = now; to = read(); faded = 0;
     start();
