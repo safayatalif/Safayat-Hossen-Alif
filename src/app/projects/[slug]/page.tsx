@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProject(slug);
   if (!p) return { title: "Project" };
   const m = PROJECT_META[slug] ?? { title: `${p.title}: ${p.cat}`, description: p.excerpt };
-  return pageMeta({ ...m, path: `/projects/${slug}`, image: `project-${slug}` });
+  return pageMeta({ ...m, path: `/projects/${slug}`, image: `project-${slug}`, markdown: true });
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {

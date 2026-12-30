@@ -133,6 +133,69 @@ test("the privacy page is linked, listed and still true", () => {
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /document\.cookie|cookies\(\)|gtag\(|googletagmanager|@vercel\/(analytics|speed-insights)/, f);
 });
 
+const letter = { name: "Rahim Uddin", email: "rahim@example.com", topic: "A new website", message: "Hello,\nI need a site." };
+const sender = { name: "Safayat Hossen Alif", role: "Software Engineer", place: "Dhaka", github: "https://g.example", linkedin: "https://l.example", url: "https://site.example" };
+
+test("the contact form reads good letters and names what is wrong with others", async () => {
+  const { readLetter } = await import("../src/lib/contact.ts");
+  assert.deepEqual(readLetter(letter), letter);
+  assert.equal(readLetter({ ...letter, name: "Rahim\r\nBcc: x@y.com" }).name, "Rahim Bcc: x@y.com");
+  assert.equal(readLetter({ ...letter, name: " " }), "name");
+  for (const email of ["", "a@b", "a@b.com, c@d.com", "A <a@b.com>", "a@b.com\nBcc: c@d.com", ["a@b.com"], `${"a".repeat(65)}@b.com`]) assert.equal(readLetter({ ...letter, email }), "email");
+  assert.equal(readLetter({ ...letter, topic: "Cheap pills" }), "topic");
+  assert.equal(readLetter({ ...letter, message: "x".repeat(5001) }), "message");
+  assert.equal(readLetter(null), "name");
+});
+
+test("the confirmation carries nothing a stranger could use, and both emails escape what they show", async () => {
+  const { letterMail, confirmMail } = await import("../src/lib/mail.ts");
+  const bad = { ...letter, name: "<b>Win</b> evil.com", message: '<img src=x onerror="a()"> http://evil.com' };
+  const sent = confirmMail(bad, sender);
+  for (const part of [sent.subject, sent.html, sent.text]) assert.doesNotMatch(part, /evil|onerror|<b>Win/);
+  assert.match(sent.text, /^Hi there,/);
+  const mine = letterMail(bad, sender);
+  assert.doesNotMatch(mine.html, /<img src=x|<b>Win/);
+  assert.match(mine.html, /&lt;img src=x/);
+  assert.match(letterMail(letter, sender).html, /Hello,<br>I need a site\./);
+});
+
+test("the greeting uses one real first name or none", async () => {
+  const { greetingName } = await import("../src/lib/contact.ts");
+  for (const [name, hi] of [["Rahim Uddin", "Rahim"], ["Md. Karim", "Karim"], ["Dr Ana", "Ana"], ["সাফায়াত হোসেন", "সাফায়াত"], ["win.com now", ""], ["X", ""], ["$$$", ""], ["Md", ""]]) assert.equal(greetingName(name), hi, name);
+});
+
+test("a letter needs a pass that is a few seconds old and signed here", async () => {
+  const { makePass, passIsGood } = await import("../src/lib/contact.ts");
+  const at = 1_800_000_000_000, pass = makePass("k", at);
+  assert.ok(passIsGood(pass, "k", at + 5000));
+  assert.ok(!passIsGood(pass, "k", at + 1000));
+  assert.ok(!passIsGood(pass, "k", at + 13 * 3_600_000));
+  assert.ok(!passIsGood(pass, "other", at + 5000));
+  for (const x of [undefined, "", ".", `${at}`, `${at - 60000}.${pass.split(".")[1]}`]) assert.ok(!passIsGood(x, "k", at + 5000));
+});
+
+test("one inbox gets one confirmation a day, and one visitor can't send many letters", async () => {
+  const { confirmKey, letterKey, makeLimiter } = await import("../src/lib/contact.ts");
+  assert.equal(confirmKey("R.ahim+a@gmail.com"), confirmKey("rahim@googlemail.com"));
+  assert.notEqual(confirmKey("rahim@gmail.com"), confirmKey("karim@gmail.com"));
+  assert.equal(letterKey(letter), letterKey({ ...letter }));
+  assert.notEqual(letterKey(letter), letterKey({ ...letter, message: "Another" }));
+  const full = makeLimiter({ perTenMinutes: 2, perDay: 3, everyone: 5 });
+  const min = 60_000, a = "2001:db8:1:2:3::1", same = "2001:db8:1:2:9::9";
+  assert.deepEqual([full(a, 0), full(same, 1), full(a, 2), full(a, 11 * min), full(a, 30 * min)], [false, false, true, false, true]);
+  assert.deepEqual([full("1.1.1.1", 0), full("2.2.2.2", 0), full("3.3.3.3", 0)], [false, false, true]);
+});
+
+test("the mail key stays on the server", () => {
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
+  for (const f of files) {
+    const code = read(`src/${f}`);
+    if (/RESEND_API_KEY/.test(code)) assert.ok(["app/api/contact/route.api.ts", "data/privacy.ts"].includes(f), f);
+    if (/^"use client"/.test(code)) assert.doesNotMatch(code, /lib\/(contact|mail)"|data\/privacy"/, f);
+  }
+  for (const name of ["edge", ...all(read("src/lib/mail.ts"), /picture\(s, "(\w+)"/g)]) assert.ok(existsSync(`${root}public/mail/${name}.gif`), name);
+});
+
 test("every picture says what it shows", () => {
   const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => f.endsWith(".tsx"));
   for (const f of files) {
@@ -176,4 +239,81 @@ test("the 3D scenes hold together: closed name, seven objects, nothing outside t
   let made = 0;
   while (j.prepare()) made++;
   assert.equal(made, 7);
+});
+
+test("articles and projects open as Markdown, and pages still open as pages", async () => {
+  const { default: config } = await import("../next.config.mjs");
+  const { beforeFiles } = await config.rewrites();
+  const to = (path, accept) => {
+    const rule = beforeFiles.find((r) => {
+      const re = new RegExp(`^${r.source.replace(/:\w+\(/g, "(")}$`);
+      return re.test(path) && (r.has ?? []).every((h) => h.key === "accept" && new RegExp(`^${h.value}$`).test(accept));
+    });
+    return rule?.destination;
+  };
+  const browser = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+  const tool = "text/markdown, text/html, */*";
+  for (const p of [`/blog/${postSlugs[0]}`, `/projects/${projectSlugs[0]}`]) {
+    assert.equal(to(p, browser), undefined);
+    assert.equal(to(p, tool), "/md/:kind/:slug");
+    assert.equal(to(`${p}.md`, browser), "/md/:kind/:slug");
+  }
+  assert.equal(to("/", browser), undefined);
+  assert.equal(to("/", tool), "/llms.txt");
+  for (const p of ["/blog", "/projects", "/about"]) assert.equal(to(p, tool), undefined, p);
+});
+
+test("fonts and other page files come from the site itself, as the privacy page says", () => {
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.(tsx|css)$/.test(f));
+  for (const f of files) assert.doesNotMatch(read(`src/${f}`), /fonts\.(googleapis|gstatic)\.com|<(script|iframe|link)[^>]+(src|href)="https?:/, f);
+});
+
+test("an article can be read aloud: every word is said, in pieces short enough for every browser", async () => {
+  const { piecesOf, sayable, noteFor } = await import("../src/lib/listen.ts");
+  const squash = (s) => s.replace(/[^\p{L}\p{N}]/gu, "");
+  for (const f of readdirSync(`${root}src/content/blog`)) {
+    const paragraphs = read(`src/content/blog/${f}`).split("\n").filter((l) => /^[A-Z*[]/.test(l));
+    for (const p of paragraphs) {
+      const pieces = piecesOf(p);
+      for (const x of pieces) assert.ok(x.end - x.start <= 200, `${f}: ${p.slice(x.start, x.end)}`);
+      assert.equal(squash(pieces.map((x) => p.slice(x.start, x.end)).join("")), squash(p), f);
+    }
+  }
+  assert.equal(sayable("pass@k and pass^k use start_date"), "pass at k and pass to the power of k use start date");
+  assert.equal(noteFor.table(["", "Unit test", "Eval"]), "There is a table on the page, with the columns Unit test and Eval.");
+});
+
+test("the robot and the article player share one voice", async () => {
+  const spoken = [];
+  let current = null;
+  const synth = {
+    speaking: false, pending: false,
+    getVoices: () => [{ name: "Albert", lang: "en-US" }, { name: "Samantha", lang: "en-US" }],
+    speak(u) { current = u; synth.speaking = true; spoken.push(u); },
+    cancel() { current = null; synth.speaking = false; },
+  };
+  globalThis.window = { speechSynthesis: synth };
+  globalThis.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  try {
+    const { say, hush, isSaying } = await import("../src/lib/voice.ts");
+    let lost = 0, ended = 0;
+    say("article", { lang: "en", text: "one", onLost: () => lost++, onEnd: () => ended++ });
+    assert.equal(spoken[0].voice.name, "Samantha");
+    say("robot", { lang: "en", text: "two" });
+    assert.equal(lost, 1);
+    spoken[0].onend(); // a late word from the voice that was stopped
+    assert.equal(ended, 0);
+    await new Promise((r) => setTimeout(r, 120));
+    assert.equal(current.text, "two");
+    hush("article");
+    assert.ok(isSaying("robot") && synth.speaking);
+    hush("robot");
+    assert.ok(!synth.speaking);
+  } finally {
+    delete globalThis.window;
+    delete globalThis.SpeechSynthesisUtterance;
+  }
+  for (const f of readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !f.endsWith("lib/voice.ts"))) {
+    assert.doesNotMatch(read(`src/${f}`), /speechSynthesis\??\.(speak|cancel)|new SpeechSynthesisUtterance/, f);
+  }
 });

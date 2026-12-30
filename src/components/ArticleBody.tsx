@@ -1,7 +1,12 @@
-import { Fragment, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import Link from "next/link";
-import type { Block } from "@/lib/article";
+import { plain, type Block } from "@/lib/article";
 import { Explain } from "./explain";
+
+/** Plain words. A date such as 2026-07-28 stays on one line. */
+function Words({ text }: { text: string }) {
+  return <>{text.split(/(\b\d{4}-\d\d-\d\d\b)/).map((w, i) => (i % 2 ? <span key={i} className="nb">{w}</span> : w))}</>;
+}
 
 /** `code`, **bold** and [text](url) inside a line of text */
 export function Rich({ text }: { text: string }) {
@@ -14,12 +19,12 @@ export function Rich({ text }: { text: string }) {
         const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(p);
         if (m) {
           return m[2].startsWith("/") ? (
-            <Link key={i} href={m[2]}>{m[1]}</Link>
+            <Link key={i} href={m[2]}><Words text={m[1]} /></Link>
           ) : (
-            <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+            <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer"><Words text={m[1]} /></a>
           );
         }
-        return <Fragment key={i}>{p}</Fragment>;
+        return <Words key={i} text={p} />;
       })}
     </>
   );
@@ -53,11 +58,12 @@ function BlockView({ b }: { b: Block }) {
     case "table":
       return (
         <div className="tbl" tabIndex={0} role="region" aria-label="Table">
-          <table>
-            <thead><tr>{b.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
-            <tbody>
+          {/* on a phone each row stands on its own with the column names beside the values; the roles keep it a table for screen readers */}
+          <table role="table">
+            <thead role="rowgroup"><tr role="row">{b.head.map((h, i) => <th key={i} role="columnheader" scope="col">{h}</th>)}</tr></thead>
+            <tbody role="rowgroup">
               {b.rows.map((r, i) => (
-                <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row"><Rich text={c} /></th> : <td key={j}><Rich text={c} /></td>))}</tr>
+                <tr key={i} role="row">{r.map((c, j) => (j === 0 ? <th key={j} role="rowheader" scope="row"><Rich text={c} /></th> : <td key={j} role="cell" data-h={plain(b.head[j] ?? "")}><Rich text={c} /></td>))}</tr>
               ))}
             </tbody>
           </table>

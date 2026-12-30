@@ -21,12 +21,12 @@ const hex = (inner: ReactNode) => (
   </g>
 );
 const label = (t: string, size = 8.5) => (
-  <text x="12" y="12.2" textAnchor="middle" dominantBaseline="middle" fontFamily="Inter, Arial, sans-serif" fontWeight="800" fontSize={size} fill="currentColor">{t}</text>
+  <text x="12" y="12.2" textAnchor="middle" dominantBaseline="middle" className="tl-t" fontWeight="800" fontSize={size} fill="currentColor">{t}</text>
 );
 
 export const MARKS: Record<string, Mark> = {
-  typescript: { bg: "#3178C6", fg: "#fff", glyph: <text x="20.5" y="20" textAnchor="end" fontFamily="Inter, Arial, sans-serif" fontWeight="800" fontSize="10" fill="currentColor">TS</text> },
-  javascript: { bg: "#F7DF1E", fg: "#1b1b1b", glyph: <text x="20.5" y="20" textAnchor="end" fontFamily="Inter, Arial, sans-serif" fontWeight="800" fontSize="10" fill="currentColor">JS</text> },
+  typescript: { bg: "#3178C6", fg: "#fff", glyph: <text x="20.5" y="20" textAnchor="end" className="tl-t" fontWeight="800" fontSize="10" fill="currentColor">TS</text> },
+  javascript: { bg: "#F7DF1E", fg: "#1b1b1b", glyph: <text x="20.5" y="20" textAnchor="end" className="tl-t" fontWeight="800" fontSize="10" fill="currentColor">JS</text> },
   php: { bg: "#777BB4", fg: "#fff", glyph: <g><ellipse cx="12" cy="12" rx="10.5" ry="6" fill="none" stroke="currentColor" strokeWidth="1.3" />{label("php", 7.5)}</g> },
   sql: { bg: "#2F6F8F", fg: "#fff", glyph: <g fill="none" stroke="currentColor" strokeWidth="1.5"><ellipse cx="12" cy="6" rx="7" ry="2.6" /><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" /></g> },
   react: { bg: "#20232A", fg: "#61DAFB", glyph: atom },

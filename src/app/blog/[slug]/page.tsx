@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { ArticleBody, Rich } from "@/components/ArticleBody";
 import { CoverArt } from "@/components/CoverArt";
 import { JsonLd } from "@/components/JsonLd";
+import { Listen } from "@/components/Listen";
 import { PostRow } from "@/components/PostRow";
 import { Toc } from "@/components/Toc";
 import { Icon } from "@/components/icons";
@@ -13,6 +14,7 @@ import { POSTS, getPost, relatedPosts } from "@/data/posts";
 import { breadcrumbLd, faqLd, personLd, postLd, websiteLd } from "@/data/schema";
 import { pageMeta } from "@/data/seo";
 import { plain } from "@/lib/article";
+import "../../article.css";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: p.metaDescription,
       path: `/blog/${slug}`,
       image: `post-${slug}`,
+      markdown: true,
       article: { publishedTime: p.published, modifiedTime: p.updated, tags: p.keywords },
     }),
     keywords: p.keywords,
@@ -77,8 +80,9 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
                   <span>{p.read} read</span>
                 </div>
               </div>
-              <div className="a-art" aria-hidden="true">
-                <CoverArt title={p.title} tags={[p.category, p.read]} />
+              <div className="a-art">
+                <div aria-hidden="true"><CoverArt title={p.title} tags={[p.category, p.read]} /></div>
+                <Listen key={p.slug} />
               </div>
             </div>
           </div>

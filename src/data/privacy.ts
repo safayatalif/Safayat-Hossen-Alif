@@ -3,9 +3,10 @@ import { SITE } from "./site";
 
 /**
  * What the Privacy page says. Every line describes what the code does today, so change it together with the code:
- * the robot is src/app/api/bot/route.api.ts, the form is ContactForm.tsx, saved settings are ThemeProvider.tsx and BotBuddy.tsx.
+ * the robot is src/app/api/bot/route.api.ts, reading aloud is src/lib/voice.ts, the form is ContactForm.tsx and src/app/api/contact/route.api.ts,
+ * saved settings are ThemeProvider.tsx and BotBuddy.tsx.
  */
-export const PRIVACY_UPDATED = "27 December 2026";
+export const PRIVACY_UPDATED = "31 December 2026";
 
 export type Stop = { icon: IconName; t: string };
 export type PrivacyPart = {
@@ -19,16 +20,15 @@ export type PrivacyPart = {
   from: 0 | 1;
 };
 
-/** The form has two ways to work (see ContactForm.tsx). The page follows the same settings, so it stays true when a form service is switched on. */
-const FORM_SERVICE = !!(process.env.NEXT_PUBLIC_WEB3FORMS_KEY || process.env.NEXT_PUBLIC_FORM_ENDPOINT);
-
-const FORM: Pick<PrivacyPart, "text" | "stops"> = FORM_SERVICE
+/** Without a Resend key the form opens the visitor's email app. The page follows the same setting, so it stays true either way. */
+const FORM: Pick<PrivacyPart, "text" | "stops" | "links"> = process.env.RESEND_API_KEY
   ? {
       text: [
-        "When you press send, your name, email address, topic and message go to a form service, which passes them on to me.",
-        "This site itself keeps no copy.",
+        "When you press send, your name, email address, topic and message go to this site's server and on to Resend, the service that sends my email. It brings your letter to my Gmail inbox and sends a short confirmation to the address you typed.",
+        "This site keeps no copy. Resend keeps sent emails for a limited time, 30 days on the plan I use. To stop misuse, the server counts letters per IP address, in memory only.",
       ],
-      stops: [{ icon: "user", t: "You" }, { icon: "send", t: "Form service" }, { icon: "mail", t: "My inbox" }],
+      links: [{ t: "Resend privacy", href: "https://resend.com/legal/privacy-policy" }],
+      stops: [{ icon: "user", t: "You" }, { icon: "send", t: "Resend" }, { icon: "mail", t: "My inbox" }],
     }
   : {
       text: [
@@ -58,7 +58,7 @@ export const PRIVACY: PrivacyPart[] = [
     title: "What stays in your browser",
     text: [
       "Your colour theme and a few notes for the robot, such as staying still or having met you, are saved in your browser, so the site remembers them. They aren't sent to me. Clearing this site's data in your browser removes them.",
-      "If you turn on reading aloud, your browser's own voice reads the answers. Some browsers use an online voice for that.",
+      "If you listen to an article or turn on reading aloud in the robot chat, your browser's own voice does the reading. Some browsers use an online voice for that, and then the text goes to that voice service.",
       "This site sets no cookies, shows no ads and uses no analytics.",
     ],
     stops: [{ icon: "sun", t: "Your theme" }, { icon: "monitor", t: "Your browser" }],
@@ -66,16 +66,14 @@ export const PRIVACY: PrivacyPart[] = [
   },
   {
     id: "hosting",
-    title: "Hosting and fonts",
+    title: "Hosting",
     text: [
-      "The site runs on Vercel, and its fonts come from Google Fonts. When a page loads, both receive your IP address and basic details about your browser. Vercel also works out your country from it, which is how the robot knows which answers to use.",
+      "The site runs on Vercel. When a page loads, Vercel receives your IP address and basic details about your browser. It also works out your country from the address, which is how the robot knows which answers to use.",
+      "Pictures and fonts come from this site itself, so opening a page contacts nobody else.",
     ],
-    links: [
-      { t: "Vercel privacy", href: "https://vercel.com/legal/privacy-policy" },
-      { t: "Google privacy", href: "https://policies.google.com/privacy" },
-    ],
-    stops: [{ icon: "cloud", t: "Vercel" }, { icon: "monitor", t: "Your browser" }, { icon: "book", t: "Google Fonts" }],
-    from: 1,
+    links: [{ t: "Vercel privacy", href: "https://vercel.com/legal/privacy-policy" }],
+    stops: [{ icon: "monitor", t: "Your browser" }, { icon: "cloud", t: "Vercel" }],
+    from: 0,
   },
 ];
 
