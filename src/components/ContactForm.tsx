@@ -144,7 +144,7 @@ export function ContactForm() {
       <div className="plane-trail" aria-hidden="true" />
 
       {done && (
-        <div className={`letter-note${state === "error" ? " err" : ""}`} role="status">
+        <div ref={(el) => el?.firstElementChild?.scrollIntoView({ block: "nearest" })} className={`letter-note${state === "error" ? " err" : ""}`} role="status">
           <span className="mt-ic"><Icon name={state === "error" ? "x" : state === "mail" ? "mail" : "check"} /></span>
           <div>
             <b>{state === "sent" ? "Message sent" : state === "mail" ? "One more step: press send" : "It didn't go through"}</b>
