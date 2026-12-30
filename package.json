@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/indexnow.mjs",
     "start": "next start",
     "test": "node --test scripts/site.test.mjs"
   },
