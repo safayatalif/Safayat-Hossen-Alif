@@ -238,6 +238,7 @@ test("articles and projects open as Markdown, and pages still open as pages", as
 test("fonts and other page files come from the site itself, as the privacy page says", () => {
   const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.(tsx|css)$/.test(f));
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /fonts\.(googleapis|gstatic)\.com|<(script|iframe|link)[^>]+(src|href)="https?:/, f);
+});
 
 test("an article can be read aloud: every word is said, in pieces short enough for every browser", async () => {
   const { piecesOf, sayable, noteFor } = await import("../src/lib/listen.ts");
