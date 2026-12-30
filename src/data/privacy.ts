@@ -3,7 +3,7 @@ import { SITE } from "./site";
 
 /**
  * What the Privacy page says. Every line describes what the code does today, so change it together with the code:
- * the robot is src/app/api/bot/route.api.ts, the form is ContactForm.tsx, saved settings are ThemeProvider.tsx and BotBuddy.tsx.
+ * the robot is src/app/api/bot/route.api.ts, the form is ContactForm.tsx and src/app/api/contact/route.api.ts, saved settings are ThemeProvider.tsx and BotBuddy.tsx.
  */
 export const PRIVACY_UPDATED = "30 December 2026";
 
@@ -19,16 +19,15 @@ export type PrivacyPart = {
   from: 0 | 1;
 };
 
-/** The form has two ways to work (see ContactForm.tsx). The page follows the same settings, so it stays true when a form service is switched on. */
-const FORM_SERVICE = !!(process.env.NEXT_PUBLIC_WEB3FORMS_KEY || process.env.NEXT_PUBLIC_FORM_ENDPOINT);
-
-const FORM: Pick<PrivacyPart, "text" | "stops"> = FORM_SERVICE
+/** Without a Resend key the form opens the visitor's email app. The page follows the same setting, so it stays true either way. */
+const FORM: Pick<PrivacyPart, "text" | "stops" | "links"> = process.env.RESEND_API_KEY
   ? {
       text: [
-        "When you press send, your name, email address, topic and message go to a form service, which passes them on to me.",
-        "This site itself keeps no copy.",
+        "When you press send, your name, email address, topic and message go to this site's server and on to Resend, the service that sends my email. It brings your letter to my Gmail inbox and sends a short confirmation to the address you typed.",
+        "This site keeps no copy. Resend keeps sent emails for a limited time, 30 days on the plan I use. To stop misuse, the server counts letters per IP address, in memory only.",
       ],
-      stops: [{ icon: "user", t: "You" }, { icon: "send", t: "Form service" }, { icon: "mail", t: "My inbox" }],
+      links: [{ t: "Resend privacy", href: "https://resend.com/legal/privacy-policy" }],
+      stops: [{ icon: "user", t: "You" }, { icon: "send", t: "Resend" }, { icon: "mail", t: "My inbox" }],
     }
   : {
       text: [
