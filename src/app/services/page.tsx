@@ -7,12 +7,11 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { WorkProcess } from "@/components/WorkProcess";
 import { Cta } from "@/components/Cta";
-import { Scene } from "@/components/Scene";
+import { Stage3D } from "@/components/Stage3D";
 import { Icon } from "@/components/icons";
-import { MoreServices } from "@/components/MoreServices";
-import { ServiceProof } from "@/components/ServiceProof";
+import { ServiceGroup } from "@/components/ServiceGroup";
 import { getProject } from "@/data/projects";
-import { MAIN_SERVICES, SERVICES_FULL, SERVICE_FAQ, SERVICE_GROUPS } from "@/data/site";
+import { SERVICE_FAQ, SERVICE_MAP } from "@/data/site";
 import { breadcrumbLd, faqLd, personLd, servicesLd, websiteLd } from "@/data/schema";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -24,14 +23,7 @@ const proofOf = (slugs: string[] = []) =>
     return p ? [{ slug, title: p.title }] : [];
   });
 
-/** numbers run on from the main services through every group */
-let next = MAIN_SERVICES.length + 1;
-const GROUPS = SERVICE_GROUPS.map((g) => {
-  const items = SERVICES_FULL.filter((s) => s.group === g.group).map((s) => ({ ...s, proof: proofOf(s.proof) }));
-  const start = next;
-  next += items.length;
-  return { ...g, items, start };
-});
+const GROUPS = SERVICE_MAP.map((g) => ({ ...g, items: g.items.map((s) => ({ ...s, proof: proofOf(s.proof) })) }));
 
 export default function ServicesPage() {
   return (
@@ -45,53 +37,21 @@ export default function ServicesPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
               <h1 className="ph-title">What I can build for you</h1>
-              <p className="ph-desc">AI agents, SaaS, custom software and SEO. Most services link to a project that shows the work.</p>
-              <nav className="svx-jump" aria-label="Jump to a group of services">
-                <a href="#main">Main services</a>
-                {SERVICE_GROUPS.map((g) => (
-                  <a key={g.id} href={`#${g.id}`}>{g.title}</a>
-                ))}
-              </nav>
+              <p className="ph-desc">Pick the job you need done.</p>
             </Reveal>
+            <nav className="sv-map" aria-label="Groups of services">
+              {GROUPS.map((g, i) => (
+                <a key={g.id} href={`#${g.id}`}>
+                  <Stage3D kind={g.scene} mini />
+                  <span className="sv-map-n">{String(i + 1).padStart(2, "0")}</span>
+                  <b>{g.name}</b>
+                </a>
+              ))}
+            </nav>
           </div>
         </header>
 
-        <section className="sec" id="main" style={{ paddingTop: 30 }}>
-          <div className="wrap">
-            <ol className="svx">
-              {MAIN_SERVICES.map((s, i) => (
-                <li key={s.id} id={s.id}>
-                  <Reveal>
-                    <div className="svx-row">
-                      <div className="svx-art"><Scene kind={s.scene} /></div>
-                      <div className="svx-copy">
-                        <span className="svx-n">{String(i + 1).padStart(2, "0")}</span>
-                        <h2 className="svx-t">{s.title}</h2>
-                        <p className="svx-d">{s.desc}</p>
-                        <ul className="svx-pts">
-                          {s.points.map((p) => <li key={p}>{p}</li>)}
-                        </ul>
-                        <ServiceProof items={proofOf(s.proof)} />
-                      </div>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {GROUPS.map((g) => (
-          <section className="sec svx-group" id={g.id} key={g.id}>
-            <div className="wrap">
-              <Reveal>
-                <div className="eyebrow">{g.eyebrow}</div>
-                <h2 className="sec-title">{g.title}</h2>
-              </Reveal>
-              <MoreServices items={g.items} start={g.start} />
-            </div>
-          </section>
-        ))}
+        {GROUPS.map((g) => <ServiceGroup key={g.id} g={g} />)}
 
         <section className="sec">
           <div className="wrap">

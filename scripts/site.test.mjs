@@ -290,6 +290,21 @@ test("the robot and the article player share one voice", async () => {
   }
 });
 
+test("every service has its group, a 3D picture with its words and a still for browsers without WebGL", () => {
+  const site = read("src/data/site.ts");
+  const groups = all(site.slice(site.indexOf("SERVICE_GROUPS"), site.indexOf("SERVICES_FULL:")), /^ {2}\{ id: "([\w-]+)", name/gm);
+  const rows = [...site.matchAll(/^ {2}\{ id: "([\w-]+)", group: "([\w-]+)", scene: "(\w+)"/gm)];
+  const kinds = all(read("src/lib/stage3d/alts.ts"), /^ {2}(\w+): "[^"]{30,}"/gm);
+  assert.ok(groups.length && rows.length);
+  assert.deepEqual([...new Set(rows.map((r) => r[2]))], groups);
+  // one page, so every address on it is used once; earlier group addresses still lead somewhere
+  const ids = [...groups, ...rows.map((r) => r[1]), "main", "more-ai", "more-builds"];
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ["main", "more-ai", "more-builds"]) assert.ok(site.includes(`"${id}"`), id);
+  assert.deepEqual(rows.map((r) => r[3]).sort(), [...kinds].sort());
+  for (const k of kinds) assert.ok(existsSync(`${root}public/services/${k}.webp`), k);
+});
+
 test("IndexNow gets the pages whose words changed, and its key is on the site", async () => {
   const { KEY, changedPages } = await import("./indexnow.mjs");
   assert.equal(read(`public/${KEY}.txt`), KEY);

@@ -2,7 +2,7 @@ import { PAGE_META } from "@/data/meta";
 import { POSTS } from "@/data/posts";
 import { PROJECTS_SORTED } from "@/data/projects";
 import { SITE_URL } from "@/data/seo";
-import { EDUCATION, EXPERIENCE, NAV, SERVICES_FULL, SITE } from "@/data/site";
+import { EDUCATION, EXPERIENCE, NAV, SERVICE_MAP, SITE } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -37,7 +37,7 @@ ${EDUCATION.map((e) => `- ${e.title}, ${e.sub} (${e.stage})`).join("\n")}
 
 ## Services
 
-${SERVICES_FULL.map((s) => link(s.title, `/services#${s.id}`, s.desc)).join("\n")}
+${SERVICE_MAP.map((g) => `### ${g.name}\n\n${g.items.map((s) => link(s.title, `/services#${s.id}`, `${s.desc} (${s.points.join(", ")})`)).join("\n")}`).join("\n\n")}
 
 ## Projects
 

@@ -31,46 +31,6 @@ const SERVICE: Record<string, ReactNode> = {
       <rect className="t2 pop" x="108" y="54" width="19" height="14" rx="3" style={v({ "--i": 4 })} />
     </>
   ),
-  custom: (
-    <>
-      <path className="k" d="M22 80 V62" /><circle className="leaf" cx="22" cy="53" r="11" />
-      <rect className="c" x="42" y="10" width="84" height="70" rx="2" />
-      {[0, 1, 2].flatMap((r) => [0, 1, 2, 3].map((c) => (
-        <rect key={`${r}${c}`} className="lit" x={50 + c * 19} y={19 + r * 15} width="12" height="8" rx="1.5" style={v({ "--i": r * 4 + c })} />
-      )))}
-      <rect className="d" x="76" y="66" width="16" height="14" rx="2" />
-      <path className="k" d="M4 80 H146" />
-    </>
-  ),
-  design: (
-    <>
-      <rect className="k dash" x="20" y="10" width="106" height="62" rx="2" />
-      <circle className="al breathe" cx="52" cy="41" r="16" />
-      <rect className="t2" x="80" y="26" width="32" height="30" rx="5" />
-      {[[20, 10], [126, 10], [20, 72], [126, 72]].map(([x, y]) => <rect key={`${x}${y}`} className="c" x={x - 3.5} y={y - 3.5} width="7" height="7" />)}
-      <path className="d drag" d="M104 48 L121 55 L113.5 58 L110.5 65.5 Z" />
-    </>
-  ),
-  "technical-seo": (
-    <>
-      <rect className="c" x="14" y="5" width="122" height="20" rx="10" />
-      <circle className="ka" cx="27" cy="14" r="4" /><path className="ka" d="M30 17 L33.5 20.5" />
-      <rect className="t2 type" x="42" y="13" width="66" height="4" rx="2" />
-      {[14, 24, 34, 44].map((h, i) => (
-        <rect key={h} className={`grow ${i === 3 ? "a" : "al"}`} x={27 + i * 26} y={80 - h} width="18" height={h} rx="2" style={v({ "--i": i })} />
-      ))}
-      <path className="k" d="M4 80 H146" />
-    </>
-  ),
-  wordpress: (
-    <>
-      <rect className="c" x="78" y="8" width="64" height="66" rx="6" />
-      <path className="k" d="M78 21 H142" />
-      {[[84, 27, -72, 18, -24], [112, 27, -76, -10, 18], [84, 50, -62, -34, 32], [112, 50, -66, 10, -14]].map(([x, y, dx, dy, r], i) => (
-        <rect key={i} className={`tidy ${i % 3 ? "t2" : "al"}`} x={x} y={y} width="23" height="18" rx="3" style={v({ "--i": i, "--x": `${dx}px`, "--y": `${dy}px`, "--r": `${r}deg` })} />
-      ))}
-    </>
-  ),
   api: (
     <>
       <path className="k flow up" d="M60 44 V34 M75 44 V34 M90 44 V34" />
@@ -85,8 +45,6 @@ const SERVICE: Record<string, ReactNode> = {
     </>
   ),
 };
-
-export const ServiceArt = ({ id }: { id: string }) => <svg className="art" viewBox="0 0 150 84" aria-hidden="true">{SERVICE[id]}</svg>;
 
 const BASE = <path className="k" d="M4 80 H146" />;
 
