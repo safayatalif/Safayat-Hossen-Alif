@@ -239,3 +239,53 @@ test("fonts and other page files come from the site itself, as the privacy page 
   const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.(tsx|css)$/.test(f));
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /fonts\.(googleapis|gstatic)\.com|<(script|iframe|link)[^>]+(src|href)="https?:/, f);
 });
+
+test("an article can be read aloud: every word is said, in pieces short enough for every browser", async () => {
+  const { piecesOf, sayable, noteFor } = await import("../src/lib/listen.ts");
+  const squash = (s) => s.replace(/[^\p{L}\p{N}]/gu, "");
+  for (const f of readdirSync(`${root}src/content/blog`)) {
+    const paragraphs = read(`src/content/blog/${f}`).split("\n").filter((l) => /^[A-Z*[]/.test(l));
+    for (const p of paragraphs) {
+      const pieces = piecesOf(p);
+      for (const x of pieces) assert.ok(x.end - x.start <= 200, `${f}: ${p.slice(x.start, x.end)}`);
+      assert.equal(squash(pieces.map((x) => p.slice(x.start, x.end)).join("")), squash(p), f);
+    }
+  }
+  assert.equal(sayable("pass@k and pass^k use start_date"), "pass at k and pass to the power of k use start date");
+  assert.equal(noteFor.table(["", "Unit test", "Eval"]), "There is a table on the page, with the columns Unit test and Eval.");
+});
+
+test("the robot and the article player share one voice", async () => {
+  const spoken = [];
+  let current = null;
+  const synth = {
+    speaking: false, pending: false,
+    getVoices: () => [{ name: "Albert", lang: "en-US" }, { name: "Samantha", lang: "en-US" }],
+    speak(u) { current = u; synth.speaking = true; spoken.push(u); },
+    cancel() { current = null; synth.speaking = false; },
+  };
+  globalThis.window = { speechSynthesis: synth };
+  globalThis.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  try {
+    const { say, hush, isSaying } = await import("../src/lib/voice.ts");
+    let lost = 0, ended = 0;
+    say("article", { lang: "en", text: "one", onLost: () => lost++, onEnd: () => ended++ });
+    assert.equal(spoken[0].voice.name, "Samantha");
+    say("robot", { lang: "en", text: "two" });
+    assert.equal(lost, 1);
+    spoken[0].onend(); // a late word from the voice that was stopped
+    assert.equal(ended, 0);
+    await new Promise((r) => setTimeout(r, 120));
+    assert.equal(current.text, "two");
+    hush("article");
+    assert.ok(isSaying("robot") && synth.speaking);
+    hush("robot");
+    assert.ok(!synth.speaking);
+  } finally {
+    delete globalThis.window;
+    delete globalThis.SpeechSynthesisUtterance;
+  }
+  for (const f of readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !f.endsWith("lib/voice.ts"))) {
+    assert.doesNotMatch(read(`src/${f}`), /speechSynthesis\??\.(speak|cancel)|new SpeechSynthesisUtterance/, f);
+  }
+});

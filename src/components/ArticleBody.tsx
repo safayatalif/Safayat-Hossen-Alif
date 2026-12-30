@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
-import type { Block } from "@/lib/article";
+import { plain, type Block } from "@/lib/article";
 import { Explain } from "./explain";
 
 /** `code`, **bold** and [text](url) inside a line of text */
@@ -53,11 +53,12 @@ function BlockView({ b }: { b: Block }) {
     case "table":
       return (
         <div className="tbl" tabIndex={0} role="region" aria-label="Table">
-          <table>
-            <thead><tr>{b.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
-            <tbody>
+          {/* on a phone each row stands on its own with the column names beside the values; the roles keep it a table for screen readers */}
+          <table role="table">
+            <thead role="rowgroup"><tr role="row">{b.head.map((h, i) => <th key={i} role="columnheader" scope="col">{h}</th>)}</tr></thead>
+            <tbody role="rowgroup">
               {b.rows.map((r, i) => (
-                <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row"><Rich text={c} /></th> : <td key={j}><Rich text={c} /></td>))}</tr>
+                <tr key={i} role="row">{r.map((c, j) => (j === 0 ? <th key={j} role="rowheader" scope="row"><Rich text={c} /></th> : <td key={j} role="cell" data-h={plain(b.head[j] ?? "")}><Rich text={c} /></td>))}</tr>
               ))}
             </tbody>
           </table>

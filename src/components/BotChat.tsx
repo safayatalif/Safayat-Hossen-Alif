@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { isBangla, preparedAnswer } from "@/lib/bot-answers";
 import { pieces, spoken, wordsOf } from "@/lib/bot-text";
+import { hush, isSaying, say, voiceFor } from "@/lib/voice";
 import { Icon } from "./icons";
 
 export type Msg = { role: "user" | "bot"; text: string };
@@ -47,7 +48,7 @@ export function BotChat({
   useEffect(() => {
     alive.current = true;
     setCanSpeak("speechSynthesis" in window);
-    window.speechSynthesis?.getVoices(); // the browser loads its voices on first ask
+    voiceFor("en"); // the browser loads its voices on first ask
     focusIn();
     fetch("/api/bot")
       .then((r) => (r.ok ? r.json() : { ai: false }))
@@ -55,7 +56,7 @@ export function BotChat({
       .catch(() => alive.current && setAi(false));
     return () => {
       alive.current = false;
-      window.speechSynthesis?.cancel();
+      hush("robot");
       onMood("idle");
     };
   }, [onMood]);
@@ -87,7 +88,7 @@ export function BotChat({
     if (shown === null) return;
     if (shown >= words.length) {
       setShown(null);
-      if (!window.speechSynthesis?.speaking) onMood("idle");
+      if (!isSaying("robot")) onMood("idle");
       return;
     }
     const t = setTimeout(() => setShown(shown + 1), 45);
@@ -99,29 +100,31 @@ export function BotChat({
   }, [msgs, shown, busy]);
 
   const speak = (text: string) => {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
+    hush("robot");
     const lang = isBangla(text) ? "bn" : "en";
-    const v = synth.getVoices().filter((x) => x.lang.toLowerCase().startsWith(lang));
-    if (lang === "bn" && !v.length) {
+    if (lang === "bn" && !voiceFor("bn")) {
       setNote("This device has no Bangla voice, so I'll write instead.");
       return;
     }
     setNote("");
-    const u = new SpeechSynthesisUtterance(spoken(text));
-    u.lang = v[0]?.lang ?? (lang === "bn" ? "bn-BD" : "en-US");
-    if (v.length) u.voice = v.find((x) => x.default) ?? v[0];
-    u.pitch = 1.25;
-    u.onstart = () => alive.current && onMood("talk");
-    u.onend = () => alive.current && onMood("idle");
-    synth.speak(u);
+    const rest = () => {
+      if (alive.current) onMood("idle");
+    };
+    say("robot", {
+      lang,
+      text: spoken(text),
+      pitch: 1.25,
+      onStart: () => alive.current && onMood("talk"),
+      onEnd: rest,
+      onLost: rest,
+      onFail: rest,
+    });
   };
 
   const ask = async (q: string) => {
     const text = q.trim().slice(0, 400);
     if (!text || busy) return;
-    window.speechSynthesis?.cancel();
+    hush("robot");
     const next: Msg[] = [...msgs, { role: "user", text }];
     setMsgs(() => next);
     setDraft("");
@@ -188,7 +191,7 @@ export function BotChat({
               setVoice(on);
               if (on && last?.role === "bot") speak(last.text);
               if (!on) {
-                window.speechSynthesis.cancel();
+                hush("robot");
                 setNote("");
                 onMood("idle");
               }
