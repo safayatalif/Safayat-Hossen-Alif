@@ -57,6 +57,8 @@ After adding a project or an article, or changing a title, run `python3 scripts/
 
 `/sitemap.xml`, `/feed.xml` (articles as RSS) and `/llms.txt` (a plain map of the site for AI assistants) are built from the same data, so they follow every change by themselves. Every article and project is also there as plain Markdown, at its address with `.md` or when a tool asks for `text/markdown` (`src/lib/markdown.ts`, rewrites in `next.config.mjs`).
 
+When a deploy of `main` is live, `.github/workflows/indexnow.yml` runs `scripts/indexnow.mjs`, which tells Bing and the other [IndexNow](https://www.indexnow.org) search engines which pages changed their words. The key file in `public/` belongs to it. Google does not take part, it reads the sitemap.
+
 ### Pictures and videos
 
 Put the file in `public/work/` and set it as the project's `cover` or in its `gallery`:
