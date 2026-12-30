@@ -1,6 +1,6 @@
 # Safayat Hossen Alif: portfolio
 
-My personal site, live at [safayat-hossen-alif.vercel.app](https://safayat-hossen-alif.vercel.app/). It uses Next.js (App Router), React and TypeScript, with no CSS framework and no animation or icon packages. Every page is prerendered.
+My personal site, live at [safayat.me](https://www.safayat.me/). It uses Next.js (App Router), React and TypeScript, with no CSS framework and no animation or icon packages. Every page is prerendered.
 
 ## Run it
 
