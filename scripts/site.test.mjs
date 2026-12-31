@@ -209,6 +209,13 @@ test("every picture says what it shows", () => {
 
 test("search engines and AI assistants get the feed, the site map for them and the icons", () => {
   for (const f of ["src/app/feed.xml/route.ts", "src/app/llms.txt/route.ts", "public/favicon.ico", "public/apple-touch-icon.png"]) assert.ok(existsSync(root + f), f);
+  // every icon named in the head is there, and each PNG is as large as the head says (Google wants more than 48 pixels)
+  const icons = read("src/app/layout.tsx").match(/\{ url: "\/[^"]+", sizes: "[^"]+"/g).map((x) => x.match(/"\/([^"]+)", sizes: "([^"]+)"/).slice(1));
+  assert.deepEqual(icons.map(([f]) => f), ["favicon.ico", "icon-96.png", "icon-192.png", "favicon.svg", "apple-touch-icon.png"]);
+  for (const [f, sizes] of icons) {
+    const b = readFileSync(`${root}public/${f}`);
+    if (f.endsWith(".png")) assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, sizes, f);
+  }
   assert.match(read("src/data/seo.ts"), /application\/rss\+xml/);
   for (const d of all(posts, /^ {4}published: "([^"]+)"/gm)) assert.match(d, /^20\d\d-\d\d(-\d\d)?$/);
 });
