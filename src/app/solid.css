@@ -42,7 +42,7 @@
 .toon3>.g3c{left:-16%;top:-3%;width:132%;height:103%}
 .toon3.solid>svg{opacity:0}
 .hero-photo .toon3.hero-toon.solid{filter:none}
-.hero-toon>.g3c{-webkit-mask-image:linear-gradient(#000 89%,transparent);mask-image:linear-gradient(#000 89%,transparent)}
+.hero-toon>:is(svg,.g3c){-webkit-mask-image:linear-gradient(#000 89%,transparent);mask-image:linear-gradient(#000 89%,transparent)}
 
 /* phones: the rings stay round the head, the agent and its code stand beside the body, and nothing lies on the name */
 @media (max-width:900px){
