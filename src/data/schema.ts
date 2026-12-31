@@ -14,7 +14,7 @@ export const personLd = {
   "@id": PERSON_ID,
   name: SITE.name,
   url: SITE_URL,
-  image: `${SITE_URL}/profile-about-cut.webp`,
+  image: `${SITE_URL}/safayat-hossen-alif-portrait.webp`,
   jobTitle: SITE.role,
   description: SITE.bio,
   worksFor: { "@type": "Organization", name: "Gigabit", url: "https://gigabit.agency" },

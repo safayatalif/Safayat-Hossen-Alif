@@ -70,7 +70,7 @@ Put the file in `public/work/` and set it as the project's `cover` or in its `ga
 
 `alt` says what the picture shows, for screen readers and image search. A test fails when a cover has none.
 
-A project without a `src` gets generated cover art. The profile photos are `public/profile-hero.webp` and `public/profile-about-cut.webp`.
+A project without a `src` gets generated cover art. The profile photo is `public/safayat-hossen-alif-portrait.webp` (cut out, used in the hero, on About, under blog posts and on the share images).
 
 ### CV button
 

@@ -61,7 +61,7 @@ export default function HomePage() {
                 <Hero3DBack />
                 <Toon className="hero-toon" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="hero-real" src="/profile-hero.webp" width={941} height={1671} fetchPriority="high" alt="Safayat Hossen Alif, Software Engineer, in a black polo shirt" />
+                <img className="hero-real" src="/safayat-hossen-alif-portrait.webp" width={1170} height={1184} fetchPriority="high" alt="Safayat Hossen Alif, Software Engineer, in a black blazer and turtleneck" />
                 <Hero3DFront />
                 <ToonFlip />
               </div>

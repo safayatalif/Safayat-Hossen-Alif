@@ -111,7 +111,7 @@ def main():
     }
     for key, (eyebrow, title, sub) in pages.items():
         im = base(eyebrow, title, sub, 640)
-        save(with_photo(im, "profile-hero.webp", 960, 60), key)
+        save(with_photo(im, "safayat-hossen-alif-portrait.webp", 540, 10), key)
     for b in blocks("src/data/projects.ts"):
         cover = re.search(r'cover: \{[^}]*src: "([^"]+)"', b)
         im = base(field(b, "category"), field(b, "title"), field(b, "cat"), 500 if cover else 1000, PAPER)
