@@ -118,7 +118,7 @@ main .ph-desc.ph-desc,main .ct-desc.ct-desc{margin-top:18px}
 /* the portrait is head and shoulders, wider and shorter than the standing cartoon: it stops short of the name and the buttons,
    the rings go down to the head, and the agent's code stands above the shoulders. All of it goes back when the cartoon is on. */
 .hero-photo{--ph:min(88%,560px,max(380px,105vw - 715px))}
-.hero-photo .hero-real{height:var(--ph);bottom:4%;translate:calc(-50% + 18px) 0;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+.hero-photo .hero-real{height:var(--ph);max-width:none;bottom:4%;translate:calc(-50% + 18px) 0;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
 .home .hero-photo:not(.toon) .h3d-orbits{top:calc(96% - var(--ph)*.73);scale:1.2}
 .home .hero-photo:not(.toon) .h3d-screen.diff{left:calc(100% + 10px);top:max(40%,236px)}
 @media (max-width:900px){
