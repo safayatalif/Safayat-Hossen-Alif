@@ -1,4 +1,7 @@
-"""Makes public/favicon.ico and public/apple-touch-icon.png, the same mark as public/favicon.svg.
+"""Makes public/favicon.ico, the two PNG icons and public/apple-touch-icon.png, the same mark as public/favicon.svg.
+
+Google's search results take a PNG or ICO, not an SVG, and look best with one larger than 48 pixels.
+Keep the addresses as they are: Google asks for a favicon address that does not change.
 
     pip install pillow
     python3 scripts/make-icons.py
@@ -24,4 +27,6 @@ def icon(size, radius):
 
 
 icon(48, 16).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+for size in (96, 192):
+    icon(size, 16).save(PUBLIC / f"icon-{size}.png", optimize=True)
 icon(180, 0).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
