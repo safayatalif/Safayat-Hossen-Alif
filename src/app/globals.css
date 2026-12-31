@@ -720,32 +720,28 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
 /* the cartoon */
 .toon{overflow:visible}
-.toon .t-skin{fill:#ecb794}.toon .t-skin-d{fill:#d29a74}
-.toon .t-sh{fill:#1e2024}.toon .t-hem{stroke:#3a3d44;stroke-width:3;fill:none;stroke-linecap:round}
-.toon .t-fold{stroke:#2c2f35;stroke-width:2.5;fill:none;stroke-linecap:round}
-.toon .t-collar{fill:#2a2d33;stroke:#111215;stroke-width:1.5;stroke-linejoin:round}
-.toon .t-placket{fill:#24262b;stroke:#111215;stroke-width:1.2}
-.toon .t-btn{fill:#e6e6e6}
-.toon .t-watch{fill:#cfd2d7;stroke:#8d9198;stroke-width:1.2}.toon .t-watch-f{fill:#17181b;stroke:#cfd2d7;stroke-width:1.6}
+.toon .t-skin{fill:#ecb794}
+.toon .t-sh{fill:#2b2e33}.toon .t-hem{fill:#3a3f45}
+.toon .t-collar{fill:#41464d;stroke:#2b2e33;stroke-width:1.5;stroke-linejoin:round}
+.toon .t-btn{fill:#e8e8e6}
+.toon .t-strap{fill:#3a3d42}.toon .t-watch{fill:#d5d8dc}.toon .t-watch-f{fill:#1b1d20}
 .toon .t-shadow{fill:rgba(21,35,28,.18)}
-.toon .t-beard{fill:#3b2a22;opacity:.4}.toon .t-stache{fill:#33241d;opacity:.8}.toon .t-chin{fill:#3b2a22;opacity:.45}
-.toon .t-brow{stroke:#1c1411;stroke-width:6.5;stroke-linecap:round;fill:none}
-.toon .t-white{fill:#fff}.toon .t-iris{fill:#5a3524}.toon .t-pupil{fill:#120b08}.toon .t-glint{fill:#fff}
-.toon .t-lid{stroke:#2a1d18;stroke-width:2.6;fill:none;stroke-linecap:round}
-.toon .t-nose{stroke:#b67c5b;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.toon .t-mouth{stroke:#8f4f3d;stroke-width:3.4;fill:none;stroke-linecap:round}
-.toon .t-hair path,.toon .t-curls circle{fill:#1b1513}
-.toon .t-hair .t-hair-hi{fill:none;stroke:#43332c;stroke-width:3;stroke-linecap:round}
-.toon .t-line-s{stroke:#c78b66;stroke-width:2;fill:none;stroke-linecap:round}
+.toon .t-beard{fill:#8d6550}.toon .t-stache{fill:#5f4235}
+.toon .t-brow{fill:#241a16}
+.toon .t-white,.toon .t-glint{fill:#fff}.toon .t-iris{fill:#5a3524}.toon .t-pupil{fill:#1a1210}
+.toon .t-lid{stroke:#241a16;stroke-width:4.4;fill:none;stroke-linecap:round}
+.toon .t-nose{stroke:#c98f6c;stroke-width:4;fill:none;stroke-linecap:round}
+.toon .t-maw{fill:#6b2b27}
+.toon .t-hair path{fill:#2a201c}
+.toon .t-hair .t-hair-hi{fill:none;stroke:#4a3d37;stroke-width:3.5;stroke-linecap:round}
 .toon .t-head,.toon .t-body,.toon .t-wave,.toon .t-eyes{transform-box:view-box}
-.toon .t-head{transform-origin:180px 312px;transform:rotate(calc(var(--lx,0)*4deg)) translate(calc(var(--lx,0)*4px),calc(var(--ly,0)*2px));transition:transform .55s cubic-bezier(.2,.8,.2,1);animation:tBob 4.6s ease-in-out infinite}
+.toon .t-head{transform-origin:180px 325px;transform:rotate(calc(var(--lx,0)*4deg)) translate(calc(var(--lx,0)*4px),calc(var(--ly,0)*2px));transition:transform .55s cubic-bezier(.2,.8,.2,1);animation:tBob 4.6s ease-in-out infinite}
 .toon .t-feat{transform:translate(calc(var(--lx,0)*11px),calc(var(--ly,0)*5px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .toon .t-pupils{transform:translate(calc(var(--lx,0)*3.5px),calc(var(--ly,0)*1.8px));transition:transform .4s ease}
-.toon .t-ear{transform:translateX(calc(var(--lx,0)*-3px));transition:transform .55s ease}
 .toon .t-hair{transform:translateX(calc(var(--lx,0)*-2.5px));transition:transform .55s ease}
-.toon .t-eyes{transform-origin:180px 203px;animation:tBlink 5.4s infinite}
+.toon .t-eyes{transform-origin:180px 220px;animation:tBlink 5.4s infinite}
 .toon .t-body{transform-origin:180px 600px;animation:tBreath 4.6s ease-in-out infinite}
-.toon .t-wave{transform-origin:300px 396px;animation:tWave 1.5s ease-in-out infinite}
+.toon .t-wave{transform-origin:337px 456px;animation:tWave 1.5s ease-in-out infinite}
 @keyframes tBob{50%{translate:0 -2.5px}}
 @keyframes tBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes tBreath{50%{transform:scaleY(1.008)}}

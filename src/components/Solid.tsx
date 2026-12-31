@@ -132,14 +132,15 @@ export function ToonStage({ pose, className = "", children }: { pose: "stand" | 
       if (begun || !shown()) return;
       begun = true;
       try {
-        const [{ mount }, { ToonScene }] = await Promise.all([import("@/lib/gl/mount"), import("@/lib/gl/toon")]);
+        const [{ mount }, { ToonScene, loadToon }] = await Promise.all([import("@/lib/gl/mount"), import("@/lib/gl/toon")]);
+        const shapes = await loadToon(pose);
         if (gone) return;
         const root = document.documentElement.style;
         const read = (n: string) => Number.parseFloat(root.getPropertyValue(n)) || 0;
         hand = mount(el, canvas, () => {
           const k = el.clientWidth / 360;
           if (!k) return null;
-          const model = new ToonScene({ l: canvas.offsetLeft / k - 180, t: canvas.offsetTop / k, w: canvas.clientWidth / k, h: canvas.clientHeight / k }, pose);
+          const model = new ToonScene({ l: canvas.offsetLeft / k - 180, t: canvas.offsetTop / k, w: canvas.clientWidth / k, h: canvas.clientHeight / k }, pose, shapes);
           model.gaze = () => [read("--lx"), read("--ly")];
           return { model: { frame: model.frame, step: (t, dt, look, still) => model.step(t, dt, look, still) && shown() } };
         });
