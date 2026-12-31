@@ -21,7 +21,7 @@ export const code = scene({
 const TEN = ["Tenant A", "Tenant B", "Tenant C", "Shared core"];
 /** Each customer has a floor, all on one core. */
 export const saas = scene({
-  loop: 7, still: 2.2, yaw: -32, pitch: 24, to: [0, 1.4, 0], dist: 9.6, sway: 5,
+  loop: 7, still: 2.2, yaw: -32, pitch: 24, to: [0, 1.32, 0], dist: 10.1, sway: 5,
   pics: Object.fromEntries(TEN.map((n, i) => [n, [560, 76, (g, W, H, c) => say(g, n, 34, H / 2 + 1, 42, i === 1 ? c.ink : c.on, { mono: true, w: 700 })]])),
   draw(s, t, c) {
     const ks = [c.ac, c.lite, c.dark, c.ink];
@@ -194,7 +194,7 @@ export const answer = scene({
 const PLACES: [string, number, number][] = [["North", -0.75, -0.55], ["Harbor", 0.85, -0.7], ["Old Town", 0.05, 0.25], ["West", -1.3, 0.55]];
 /** A page for every area on the map. */
 export const places = scene({
-  loop: 7, still: 3.8, yaw: -22, pitch: 32, to: [0, 0.95, 0], dist: 9.2, sway: 6,
+  loop: 7, still: 3.8, yaw: -22, pitch: 32, to: [0, 0.85, 0], dist: 10.1, sway: 6,
   pics: { ...words("North", "Harbor", "Old Town", "West", "one page per area") },
   draw(s, t, c) {
     s.part(I, () => {

@@ -1,7 +1,11 @@
 /* 3D pictures: a transparent canvas, so the page stays one surface under them */
 .st3{position:relative;display:block;width:100%;aspect-ratio:5/4}
 .st3 canvas,.st3 img{position:absolute;inset:0;display:block;width:100%;height:100%}
-.st3 img{object-fit:contain}
+/* the still keeps its own shape, so its soft edge falls on the picture and not beside it */
+.st3 img{width:auto;height:auto;max-width:100%;max-height:100%;margin:auto}
+.st3 canvas[hidden]{display:none}
+/* the shadow on the floor runs out softly, so a picture has no edge of its own */
+.st3 canvas,.st3 img{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 92%,transparent);mask-composite:intersect}
 .st3 canvas{touch-action:pan-y;cursor:grab}
 .st3 canvas:active{cursor:grabbing}
 .st3.mini canvas{pointer-events:none}
@@ -71,7 +75,7 @@
   .sv-map{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sv-body{display:flex;flex-direction:column}
   /* the page colour goes along behind the picture, so the words pass under it */
-  .sv-stage{order:0;align-self:auto;top:0;z-index:2;height:46svh;padding-top:74px;margin:0 calc(50% - 50vw);background:linear-gradient(var(--paper) 90%,transparent)}
+  .sv-stage{order:0;align-self:auto;top:0;z-index:2;height:46svh;padding-top:74px;margin:0 calc(50% - 50vw);background:linear-gradient(var(--paper) 95%,transparent)}
   .sv-stage .st3{max-width:620px;margin:0 auto}
   .sv-list{padding:10px 0 6svh}
   .sv-list>li{min-height:0;padding:26px 0 26px 20px;scroll-margin-top:50svh}
@@ -87,5 +91,6 @@
 
 /* home page: a picture at the end of each row of services */
 .srow-art .st3{aspect-ratio:5/3.6}
+@media (max-width:900px){.srow{grid-template-areas:"n t ic"}}
 @media (min-width:901px){.srow{grid-template-columns:52px minmax(0,1fr) 240px 46px;padding-block:4px}}
 .srow-t,.sv .sec-title{font-weight:700}
