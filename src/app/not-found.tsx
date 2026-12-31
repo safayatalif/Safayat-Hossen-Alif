@@ -16,7 +16,7 @@ export default function NotFound() {
             <div className="eyebrow" style={{ justifyContent: "center" }}>Error 404</div>
             <h1 className="ph-title" style={{ marginTop: 14 }}>Page not found</h1>
             <p className="ph-desc" style={{ margin: "16px auto 0" }}>
-              The page you&apos;re looking for doesn&apos;t exist or has moved.
+              It has moved, or it was never here.
             </p>
             <div style={{ marginTop: 28 }}>
               <Link className="btn btn-primary" href="/">Back home <Icon name="arrowUpRight" /></Link>

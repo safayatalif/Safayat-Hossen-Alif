@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Shot, Step } from "@/data/details";
 import { Icon, type IconName } from "./icons";
 import { Reveal } from "./Reveal";
+import { Solid } from "./Solid";
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 
@@ -40,7 +41,7 @@ const Ground = () => <path className="k" d="M6 148 H234" />;
 
 /** the product: a window put together piece by piece, with its own sign on top */
 const WhatArt = ({ go }: { go: IconName }) => (
-  <svg className="art" viewBox="0 0 240 150" aria-hidden="true">
+  <Solid><svg className="art" viewBox="0 0 240 150" aria-hidden="true">
     <rect className="c" x="34" y="30" width="160" height="118" rx="8" />
     <path className="k" d="M34 50 H194 M46 40 H47 M57 40 H58 M68 40 H69" />
     <g className="pop" style={v({ "--i": 0 })}><rect className="ct" x="48" y="64" width="66" height="40" rx="4" /></g>
@@ -52,7 +53,7 @@ const WhatArt = ({ go }: { go: IconName }) => (
       <Icon name={go} x={181} y={19} width={26} height={26} className="pj-sign-ic" />
     </g>
     <Ground />
-  </svg>
+  </svg></Solid>
 );
 
 /** the people it is for */
@@ -67,21 +68,21 @@ const Person = ({ x, y, k, on }: { x: number; y: number; k: number; on?: boolean
   </g>
 );
 const WhoArt = () => (
-  <svg className="art" viewBox="0 0 240 150" aria-hidden="true">
+  <Solid><svg className="art" viewBox="0 0 240 150" aria-hidden="true">
     <Person x={62} y={74} k={0} /><Person x={178} y={74} k={2} /><Person x={120} y={52} k={1} on />
     <g className="pop" style={v({ "--i": 1 })}><path className="a" d="M152 14 h38 a7 7 0 0 1 7 7 v12 a7 7 0 0 1 -7 7 h-24 l-9 8 v-8 h-5 a7 7 0 0 1 -7 -7 v-12 a7 7 0 0 1 7 -7 Z" /><circle className="cd" cx="160" cy="27" r="2.4" /><circle className="cd" cx="171" cy="27" r="2.4" /><circle className="cd" cx="182" cy="27" r="2.4" /></g>
     <Ground />
-  </svg>
+  </svg></Solid>
 );
 
 /** the knot that gets pulled straight */
 const ProblemArt = () => (
-  <svg className="art" viewBox="0 0 240 150" aria-hidden="true">
+  <Solid><svg className="art" viewBox="0 0 240 150" aria-hidden="true">
     <path className="k way" d="M10 84 C40 84 44 30 78 34 C120 40 40 118 82 122 C122 126 124 26 88 30 C56 34 66 104 104 96 C130 90 128 84 150 84 H222" />
     <path className="ka pj-knot" pathLength={100} d="M10 84 C40 84 44 30 78 34 C120 40 40 118 82 122 C122 126 124 26 88 30 C56 34 66 104 104 96 C130 90 128 84 150 84 H222" />
     <g className="pop" style={v({ "--i": 4 })}><circle className="cal" cx="214" cy="84" r="16" /><path className="k" d="M207 84 L212 90 L222 78" /></g>
     <Ground />
-  </svg>
+  </svg></Solid>
 );
 
 export function ProjectIdea({ title, go, what, who, problem }: { title: string; go: IconName; what: string; who: string; problem: string }) {

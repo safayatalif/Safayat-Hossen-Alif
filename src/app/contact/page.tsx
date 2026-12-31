@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { Envelope } from "@/components/Solid";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { SITE } from "@/data/site";
@@ -32,9 +33,9 @@ export default function ContactPage() {
                   <div className="eyebrow">Contact</div>
                   <h1 className="ct-title">Tell me about{" "}<br />your project</h1>
                   <p className="ct-desc">
-                    What do you want to build, who will use it, and when do you need it? A few lines are enough to start.
+                    What should it do, who will use it, and by when? A few lines are enough.
                   </p>
-                  <div className="mailscene" aria-hidden="true">
+                  <Envelope>
                     <div className="ms-stage">
                       <div className="ms-env">
                         <div className="ms-back" />
@@ -48,7 +49,7 @@ export default function ContactPage() {
                       <span className="ms-orb o3">✓</span>
                     </div>
                     <div className="ms-shadow" />
-                  </div>
+                  </Envelope>
                   <div className="ct-list">
                     <a className="ct-item" href={`mailto:${SITE.email}`}>
                       <span className="ct-ic"><Icon name="mail" /></span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat, Inter, JetBrains_Mono, Space_Grotesk, Syne, Unbounded } from "next/font/google";
 import "./globals.css";
 import "./scenes.css";
+import "./solid.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SITE_URL } from "@/data/seo";
 import { PAGE_META } from "@/data/meta";

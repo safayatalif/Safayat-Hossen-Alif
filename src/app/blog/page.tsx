@@ -41,7 +41,7 @@ export default function BlogPage() {
             <Reveal>
               <div className="eyebrow" style={{ marginTop: 22 }}>Blog</div>
               <h1 className="ph-title">Articles on building software</h1>
-              <p className="ph-desc">Guides on AI agents, multi-tenant SaaS, real-time systems and databases, with code samples and sources.</p>
+              <p className="ph-desc">Guides on AI agents, SaaS, real-time systems and databases.</p>
             </Reveal>
           </div>
         </header>
@@ -55,7 +55,7 @@ export default function BlogPage() {
             </div>
           </div>
         </section>
-        <Cta title="Like what you read?" text="Tell me about the system you are building, or send me a question about one of these articles." />
+        <Cta title="Like what you read?" text="Tell me what you are building, or ask about an article." />
       </main>
       <Footer />
     </>

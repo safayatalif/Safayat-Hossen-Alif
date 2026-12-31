@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { EDUCATION } from "@/data/site";
 import { Reveal } from "./Reveal";
+import { Solid } from "./Solid";
 
 const FLOOR = 34;
 const GROUND = 300;
@@ -75,10 +76,10 @@ export function StudyPath() {
     <Reveal>
       <div className="study">
         <svg className="sp-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C18 -30 82 -30 100 100" /></svg>
-        <span className="sp-fly" aria-hidden="true"><span><svg viewBox="-34 -18 68 48"><g className="sp-cap"><Cap /></g></svg></span></span>
+        <span className="sp-fly" aria-hidden="true"><span><Solid><svg viewBox="-34 -18 68 48"><g className="sp-cap"><Cap /></g></svg></Solid></span></span>
         {[...EDUCATION].reverse().map((e) => (
           <div className="sp-s" key={e.title}>
-            <School e={e} />
+            <Solid><School e={e} /></Solid>
             <span className="sp-when">{e.when}</span>
             <h3>{e.title}</h3>
             <p>{e.sub}</p>

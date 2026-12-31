@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { TechGroup } from "@/data/tech";
+import { Solid } from "./Solid";
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 
@@ -124,7 +125,7 @@ const TECH: Record<TechGroup, ReactNode> = {
   AI: SERVICE["ai-agents"],
 };
 
-export const TechArt = ({ group }: { group: TechGroup }) => <svg className="art" viewBox="-4 0 158 84" aria-hidden="true">{TECH[group]}</svg>;
+export const TechArt = ({ group }: { group: TechGroup }) => <Solid><svg className="art" viewBox="-4 0 158 84" aria-hidden="true">{TECH[group]}</svg></Solid>;
 
 const GROUND = <path className="k" d="M0 160 H260" />;
 const Check = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => <path className="ka" transform={`translate(${x} ${y}) scale(${s})`} d="M-6 0 L-1.5 5 L7 -5" />;
@@ -172,5 +173,5 @@ const STAT = {
 
 export type StatKind = keyof typeof STAT;
 export const StatArt = ({ kind }: { kind: StatKind }) => (
-  <svg className="art" viewBox="0 0 260 162" aria-hidden="true">{STAT[kind]()}{GROUND}</svg>
+  <Solid><svg className="art" viewBox="0 0 260 162" aria-hidden="true">{STAT[kind]()}{GROUND}</svg></Solid>
 );

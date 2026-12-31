@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { TECH } from "@/data/tech";
+import { Rings } from "./Solid";
 import { TechLogo } from "./TechLogo";
 
 /**
@@ -76,7 +77,7 @@ export function TechSphere() {
 
   return (
     <div className="tsphere" ref={ref}>
-      <div className="ts-core" aria-hidden="true" />
+      <Rings className="ts-core" globe />
       {TECH.map((t) => (
         <Link key={t.slug} href={`/tech#${t.slug}`} className="ts-item">
           <TechLogo slug={t.slug} name={t.name} />

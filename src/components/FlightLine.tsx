@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { FlyerScene } from "@/lib/gl/flyer";
+import type { Handle } from "@/lib/gl/stage";
 import { buildFlight, sample, toPath, type Sample, type Side } from "@/lib/flight";
 
 /** which side the line runs on after each gap between two sections */
@@ -31,10 +33,12 @@ export function FlightLine() {
     const root = layer?.parentElement;
     const svg = layer?.querySelector("svg");
     const plane = layer?.querySelector<HTMLElement>(".fl-plane");
-    if (!layer || !root || !svg || !plane) return;
+    const canvas = layer?.querySelector("canvas");
+    if (!layer || !root || !svg || !plane || !canvas) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let segs: Seg[] = [], total = 0, cur = 0, raf = 0, last = 0, vh = 0, begun = false, hinted = 0;
+    let flyer: FlyerScene | null = null, handle: Handle | null = null, gone = false, nose = 40, bob = 0;
 
     const measure = () => {
       vh = window.innerHeight;
@@ -59,6 +63,8 @@ export function FlightLine() {
         gaps, left, right: w - left, vh,
       });
       svg.setAttribute("viewBox", `0 0 ${w} ${root.offsetHeight}`);
+      nose = w > 900 ? 40 : 21;
+      canvas.style.width = canvas.style.height = `${nose * 4}px`;
       svg.replaceChildren();
       total = 0;
       segs = built.map((s) => {
@@ -113,20 +119,31 @@ export function FlightLine() {
       const bank = Math.max(-58, Math.min(58, (((far.a - a.a) * 180) / Math.PI) * 1.1));
       hinted += (bank - hinted) * 0.16;
       plane.style.transform = `translate3d(${mix(a.x, b.x).toFixed(1)}px,${mix(a.y, b.y).toFixed(1)}px,0) rotate(${deg.toFixed(1)}deg) rotateX(${(24 + hinted).toFixed(1)}deg)`;
-      plane.classList.toggle("landed", cur > total - 24);
+      const over = cur > total - 24;
+      plane.classList.toggle("landed", over);
+      if (!flyer) return;
+      canvas.style.transform = `translate3d(${(mix(a.x, b.x) - nose * 2).toFixed(1)}px,${(mix(a.y, b.y) - nose * 2).toFixed(1)}px,0)`;
+      canvas.classList.toggle("landed", over);
+      flyer.pose(nose * 4, nose, mix(a.a, b.a), (-hinted * Math.PI) / 180, Math.sin(bob * 1.85));
     };
 
-    const tick = (now: number) => {
-      const dt = Math.min(0.12, (now - last) / 1000 || 0.016);
-      last = now;
+    /** moves the plane on; false once it is where it should be */
+    const fly = (dt: number) => {
       const to = target();
       // after a long jump the plane joins at the edge of the screen instead of flying the whole way
       if (begun) cur = Math.max(along(window.scrollY - vh * 0.1), Math.min(along(window.scrollY + vh * 1.1), cur));
       cur += (to - cur) * (1 - Math.exp(-dt * (begun ? 4.6 : 2.6)));
-      if (Math.abs(to - cur) < 0.6) { cur = to; begun = true; raf = 0; } else raf = requestAnimationFrame(tick);
+      if (Math.abs(to - cur) < 0.6) { cur = to; begun = true; }
       draw();
+      return cur !== to;
+    };
+    const tick = (now: number) => {
+      const dt = Math.min(0.12, (now - last) / 1000 || 0.016);
+      last = now;
+      raf = fly(dt) ? requestAnimationFrame(tick) : 0;
     };
     const wake = () => {
+      if (handle) return handle.wake();
       if (raf || !segs.length) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -141,6 +158,23 @@ export function FlightLine() {
       draw();
       layer.classList.add("on");
       wake();
+      build().catch(() => {});
+    };
+    /** the same plane folded from paper, in 3D; loaded after the page itself */
+    const build = async () => {
+      const [{ canDraw, show }, { FlyerScene }] = await Promise.all([import("@/lib/gl/stage"), import("@/lib/gl/flyer")]);
+      if (gone || !canDraw()) return;
+      const f = (flyer = new FlyerScene());
+      cancelAnimationFrame(raf);
+      raf = 0;
+      draw();
+      handle = show({
+        canvas, frame: f.frame, watch: root,
+        box: () => ({ w: nose * 4, h: nose * 4 }),
+        onReady: () => layer.classList.add("gl"),
+        onFail: () => { handle = null; flyer = null; layer.classList.remove("gl"); wake(); },
+        step: (dt) => { bob += dt; fly(dt); return cur <= total - 24; },
+      });
     };
     // after the page has opened up
     const t0 = window.setTimeout(start, window.scrollY > 0 ? 200 : 900);
@@ -151,12 +185,14 @@ export function FlightLine() {
       window.clearTimeout(t1);
       t1 = window.setTimeout(() => {
         h = root.offsetHeight; w = root.clientWidth;
-        if (measure()) { cur = target(); draw(); }
+        if (measure()) { cur = target(); draw(); handle?.wake(); }
       }, 180);
     });
     ro.observe(root);
     window.addEventListener("scroll", wake, { passive: true });
     return () => {
+      gone = true;
+      handle?.stop();
       window.clearTimeout(t0);
       window.clearTimeout(t1);
       cancelAnimationFrame(raf);
@@ -168,6 +204,7 @@ export function FlightLine() {
   return (
     <div className="flight" ref={box} aria-hidden="true">
       <svg />
+      <canvas />
       <div className="fl-plane">
         <svg viewBox="0 0 40 32">
           <path className="w" d="M38 16 L3 3 L11 16 L3 29 Z" />
