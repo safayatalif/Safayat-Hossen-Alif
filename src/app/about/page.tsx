@@ -63,7 +63,7 @@ export default function AboutPage() {
                   </Rings>
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/profile-about-cut.webp" width={941} height={1290} fetchPriority="high" alt="Portrait of Safayat Hossen Alif, Software Engineer in Dhaka" />
+                  <img src="/safayat-hossen-alif-portrait.webp" width={1170} height={1184} fetchPriority="high" alt="Portrait of Safayat Hossen Alif, Software Engineer in Dhaka" />
                   <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
                   <span className="ab-tag t2" aria-hidden="true"><Icon name="rocket" /> deployed</span>
                 </div>
