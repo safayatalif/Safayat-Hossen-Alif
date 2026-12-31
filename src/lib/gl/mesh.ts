@@ -57,6 +57,23 @@ export class Mesh {
     return this;
   }
 
+  /** like `sheet`, but quicker: each point is worked out once and the shading comes from its neighbours. `round` says which way the sheet closes on itself. */
+  skin(nu: number, nv: number, f: (u: number, v: number) => V3, round?: "u" | "v") {
+    const base = this.v.length / 7, w = nv + 1, p: V3[] = [];
+    for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) p.push(f(a / nu, b / nv));
+    const near = (k: number, n: number, loop: boolean) => (loop ? [k ? k - 1 : n - 1, k < n ? k + 1 : 1] : [Math.max(0, k - 1), Math.min(n, k + 1)]);
+    for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) {
+      const [a0, a1] = near(a, nu, round === "u"), [b0, b1] = near(b, nv, round === "v");
+      const x = p[a1 * w + b], y = p[a0 * w + b], c = p[a * w + b1], d = p[a * w + b0];
+      this.put(p[a * w + b], norm(cross([x[0] - y[0], x[1] - y[1], x[2] - y[2]], [c[0] - d[0], c[1] - d[1], c[2] - d[2]])));
+    }
+    for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) {
+      const o = base + a * w + b, q = o + w;
+      this.i.push(o, q, o + 1, o + 1, q, q + 1);
+    }
+    return this;
+  }
+
   /** a box with rounded edges; w h d are the full outer sizes. `taper` makes the front face (+z) that much smaller. */
   box(w: number, h: number, d: number, r = 0.05, seg = 3, taper = 0) {
     const half = [w / 2, h / 2, d / 2] as const;

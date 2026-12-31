@@ -1,12 +1,16 @@
+import { ToonStage } from "./Solid";
+
 /**
  * Cartoon of Safayat, drawn from the hero photo
  * (wavy dark hair, short beard, black polo, watch on the left wrist).
  * The head turns and the eyes look around with the scroll: the page sets
  * --lx (-1 … 1, left/right) and --ly on <html>, see ScrollFX.
+ * Where the browser can, the same figure stands there in 3D (lib/gl/toon.ts) and this drawing steps back.
  */
 export function Toon({ pose = "stand", className = "" }: { pose?: "stand" | "wave"; className?: string }) {
   return (
-    <svg className={`toon toon-${pose} ${className}`.trim()} viewBox="0 0 360 600" role="img" aria-label="Cartoon of Safayat">
+    <ToonStage pose={pose} className={className}>
+    <svg className={`toon toon-${pose}`} viewBox="0 0 360 600" role="img" aria-label="Cartoon of Safayat">
       <ellipse className="t-shadow" cx="180" cy="596" rx="120" ry="10" />
       <g className="t-body">
         {/* arms */}
@@ -83,5 +87,6 @@ export function Toon({ pose = "stand", className = "" }: { pose?: "stand" | "wav
         </g>
       </g>
     </svg>
+    </ToonStage>
   );
 }

@@ -49,7 +49,8 @@ export function FlightLine() {
       const w = root.clientWidth;
       const boxes = wraps.map((el) => pos(el, root));
       const inner = boxes[1].x + parseFloat(getComputedStyle(wraps[1]).paddingLeft);
-      const left = inner > 90 ? inner - 58 : inner * 0.45;
+      // on a phone the line keeps far enough from the edge for the whole plane
+      const left = inner > 90 ? inner - 58 : Math.max(17, inner * 0.45);
       const gaps = boxes.slice(0, -2).map((b, i) => {
         const top = b.y + b.h, next = boxes[i + 1].y;
         return { y: (top + next) / 2, r: Math.max(18, Math.min(62, (next - top) / 2 - 6)), to: SIDES[i % SIDES.length] };
@@ -63,7 +64,7 @@ export function FlightLine() {
         gaps, left, right: w - left, vh,
       });
       svg.setAttribute("viewBox", `0 0 ${w} ${root.offsetHeight}`);
-      nose = w > 900 ? 40 : 21;
+      nose = w > 900 ? 40 : 15;
       canvas.style.width = canvas.style.height = `${nose * 4}px`;
       svg.replaceChildren();
       total = 0;

@@ -18,11 +18,11 @@ const STEPS = [
 ] as const;
 
 const DIFF = [
-  ["n", "export async function book(slot) {"],
-  ["a", "  const pay = await stripe.charge(slot);"],
-  ["a", "  await db.booking.create({ slot, pay });"],
+  ["n", "book(slot) {"],
+  ["a", "  await charge(slot);"],
+  ["a", "  await save(slot);"],
   ["r", "  return save(slot);"],
-  ["a", "  notify(slot.user, \"confirmed\");"],
+  ["a", "  notify(slot.user);"],
   ["n", "}"],
 ] as const;
 
