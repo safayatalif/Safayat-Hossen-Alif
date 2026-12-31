@@ -119,3 +119,45 @@ export function Envelope({ children }: { children: ReactNode }) {
   });
   return <div className="mailscene" aria-hidden="true" ref={box}><canvas className="g3c" />{children}</div>;
 }
+
+/** The cartoon of Safayat as a solid figure. In the hero it is made the first time the visitor switches to it, and rests while the photo is shown. */
+export function ToonStage({ pose, className = "", children }: { pose: "stand" | "wave"; className?: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current, canvas = el?.querySelector<HTMLCanvasElement>("canvas.g3c");
+    if (!el || !canvas) return;
+    const photo = el.closest(".hero-photo"), shown = () => !photo || photo.classList.contains("toon");
+    let gone = false, begun = false, hand: Handle | null = null, off = () => {};
+    const go = async () => {
+      if (begun || !shown()) return;
+      begun = true;
+      try {
+        const [{ mount }, { ToonScene, loadToon }] = await Promise.all([import("@/lib/gl/mount"), import("@/lib/gl/toon")]);
+        const shapes = await loadToon(pose);
+        if (gone) return;
+        const root = document.documentElement.style;
+        const read = (n: string) => Number.parseFloat(root.getPropertyValue(n)) || 0;
+        hand = mount(el, canvas, () => {
+          const k = el.clientWidth / 360;
+          if (!k) return null;
+          const model = new ToonScene({ l: canvas.offsetLeft / k - 180, t: canvas.offsetTop / k, w: canvas.clientWidth / k, h: canvas.clientHeight / k }, pose, shapes);
+          model.gaze = () => [read("--lx"), read("--ly")];
+          return { model: { frame: model.frame, step: (t, dt, look, still) => model.step(t, dt, look, still) && shown() } };
+        });
+      } catch { /* the drawing stays */ }
+    };
+    if (photo) {
+      const mo = new MutationObserver(() => { if (shown()) { if (hand) hand.wake(); else go(); } });
+      mo.observe(photo, { attributes: true, attributeFilter: ["class"] });
+      off = () => mo.disconnect();
+      go();
+    } else import("@/lib/gl/mount").then(({ whenNear }) => { if (!gone) off = whenNear(el, go); }).catch(() => {});
+    return () => { gone = true; off(); hand?.stop(); };
+  }, [pose]);
+  return (
+    <div className={`toon3 ${className}`.trim()} ref={box}>
+      {children}
+      <canvas className="g3c" aria-hidden="true" />
+    </div>
+  );
+}

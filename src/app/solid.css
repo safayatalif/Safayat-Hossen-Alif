@@ -36,6 +36,25 @@
 .ts-core.solid{border-color:transparent}
 .ts-core.solid::before,.ts-core.solid::after{display:none}
 
+/* the cartoon: the solid figure lies over the drawing, and fades out at the waist like the photo */
+.toon3{position:relative;flex:none;aspect-ratio:360/600}
+.toon3>svg{display:block;width:100%;height:100%}
+.toon3>.g3c{left:-16%;top:-3%;width:132%;height:103%}
+.toon3.solid>svg{opacity:0}
+.hero-photo .toon3.hero-toon.solid{filter:none}
+.hero-toon>.g3c{-webkit-mask-image:linear-gradient(#000 89%,transparent);mask-image:linear-gradient(#000 89%,transparent)}
+
+/* phones: the rings stay round the head, the agent and its code stand beside the body, and nothing lies on the name */
+@media (max-width:900px){
+  .home .h3d-orbits{top:19%;scale:.74}
+  .home .h3d-screen.agent{top:50%}
+  .home .h3d-screen.diff{top:53%;-webkit-mask-image:none;mask-image:none}
+  .home :is(.ag-m,.ag-steps li:nth-child(-n+2)){display:none}
+  .home .ag-steps li{grid-template-columns:auto 1fr}
+  /* it was pulled up over the shirt */
+  .home .hero-l{bottom:auto;margin-top:12px}
+}
+
 /* the paper plane */
 .flight>canvas{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s ease;will-change:transform}
 .flight.gl>canvas{opacity:1}

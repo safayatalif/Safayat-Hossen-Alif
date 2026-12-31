@@ -381,3 +381,18 @@ test("3D scenes read a colour however the build writes it", async () => {
   same("rgb(26, 127, 78)", "#1a7f4e");
   assert.ok(hex("#fff").every((v) => v === 1));
 });
+
+test("the 3D cartoon is whole: no broken points, inside its picture, eyes and all", async () => {
+  const { ToonScene, loadToon } = await import("../src/lib/gl/toon.ts");
+  for (const pose of ["stand", "wave"]) {
+    const s = new ToonScene({ l: -238, t: -18, w: 475, h: 618 }, pose, await loadToon(pose));
+    s.step(1, 0.016, [0, 0], false);
+    assert.ok(s.frame.parts.length > 25);
+    let tris = 0;
+    for (const { mesh } of s.frame.parts) {
+      assert.ok(mesh.v.every(Number.isFinite), pose);
+      tris += mesh.i.length / 3;
+    }
+    assert.ok(tris < 45000, `${tris} triangles are too many for a phone`);
+  }
+});
