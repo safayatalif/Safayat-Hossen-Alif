@@ -31,7 +31,14 @@ let theme: MutationObserver | null = null, sight: IntersectionObserver | null = 
 
 const read = () => {
   const s = getComputedStyle(document.documentElement);
-  return makePalette((n: (typeof THEME_VARS)[number]) => s.getPropertyValue(n));
+  // the browser itself turns names and short forms into #rrggbb
+  const pen = document.createElement("canvas").getContext("2d");
+  return makePalette((n: (typeof THEME_VARS)[number]) => {
+    const v = s.getPropertyValue(n).trim();
+    if (!pen) return v;
+    pen.fillStyle = v;
+    return pen.fillStyle;
+  });
 };
 const small = () => Math.min(window.innerWidth, window.innerHeight) < 700;
 

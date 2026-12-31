@@ -216,7 +216,7 @@ test("search engines and AI assistants get the feed, the site map for them and t
 test("the 3D scenes hold together: the name on one line and inside its picture, drawings with their holes filled", async () => {
   // these files import each other without an ending, as the site's build allows
   const { registerHooks } = await import("node:module");
-  registerHooks({ resolve: (s, c, next) => (s.startsWith("./") && c.parentURL?.includes("/src/lib/gl/") ? next(`${s}.ts`, c) : next(s, c)) });
+  registerHooks({ resolve: (s, c, next) => (s.startsWith("./") && c.parentURL?.includes("/src/lib/gl/") && !s.endsWith(".ts") ? next(`${s}.ts`, c) : next(s, c)) });
   const { NameScene } = await import("../src/lib/gl/name-scene.ts");
   const { mul } = await import("../src/lib/gl/math.ts");
   for (const aspect of [6, 8.4]) {
@@ -368,4 +368,16 @@ test("IndexNow gets the pages whose words changed, and its key is on the site", 
   assert.deepEqual(news("src/data/projects.ts", touch(p)), ["/projects", `/projects/${p}`]);
   assert.deepEqual(news(`src/content/blog/${b}.ts`, (t) => `${t} `), [`/blog/${b}`]);
   assert.deepEqual(news("src/data/details.ts", (t) => t.replace(/^ {2}gigaverse: \{$/m, "$&\n    was: 1,")), ["/projects/gigaverse"]);
+});
+
+test("3D scenes read a colour however the build writes it", async () => {
+  const { registerHooks } = await import("node:module");
+  registerHooks({ resolve: (s, c, next) => (s.startsWith("./") && c.parentURL?.includes("/src/lib/gl/") && !s.endsWith(".ts") ? next(`${s}.ts`, c) : next(s, c)) });
+  const { hex } = await import("../src/lib/gl/palette.ts");
+  const same = (a, b) => hex(a).forEach((v, k) => assert.ok(Math.abs(v - hex(b)[k]) < 1e-9, `${a} is not ${b}`));
+  same("#fff", "#FFFFFF");
+  same("#ffff", "#ffffff");
+  same(" #1a7f4eff", "#1A7F4E");
+  same("rgb(26, 127, 78)", "#1a7f4e");
+  assert.ok(hex("#fff").every((v) => v === 1));
 });

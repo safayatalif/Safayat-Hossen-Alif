@@ -8,9 +8,16 @@ export type Palette = { col: Float32Array; mat: Float32Array; ink: Rgb; paper: R
 export const THEME_VARS = ["--card", "--ac", "--ac-lite", "--dark", "--tint", "--ink", "--paper"] as const;
 
 const linear = (v: number) => (v / 255) ** 2.2;
+/** any colour a build may leave in the style sheet: #rgb, #rrggbb, with or without alpha, and rgb() */
 export const hex = (s: string): Rgb => {
-  const n = parseInt(s.trim().replace("#", ""), 16);
-  return [linear(n >> 16), linear((n >> 8) & 255), linear(n & 255)];
+  const v = s.trim();
+  if (v[0] !== "#") {
+    const n = v.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [];
+    if (n.length < 3) throw new Error(`colour ${v}`);
+    return n.map(linear) as Rgb;
+  }
+  const h = v.slice(1), k = h.length < 6 ? 1 : 2;
+  return [0, 1, 2].map((i) => linear(parseInt(h.substr(i * k, k).padStart(2, h[i * k]), 16))) as Rgb;
 };
 const blend = (a: Rgb, b: Rgb, t: number): Rgb => [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * t) as Rgb;
 
