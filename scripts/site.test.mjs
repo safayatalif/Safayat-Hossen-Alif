@@ -302,6 +302,33 @@ test("a call is written down in the order it was said, also when the caller's wo
   assert.deepEqual([...samples(base64(new Int16Array([0, 16384, -32768, -1]).buffer))], [0, 0.5, -1, -1 / 32768]);
 });
 
+test("on a call the robot hears people, not the room or itself, and links only what it named", async () => {
+  const { ear, named } = await import("../src/lib/call.ts");
+  const e = ear(), heard = [];
+  // a second of room noise, a second of speech, a second of room noise, in pieces of 40 ms
+  for (let i = 0; i < 75; i++) heard.push(e.hear(i >= 25 && i < 50 ? 0.08 : 0.004, i * 40));
+  assert.ok(!heard.slice(0, 25).includes(true), "noise is not speech");
+  assert.ok(heard.indexOf(true) <= 28 && heard.lastIndexOf(true) >= 50 && !heard.at(-1), String(heard));
+  assert.ok(e.echo(0.01) && !e.echo(0.08));
+  const pages = [{ name: "Pengu", href: "/projects/pengu" }, { name: "VectorWiz", href: "/projects/vectorwiz" }];
+  assert.deepEqual(named("vectorwiz first, then Pengu.", pages).map((p) => p.name), ["Pengu", "VectorWiz"]);
+  assert.deepEqual(named("Penguins", pages), []);
+});
+
+test("the robot's mouth stays inside its screen and closes to the drawn smile", () => {
+  const code = read("src/components/BotPhone.tsx"), smile = code.match(/const SMILE = "([^"]+)"/)[1];
+  assert.ok(read("src/components/Bot.tsx").includes(`className="b-smile" d="${smile}"`));
+  const js = code.match(/export const lips = [\s\S]*?\n};/)[0].replace("export const lips =", "return").replace(/: number/g, "");
+  const lips = new Function("SMILE", js)(smile);
+  assert.equal(lips(0, 0.5), smile);
+  for (const open of [0.1, 0.5, 1]) for (const wide of [0, 0.5, 1]) {
+    const [x1, y, , top, x2, , , low] = lips(open, wide).match(/-?[\d.]+/g).map(Number);
+    assert.ok(x1 >= 76 && x2 <= 124 && x2 - x1 >= 12, `${open} ${wide}: ${x1} to ${x2}`);
+    // the curve reaches half way to its handle; the screen ends at 118, the eyes at 94
+    assert.ok((y + low) / 2 <= 115 && (y + top) / 2 >= 96 && low > top, `${open} ${wide}`);
+  }
+});
+
 test("the microphone piece makes 16 kHz sound from any rate, without losing or bending it", async () => {
   const vm = await import("node:vm");
   for (const rate of [8000, 16000, 44100, 48000]) {

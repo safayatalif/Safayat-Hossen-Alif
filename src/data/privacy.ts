@@ -56,9 +56,9 @@ export const PRIVACY: PrivacyPart[] = [
     id: "call",
     title: "Calls with the robot",
     text: [
-      "The microphone is off until you press call and your browser asks you to allow it. It goes off again when the call ends or you close the chat.",
+      "The microphone is off until you press call and your browser asks you to allow it. It goes off again when the call ends.",
       "During a call your voice goes straight from your browser to Google's Gemini, which answers with its own voice, so Google also receives your IP address. I use the free version, so Google may use the call to improve its products, and people there may listen to it or read it. Please don't say private details.",
-      "This site keeps no recording. What was said shows as text in the chat and is gone when you reload or close the page. To stop misuse, the server counts calls per IP address, in memory only.",
+      "This site keeps no recording. What was said shows as text in the chat and is gone when you reload or close the page. To stop misuse, the server counts calls per IP address, in memory only. If the line drops, the text of the call so far goes to Gemini again, so the robot can go on.",
       "Calls aren't offered in the EEA, the UK and Switzerland.",
     ],
     links: [{ t: "Gemini API terms", href: "https://ai.google.dev/gemini-api/terms" }],
