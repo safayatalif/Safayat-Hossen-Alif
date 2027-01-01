@@ -155,7 +155,7 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
     <p className="cs-words">I can&apos;t hear anything from you. Is your microphone switched on?</p>
   ) : last ? (
     <p className="cs-words" ref={words} data-who={last.role} key={view!.lines.length}>
-      {last.text.split(/(?<=\s)/).map((w, i) => <span key={i}>{w}</span>)}
+      {(last.text.match(/\S+\s*/g) ?? []).map((w, i) => <span key={i}>{w}</span>)}
     </p>
   ) : null;
 
