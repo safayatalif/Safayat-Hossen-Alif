@@ -1,3 +1,4 @@
+import { aiFor, limiter, no, visitor } from "@/lib/bot-gate";
 import { BOT_PROMPT, fixLinks } from "@/lib/bot-knowledge";
 import { languageOf, wrongScript } from "@/lib/bot-text";
 
@@ -6,29 +7,7 @@ export const dynamic = "force-dynamic";
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const MAX_CHARS = 400;
 const MAX_TURNS = 8;
-const PER_MINUTE = 8;
-const PER_DAY = 60;
-
-/** Google's terms allow only its paid tier for visitors in the EEA, Switzerland and the UK, so they get the prepared answers. */
-const PAID_ONLY = new Set(
-  "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB".split(" "),
-);
-const aiFor = (req: Request) =>
-  !!process.env.GEMINI_API_KEY && !PAID_ONLY.has(req.headers.get("x-vercel-ip-country") ?? "");
-
-/** Per-visitor limit. It lives in one server instance's memory: enough to stop a runaway script, with Google's own free limit behind it. */
-const hits = new Map<string, number[]>();
-function tooMany(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 86_400_000);
-  if (recent.length >= PER_DAY || recent.filter((t) => now - t < 60_000).length >= PER_MINUTE) return true;
-  recent.push(now);
-  if (hits.size > 5000) hits.clear();
-  hits.set(ip, recent);
-  return false;
-}
-
-const no = (error: string, status: number) => Response.json({ error }, { status });
+const tooMany = limiter(8, 60);
 
 /** Tells the chat whether answers come from the AI, so it can skip the call when they don't. */
 export function GET(req: Request) {
@@ -50,8 +29,7 @@ export async function POST(req: Request) {
   while (turns[0]?.role === "model") turns.shift();
   if (turns.at(-1)?.role !== "user") return no("bad", 400);
 
-  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  if (tooMany(ip)) return no("busy", 429);
+  if (tooMany(visitor(req))) return no("busy", 429);
 
   const lang = languageOf(turns.at(-1)!.parts[0].text);
   const rule = lang === "bn" ? "Answer in Bangla script." : lang === "en" ? "Answer in English." : "Answer in the language of this question, or in English if you can't tell.";

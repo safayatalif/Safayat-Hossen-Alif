@@ -279,6 +279,46 @@ test("fonts and other page files come from the site itself, as the privacy page 
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /fonts\.(googleapis|gstatic)\.com|<(script|iframe|link)[^>]+(src|href)="https?:/, f);
 });
 
+test("a call: the pass is locked to our instructions, and nothing in the browser holds the key", async () => {
+  const route = read("src/app/api/bot/call/route.api.ts");
+  for (const x of ["uses: 1", "newSessionExpireTime", "expireTime", "systemInstruction", "aiFor(req)", "tooMany("]) assert.ok(route.includes(x), x);
+  for (const f of ["src/lib/call.ts", "src/components/BotPhone.tsx", "public/robot-mic.js"]) assert.doesNotMatch(read(f), /GEMINI_|api[-_]?key/, f);
+  // Bangla in the instructions makes the voice answer English callers in Bangla
+  assert.doesNotMatch(read("src/lib/call-prompt.ts"), /[\u0980-\u09FF]/);
+  assert.equal(read("src/lib/call-prompt.ts").match(/CALL_MINUTES = (\d+)/)[1], read("src/lib/call.ts").match(/const MINUTES = (\d+)/)[1]);
+  assert.match(read("src/data/privacy.ts"), /id: "call"/);
+});
+
+test("a call is written down in the order it was said, also when the caller's words come late", async () => {
+  const { addWords, base64, samples } = await import("../src/lib/call.ts");
+  let l = addWords([], "bot", "Hi, ask me", false);
+  l = addWords(l, "bot", " anything.", true);
+  l = addWords(l, "user", "What did ", false);
+  l = addWords(l, "bot", "Safayat built", false);
+  l = addWords(l, "user", "he build?", true);
+  l = addWords(l, "bot", " VectorWiz.", true);
+  l = addWords(l, "user", "Thanks", false);
+  assert.deepEqual(l.map((x) => `${x.role}: ${x.text}`), ["bot: Hi, ask me anything.", "user: What did he build?", "bot: Safayat built VectorWiz.", "user: Thanks"]);
+  assert.deepEqual([...samples(base64(new Int16Array([0, 16384, -32768, -1]).buffer))], [0, 0.5, -1, -1 / 32768]);
+});
+
+test("the microphone piece makes 16 kHz sound from any rate, without losing or bending it", async () => {
+  const vm = await import("node:vm");
+  for (const rate of [8000, 16000, 44100, 48000]) {
+    const out = [];
+    let Mic;
+    class AudioWorkletProcessor { port = { postMessage: (b) => out.push(...new Int16Array(b)) }; }
+    vm.runInNewContext(read("public/robot-mic.js"), { AudioWorkletProcessor, registerProcessor: (_, c) => { Mic = c; }, sampleRate: rate, Int16Array, Math });
+    const mic = new Mic();
+    for (let i = 0; i < rate * 2; i += 128) mic.process([[Float32Array.from({ length: 128 }, (_, j) => 0.5 * Math.sin((2 * Math.PI * 440 * (i + j)) / rate))]]);
+    mic.process([[]]);
+    assert.ok(Math.abs(out.length - 32000) <= 700, `${rate}: ${out.length}`);
+    const ups = out.filter((v, i) => i && v >= 0 && out[i - 1] < 0).length / (out.length / 16000);
+    assert.ok(Math.abs(ups - 440) < 3, `${rate}: ${ups} Hz`);
+    assert.ok(Math.max(...out) > 15000 && Math.max(...out) < 16800, `${rate}: loudness`);
+  }
+});
+
 test("an article can be read aloud: every word is said, in pieces short enough for every browser", async () => {
   const { piecesOf, sayable, noteFor } = await import("../src/lib/listen.ts");
   const squash = (s) => s.replace(/[^\p{L}\p{N}]/gu, "");
