@@ -209,6 +209,8 @@ test("every picture says what it shows", () => {
 
 test("search engines and AI assistants get the feed, the site map for them and the icons", () => {
   for (const f of ["src/app/feed.xml/route.ts", "src/app/llms.txt/route.ts", "public/favicon.ico", "public/apple-touch-icon.png"]) assert.ok(existsSync(root + f), f);
+  // Search Console checks this file again and again, without it the site is no longer verified
+  assert.equal(read("public/google8ca573f37315b6c9.html"), "google-site-verification: google8ca573f37315b6c9.html");
   // every icon named in the head is there, and each PNG is as large as the head says (Google wants more than 48 pixels)
   const icons = read("src/app/layout.tsx").match(/\{ url: "\/[^"]+", sizes: "[^"]+"/g).map((x) => x.match(/"\/([^"]+)", sizes: "([^"]+)"/).slice(1));
   assert.deepEqual(icons.map(([f]) => f), ["favicon.ico", "icon-96.png", "icon-192.png", "favicon.svg", "apple-touch-icon.png"]);
