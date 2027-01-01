@@ -33,7 +33,8 @@ export async function POST(req: Request) {
   if (!aiFor(req)) return no("off", 503);
   if (tooMany(visitor(req))) return no("busy", 429);
 
-  const model = MODELS[Number(new URL(req.url).searchParams.get("spare") ?? 0)];
+  const ask = new URL(req.url).searchParams;
+  const model = MODELS[Number(ask.get("spare") ?? 0)];
   if (!model) return no("busy", 429);
 
   const at = (ms: number) => new Date(Date.now() + ms).toISOString();
@@ -65,8 +66,9 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(8_000),
     });
   try {
-    let res = await mint(true);
-    if (res.status === 400) {
+    const tuned = !ask.has("plain");
+    let res = await mint(tuned);
+    if (tuned && res.status === 400) {
       console.warn(`robot call: ${model} takes only the plain setup. ${(await res.text()).slice(0, 300)}`);
       res = await mint(false);
     }

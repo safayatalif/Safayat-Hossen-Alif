@@ -294,8 +294,8 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
   };
 
   // ───────────── the line to Google
-  const getPass = async (spare: number): Promise<Pass> => {
-    const res = await fetch(`/api/bot/call${spare ? `?spare=${spare}` : ""}`, { method: "POST", signal: line.signal });
+  const getPass = async (spare = 0, plain = false): Promise<Pass> => {
+    const res = await fetch(`/api/bot/call?spare=${spare}${plain ? "&plain=1" : ""}`, { method: "POST", signal: line.signal });
     if (!res.ok) throw new Error(res.status === 429 ? "busy" : res.status === 503 ? "off" : "down");
     return { ...((await res.json()) as Omit<Pass, "at">), at: Date.now() };
   };
@@ -325,17 +325,23 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
         if (live) void putBack();
       };
     });
-  /** Each voice model has its own free calls for the day. When one has none left, the next one picks up. */
+  /**
+   * Each voice model has its own free calls for the day, so when one has none left the next one picks up.
+   * A line that doesn't open is tried once more with the plain setup, which every model takes.
+   */
   const dial = async (first: Promise<Pass>) => {
-    for (let spare = 0; ; spare++) {
+    for (let pass = first, spare = 0, plain = false; ; pass = getPass(spare, plain)) {
       try {
-        let p = await (spare ? getPass(spare) : first);
-        if (Date.now() - p.at > 50_000) p = await getPass(spare); // it opens a call within a minute only
-        if (over) return p;
-        await connect(p);
+        let p = await pass;
+        if (Date.now() - p.at > 50_000) p = await getPass(spare, plain); // it opens a call within a minute only
+        if (!over) await connect(p);
         return p;
       } catch (e) {
-        if (over || !(e instanceof Error) || e.message !== "busy" || spare >= 2) throw e;
+        const why = e instanceof Error ? e.message : "";
+        if (over) throw e;
+        if (why === "busy" && !spare) spare = 1;
+        else if (why === "down" && !plain) plain = true;
+        else throw e;
       }
     }
   };
@@ -350,7 +356,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
     giveUp = setTimeout(() => end("line"), 15_000);
     try {
       if (!navigator.onLine) await new Promise((r) => addEventListener("online", r, { once: true, signal: line.signal }));
-      await dial(getPass(0));
+      await dial(getPass());
       if (over) return;
       clearTimeout(giveUp);
       live = true;
@@ -401,7 +407,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
   };
 
   const start = async () => {
-    const first = getPass(0); // fetched while the browser asks for the microphone
+    const first = getPass(); // fetched while the browser asks for the microphone
     first.catch((e: Error) => e.message === "off" && end("off")); // no use in asking for the microphone then
     const worklet = ctx.audioWorklet.addModule("/robot-mic.js");
     worklet.catch(() => {});
