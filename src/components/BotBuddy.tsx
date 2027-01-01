@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot } from "./Bot";
+import { hushAll } from "@/lib/voice";
 import { BotChat, type Mood, type Msg } from "./BotChat";
 import { Icon } from "./icons";
 import { downOnScreen, lowestEdge, type Edge } from "@/lib/tilt";
@@ -34,6 +35,7 @@ export function BotBuddy() {
   const path = usePathname();
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const [ring, setRing] = useState(false);
   const [say, setSay] = useState("");
   const [mood, setMood] = useState<Mood>("idle");
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -61,9 +63,18 @@ export function BotBuddy() {
     setCalm(calmRef.current);
     setCanAsk(!!askTilt() && !store.get("bot:tilt") && matchMedia("(pointer: coarse)").matches);
     setReady(true);
-    const call = () => setOpen(true);
-    window.addEventListener("bot:open", call);
-    return () => window.removeEventListener("bot:open", call);
+    const chat = () => setOpen(true);
+    const call = () => {
+      hushAll();
+      setRing(true);
+      setOpen(true);
+    };
+    window.addEventListener("bot:open", chat);
+    window.addEventListener("bot:call", call);
+    return () => {
+      window.removeEventListener("bot:open", chat);
+      window.removeEventListener("bot:call", call);
+    };
   }, []);
 
   // ───────────── movement
@@ -299,7 +310,7 @@ export function BotBuddy() {
       go(left ? -W() * 0.56 : V() - W() * 0.44, 1.3, first);
     };
     /** The first time it stops on a visit, it waves and says hi. Over a button it keeps the hello for its next stop. */
-    const hiText = () => (store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me and ask anything.");
+    const hiText = () => (store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me to chat or call.");
     const greet = () => {
       if (wouldCover(s.at, ...sizeOf(hiText()))) return;
       s.hi = false;
@@ -611,6 +622,7 @@ export function BotBuddy() {
 
   const close = useCallback(() => {
     setOpen(false);
+    setRing(false);
     btn.current?.focus({ preventScroll: true });
   }, []);
   /** Still, but never gone: it waits at the side until someone wants it to walk again. */
@@ -635,7 +647,7 @@ export function BotBuddy() {
       {open && (
         <BotChat
           msgs={msgs} setMsgs={setMsgs} onMood={setMood} onClose={close}
-          calm={calm} onCalm={toggleCalm} onTilt={canAsk && !calm ? allowTilt : undefined}
+          calm={calm} onCalm={toggleCalm} onTilt={canAsk && !calm ? allowTilt : undefined} ring={ring}
         />
       )}
       <div className="bb-stage">

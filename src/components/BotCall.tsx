@@ -1,10 +1,10 @@
 "use client";
 
-/** Footer link that opens the robot's chat. */
+/** Footer link that starts a call with the robot. Browsers that can't call get the chat. */
 export function BotCall() {
   return (
-    <button type="button" className="fx-bot" onClick={() => window.dispatchEvent(new Event("bot:open"))}>
-      Talk to my robot
+    <button type="button" className="fx-bot" onClick={() => window.dispatchEvent(new Event("bot:call"))}>
+      Call my robot
     </button>
   );
 }

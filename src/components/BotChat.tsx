@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { isBangla, preparedAnswer } from "@/lib/bot-answers";
 import { pieces, spoken, wordsOf } from "@/lib/bot-text";
-import { canCall, type CallLine } from "@/lib/call";
+import { canCall, wakeCalls, type CallLine } from "@/lib/call";
 import { hush, hushAll, isSaying, say, voiceFor } from "@/lib/voice";
 import { BotPhone } from "./BotPhone";
 import { Icon } from "./icons";
 
 export type Msg = { role: "user" | "bot"; text: string };
-export type Mood = "idle" | "think" | "talk" | "call";
+export type Mood = "idle" | "think" | "talk";
 
 const STARTERS = ["Who is Safayat?", "Show me the best projects", "What can Safayat build for me?", "সাফায়াত কী নিয়ে কাজ করেন?"];
 
@@ -20,7 +20,7 @@ function withLinks(text: string, onGo: () => void): ReactNode[] {
 }
 
 export function BotChat({
-  msgs, setMsgs, onMood, onClose, calm, onCalm, onTilt,
+  msgs, setMsgs, onMood, onClose, calm, onCalm, onTilt, ring,
 }: {
   msgs: Msg[];
   setMsgs: (f: (m: Msg[]) => Msg[]) => void;
@@ -30,13 +30,15 @@ export function BotChat({
   onCalm: () => void;
   /** iPhone only: asks for permission to read the tilt */
   onTilt?: () => void;
+  /** the visitor pressed a call button on the page: start with the call */
+  ring?: boolean;
 }) {
   const [ai, setAi] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [voice, setVoice] = useState(false);
   const [canSpeak, setCanSpeak] = useState(false);
   const [note, setNote] = useState("");
-  const [calling, setCalling] = useState(false);
+  const [calling, setCalling] = useState(!!ring && canCall());
   const [draft, setDraft] = useState("");
   /** words of the newest answer shown so far; null once it is all there */
   const [shown, setShown] = useState<number | null>(null);
@@ -55,7 +57,11 @@ export function BotChat({
     focusIn();
     fetch("/api/bot")
       .then((r) => (r.ok ? r.json() : { ai: false }))
-      .then((d) => alive.current && setAi(!!d.ai))
+      .then((d) => {
+        if (!alive.current) return;
+        setAi(!!d.ai);
+        if (d.ai && canCall()) wakeCalls();
+      })
       .catch(() => alive.current && setAi(false));
     return () => {
       alive.current = false;
@@ -166,14 +172,12 @@ export function BotChat({
     setNote("");
     setShown(null);
     setCalling(true);
-    onMood("call");
+    onMood("idle");
   };
   /** What was said stays in the chat, so the visitor can read it again or go on typing. */
-  const callEnded = (lines: CallLine[], why: string) => {
+  const callDone = (lines: CallLine[]) => {
     setCalling(false);
     setMsgs((m) => [...m, ...lines.filter((l) => l.text.trim())]);
-    setNote(why);
-    onMood("idle");
     requestAnimationFrame(focusIn);
   };
 
@@ -197,10 +201,10 @@ export function BotChat({
     >
       <div className="bc-top">
         <span className="bc-opts">
-          {!calling && <button type="button" className="bc-opt" onClick={onCalm}>{calm ? "Walk around" : "Stay still"}</button>}
-          {onTilt && !calling && <button type="button" className="bc-opt" onClick={onTilt}>Move when I tilt</button>}
+          <button type="button" className="bc-opt" onClick={onCalm}>{calm ? "Walk around" : "Stay still"}</button>
+          {onTilt && <button type="button" className="bc-opt" onClick={onTilt}>Move when I tilt</button>}
         </span>
-        {canSpeak && !calling && (
+        {canSpeak && (
           <button
             type="button"
             className="bc-ic"
@@ -221,52 +225,49 @@ export function BotChat({
             <Icon name={voice ? "volume" : "volumeOff"} />
           </button>
         )}
-        <button type="button" className="bc-ic" aria-label={calling ? "End the call and close" : "Close chat"} onClick={onClose}><Icon name="x" /></button>
+        <button type="button" className="bc-ic" aria-label="Close chat" onClick={onClose}><Icon name="x" /></button>
       </div>
 
-      {calling ? <BotPhone onEnd={callEnded} /> : (
-        <>
-          <div className="bc-log" ref={log} tabIndex={0} aria-label="Conversation">
-            <p className="bc-b">Hi! I&apos;m Safayat&apos;s robot. Ask me about the work, the skills or how to start a project.</p>
-            {msgs.map((m, i) => {
-              if (m.role === "user") return <p key={i} className="bc-u">{m.text}</p>;
-              const live = i === msgs.length - 1 && shown !== null;
-              return <p key={i} className="bc-b">{withLinks(live ? words.slice(0, shown).join("") : m.text, onGo)}</p>;
-            })}
-            {busy && <p className="bc-wait" aria-label="Thinking"><i /></p>}
-            {!msgs.length && (
-              <div className="bc-start">
-                {callable && (
-                  <button type="button" className="bc-call1" onClick={call}><Icon name="phone" /> Call me and just talk</button>
-                )}
-                {STARTERS.map((s) => (
-                  <button key={s} type="button" onClick={() => { focusIn(); void ask(s); }}>{s}</button>
-                ))}
-              </div>
+      <div className="bc-log" ref={log} tabIndex={0} aria-label="Conversation">
+        <p className="bc-b">Hi! I&apos;m Safayat&apos;s robot. Ask me about the work, the skills or how to start a project.</p>
+        {msgs.map((m, i) => {
+          if (m.role === "user") return <p key={i} className="bc-u">{m.text}</p>;
+          const live = i === msgs.length - 1 && shown !== null;
+          return <p key={i} className="bc-b">{withLinks(live ? words.slice(0, shown).join("") : m.text, onGo)}</p>;
+        })}
+        {busy && <p className="bc-wait" aria-label="Thinking"><i /></p>}
+        {!msgs.length && (
+          <div className="bc-start">
+            {callable && (
+              <button type="button" className="bc-call1" onClick={call}><Icon name="phone" /> Call me and just talk</button>
             )}
+            {STARTERS.map((s) => (
+              <button key={s} type="button" onClick={() => { focusIn(); void ask(s); }}>{s}</button>
+            ))}
           </div>
-          <div className="sr-only" aria-live="polite">{last?.role === "bot" ? spoken(last.text) : ""}</div>
+        )}
+      </div>
+      <div className="sr-only" aria-live="polite">{last?.role === "bot" ? spoken(last.text) : ""}</div>
 
-          <form className="bc-form" onSubmit={submit}>
-            <input
-              ref={input}
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              maxLength={400}
-              placeholder="Ask about Safayat…"
-              aria-label="Your question"
-              autoComplete="off"
-              enterKeyHint="send"
-            />
-            {callable && !draft.trim() ? (
-              <button key="call" type="button" className="bc-ic bc-call" aria-label="Call the robot" title="Call the robot" disabled={busy} onClick={call}><Icon name="phone" /></button>
-            ) : (
-              <button key="send" type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
-            )}
-          </form>
-        </>
-      )}
-      {note && !calling && <p className="bc-note" role="status">{note}</p>}
+      <form className="bc-form" onSubmit={submit}>
+        <input
+          ref={input}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          maxLength={400}
+          placeholder="Ask about Safayat…"
+          aria-label="Your question"
+          autoComplete="off"
+          enterKeyHint="send"
+        />
+        {callable && !draft.trim() ? (
+          <button key="call" type="button" className="bc-ic bc-call" aria-label="Call the robot" title="Call the robot" disabled={busy} onClick={call}><Icon name="phone" /></button>
+        ) : (
+          <button key="send" type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
+        )}
+      </form>
+      {calling && <BotPhone onDone={callDone} onLeave={onClose} />}
+      {note && <p className="bc-note" role="status">{note}</p>}
     </div>
   );
 }
