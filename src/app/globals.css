@@ -1417,6 +1417,8 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 .bb[data-mood=think] .b-eyes{animation:bbLook 1.1s ease-in-out infinite}
 .bb[data-mood=think] .b-ant-b{animation:bLight .35s ease-in-out infinite}
 .bb[data-mood=talk] .b-smile{animation:bbTalk .26s ease-in-out infinite}
+.bb[data-mood=call] .b-smile{transform:scaleY(calc(1 + var(--open,0)*2.4))}
+.bb[data-mood=call] .b-ant-b{animation:bLight 1.1s ease-in-out infinite}
 .bb.peek .bb-btn{transform:rotate(14deg);transition:transform .35s ease}
 .bb.peek.from-r .bb-btn{transform:rotate(-14deg)}
 @keyframes bbHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -1465,6 +1467,34 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 .bc-form input::placeholder{color:var(--soft)}
 .bc-form:focus-within{border-top-color:var(--glow)}
 .bc-note{flex:none;font-size:11.5px;line-height:1.45;color:var(--soft);padding-right:12px}
+/* a call with the robot, in the same bubble */
+.bc-call{background:var(--glow);color:var(--dark)}
+.bc-call:hover{background:var(--onDark)}
+.bc-start .bc-call1{display:flex;align-items:center;gap:10px;color:var(--glow)}
+.bc-start .bc-call1::before{content:none}
+.bc-call1 svg{width:17px;height:17px}
+.bp{flex:1;min-height:0;display:flex;flex-direction:column}
+.bp-top{flex:none;display:flex;align-items:center;gap:10px;margin:-36px 60px 10px 0;height:32px;font-family:var(--font-space);font-weight:500;font-size:16px}
+.bp-top i{width:9px;height:9px;border-radius:50%;background:var(--glow);animation:bLight 1.4s ease-in-out infinite}
+.bp[data-who=off] .bp-top i{background:var(--soft);animation:none}
+.bp-top time{font-family:var(--font-mono);font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.bp-log>:first-child{margin-top:auto}
+.bp-hint{font-size:14px;line-height:1.55;color:var(--soft)}
+.bp-hint a{color:var(--glow);text-decoration:underline;text-underline-offset:3px}
+.bp-wave{flex:none;display:flex;align-items:center;justify-content:space-between;height:58px;margin:6px 14px 4px 0}
+.bp-wave i{width:4px;height:100%;border-radius:4px;background:var(--onDark);opacity:.85;transform:scaleY(.08);transition:background .25s,opacity .25s}
+.bp[data-who=bot] .bp-wave i{background:var(--glow);opacity:1}
+.bp[data-who=off] .bp-wave i{opacity:.3}
+.bp[data-who=wait] .bp-wave i{background:var(--glow);animation:bpWait 1.4s ease-in-out infinite}
+@keyframes bpWait{50%{transform:scaleY(.42)}}
+.bp-keys{flex:none;display:flex;justify-content:center;gap:34px;padding:6px 12px 4px 0}
+.bp-keys button{display:grid;justify-items:center;gap:6px;min-width:64px;padding:0;border:0;background:none;color:var(--onDark);font:inherit;font-size:12.5px;cursor:pointer}
+.bp-keys span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--onDark) 16%,transparent);transition:background .2s,color .2s,transform .2s}
+.bp-keys button:hover span{transform:scale(1.06)}
+.bp-keys button:disabled{opacity:.4;cursor:default}
+.bp-keys [aria-pressed=true] span{background:var(--onDark);color:var(--dark)}
+.bp-keys .bp-end span{background:#C8372D;color:#fff}
+.bp-keys svg{width:22px;height:22px}
 @media (max-width:900px){
   .bb{width:66px}
   .bc{right:10px;bottom:98px;height:min(470px,calc(100dvh - 190px))}
@@ -1473,7 +1503,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 }
 @media (prefers-reduced-motion:reduce){
   .bb-btn,.bb-say p,.bc-start button{transition:none!important}
-  .bc,.bc-b,.bc-u,.bc-wait i{animation:none}
+  .bc,.bc-b,.bc-u,.bc-wait i,.bp-top i,.bp-wave i{animation:none!important}
 }
 @media print{.bb-stage,.bc{display:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

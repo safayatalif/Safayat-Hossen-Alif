@@ -7,7 +7,7 @@ export type IconName =
   | "building" | "user" | "arrowUpRight" | "arrowRight" | "chevronLeft"
   | "chevronRight" | "mail" | "phone" | "mapPin" | "menu" | "x" | "leaf"
   | "mountain" | "sun" | "cloudTheme" | "grad" | "award" | "send" | "image"
-  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff"
+  | "video" | "play" | "pause" | "star" | "github" | "linkedin" | "link" | "externalLink" | "globe" | "volume" | "volumeOff" | "mic" | "micOff" | "hangUp"
   | "cart" | "calendar" | "card" | "upload" | "download" | "truck" | "file" | "heart" | "chat" | "book" | "clock" | "tag" | "users" | "chart" | "lock" | "wrench" | "home" | "gift" | "pen" | "pill" | "gavel" | "utensils";
 
 const S = (props: SVGProps<SVGSVGElement>) => ({
@@ -78,6 +78,9 @@ export function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGEle
     case "externalLink": return <svg {...S(props)}><path d="M14 3h7v7M21 3l-9 9" /><path d="M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5" /></svg>;
     case "globe": return <svg {...S(props)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></svg>;
     case "volume": return <svg {...S(props)}><path d="M11 5L6 9H3v6h3l5 4zM15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" /></svg>;
+    case "mic": return <svg {...S(props)}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" /></svg>;
+    case "micOff": return <svg {...S(props)}><path d="M15 9.5V6a3 3 0 00-5.7-1.3M9 9v2a3 3 0 004.5 2.6M5.5 11.5a6.5 6.5 0 0010 5.5M18.5 11.5c0 .8-.1 1.5-.4 2.2M12 18v3M4 3.5l16 17" /></svg>;
+    case "hangUp": return <svg {...S(props)}><path d="M3.3 14.2c4.8-4.3 12.6-4.3 17.4 0 .5.4.6 1.2.2 1.7l-1.3 1.8c-.4.5-1 .7-1.6.4l-2.3-1.1c-.5-.2-.8-.7-.8-1.2v-1.7a11 11 0 00-5.8 0v1.7c0 .5-.3 1-.8 1.2L6 18.1c-.6.3-1.2.1-1.6-.4l-1.3-1.8c-.4-.5-.3-1.3.2-1.7z" /></svg>;
     case "volumeOff": return <svg {...S(props)}><path d="M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5" /></svg>;
     case "cart": return <svg {...S(props)}><path d="M3 4h2l2.4 11h10.4L20 7H6" /><circle cx="9" cy="19.5" r="1.4" /><circle cx="16.5" cy="19.5" r="1.4" /></svg>;
     case "calendar": return <svg {...S(props)}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" /></svg>;

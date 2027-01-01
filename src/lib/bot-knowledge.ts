@@ -22,7 +22,7 @@ const FACTS = [
   }).join("\n")}`,
   `HOSPITAL WORK (page /projects/h360-hospital-erp)\nSafayat worked on the H360 hospital ERP for about 20 months, in implementation and in software engineering, at multiple hospitals: customer requirements, development, rollout, staff training and IT services. Safayat worked on all ${H360_MODULES} modules and knows how each department uses them. For how many hospitals, say multiple, never a number.\n${H360.map((x) => `- ${x.name}: ${x.modules.map((m) => m.t).join(", ")}`).join("\n")}`,
   `BLOG POSTS\n${POSTS.map((p) => `- ${p.title} [/blog/${p.slug}]: ${p.excerpt}`).join("\n")}`,
-  "ABOUT THIS CHAT\nThe answers are written by Google's Gemini, an AI, from the facts on this site, and they can be wrong. What a visitor types is sent to Google, and Google may read it and use it, so private details are best left out. This site itself doesn't save the chat.",
+  "ABOUT THIS CHAT\nThe answers are written by Google's Gemini, an AI, from the facts on this site, and they can be wrong. What a visitor types is sent to Google, and Google may read it and use it, so private details are best left out. This site itself doesn't save the chat. A visitor can also call you with the phone button next to the message box and talk in English or Bangla. Then the voice goes to Google in the same way, and this site keeps no recording.",
 ].join("\n\n");
 
 export const BOT_PROMPT = `You are the small robot on Safayat Hossen Alif's portfolio website. Visitors tap you to ask about Safayat's work.

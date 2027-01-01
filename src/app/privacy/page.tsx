@@ -45,7 +45,7 @@ export default function PrivacyPage() {
             <div className="crumb"><Link href="/">Home</Link> / Privacy</div>
             <Reveal>
               <h1 className="ph-title">Privacy</h1>
-              <p className="ph-desc">What this site does with the things you type and the settings you pick.<br />Updated {PRIVACY_UPDATED}.</p>
+              <p className="ph-desc">What this site does with the things you type or say and the settings you pick.<br />Updated {PRIVACY_UPDATED}.</p>
             </Reveal>
           </div>
         </header>

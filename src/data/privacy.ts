@@ -3,10 +3,10 @@ import { SITE } from "./site";
 
 /**
  * What the Privacy page says. Every line describes what the code does today, so change it together with the code:
- * the robot is src/app/api/bot/route.api.ts, reading aloud is src/lib/voice.ts, the form is ContactForm.tsx and src/app/api/contact/route.api.ts,
+ * the robot is src/app/api/bot/route.api.ts, its calls are src/lib/call.ts and src/app/api/bot/call/route.api.ts, reading aloud is src/lib/voice.ts, the form is ContactForm.tsx and src/app/api/contact/route.api.ts,
  * saved settings are ThemeProvider.tsx and BotBuddy.tsx.
  */
-export const PRIVACY_UPDATED = "31 December 2026";
+export const PRIVACY_UPDATED = "2 January 2027";
 
 export type Stop = { icon: IconName; t: string };
 export type PrivacyPart = {
@@ -50,6 +50,19 @@ export const PRIVACY: PrivacyPart[] = [
     ],
     links: [{ t: "Gemini API terms", href: "https://ai.google.dev/gemini-api/terms" }],
     stops: [{ icon: "chat", t: "You" }, { icon: "globe", t: "This site" }, { icon: "sparkles", t: "Google Gemini" }],
+    from: 0,
+  },
+  {
+    id: "call",
+    title: "Calls with the robot",
+    text: [
+      "The microphone is off until you press call and your browser asks you to allow it. It goes off again when the call ends or you close the chat.",
+      "During a call your voice goes straight from your browser to Google's Gemini, which answers with its own voice, so Google also receives your IP address. I use the free version, so Google may use the call to improve its products, and people there may listen to it or read it. Please don't say private details.",
+      "This site keeps no recording. What was said shows as text in the chat and is gone when you reload or close the page. To stop misuse, the server counts calls per IP address, in memory only.",
+      "Calls aren't offered in the EEA, the UK and Switzerland.",
+    ],
+    links: [{ t: "Gemini API terms", href: "https://ai.google.dev/gemini-api/terms" }],
+    stops: [{ icon: "mic", t: "Your voice" }, { icon: "sparkles", t: "Google Gemini" }],
     from: 0,
   },
   { id: "form", title: "The contact form", ...FORM, from: 0 },

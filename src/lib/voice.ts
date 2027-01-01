@@ -51,6 +51,15 @@ export function hush(who: Speaker) {
   synth()?.cancel();
 }
 
+/** Stops whoever is speaking and tells them, for a call that needs the speaker to itself. */
+export function hushAll() {
+  const before = now;
+  if (!before) return;
+  release();
+  synth()?.cancel();
+  before.speech.onLost?.();
+}
+
 export function say(who: Speaker, speech: Speech) {
   const s = synth();
   if (!s) return speech.onFail?.();
