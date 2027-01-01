@@ -632,9 +632,12 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .hero-r{display:flex;max-width:440px;margin:24px auto 0;padding:14px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);gap:0}
 
 }
-.hero-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.hero-stack span{font-family:var(--font-mono);font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:color-mix(in srgb,var(--card) 60%,transparent)}
-@media (max-width:900px){.hero-stack{justify-content:center}}
+/* hero buttons: the first on its own row, the next two share one, so nothing reaches the photo; one row where it is wide enough */
+.hero-l .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:280px;max-width:100%}
+.hero-l .acts .btn{padding:0 12px}
+.hero-l .acts .btn:is(:first-child,:nth-child(4)){grid-column:1/-1}
+@media (max-width:900px){.hero-l .acts{margin-left:auto;margin-right:auto}}
+@media (min-width:481px) and (max-width:900px){.hero-l .acts{display:flex;width:auto}.hero-l .acts .btn{padding:0 22px}}
 
 /* letters inside the technology logos */
 .tl-t{font-family:var(--font-inter)}
@@ -788,7 +791,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .hero-l .role{margin-top:8px;font-size:12px}
   .hero-l .d{margin-top:8px;font-size:13.5px}
   .hero-l .acts{margin-top:14px}
-  .hero-stack{display:none}
   .hero-r{margin-top:14px;padding:10px 0}
   .hero-foot{display:none}
   .h3d-screen.agent{left:-8%;top:18%;width:56%}
@@ -2061,7 +2063,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
   .home .h3d-screen{animation:scrFloat 7s ease-in-out infinite,ldPanel .9s .75s cubic-bezier(.2,.9,.25,1) backwards}
   .home .h3d-screen.diff{animation-delay:-3s,.95s}
   .home .hero-l>*{animation:ldText .8s calc(.4s + var(--n,0)*.08s) cubic-bezier(.2,.85,.25,1) backwards}
-  .home .hero-l>:nth-child(2){--n:1}.home .hero-l>:nth-child(3){--n:2}.home .hero-l>:nth-child(4){--n:3}.home .hero-l>:nth-child(5){--n:4}.home .hero-l>:nth-child(6){--n:5}
+  .home .hero-l>:nth-child(2){--n:1}.home .hero-l>:nth-child(3){--n:2}.home .hero-l>:nth-child(4){--n:3}.home .hero-l>:nth-child(5){--n:4}
   .home .hero-r>*{animation:ldText .8s 1s cubic-bezier(.2,.85,.25,1) backwards}
 
   /* a section's title comes up from behind its own baseline */
