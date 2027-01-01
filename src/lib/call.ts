@@ -175,7 +175,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
     source.connect(micMeter);
     show({ state: "live" });
     const bangla = /^bn\b/i.test(navigator.language);
-    send({ text: `${NOTE} the call has started. In one short sentence in ${bangla ? "Bangla" : "English"}, say hi, say that you are Safayat's robot, and ask what they would like to know about Safayat's work. ${bangla ? "" : "Add that they can also speak Bangla."}` });
+    send({ text: `${NOTE} the call has started. ${bangla ? "In Bangla, in ten words or fewer, say hi, that you are Safayat's robot, and ask what they would like to know." : `Say just this: "Hi, I'm Safayat's robot! Ask me anything, in English or Bangla."`}` });
 
     const began = Date.now();
     let warned = false;
@@ -206,7 +206,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
       show({ lines: addWords(view.lines, "user", c.inputTranscription.text, answering) });
     }
     if (c.outputTranscription?.text) {
-      const words = c.outputTranscription.text.normalize("NFC").replaceAll("সাফায়েত".normalize("NFC"), "সাফায়াত".normalize("NFC"));
+      const words = c.outputTranscription.text.normalize("NFC").replaceAll("সাফায়েত".normalize("NFC"), "সাফায়াত".normalize("NFC")).replace(/\s*—\s*/g, ", ");
       show({ lines: addWords(view.lines, "bot", words, answering) });
       answering = true;
     }
