@@ -1472,9 +1472,9 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 /* a call with the robot, in the same bubble */
 .bc-call{background:var(--glow);color:var(--dark)}
 .bc-call:hover{background:var(--onDark)}
-.bc-start .bc-call1{display:flex;align-items:center;gap:10px;color:var(--glow)}
+.bc-start .bc-call1{display:flex;align-items:center;gap:10px}
 .bc-start .bc-call1::before{content:none}
-.bc-call1 svg{width:17px;height:17px}
+.bc-call1 svg{width:17px;height:17px;margin-left:-4px;color:var(--glow)}
 .bp{flex:1;min-height:0;display:flex;flex-direction:column}
 .bp-top{flex:none;display:flex;align-items:center;gap:10px;margin:-36px 60px 10px 0;height:32px;font-family:var(--font-space);font-weight:500;font-size:16px}
 .bp-top i{width:9px;height:9px;border-radius:50%;background:var(--glow);animation:bLight 1.4s ease-in-out infinite}
