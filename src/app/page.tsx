@@ -70,13 +70,11 @@ export default function HomePage() {
                 <h1>Safayat Hossen Alif</h1>
                 <div className="role">Software Engineer</div>
                 <p className="d">{SITE.intro}</p>
-                <div className="hero-stack" aria-label="Main stack">
-                  {["Next.js", "NestJS", "PostgreSQL", "AI agents"].map((t) => <span key={t}>{t}</span>)}
-                </div>
                 <div className="acts">
                   <Link className="btn btn-primary" href="/projects">
                     View Projects <Icon name="arrowUpRight" />
                   </Link>
+                  <Link className="btn btn-ghost" href="/about">About Me</Link>
                   <Link className="btn btn-ghost" href="/contact">Hire Me</Link>
                   {CV_URL && <a className="btn btn-ghost" href={CV_URL} download>Download CV</a>}
                 </div>
