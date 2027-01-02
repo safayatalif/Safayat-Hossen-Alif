@@ -10,7 +10,7 @@ const vars = (o: Record<string, string | number>) => o as CSSProperties;
 
 /**
  * Live products as open browser windows standing on one floor, turned towards the one in front.
- * Its name stands behind it in outline. Drag or swipe and the windows follow the hand,
+ * Drag or swipe and the windows follow the hand,
  * the row of small windows below jumps to any of them.
  */
 export function LiveStage({ items }: { items: SxItem[] }) {
@@ -72,9 +72,6 @@ export function LiveStage({ items }: { items: SxItem[] }) {
         if (e.key === "ArrowRight") go(on + 1);
       }}
     >
-      <div className="ls-name" aria-hidden="true">
-        <span key={cur.key} style={vars({ "--len": Math.max(cur.title.length, 8) })}>{cur.title}</span>
-      </div>
       <div
         ref={stage}
         className="ls-stage"

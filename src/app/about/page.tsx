@@ -59,8 +59,6 @@ export default function AboutPage() {
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/safayat-hossen-alif-portrait.webp" width={1170} height={1184} fetchPriority="high" alt="Portrait of Safayat Hossen Alif, Software Engineer in Dhaka" />
-                  <span className="ab-tag t1" aria-hidden="true"><Icon name="check" /> 24/24 tests</span>
-                  <span className="ab-tag t2" aria-hidden="true"><Icon name="rocket" /> deployed</span>
                 </div>
               </Reveal>
             </div>
@@ -80,7 +78,6 @@ export default function AboutPage() {
         <section className="sec ab-drives">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">How I work</div>
               <h2 className="sec-title">Three things I care about</h2>
             </Reveal>
             <ol className="ab-drv">
@@ -89,7 +86,6 @@ export default function AboutPage() {
                   <li className="ab-drv-i">
                     <div className="ab-drv-art"><Stage3D kind={d.kind} /></div>
                     <div className="ab-drv-c">
-                      <span className="ab-drv-n">{String(i + 1).padStart(2, "0")}</span>
                       <h3>{d.t}</h3>
                       <p>{d.d}</p>
                     </div>
@@ -105,7 +101,6 @@ export default function AboutPage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <div className="eyebrow">Experience</div>
                   <h2 className="sec-title">From hospital rollouts to product work</h2>
                   <p className="sec-desc">About 20 months on hospital software at multiple hospitals, from requirements to training. Today I lead product delivery.</p>
                 </div>
@@ -132,18 +127,17 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="sec" style={{ paddingTop: 0 }}>
+        <section className="sec">
           <div className="wrap">
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <div className="eyebrow">Tech stack</div>
                   <h2 className="sec-title">Tools I work with daily</h2>
                 </div>
                 <Link className="link-arrow" href="/tech">Full stack <Icon name="arrowUpRight" /></Link>
               </div>
             </Reveal>
-            <div style={{ marginTop: 34 }}>
+            <div className="after-head">
               <CoreStack />
             </div>
           </div>

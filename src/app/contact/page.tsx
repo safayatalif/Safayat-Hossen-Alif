@@ -25,12 +25,11 @@ export default function ContactPage() {
             <div className="crumb"><Link href="/">Home</Link> / Contact</div>
           </div>
         </header>
-        <section className="sec" style={{ paddingTop: 24 }}>
+        <section className="sec first">
           <div className="wrap">
             <div className="contact-grid">
               <Reveal>
                 <div>
-                  <div className="eyebrow">Contact</div>
                   <h1 className="ct-title">Tell me about{" "}<br />your project</h1>
                   <p className="ct-desc">
                     What should it do, who will use it, and by when? A few lines are enough.
@@ -67,7 +66,6 @@ export default function ContactPage() {
                   <div className="ct-socials">
                     <a className="icon-btn" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
                     <a className="icon-btn" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-                    <a className="icon-btn" href={`mailto:${SITE.email}`} aria-label="Email"><Icon name="mail" /></a>
                   </div>
                 </div>
               </Reveal>

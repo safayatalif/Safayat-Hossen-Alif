@@ -95,7 +95,6 @@ export function ProjectIdea({ title, go, what, who, problem }: { title: string; 
     <section className="sec">
       <div className="wrap">
         <Reveal>
-          <div className="eyebrow">The idea</div>
           <h2 className="sec-title">What {title} is about</h2>
         </Reveal>
         <div className="pj-idea">
@@ -118,14 +117,14 @@ const TOP = 8, AMP = 38;
 const wave = (x: number, n: number) => TOP + AMP - AMP * Math.cos(Math.PI * (n * x - 0.5));
 
 /** How it works, as a route. The scroll draws the line, the badge rides along it and each stop lights up when it passes. */
-export function ProjectRoute({ go, title, steps, eyebrow = "How it works", lead }: { go: IconName; title: string; steps: Step[]; eyebrow?: string; lead?: ReactNode }) {
+export function ProjectRoute({ go, title, steps, eyebrow, lead }: { go: IconName; title: string; steps: Step[]; eyebrow?: string; lead?: ReactNode }) {
   const n = steps.length;
   const d = Array.from({ length: 121 }, (_, i) => `${i ? "L" : "M"}${((i / 120) * 1000).toFixed(1)} ${wave(i / 120, n).toFixed(1)}`).join(" ");
   return (
     <section className="sec">
       <div className="wrap">
         <Reveal>
-          <div className="eyebrow">{eyebrow}</div>
+          {eyebrow && <div className="eyebrow">{eyebrow}</div>}
           <h2 className="sec-title">{title}</h2>
           {lead}
         </Reveal>

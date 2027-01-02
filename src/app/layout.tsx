@@ -3,6 +3,7 @@ import { Caveat, Inter, JetBrains_Mono, Space_Grotesk, Syne, Unbounded } from "n
 import "./globals.css";
 import "./scenes.css";
 import "./solid.css";
+import "./scale.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SITE_URL } from "@/data/seo";
 import { PAGE_META } from "@/data/meta";

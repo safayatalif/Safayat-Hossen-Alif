@@ -117,7 +117,6 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <section className="sec pj-tour-sec" id="inside">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Inside</div>
               <h2 className="sec-title">{d.modules ? "Every department, every module" : "What you find in it"}</h2>
             </Reveal>
             {d.modules ? (
@@ -143,7 +142,6 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <section className="sec">
           <div className={`wrap pj-mine${stack ? "" : " solo"}`}>
             <Reveal>
-              <div className="eyebrow">{team ? "Our part" : "My part"}</div>
               <h2 className="sec-title">{team ? "What we built" : "What I did"}</h2>
               <p className="pj-mine-d">{d.mine}</p>
               <ul className="pj-did">

@@ -49,7 +49,7 @@ export default function PrivacyPage() {
             </Reveal>
           </div>
         </header>
-        <section className="sec" style={{ paddingTop: 0 }}>
+        <section className="sec first">
           <div className="wrap">
             <div className="pv">
               {PRIVACY.map((p) => (

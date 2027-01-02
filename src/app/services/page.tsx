@@ -35,15 +35,13 @@ export default function ServicesPage() {
           <div className="wrap">
             <div className="crumb"><Link href="/">Home</Link> / Services</div>
             <Reveal>
-              <div className="eyebrow" style={{ marginTop: 22 }}>Services</div>
               <h1 className="ph-title">What I can build for you</h1>
               <p className="ph-desc">Pick the job you need done.</p>
             </Reveal>
             <nav className="sv-map" aria-label="Groups of services">
-              {GROUPS.map((g, i) => (
+              {GROUPS.map((g) => (
                 <a key={g.id} href={`#${g.id}`}>
                   <Stage3D kind={g.scene} mini />
-                  <span className="sv-map-n">{String(i + 1).padStart(2, "0")}</span>
                   <b>{g.name}</b>
                 </a>
               ))}
@@ -56,7 +54,6 @@ export default function ServicesPage() {
         <section className="sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Work Process</div>
               <h2 className="sec-title">How a project runs</h2>
             </Reveal>
             <Reveal delay={80}><WorkProcess /></Reveal>
@@ -66,7 +63,6 @@ export default function ServicesPage() {
         <section className="sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Questions</div>
               <h2 className="sec-title">Before we start</h2>
             </Reveal>
             <div className="qa">

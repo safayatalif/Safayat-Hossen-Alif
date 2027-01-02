@@ -24,7 +24,6 @@ export default function ProjectsPage() {
           <div className="wrap">
             <div className="crumb"><Link href="/">Home</Link> / Projects</div>
             <Reveal>
-              <div className="eyebrow" style={{ marginTop: 22 }}>Projects</div>
               <h1 className="ph-title">Selected work</h1>
               <p className="ph-desc">Live products, hospital systems and open-source work.</p>
             </Reveal>
@@ -35,7 +34,7 @@ export default function ProjectsPage() {
             </div>
           </Reveal>
         </header>
-        <section className="sec" style={{ paddingTop: 20 }}>
+        <section className="sec first">
           <div className="wrap">
             <ProjectsGrid />
           </div>

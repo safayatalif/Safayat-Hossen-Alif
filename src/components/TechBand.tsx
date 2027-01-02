@@ -9,7 +9,6 @@ export function TechBand() {
       <div className="wrap">
         <div className="tb-grid">
           <div className="tb-copy">
-            <span className="eyebrow">Core stack</span>
             <h2 className="sec-title">The tools I use most</h2>
             <p>TypeScript on both ends, PostgreSQL for the data, AI agents where they save time.</p>
             <Link className="link-arrow" href="/tech">All technologies <Icon name="arrowUpRight" /></Link>

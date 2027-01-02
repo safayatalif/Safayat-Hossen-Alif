@@ -40,7 +40,6 @@ export function FocusShowcase() {
               onClick={() => setActive(i)}
               onMouseEnter={() => { setPaused(true); setActive(i); }}
             >
-              <span className="n">{String(i + 1).padStart(2, "0")}</span>
               <b>{f.title}</b>
               <p>{f.desc}</p>
             </button>

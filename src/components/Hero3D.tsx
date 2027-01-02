@@ -4,9 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * Coding-agent 3D scene behind the hero photo (pure CSS 3D):
- * an AI agent panel working through a task, a live diff it is writing,
- * and a grid floor. Everything is placed
- * relative to the photo, so it stays below the PORTFOLIO word at every size.
+ * an AI agent panel working through a task and the code it is writing.
+ * Everything is placed relative to the photo.
  */
 const STEPS = [
   ["Read the codebase", "142 files"],
@@ -54,14 +53,13 @@ export function Hero3DBack() {
         </div>
         <div className="df-code">
           {DIFF.map(([k, t], i) => (
-            <div className={`df-ln ${k}`} key={i} style={{ ["--d" as string]: i }}>
+            <div className={`df-ln ${k}`} key={i}>
               <span className="df-g">{k === "a" ? "+" : k === "r" ? "−" : " "}</span>
               <span className="df-t">{t}</span>
             </div>
           ))}
         </div>
       </div>
-      <div className="h3d-grid" />
     </div>
   );
 }
