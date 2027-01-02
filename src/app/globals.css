@@ -530,7 +530,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .ship-hash{margin-top:16px;font-family:var(--font-mono);font-size:13px;color:var(--ink3);transition:color .3s}
 .ship-step:is(.on,.done) .ship-hash{color:var(--ac)}
 /* what the stage gives back hangs from it on a short line: the words come one by one, then the tick */
-.ship-res{position:relative;display:block;max-width:25ch;min-height:5.2em;margin-top:8px;padding-top:28px;font-family:var(--font-mono);font-size:13.5px;line-height:1.5;color:var(--ac)}
+.ship-res{position:relative;display:block;max-width:25ch;min-height:5.2em;margin-top:8px;padding-top:28px;font-family:var(--font-mono);font-size:13.5px;line-height:1.5;text-wrap:balance;color:var(--ac)}
 .ship-res::before{content:"";position:absolute;left:50%;top:0;width:2px;height:20px;margin-left:-1px;border-radius:2px;background:var(--ac);transform:scaleY(0);transform-origin:50% 0;transition:transform .35s ease}
 .ship-res i{font-style:normal;opacity:0;transition:opacity .2s ease}
 .ship-res svg{width:15px;height:15px;vertical-align:-2.5px;stroke-width:2.6;transform:scale(0);transition:transform .2s ease}

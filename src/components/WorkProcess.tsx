@@ -90,7 +90,7 @@ export function WorkProcess() {
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
               <span className="ship-res">
-                {s.log.split(" ").map((w, k) => <i key={k} style={{ ["--w" as string]: k }}>{w} </i>)}
+                {s.log.split(" ").map((w, k, all) => <i key={k} style={{ ["--w" as string]: k }}>{w}{k < all.length - 1 ? " " : "\u00a0"}</i>)}
                 <Icon name="check" />
               </span>
             </li>
