@@ -27,12 +27,8 @@
 @media (max-width:760px){.sp-s>.g3{max-width:430px}}
 @media (max-width:620px){.xp-h .g3{max-width:240px}}
 
-/* rings: behind the photo, on the About page, and the lines of the globe */
-.h3d-orbits>.g3c{left:calc(-300px*var(--s));top:calc(-210px*var(--s));width:calc(600px*var(--s));height:calc(420px*var(--s))}
-.ab-rings{position:absolute;inset:0;z-index:0;pointer-events:none}
-.ab-rings>.g3c{left:-18%;top:-4%;width:136%;height:104%}
+/* rings: the lines of the globe */
 .ts-core>.g3c{left:-7%;top:-7%;width:114%;height:114%}
-.solid>:is(.ob,.ab-orbit){visibility:hidden}
 .ts-core.solid{border-color:transparent}
 .ts-core.solid::before,.ts-core.solid::after{display:none}
 
@@ -44,10 +40,10 @@
 .hero-photo .toon3.hero-toon.solid{filter:none}
 .hero-toon>:is(svg,.g3c){-webkit-mask-image:linear-gradient(#000 89%,transparent);mask-image:linear-gradient(#000 89%,transparent)}
 
-/* phones: the rings stay round the head, the agent and its code stand beside the body, and nothing lies on the name */
+/* phones: the agent and its code stand beside the body, and nothing lies on the name */
 @media (max-width:900px){
-  .home .h3d-orbits{top:19%;scale:.74}
   .home .h3d-screen.agent{top:50%}
+  .home .h3d-screen.diff{top:53%}
   .home :is(.ag-m,.ag-steps li:nth-child(-n+2)){display:none}
   .home .ag-steps li{grid-template-columns:auto 1fr}
   /* it was pulled up over the shirt */
@@ -103,14 +99,27 @@ li>.pj-stop.pj-stop{box-shadow:var(--slab-s),-4px -4px 0 var(--rim),var(--drop-s
 .cover-art.v1 .ca-layer,.cover-art.v1 .ca-top{box-shadow:1px 1px 0 var(--c),2px 2px 0 var(--c),3px 3px 0 var(--c),4px 4px 0 var(--c),5px 5px 0 var(--c),6px 6px 0 var(--c),22px 22px 26px -10px color-mix(in srgb,var(--ink) 40%,transparent)}
 
 /* the portrait is head and shoulders, wider and shorter than the standing cartoon: it stops short of the name and the buttons,
-   the rings go down to the head, and the agent stands above the shoulders. All of it goes back when the cartoon is on. */
+   and the agent's code stands above the shoulders. All of it goes back when the cartoon is on. */
 .hero-photo{--ph:min(88%,560px,max(380px,105vw - 715px))}
 .hero-photo .hero-real{height:var(--ph);max-width:none;bottom:4%;translate:calc(-50% + 18px) 0;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
-.home .hero-photo:not(.toon) .h3d-orbits{top:calc(96% - var(--ph)*.73);scale:1.2}
 @media (max-width:900px){
   .hero-photo{--ph:91%}
   .hero-photo .hero-real{bottom:0;translate:calc(-50% + 4px) 0}
-  .home .hero-photo:not(.toon) .h3d-orbits{top:34%;scale:.9}
   .home .hero-photo:not(.toon) .h3d-screen.agent{top:14%}
+  .home .hero-photo:not(.toon) .h3d-screen.diff{top:22%}
 }
-@media (prefers-reduced-motion:no-preference){.home .hero-photo :is(.h3d-orbits,.h3d-screen){transition:top .5s ease,left .5s ease,scale .5s ease}}
+@media (prefers-reduced-motion:no-preference){.home .hero-photo .h3d-screen{transition:top .5s ease,left .5s ease}}
+
+/* "gl3" on <html>: this browser draws in 3D, so the flat drawing that holds its place is never shown, not even for a moment after a reload.
+   The class is taken off the moment 3D turns out not to work, and the drawings are there. */
+.gl3 .g3 svg :is(path,rect,circle,ellipse),.gl3 .ship-graph :is(.ship-rail,.ship-fork),.gl3 .mailscene>:is(.ms-stage,.ms-shadow){visibility:hidden}
+.gl3 .flight .fl-plane{display:none}
+.gl3 .fx-name .fx-giant{opacity:0}
+.gl3 .ts-core{border-color:transparent}
+.gl3 .ts-core::before,.gl3 .ts-core::after{display:none}
+.gl3 .ship .ship-node{background:none;border-color:transparent;transform:none}
+.gl3 .ship .ship-node::after{display:none}
+.gl3 .iso-row .iso-plate{background:none;border-color:transparent;box-shadow:none}
+.gl3 .iso-row .iso-t{background:none}
+.gl3 .iso-row .tlogo{animation:none;transform:translateZ(var(--z,4px))}
+.gl3 .toon3:not(.hero-toon)>svg,.gl3 .hero-photo.toon .toon3>svg{opacity:0}

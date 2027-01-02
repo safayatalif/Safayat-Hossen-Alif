@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Rings } from "./Solid";
 
 /**
  * Coding-agent 3D scene behind the hero photo (pure CSS 3D):
- * an AI agent panel working through a task, and orbit rings behind the head.
+ * an AI agent panel working through a task and the code it is writing.
  * Everything is placed relative to the photo.
  */
 const STEPS = [
@@ -16,14 +15,18 @@ const STEPS = [
   ["Open pull request", "ready"],
 ] as const;
 
+const DIFF = [
+  ["n", "book(slot) {"],
+  ["a", "  await charge(slot);"],
+  ["a", "  await save(slot);"],
+  ["r", "  return save(slot);"],
+  ["a", "  notify(slot.user);"],
+  ["n", "}"],
+] as const;
+
 export function Hero3DBack() {
   return (
     <div className="h3d h3d-back" aria-hidden="true">
-      <Rings className="h3d-orbits">
-        <i className="ob o1" />
-        <i className="ob o2" />
-        <i className="ob o3" />
-      </Rings>
       <div className="h3d-screen agent">
         <div className="ag-head">
           agent <b>running</b>
@@ -41,6 +44,21 @@ export function Hero3DBack() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="h3d-screen diff">
+        <div className="df-head">
+          <span>booking.ts</span>
+          <b>+86</b>
+          <em>−12</em>
+        </div>
+        <div className="df-code">
+          {DIFF.map(([k, t], i) => (
+            <div className={`df-ln ${k}`} key={i}>
+              <span className="df-g">{k === "a" ? "+" : k === "r" ? "−" : " "}</span>
+              <span className="df-t">{t}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

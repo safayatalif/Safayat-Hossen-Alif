@@ -59,7 +59,6 @@ export default function HomePage() {
                     View Projects <Icon name="arrowUpRight" />
                   </Link>
                   <Link className="btn btn-ghost" href="/about">About Me</Link>
-                  <Link className="btn btn-ghost hire" href="/contact">Hire Me</Link>
                   {CV_URL && <a className="btn btn-ghost" href={CV_URL} download>Download CV</a>}
                 </div>
               </div>

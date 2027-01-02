@@ -4,7 +4,7 @@ import { BOTH, STAND, WAVE } from "./toon-paths";
 /**
  * Cartoon of Safayat: simple round shapes, hair swept back, short beard, black polo, watch on the left wrist.
  * The head turns and the eyes look around with the scroll: the page sets
- * --lx (-1 … 1, left/right) and --ly on <html>, see ScrollFX.
+ * --lx (-1 … 1, left/right) and --ly on it, see ScrollFX.
  * Where the browser can, the same figure stands there in 3D (lib/gl/toon.ts) and this drawing steps back.
  */
 export function Toon({ pose = "stand", className = "" }: { pose?: "stand" | "wave"; className?: string }) {

@@ -42,20 +42,9 @@ export const lips = (open: number, wide: number) => {
   return `M${n(100 - w)} 104 Q100 ${n(112 - open * 17)} ${n(100 + w)} 104 Q100 ${n(112 + open * 12)} ${n(100 - w)} 104 Z`;
 };
 
-/** The line the robot stands behind: 1000 units over `wide` pixels, level at 24. `high` is how far the sound lifts it, `t` seconds make it travel. */
-export const ripple = (high: number, t: number, wide: number) => {
-  let d = "";
-  for (let x = 0; x <= 1000; x += 10) {
-    const px = (x * wide) / 1000, u = (x - 500) / 500, near = (1 - u * u) ** 3;
-    const y = 24 + high * near * (0.62 * Math.sin(px / 42 - t * 5.2) + 0.38 * Math.sin(px / 24 + t * 3.7));
-    d += `${x ? "L" : "M"}${x} ${y.toFixed(1)}`;
-  }
-  return d;
-};
-
 /**
  * The robot, face to face: it comes up from where it stood and asks whether to call or to chat. On a call it looks at the visitor,
- * listens, thinks, and moves its mouth with the sound of its own voice. The line in front of it moves with whoever is speaking. The microphone is asked for only once Call is pressed, and
+ * listens, thinks, and moves its mouth with the sound of its own voice. The microphone is asked for only once Call is pressed, and
  * taking this off the page ends the call, so it is never on without it.
  */
 export function BotPhone({ ring, callable, onDone, onLeave }: {
@@ -74,8 +63,6 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
   const box = useRef<HTMLDialogElement>(null);
   const call = useRef<Call | null>(null);
   const words = useRef<HTMLParagraphElement>(null);
-  /** how high the line in front of the robot moves now */
-  const high = useRef(0);
   /** what was said in earlier rounds, when the visitor calls again from here */
   const before = useRef<CallLine[]>([]);
 
@@ -118,24 +105,6 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
   const mood = over ? "over" : round ? (view?.mood ?? "ask") : "pick";
   const last = view?.lines.at(-1);
   const on = !over && !["pick", "ask", "dial"].includes(mood);
-
-  // the line in front of the robot: a slow ripple at rest, higher with the voice that is heard
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const d = box.current!, [ground, line] = d.querySelectorAll(".cs-line path");
-    const rest = { pick: 2.5, ask: 2, dial: 4, back: 4, listen: 2, hear: 2, think: 3.5, talk: 2, over: 0 }[mood];
-    let raf = 0;
-    const draw = (now: number) => {
-      const loud = on ? Number(d.style.getPropertyValue("--loud")) || 0 : 0;
-      high.current += (rest + loud * 15 - high.current) * 0.14;
-      const path = ripple(high.current, now / 1000, d.clientWidth);
-      line.setAttribute("d", path);
-      ground.setAttribute("d", `${path}V90H0Z`);
-      raf = requestAnimationFrame(draw);
-    };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, [mood, on]);
 
   // the face: the mouth, the ears and the words follow the sound itself
   useEffect(() => {
@@ -235,17 +204,7 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
         <Wordmark />
         {(!round || over) && <button type="button" className="cs-x" aria-label="Close" title="Close" onClick={leave}><Icon name="x" /></button>}
       </div>
-      <div className="cs-stage">
-        <div className="cs-face"><Bot /></div>
-        <svg className="cs-line" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="cs-ground" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" /><stop offset="1" /></linearGradient>
-            <linearGradient id="cs-stroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop /><stop offset=".3" /><stop offset=".7" /><stop offset="1" /></linearGradient>
-          </defs>
-          <path fill="url(#cs-ground)" d="M0 24H1000V90H0Z" />
-          <path fill="none" stroke="url(#cs-stroke)" vectorEffect="non-scaling-stroke" d="M0 24H1000" />
-        </svg>
-      </div>
+      <div className="cs-face"><Bot /></div>
       <div className="cs-text">
         <p className="cs-now">
           <span role="status">{!round ? "" : over ? "Call ended" : view?.muted ? "You're muted" : NOW[mood as CallMood]}</span>

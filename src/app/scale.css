@@ -44,7 +44,7 @@ html main .vd-say span{font-weight:600}
 
 /* sentences, and the small lines that describe */
 html main :is(.ab-drv-c p,.sv-d,.pj-idea p,.pj-lines p,.pj-tour li p,.mt-d>p,.qa p,.ts-list p,.pj-did li,.post-big .post-x,.pv-text p){font-size:var(--t-body);line-height:1.6}
-html main :is(.ship-step p,.fz-tab p,.xp-h p,.xp-txt li,.xp-co,.xp-c span,.post:not(.post-big) .post-x,.pj-route p,.vd-tabs span,.ab-xp-i>span:last-child,.ab-edu-mini,.svx-proof,.mt-d dd,.iso-say a){font-size:var(--t-small);line-height:1.55}
+html main :is(.ship-step p,.fz-tab p,.xp-h p,.xp-txt li,.xp-co,.xp-c span,.post:not(.post-big) .post-x,.pj-route p,.vd-tabs span,.ab-xp-i>span:last-child,.ab-edu-mini,.svx-proof,.mt-d dd){font-size:var(--t-small);line-height:1.55}
 html main :is(.ship-step p,.ab-drv-c p,.sv-d,.xp-h p,.post-x,.xp-txt li,.pj-idea-i p,.ts-list p){font-weight:500}
 html main :is(.eyebrow,.crumb,.link-arrow,.post-meta,.pg-meta,.ab-stat span,.ab-now,.ab-now b,.ab-xp-i em,.xp-when,.xp-steps span,.xp-tags span,.xp-c em,.gb-tag,.prow-live,.cx-now em,.ls-now span,.pj-facts dt,.a-by,.filt,.ct-lbl,.hero-foot,.toc-h,.prose .a-answer h2),.fx :is(.fx-col h2,.fx-theme>span){font-family:var(--font-inter);font-size:var(--t-small);font-weight:500;letter-spacing:0;text-transform:none}
 html main :is(.eyebrow,.link-arrow,.prose .a-answer h2,.ab-now b,.xp-steps span:last-child){font-weight:600}
@@ -74,3 +74,9 @@ html main .cx-curve .cx-ctrl{max-width:1104px;margin-inline:auto}
 html main .cw-top{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 html main .cw-acts{margin-top:0}
 @media (max-width:900px){html main .cw-top{grid-template-columns:minmax(0,1fr)}}
+
+/* one flat colour where a gradient said nothing */
+.wp-rail span,.xp-rail i{background:var(--ac)}
+.ab-blob{background:var(--tint)}
+html main .ab-stat b{background:none;color:var(--ink)}
+html main .gb-tag{background:none;padding:0;color:var(--ac)}

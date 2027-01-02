@@ -41,7 +41,7 @@
 @keyframes aLine{from{transform:scaleX(0)}}
 @keyframes aLineY{from{transform:scaleY(0)}}
 @keyframes aMark{from{background-size:0 .5em}}
-@keyframes aRise{from{opacity:.25;transform:translateY(28px)}}
+@keyframes aRise{from{transform:translateY(28px)}}
 
 .prose .nb{white-space:nowrap}
 @media (max-width:900px){.prose .code figcaption{padding-inline:16px}}

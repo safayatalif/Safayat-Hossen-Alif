@@ -135,7 +135,6 @@
 .pj-mine.solo .pj-did{grid-template-columns:1fr 1fr;column-gap:40px}
 .pj-did li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;transition:opacity .5s calc(var(--i)*.09s + .2s),transform .6s calc(var(--i)*.09s + .2s) cubic-bezier(.2,.8,.2,1)}
 .pj-did svg{flex:none;width:19px;height:19px;margin-top:2.5px;color:var(--ac)}
-.js .reveal:not(.in) .pj-did li{opacity:0;transform:translateX(-16px)}
 
 /* next project: its window leans in from the right */
 .pj-next{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(30px,5vw,70px);align-items:center;padding:10px 0}

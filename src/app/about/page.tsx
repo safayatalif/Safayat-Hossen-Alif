@@ -11,7 +11,6 @@ import { Cta } from "@/components/Cta";
 import { Icon } from "@/components/icons";
 import { Stage3D } from "@/components/Stage3D";
 import { EXPERIENCE, EDUCATION, CERTS } from "@/data/site";
-import { Rings } from "@/components/Solid";
 import { CoreStack } from "@/components/CoreStack";
 import { H360_MODULES } from "@/data/h360";
 
@@ -57,10 +56,6 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={100}>
                 <div className="ah-photo ab-photo">
-                  <Rings className="ab-rings">
-                    <i className="ab-orbit o1" />
-                    <i className="ab-orbit o2" />
-                  </Rings>
                   <i className="ab-blob" aria-hidden="true" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/safayat-hossen-alif-portrait.webp" width={1170} height={1184} fetchPriority="high" alt="Portrait of Safayat Hossen Alif, Software Engineer in Dhaka" />

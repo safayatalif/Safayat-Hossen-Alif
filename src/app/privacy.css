@@ -14,7 +14,6 @@
 .pv-ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--ink);transition:scale .6s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.22s + .15s)}
 .pv-ic svg{width:27px;height:27px}
 .pv-path .on .pv-ic{background:var(--ac);color:var(--onDark)}
-.js .reveal:not(.in) .pv-ic{scale:0}
 /* the line and what travels on it run from the middle of the first stop to the middle of the last */
 .pv-path .pv-track{position:absolute;display:block;z-index:1;top:37px;left:calc(50%/var(--n));right:calc(50%/var(--n));height:2px;pointer-events:none}
 .pv-track::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--ac) 0 7px,transparent 7px 14px);transition:clip-path 1s ease .3s}
