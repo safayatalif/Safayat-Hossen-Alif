@@ -28,7 +28,8 @@ const KEYS: Record<string, Edge> = { ArrowDown: "bottom", ArrowLeft: "left", Arr
 /**
  * The robot that lives on every page. It walks along the edges of the screen, runs when the page is scrolled or swiped,
  * falls to whichever edge is lowest when the phone is turned, and opens the chat when tapped. It can be dragged, or moved with
- * the arrow keys. It rests only where it covers no text, picture or button; with no free spot it leans in from the side.
+ * the arrow keys. It is always fully on the screen: it rests where it covers nothing, else where it covers the least text, and
+ * never on a button, link or field. On a phone it stays on the bottom edge.
  */
 export function BotBuddy() {
   const path = usePathname();
@@ -82,6 +83,8 @@ export function BotBuddy() {
     /** The top edge is the underside of the site's header. */
     const T = () => Math.min(120, Math.max(0, document.querySelector(".nav-in")?.getBoundingClientRect().bottom ?? 72)) + 4;
     const flat = (e: Edge) => e === "bottom" || e === "top";
+    /** On a small screen the robot has one place, the bottom, where a thumb finds it. */
+    const small = () => Math.min(V(), H()) < 600 || V() < 700;
     /** First place along an edge, and how much room there is to walk. */
     const start = (e: Edge) => (flat(e) ? 8 : T() + 8);
     const span = (e: Edge) => Math.max(1, (flat(e) ? V() : H() - T()) - W() - 16);
@@ -201,10 +204,8 @@ export function BotBuddy() {
       s.boost = Math.max(s.boost, boost);
       run();
     };
-    const lift = () => el.classList.remove("peek", "from-l", "from-r");
     /** Fall to a place on another edge. */
     const jumpTo = (edge: Edge, p: number, sink = 0, arrive: null | (() => void) = null) => {
-      lift();
       if (still) {
         s.edge = edge;
         go(p, 1, arrive, sink);
@@ -250,14 +251,13 @@ export function BotBuddy() {
       for (let y = t + 4; y < b; y += row) for (let x = l + 6; x < r; x += cell) look(x, y);
       return out.filter(({ rect: q }) => q.bottom > t && q.top < b && q.right > l && q.left < r);
     };
-    /** Places on an edge with nothing behind them. With `overText`, only controls count: fine for a moment after a fall. */
-    const freeSpots = (e: Edge, overText = false) => {
-      const b = blocks(e).filter((q) => q.control || !overText), w = W(), spots: number[] = [];
-      for (let i = 0; i <= 28; i++) {
-        const p = start(e) + (span(e) * i) / 28;
-        if (!b.some(({ rect: q }) => (flat(e) ? q.right > p + 2 && q.left < p + w - 2 : q.bottom > p + 2 && q.top < p + w - 2))) spots.push(p);
-      }
-      return spots;
+    /** The places the robot can stand on an edge. */
+    const places = (e: Edge) => Array.from({ length: 29 }, (_, i) => start(e) + (span(e) * i) / 28);
+    const behind = (e: Edge, p: number, q: DOMRect) => (flat(e) ? q.right > p + 2 && q.left < p + W() - 2 : q.bottom > p + 2 && q.top < p + W() - 2);
+    /** Those with nothing behind them. */
+    const freeSpots = (e: Edge) => {
+      const b = blocks(e);
+      return places(e).filter((p) => !b.some(({ rect }) => behind(e, p, rect)));
     };
     /** Whether a box with this middle and half size is on top of a button, link or field. */
     const onControl = (x: number, y: number, hx: number, hy: number) => {
@@ -292,15 +292,26 @@ export function BotBuddy() {
       g.remove();
       return size;
     };
-    const nearest = (spots: number[], p: number) => spots.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
-
-    const peek = () => {
-      const first = s.hi ? greet : null;
-      if (!flat(s.edge)) return go(clamp(s.edge, s.p), 1.3, first, D() * 0.5);
-      const left = s.p + W() / 2 < V() / 2;
-      lift();
-      el.classList.add("peek", left === (s.edge === "bottom") ? "from-l" : "from-r");
-      go(left ? -W() * 0.56 : V() - W() * 0.44, 1.3, first);
+    /**
+     * The best place to rest on an edge, near a point: on no control, over as little text as possible. Where controls fill the
+     * bottom of the screen it stands higher up, on top of them.
+     */
+    const restAt = (e: Edge, want: number, fits: (p: number) => boolean = () => true): { p: number; sink: number } | null => {
+      const b = blocks(e), w = W();
+      const open = places(e).filter((p) => !b.some((q) => q.control && behind(e, p, q.rect)));
+      const over = (p: number) => b.reduce((sum, { rect: q }) => {
+        const long = flat(e) ? Math.min(q.right, p + w) - Math.max(q.left, p) : Math.min(q.bottom, p + w) - Math.max(q.top, p);
+        return sum + Math.max(0, long) * (flat(e) ? q.height : Math.min(q.width, D()));
+      }, 0);
+      const cost = new Map(open.map((p) => [p, over(p) + Math.abs(p - want) * 0.6 + (fits(p) ? 0 : 400)]));
+      if (open.length) return { p: open.reduce((a, q) => (cost.get(q)! < cost.get(a)! ? q : a)), sink: 0 };
+      if (e !== "bottom") return null;
+      const ends = [want, start(e) + span(e), start(e)];
+      for (let up = 10; up <= 200; up += 10) for (const p of ends) {
+        const at = spot(e, p, -up);
+        if (!onControl(at.x, at.y, w / 2 - 3, D() / 2)) return { p, sink: -up };
+      }
+      return { p: want, sink: 0 };
     };
     /** The first time it stops on a visit, it waves and says hi. Over a button it keeps the hello for its next stop. */
     const hiText = () => (store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me to chat or call.");
@@ -326,13 +337,10 @@ export function BotBuddy() {
     };
     const settle = () => {
       if (openRef.current || s.hold || s.drag || s.jump) return;
-      if (s.typing || calmRef.current) return peek();
-      const spots = freeSpots(s.edge);
-      if (!spots.length) return peek();
-      lift();
       const size = s.hi ? sizeOf(hiText()) : null;
-      const open = size ? spots.filter((p) => !wouldCover(spot(s.edge, p), ...size)) : spots;
-      go(nearest(open.length ? open : spots, clamp(s.edge, s.p)), 1.2, arrived);
+      const rest = s.edge !== "bottom" && small() ? null : restAt(s.edge, clamp(s.edge, s.p), size ? (p) => !wouldCover(spot(s.edge, p), ...size) : undefined);
+      if (rest) go(rest.p, 1.2, arrived, rest.sink);
+      else fallTo("bottom");
     };
     const soon = (ms: number) => {
       clearTimeout(idle);
@@ -341,16 +349,13 @@ export function BotBuddy() {
         settle();
       }, ms);
     };
-    /** Move to an edge, near where it is now. It may cover text for a moment there, never a control. */
+    /** Move to an edge, near where it is now. */
     const fallTo = (e: Edge) => {
-      const want = clamp(e, along(e, s.at));
-      let spots = freeSpots(e);
-      if (!spots.length) spots = freeSpots(e, true);
-      const out = !spots.length;
-      jumpTo(e, out ? want : nearest(spots, want), out && !flat(e) ? D() * 0.5 : 0, () => soon(out ? 0 : 3500));
+      const rest = restAt(e, clamp(e, along(e, s.at)));
+      if (rest) jumpTo(e, rest.p, rest.sink, () => soon(3500));
+      else fallTo("bottom");
     };
     const toChat = () => {
-      lift();
       s.arrive = null;
       const p = 8 + span("bottom") - (V() < 700 ? 4 : 16);
       if (s.edge !== "bottom" || s.jump) jumpTo("bottom", p);
@@ -361,11 +366,10 @@ export function BotBuddy() {
       stroll = window.setTimeout(() => {
         if (!document.hidden && !busy() && !s.scrolling && !s.jump && !calmRef.current) {
           // when the phone says which way is down, only the phone changes the edge
-          const others = s.tilt || Math.random() > 0.4 ? [] : EDGES.filter((e) => e !== s.edge && freeSpots(e).length);
+          const others = s.tilt || small() || Math.random() > 0.4 ? [] : EDGES.filter((e) => e !== s.edge && freeSpots(e).length);
           const far = freeSpots(s.edge).filter((p) => Math.abs(p - s.p) > span(s.edge) * 0.25);
           if (others.length) fallTo(others[Math.floor(Math.random() * others.length)]);
           else if (far.length) {
-            lift();
             go(far[Math.floor(Math.random() * far.length)], 1, arrived);
           }
         }
@@ -383,7 +387,6 @@ export function BotBuddy() {
       soon(420);
       hush(performance.now());
       if (still || calmRef.current) return;
-      lift();
       s.ph += d;
       const len = span(s.edge), m = ((s.ph % (2 * len)) + 2 * len) % (2 * len);
       go(start(s.edge) + (m <= len ? m : 2 * len - m), Math.min(3, 1 + Math.abs(d) / 24));
@@ -412,7 +415,7 @@ export function BotBuddy() {
       const down = downOnScreen(e.beta, e.gamma, screen.orientation?.angle ?? 0);
       if (!s.tilt) setCanAsk(false);
       s.tilt = true;
-      const edge = lowestEdge(down) ?? s.edge;
+      const edge = small() ? "bottom" : (lowestEdge(down) ?? s.edge);
       const lean = flat(s.edge) ? down.x : -down.y;
       const side = Math.abs(lean) > 0.3 ? Math.sign(lean) : 0;
       if (edge !== wantEdge || side !== wantSide) {
@@ -432,7 +435,6 @@ export function BotBuddy() {
         slid = side;
         const spots = freeSpots(edge);
         if (!spots.length) return;
-        lift();
         go(side > 0 ? spots[spots.length - 1] : spots[0], 2);
       }
     };
@@ -457,7 +459,6 @@ export function BotBuddy() {
         cancelAnimationFrame(s.raf);
         clearTimeout(idle);
         Object.assign(s, { raf: 0, jump: null, arrive: null, v: 0, scrolling: false });
-        lift();
         el.classList.remove("run", "fall");
         el.classList.add("held");
       }
@@ -475,7 +476,7 @@ export function BotBuddy() {
       dropped = performance.now();
       el.classList.remove("held");
       const gap: Record<Edge, number> = { bottom: H() - s.at.y, top: s.at.y - T(), left: s.at.x, right: V() - s.at.x };
-      fallTo(s.tilt ? (wantEdge ?? s.edge) : EDGES.reduce((a, b) => (gap[b] < gap[a] ? b : a)));
+      fallTo(small() ? "bottom" : s.tilt ? (wantEdge ?? s.edge) : EDGES.reduce((a, b) => (gap[b] < gap[a] ? b : a)));
     };
     // letting go is not a tap
     const onClick = (e: MouseEvent) => {
@@ -483,12 +484,12 @@ export function BotBuddy() {
     };
     const onArrow = (e: KeyboardEvent) => {
       const edge = KEYS[e.key];
-      if (!edge || openRef.current) return;
+      if (!edge || openRef.current || small()) return;
       e.preventDefault();
       if (edge !== s.edge && !s.jump) fallTo(edge);
     };
 
-    // while someone fills in a form the robot stays out of the way
+    // while someone fills in a form the robot doesn't walk about
     const isField = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest("input,textarea,select") && !t.closest(".bc");
     const onFocusIn = (e: FocusEvent) => {
       if (isField(e.target)) {
@@ -508,7 +509,7 @@ export function BotBuddy() {
       if (!openRef.current && !s.jump) s.tp = s.p + s.v * 0.08;
     };
     const letGo = () => { s.hold = s.keys && el.contains(document.activeElement); };
-    const onEnter = (e: PointerEvent) => { if (e.pointerType === "mouse" && !el.classList.contains("peek") && !s.tsink) hold(); };
+    const onEnter = (e: PointerEvent) => { if (e.pointerType === "mouse") hold(); };
     const onFocus = () => { if (s.keys) hold(); };
     const onKey = () => { s.keys = true; };
     const onPress = () => { s.keys = false; };
@@ -618,7 +619,7 @@ export function BotBuddy() {
     setEnter("pick");
     btn.current?.focus({ preventScroll: true });
   }, []);
-  /** Still, but never gone: it waits at the side until someone wants it to walk again. */
+  /** Still, but never gone: it stands where it is until someone wants it to walk again. */
   const toggleCalm = useCallback(() => {
     const on = !calmRef.current;
     store.set("bot:calm", on ? "1" : null);
@@ -644,7 +645,7 @@ export function BotBuddy() {
         />
       )}
       <div className="bb-stage">
-        {/* the engine adds its own classes here (run, fall, held, hi, peek), so React keeps to data attributes */}
+        {/* the engine adds its own classes here (run, fall, held, hi), so React keeps to data attributes */}
         <div className="bb" data-mood={mood} ref={root}>
           <button
             ref={btn}
