@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { hushAll } from "@/lib/voice";
 import { startCall, type Call, type CallEnd, type CallLine, type CallMood, type CallView } from "@/lib/call";
 import { Bot } from "./Bot";
 import { Icon } from "./icons";
@@ -41,11 +42,21 @@ export const lips = (open: number, wide: number) => {
 };
 
 /**
- * A call with the robot, face to face: it comes up from the corner, looks at the visitor, listens, thinks, and moves its mouth
- * with the sound of its own voice. Taking this off the page ends the call, so the microphone is never on without it.
+ * The robot, face to face: it comes up from where it stood and asks whether to call or to chat. On a call it looks at the visitor,
+ * listens, thinks, and moves its mouth with the sound of its own voice. The microphone is asked for only once Call is pressed, and
+ * taking this off the page ends the call, so it is never on without it.
  */
-export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => void; onLeave: () => void }) {
-  const [round, setRound] = useState(0);
+export function BotPhone({ ring, callable, onDone, onLeave }: {
+  /** Call was pressed already: start with the call */
+  ring: boolean;
+  /** whether calls work for this visitor; null while that is being asked */
+  callable: boolean | null;
+  /** to the chat, with what was said */
+  onDone: (lines: CallLine[]) => void;
+  onLeave: () => void;
+}) {
+  /** which call this is; 0 before the first one, while the visitor picks */
+  const [round, setRound] = useState(ring ? 1 : 0);
   const [view, setView] = useState<CallView | null>(null);
   const [over, setOver] = useState<CallEnd | null>(null);
   const box = useRef<HTMLDialogElement>(null);
@@ -55,9 +66,14 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
   const before = useRef<CallLine[]>([]);
 
   useEffect(() => {
-    const d = box.current!;
+    const d = box.current!, from = document.querySelector(".bb-btn")?.getBoundingClientRect();
     d.showModal();
-    d.querySelector<HTMLElement>(".cs-end")?.focus({ preventScroll: true });
+    d.focus({ preventScroll: true });
+    const face = d.querySelector<HTMLElement>(".cs-face")!;
+    if (from?.width) {
+      d.style.setProperty("--fx", `${from.left + from.width / 2 - face.offsetLeft - face.offsetWidth / 2}px`);
+      d.style.setProperty("--fy", `${from.top + from.height / 2 - face.offsetTop - face.offsetHeight / 2}px`);
+    }
     document.documentElement.classList.add("calling");
     return () => {
       d.close();
@@ -66,7 +82,10 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
   }, []);
 
   useEffect(() => {
+    if (!round) return;
     let here = true;
+    hushAll();
+    box.current!.querySelector<HTMLElement>(".cs-end")?.focus({ preventScroll: true });
     const line = startCall(
       (v) => here && setView(v),
       (why, v) => {
@@ -82,9 +101,9 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
     };
   }, [round]);
 
-  const mood = over ? "over" : (view?.mood ?? "ask");
+  const mood = over ? "over" : round ? (view?.mood ?? "ask") : "pick";
   const last = view?.lines.at(-1);
-  const on = !over && !["ask", "dial"].includes(mood);
+  const on = !over && !["pick", "ask", "dial"].includes(mood);
 
   // the face: the mouth, the halo and the words follow the sound itself
   useEffect(() => {
@@ -120,7 +139,7 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
 
   // nobody stares without a break: now and then the eyes move a little and come back
   useEffect(() => {
-    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if ((!on && round) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const d = box.current!;
     let t: ReturnType<typeof setTimeout>;
     const glance = (away: boolean) => {
@@ -130,7 +149,7 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
     };
     glance(false);
     return () => clearTimeout(t);
-  }, [on]);
+  }, [on, round]);
 
   const close = () => onDone([...before.current, ...(view?.lines ?? [])]);
   /** back to the page; what was said waits in the chat */
@@ -145,7 +164,9 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
     setRound(round + 1);
   };
 
-  const caption = over ? (
+  const caption = !round ? (
+    <p className="cs-words">Hi! I&apos;m Safayat&apos;s robot. {callable === false ? "Ask me anything." : "Shall we talk or write?"}</p>
+  ) : over ? (
     <p className="cs-words">{WHY[over]}</p>
   ) : mood === "ask" || (mood === "dial" && !last) ? (
     <p className="cs-hint">
@@ -164,11 +185,13 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
       ref={box}
       className="cs"
       data-mood={mood}
+      tabIndex={-1}
       data-muted={view?.muted && !over ? "" : undefined}
-      aria-label="Call with Safayat's robot"
+      aria-label={round ? "Call with Safayat's robot" : "Safayat's robot"}
       onCancel={(e) => {
         e.preventDefault();
-        if (over) close();
+        if (!round) leave();
+        else if (over) close();
         else call.current?.hangUp();
       }}
       onKeyDown={(e) => e.stopPropagation()}
@@ -176,7 +199,7 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
       <p className="cs-top">
         <b>Safayat&apos;s robot</b>
         <span>
-          <span role="status">{over ? "Call ended" : view?.muted ? "You're muted" : NOW[mood as CallMood]}</span>
+          <span role="status">{!round ? "" : over ? "Call ended" : view?.muted ? "You're muted" : NOW[mood as CallMood]}</span>
           {!!view?.seconds && <time aria-label="Length of the call">{clock(view.seconds)}</time>}
         </span>
       </p>
@@ -192,12 +215,20 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
           <p className="cs-links">{view.pages.map((p) => <Link key={p.href} href={p.href} onClick={leave}>{p.name} <Icon name="arrowRight" /></Link>)}</p>
         )}
       </div>
-      {over ? (
+      {!round ? (
+        <div className="cs-keys cs-pick">
+          {callable !== false && (
+            <button type="button" className="cs-go" key="call" disabled={!callable} onClick={again}><span><Icon name="phone" /></span>Call</button>
+          )}
+          <button type="button" className={callable === false ? "cs-go" : undefined} key="chat" onClick={close}><span><Icon name="chat" /></span>Chat</button>
+          <button type="button" key="leave" onClick={leave}><span><Icon name="x" /></span>Close</button>
+        </div>
+      ) : over ? (
         <div className="cs-keys">
           {!NO_REDIAL.includes(over) && (
             <button type="button" className="cs-go" key="again" autoFocus onClick={again}><span><Icon name="phone" /></span>Call again</button>
           )}
-          <button type="button" key="write" autoFocus={NO_REDIAL.includes(over)} onClick={close}><span><Icon name="chat" /></span>Write</button>
+          <button type="button" key="chat" autoFocus={NO_REDIAL.includes(over)} onClick={close}><span><Icon name="chat" /></span>Chat</button>
           <button type="button" key="leave" onClick={leave}><span><Icon name="x" /></span>Close</button>
         </div>
       ) : (
@@ -210,7 +241,7 @@ export function BotPhone({ onDone, onLeave }: { onDone: (lines: CallLine[]) => v
             <span><Icon name="hangUp" /></span>
             End call
           </button>
-          <button type="button" onClick={close}><span><Icon name="chat" /></span>Write</button>
+          <button type="button" onClick={close}><span><Icon name="chat" /></span>Chat</button>
         </div>
       )}
     </dialog>

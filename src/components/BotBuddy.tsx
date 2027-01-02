@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot } from "./Bot";
-import { hushAll } from "@/lib/voice";
 import { BotChat, type Mood, type Msg } from "./BotChat";
 import { Icon } from "./icons";
 import { downOnScreen, lowestEdge, type Edge } from "@/lib/tilt";
@@ -35,7 +34,7 @@ export function BotBuddy() {
   const path = usePathname();
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
-  const [ring, setRing] = useState(false);
+  const [enter, setEnter] = useState<"pick" | "call">("pick");
   const [say, setSay] = useState("");
   const [mood, setMood] = useState<Mood>("idle");
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -63,18 +62,12 @@ export function BotBuddy() {
     setCalm(calmRef.current);
     setCanAsk(!!askTilt() && !store.get("bot:tilt") && matchMedia("(pointer: coarse)").matches);
     setReady(true);
-    const chat = () => setOpen(true);
     const call = () => {
-      hushAll();
-      setRing(true);
+      setEnter("call");
       setOpen(true);
     };
-    window.addEventListener("bot:open", chat);
     window.addEventListener("bot:call", call);
-    return () => {
-      window.removeEventListener("bot:open", chat);
-      window.removeEventListener("bot:call", call);
-    };
+    return () => window.removeEventListener("bot:call", call);
   }, []);
 
   // ───────────── movement
@@ -622,7 +615,7 @@ export function BotBuddy() {
 
   const close = useCallback(() => {
     setOpen(false);
-    setRing(false);
+    setEnter("pick");
     btn.current?.focus({ preventScroll: true });
   }, []);
   /** Still, but never gone: it waits at the side until someone wants it to walk again. */
@@ -647,7 +640,7 @@ export function BotBuddy() {
       {open && (
         <BotChat
           msgs={msgs} setMsgs={setMsgs} onMood={setMood} onClose={close}
-          calm={calm} onCalm={toggleCalm} onTilt={canAsk && !calm ? allowTilt : undefined} ring={ring}
+          calm={calm} onCalm={toggleCalm} onTilt={canAsk && !calm ? allowTilt : undefined} enter={enter}
         />
       )}
       <div className="bb-stage">
@@ -657,7 +650,7 @@ export function BotBuddy() {
             ref={btn}
             type="button"
             className="bb-btn"
-            aria-label={open ? "Close the chat with Safayat's robot" : "Chat with Safayat's robot"}
+            aria-label={open ? "Close the chat with Safayat's robot" : "Talk to Safayat's robot"}
             aria-expanded={open}
             onClick={() => {
               if (store.get("bot:tilt")) void allowTilt();

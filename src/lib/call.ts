@@ -194,7 +194,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
     node.buffer = buffer;
     node.connect(voice);
     // after a gap it waits a moment, so that the next pieces are there before they are needed
-    if (until < ctx.currentTime) until = ctx.currentTime + 0.07;
+    if (until < ctx.currentTime) until = ctx.currentTime + 0.12;
     if (fresh) began = until;
     fresh = false;
     node.start(until);
