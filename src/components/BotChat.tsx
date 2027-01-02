@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { isBangla, preparedAnswer } from "@/lib/bot-answers";
 import { pieces, spoken, wordsOf } from "@/lib/bot-text";
 import { canCall, wakeCalls, type CallLine } from "@/lib/call";
-import { hush, hushAll, isSaying, say, voiceFor } from "@/lib/voice";
+import { hush, isSaying, say, voiceFor } from "@/lib/voice";
 import { BotPhone } from "./BotPhone";
 import { Icon } from "./icons";
 
@@ -20,7 +20,7 @@ function withLinks(text: string, onGo: () => void): ReactNode[] {
 }
 
 export function BotChat({
-  msgs, setMsgs, onMood, onClose, calm, onCalm, onTilt, ring,
+  msgs, setMsgs, onMood, onClose, calm, onCalm, onTilt, enter,
 }: {
   msgs: Msg[];
   setMsgs: (f: (m: Msg[]) => Msg[]) => void;
@@ -30,15 +30,16 @@ export function BotChat({
   onCalm: () => void;
   /** iPhone only: asks for permission to read the tilt */
   onTilt?: () => void;
-  /** the visitor pressed a call button on the page: start with the call */
-  ring?: boolean;
+  /** what it opens with: the robot up close, asking to call or chat, or straight the call when a call button on the page was pressed */
+  enter: "pick" | "call";
 }) {
   const [ai, setAi] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [voice, setVoice] = useState(false);
   const [canSpeak, setCanSpeak] = useState(false);
   const [note, setNote] = useState("");
-  const [calling, setCalling] = useState(!!ring && canCall());
+  /** the robot up close, in front of the chat */
+  const [front, setFront] = useState<"pick" | "call" | null>(enter === "call" && !canCall() ? null : enter);
   const [draft, setDraft] = useState("");
   /** words of the newest answer shown so far; null once it is all there */
   const [shown, setShown] = useState<number | null>(null);
@@ -168,15 +169,15 @@ export function BotChat({
   /** Calls need Google's voice model, so they are there only for visitors who get its answers. */
   const callable = ai === true && canCall();
   const call = () => {
-    hushAll();
+    hush("robot");
     setNote("");
     setShown(null);
-    setCalling(true);
+    setFront("call");
     onMood("idle");
   };
   /** What was said stays in the chat, so the visitor can read it again or go on typing. */
   const callDone = (lines: CallLine[]) => {
-    setCalling(false);
+    setFront(null);
     setMsgs((m) => [...m, ...lines.filter((l) => l.text.trim())]);
     requestAnimationFrame(focusIn);
   };
@@ -266,7 +267,7 @@ export function BotChat({
           <button key="send" type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
         )}
       </form>
-      {calling && <BotPhone onDone={callDone} onLeave={onClose} />}
+      {front && <BotPhone ring={front === "call"} callable={canCall() ? ai : false} onDone={callDone} onLeave={onClose} />}
       {note && <p className="bc-note" role="status">{note}</p>}
     </div>
   );

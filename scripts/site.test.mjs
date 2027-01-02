@@ -315,6 +315,17 @@ test("on a call the robot hears people, not the room or itself, and links only w
   assert.deepEqual(named("Penguins", pages), []);
 });
 
+test("the microphone waits for a press on Call, and nobody gets a Call button that can't work", () => {
+  const phone = read("src/components/BotPhone.tsx"), buddy = read("src/components/BotBuddy.tsx");
+  assert.match(phone, /useState\(ring \? 1 : 0\)/);
+  assert.match(phone, /if \(!round\) return;[\s\S]{0,200}startCall\(/);
+  assert.match(phone, /callable !== false && \(\s*<button[^>]+key="call" disabled=\{!callable\}/);
+  // only a button that says Call starts one at once
+  assert.match(buddy, /useState<"pick" \| "call">\("pick"\)/);
+  assert.equal(buddy.match(/setEnter\("call"\)/g).length, 1);
+  assert.match(read("src/components/BotCall.tsx"), /bot:call[\s\S]+Call my robot/);
+});
+
 test("the robot's mouth stays inside its screen and closes to the drawn smile", () => {
   const code = read("src/components/BotPhone.tsx"), smile = code.match(/const SMILE = "([^"]+)"/)[1];
   assert.ok(read("src/components/Bot.tsx").includes(`className="b-smile" d="${smile}"`));
