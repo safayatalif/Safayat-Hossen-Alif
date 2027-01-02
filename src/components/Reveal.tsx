@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+/** Marks its content with "in" when it comes into view. The content itself is always visible. */
 export function Reveal({
   children,
   delay = 0,
@@ -26,7 +27,7 @@ export function Reveal({
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+      { rootMargin: "0px 0px 8% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();

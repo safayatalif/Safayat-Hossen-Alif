@@ -56,7 +56,6 @@ export default function HomePage() {
               <div className="hero-word" aria-hidden="true">
                 {[..."PORTFOLIO"].map((c, i) => <span key={i} style={{ ["--i" as string]: i }}>{c}</span>)}
               </div>
-              <div className="hero-circle" aria-hidden="true" />
               <div className="hero-photo">
                 <Hero3DBack />
                 <Toon className="hero-toon" />
@@ -75,7 +74,6 @@ export default function HomePage() {
                     View Projects <Icon name="arrowUpRight" />
                   </Link>
                   <Link className="btn btn-ghost" href="/about">About Me</Link>
-                  <Link className="btn btn-ghost" href="/contact">Hire Me</Link>
                   {CV_URL && <a className="btn btn-ghost" href={CV_URL} download>Download CV</a>}
                 </div>
               </div>

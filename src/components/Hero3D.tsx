@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Rings } from "./Solid";
 
 /**
  * Coding-agent 3D scene behind the hero photo (pure CSS 3D):
  * an AI agent panel working through a task, a live diff it is writing,
- * glowing orbit rings behind the head and a grid floor. Everything is placed
+ * and a grid floor. Everything is placed
  * relative to the photo, so it stays below the PORTFOLIO word at every size.
  */
 const STEPS = [
@@ -29,11 +28,6 @@ const DIFF = [
 export function Hero3DBack() {
   return (
     <div className="h3d h3d-back" aria-hidden="true">
-      <Rings className="h3d-orbits">
-        <i className="ob o1" />
-        <i className="ob o2" />
-        <i className="ob o3" />
-      </Rings>
       <div className="h3d-screen agent">
         <div className="ag-head">
           agent <b>running</b>

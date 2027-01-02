@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { Built } from "@/lib/gl/mount";
 import type { Handle } from "@/lib/gl/stage";
+import { gaze } from "@/lib/gaze";
 
 /** Loads the 3D code when the element comes near, then puts the scene that `make` builds on the canvas inside it. */
 export function useSolid(box: RefObject<HTMLElement | null>, make: (el: HTMLElement, canvas: HTMLCanvasElement) => Promise<() => Built | null>) {
@@ -135,13 +136,11 @@ export function ToonStage({ pose, className = "", children }: { pose: "stand" | 
         const [{ mount }, { ToonScene, loadToon }] = await Promise.all([import("@/lib/gl/mount"), import("@/lib/gl/toon")]);
         const shapes = await loadToon(pose);
         if (gone) return;
-        const root = document.documentElement.style;
-        const read = (n: string) => Number.parseFloat(root.getPropertyValue(n)) || 0;
         hand = mount(el, canvas, () => {
           const k = el.clientWidth / 360;
           if (!k) return null;
           const model = new ToonScene({ l: canvas.offsetLeft / k - 180, t: canvas.offsetTop / k, w: canvas.clientWidth / k, h: canvas.clientHeight / k }, pose, shapes);
-          model.gaze = () => [read("--lx"), read("--ly")];
+          model.gaze = () => [gaze.x, gaze.y];
           return { model: { frame: model.frame, step: (t, dt, look, still) => model.step(t, dt, look, still) && shown() } };
         });
       } catch { /* the drawing stays */ }

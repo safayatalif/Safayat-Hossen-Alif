@@ -27,12 +27,11 @@
 @media (max-width:760px){.sp-s>.g3{max-width:430px}}
 @media (max-width:620px){.xp-h .g3{max-width:240px}}
 
-/* rings: behind the photo, on the About page, and the lines of the globe */
-.h3d-orbits>.g3c{left:calc(-300px*var(--s));top:calc(-210px*var(--s));width:calc(600px*var(--s));height:calc(420px*var(--s))}
+/* rings: on the About page, and the lines of the globe */
 .ab-rings{position:absolute;inset:0;z-index:0;pointer-events:none}
 .ab-rings>.g3c{left:-18%;top:-4%;width:136%;height:104%}
 .ts-core>.g3c{left:-7%;top:-7%;width:114%;height:114%}
-.solid>:is(.ob,.ab-orbit){visibility:hidden}
+.solid>.ab-orbit{visibility:hidden}
 .ts-core.solid{border-color:transparent}
 .ts-core.solid::before,.ts-core.solid::after{display:none}
 
@@ -44,9 +43,8 @@
 .hero-photo .toon3.hero-toon.solid{filter:none}
 .hero-toon>:is(svg,.g3c){-webkit-mask-image:linear-gradient(#000 89%,transparent);mask-image:linear-gradient(#000 89%,transparent)}
 
-/* phones: the rings stay round the head, the agent and its code stand beside the body, and nothing lies on the name */
+/* phones: the agent and its code stand beside the body, and nothing lies on the name */
 @media (max-width:900px){
-  .home .h3d-orbits{top:19%;scale:.74}
   .home .h3d-screen.agent{top:50%}
   .home .h3d-screen.diff{top:53%;-webkit-mask-image:none;mask-image:none}
   .home :is(.ag-m,.ag-steps li:nth-child(-n+2)){display:none}
@@ -116,16 +114,14 @@ main .ph-desc.ph-desc,main .ct-desc.ct-desc{margin-top:18px}
 @media (max-width:620px){main :is(.sec-desc,.ph-desc,.ct-desc,.lead,.tb-copy p,.cw-side p){font-size:16px}}
 
 /* the portrait is head and shoulders, wider and shorter than the standing cartoon: it stops short of the name and the buttons,
-   the rings go down to the head, and the agent's code stands above the shoulders. All of it goes back when the cartoon is on. */
+   and the agent's code stands above the shoulders. All of it goes back when the cartoon is on. */
 .hero-photo{--ph:min(88%,560px,max(380px,105vw - 715px))}
 .hero-photo .hero-real{height:var(--ph);max-width:none;bottom:4%;translate:calc(-50% + 18px) 0;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
-.home .hero-photo:not(.toon) .h3d-orbits{top:calc(96% - var(--ph)*.73);scale:1.2}
 .home .hero-photo:not(.toon) .h3d-screen.diff{left:calc(100% + 10px);top:max(40%,236px)}
 @media (max-width:900px){
   .hero-photo{--ph:91%}
   .hero-photo .hero-real{bottom:0;translate:calc(-50% + 4px) 0}
-  .home .hero-photo:not(.toon) .h3d-orbits{top:34%;scale:.9}
   .home .hero-photo:not(.toon) .h3d-screen.agent{top:14%}
   .home .hero-photo:not(.toon) .h3d-screen.diff{left:calc(100% - 40px*var(--s));top:22%}
 }
-@media (prefers-reduced-motion:no-preference){.home .hero-photo :is(.h3d-orbits,.h3d-screen){transition:top .5s ease,left .5s ease,scale .5s ease}}
+@media (prefers-reduced-motion:no-preference){.home .hero-photo .h3d-screen{transition:top .5s ease,left .5s ease}}

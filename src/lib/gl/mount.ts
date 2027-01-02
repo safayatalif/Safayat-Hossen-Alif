@@ -63,8 +63,8 @@ export function mount(el: HTMLElement, canvas: HTMLCanvasElement, build: () => B
   };
 }
 
-/** waits until `el` is about a screen away; returns what stops the waiting */
-export function whenNear(el: Element, go: () => void, margin = "900px 0px") {
+/** waits until `el` is about two screens away; returns what stops the waiting */
+export function whenNear(el: Element, go: () => void, margin = "1800px 0px") {
   const io = new IntersectionObserver((es) => {
     if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); }
   }, { rootMargin: margin });

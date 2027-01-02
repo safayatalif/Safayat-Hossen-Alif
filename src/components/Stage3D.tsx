@@ -15,6 +15,8 @@ export function Stage3D({ kind, mini = false, className = "" }: { kind: SceneKin
   const stage = useRef<Stage | null>(null);
   const want = useRef(kind);
   const [flat, setFlat] = useState(false);
+  /** the first picture is drawn; until then the still stands in, so the place is never empty */
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = box.current, cv = canvas.current;
@@ -27,7 +29,7 @@ export function Stage3D({ kind, mini = false, className = "" }: { kind: SceneKin
       Promise.all([import("@/lib/stage3d/stage"), import("@/lib/stage3d/scenes")])
         .then(([m, s]) => {
           if (gone) return;
-          const st = new m.Stage(cv, want.current, s.SCENES[want.current], { still: mini, onFail: () => setFlat(true) });
+          const st = new m.Stage(cv, want.current, s.SCENES[want.current], { still: mini, onFail: () => setFlat(true), onReady: () => setReady(true) });
           stage.current = st;
           if (!mini) return;
           const link = el.closest("a") ?? el;
@@ -45,7 +47,7 @@ export function Stage3D({ kind, mini = false, className = "" }: { kind: SceneKin
           }
         })
         .catch(() => { if (!gone) setFlat(true); });
-    }, { rootMargin: "700px 0px" });
+    }, { rootMargin: "1800px 0px" });
     near.observe(el);
     return () => {
       gone = true;
@@ -64,9 +66,9 @@ export function Stage3D({ kind, mini = false, className = "" }: { kind: SceneKin
   return (
     <span ref={box} className={`st3${mini ? " mini" : ""} ${className}`.trim()} {...(mini ? { "aria-hidden": true } : { role: "img", "aria-label": SCENE_ALT[kind] })}>
       <canvas ref={canvas} aria-hidden="true" hidden={flat} />
-      {/* without WebGL the same picture is shown as it was drawn once */}
+      {/* before the first picture, and without WebGL, the same picture is shown as it was drawn once */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {flat && <img src={`/services/${kind}.webp`} alt={SCENE_ALT[kind]} width={640} height={512} loading="lazy" />}
+      {(flat || !ready) && <img className={flat ? undefined : "wait"} src={`/services/${kind}.webp`} alt={SCENE_ALT[kind]} width={640} height={512} loading="lazy" />}
     </span>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { gaze } from "@/lib/gaze";
 
 /** Elements that move with the scroll. Each gets --v (-1 below the fold … 0 centred … 1 above) and --p (0 → 1 while it passes). */
 export const SFX =
@@ -9,6 +10,15 @@ export const SFX =
 
 export function ScrollFX() {
   const path = usePathname();
+  // once the page has settled, the pictures further down are fetched too, so a fast scroll finds them there
+  useEffect(() => {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    let t = 0;
+    const warm = () => { t = window.setTimeout(() => document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => (i.loading = "eager")), 700); };
+    if (document.readyState === "complete") warm();
+    else window.addEventListener("load", warm, { once: true });
+    return () => { clearTimeout(t); window.removeEventListener("load", warm); };
+  }, [path]);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = [...document.querySelectorAll<HTMLElement>(SFX)];
@@ -22,7 +32,6 @@ export function ScrollFX() {
       io.observe(el);
     });
     let raf = 0;
-    const root = document.documentElement;
     let px = 0, py = 0, lastPtr = -1e9;
     const onPtr = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -39,12 +48,18 @@ export function ScrollFX() {
       const usePtr = performance.now() - lastPtr < 1600;
       const lx = usePtr ? px : Math.sin(y / 220);
       const ly = usePtr ? py : Math.cos(y / 340) * 0.35;
-      root.style.setProperty("--lx", lx.toFixed(3));
-      root.style.setProperty("--ly", ly.toFixed(3));
-      live.forEach((el) => {
+      // measured first and written after, and only on the parts that use it, so a frame of scrolling stays cheap
+      const at = [...live].map((el) => {
         const b = el.getBoundingClientRect();
-        const v = Math.max(-1, Math.min(1, (vh / 2 - (b.top + b.height / 2)) / vh));
-        const p = Math.max(0, Math.min(1, (vh - b.top) / (vh + b.height)));
+        return [el, Math.max(-1, Math.min(1, (vh / 2 - (b.top + b.height / 2)) / vh)), Math.max(0, Math.min(1, (vh - b.top) / (vh + b.height)))] as const;
+      });
+      gaze.x = lx;
+      gaze.y = ly;
+      document.querySelectorAll<HTMLElement>(".toon,.bb").forEach((el) => {
+        el.style.setProperty("--lx", lx.toFixed(3));
+        el.style.setProperty("--ly", ly.toFixed(3));
+      });
+      at.forEach(([el, v, p]) => {
         el.style.setProperty("--v", v.toFixed(3));
         el.style.setProperty("--p", p.toFixed(3));
       });
