@@ -59,17 +59,15 @@ export function Cta({
         <div className="cw-top">
           <div>
             <h2>{title}</h2>
-          </div>
-          <div className="cw-side">
             <p>{text}</p>
-            <div className="cw-acts">
-              <Link className="btn btn-primary" href="/contact">
-                Start a Project <Icon name="arrowUpRight" />
-              </Link>
-              <a className="cta-mail" href={`mailto:${SITE.email}`}>
-                <Icon name="mail" /> {SITE.email}
-              </a>
-            </div>
+          </div>
+          <div className="cw-acts">
+            <Link className="btn btn-primary" href="/contact">
+              Start a Project <Icon name="arrowUpRight" />
+            </Link>
+            <a className="cta-mail" href={`mailto:${SITE.email}`}>
+              <Icon name="mail" /> {SITE.email}
+            </a>
           </div>
         </div>
         <Reveal>

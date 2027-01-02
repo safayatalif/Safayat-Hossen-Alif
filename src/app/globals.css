@@ -386,7 +386,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .h3d-front{z-index:1}
 .h3d-screen{position:absolute;border-radius:calc(14px*var(--s));background:color-mix(in srgb,var(--dark) 92%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04) inset;color:#d7e3dc;font-family:var(--font-mono);overflow:hidden;transform-style:preserve-3d;animation:scrFloat 7s ease-in-out infinite}
 
-.caret{display:inline-block;width:.55em;height:1.1em;background:var(--ac)}
 
 @keyframes scrFloat{50%{translate:0 calc(-8px*var(--s))}}
 @media (max-width:900px){
@@ -512,7 +511,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .srow:hover .srow-t{transform:none}
 }
 
-/* work process: stations on a rail */
+/* work process: commits on a rail */
 .ship{margin-top:40px}
 .ship-graph{position:relative;padding-top:58px;margin-top:6px}
 .ship .wp-rail.ship-rail{left:10%;right:10%;top:76px;height:2px;background:var(--line2)}
@@ -529,16 +528,22 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 /* the ring fills while the stage runs (WorkProcess moves on after 2.6s) */
 .ship-step.on .ship-node::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(var(--ac) var(--ring),color-mix(in srgb,var(--ac) 18%,transparent) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:nodeRing 2.6s linear both}
 .ship-step h3{font-size:17px;font-weight:600;letter-spacing:-.01em;transition:transform .4s ease}
-.ship-step h3 em{font-style:normal;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--ac)}
 .ship-step.on h3{transform:translateY(-2px)}
 .ship-step p{font-size:13px;color:var(--ink2);line-height:1.5}
-.ship-log{margin-top:30px;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:var(--night);color:var(--onDark);font-family:var(--font-mono);font-size:13px;overflow:hidden;white-space:nowrap}
-.ship-pr{color:var(--ac)}
-.ship-out{display:none}
-.ship-out.on{display:inline-block;overflow:hidden;max-width:0;vertical-align:bottom;animation:logType 1.3s steps(42,end) forwards}
-.ship-out b{color:var(--ac);font-weight:500}
-.ship-out .ok{color:var(--ac-lite)}
-@keyframes logType{to{max-width:64ch}}
+.ship-hash{margin-top:16px;font-family:var(--font-mono);font-size:13px;color:var(--ink3);transition:color .3s}
+.ship-step:is(.on,.done) .ship-hash{color:var(--ac)}
+/* what the stage gives back hangs from it on a short line: the words come one by one, then the tick */
+.ship-res{position:relative;display:block;max-width:25ch;min-height:5.2em;margin-top:8px;padding-top:28px;font-family:var(--font-mono);font-size:13.5px;line-height:1.5;color:var(--ac)}
+.ship-res::before{content:"";position:absolute;left:50%;top:0;width:2px;height:20px;margin-left:-1px;border-radius:2px;background:var(--ac);transform:scaleY(0);transform-origin:50% 0;transition:transform .35s ease}
+.ship-res i{font-style:normal;opacity:0;transition:opacity .2s ease}
+.ship-res svg{width:15px;height:15px;vertical-align:-2.5px;stroke-width:2.6;transform:scale(0);transition:transform .2s ease}
+.ship-step:is(.on,.done) .ship-res::before{transform:none}
+.ship-step:is(.on,.done) .ship-res i{opacity:1}
+.ship-step:is(.on,.done) .ship-res svg{transform:none}
+.ship-step.on .ship-res::before{transition-duration:.5s}
+.ship-step.on .ship-res i{transition-delay:calc(.45s + var(--w)*.16s)}
+.ship-step.on .ship-res svg{transition:transform .4s 1.7s cubic-bezier(.3,1.6,.5,1)}
+html:not(.js) .ship-res :is(i,svg),html:not(.js) .ship-res::before{opacity:1;transform:none}
 @keyframes shipDash{to{stroke-dashoffset:-22}}
 @property --ring{syntax:"<percentage>";inherits:false;initial-value:100%}
 @keyframes nodeRing{from{--ring:0%}to{--ring:100%}}
@@ -548,16 +553,17 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
   .ship .wp-rail.ship-rail{left:18px;right:auto;top:26px;bottom:26px;width:2px;height:auto}
   .ship .wp-rail.ship-rail span{width:auto;right:0;height:var(--p)}
   .ship .wp-steps.ship-steps{grid-template-columns:1fr;gap:0}
-  .ship .wp-step.ship-step{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-areas:"node h" "node p";column-gap:14px;row-gap:3px;align-items:center;text-align:left;padding:12px 0}
+  .ship .wp-step.ship-step{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-areas:"node c" "node h" "node p" "node r";column-gap:14px;row-gap:3px;align-items:center;text-align:left;padding:12px 0}
   .ship-node{grid-area:node;align-self:start}
   .ship-step h3{grid-area:h}
   .ship-step p{grid-area:p}
   .ship-step.on h3{transform:translateX(3px)}
-  .ship-log{white-space:normal;font-size:12px;padding:12px 14px;align-items:flex-start}
-  .ship-out.on{max-width:none;animation:fadeLog .5s ease both}
+  .ship-hash{grid-area:c;margin-top:0;justify-self:start}
+  .ship-res{grid-area:r;max-width:none;min-height:0;margin-top:6px;padding:0 0 0 24px}
+  .ship-res::before{left:0;top:.68em;width:16px;height:2px;margin:0;transform:scaleX(0);transform-origin:0 50%}
 }
 @keyframes fadeLog{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.ship-fork path,.ship-step.on .ship-node::after{animation:none}.ship-out.on{animation:none;max-width:none}}
+@media (prefers-reduced-motion: reduce){.ship-fork path,.ship-step.on .ship-node::after{animation:none}.ship-res :is(i,svg),.ship-res::before{opacity:1;transform:none!important;transition:none!important}}
 
 /* hero: photo and 3D scene centered on phones, calmer background, cleaner facts */
 @media (max-width:900px){
@@ -984,7 +990,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .cta-sec{padding-bottom:40px;overflow:clip}
 .cw-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:28px 64px}
 .cw-top h2{margin-top:16px;font-family:var(--font-unbounded);font-size:clamp(30px,4.2vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
-.cw-side p{color:var(--ink2);font-size:17px;line-height:1.65;max-width:46ch}
+.cw-top p{color:var(--ink2)}
 .cw-acts{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:22px}
 .cta-mail{display:inline-flex;align-items:center;gap:9px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line2);padding-bottom:3px;transition:border-color .25s}
 .cta-mail svg{width:17px;height:17px;color:var(--ac)}
@@ -1483,7 +1489,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 /* hover states, blog and articles */
 
 /* accent on dark surfaces: a lighter tone, so small text stays readable */
-.ca-top,.ship-log,.letter-stamp,.sa-log,.sapi-log{--ac:var(--ac-lite)}
+.ca-top,.letter-stamp,.sa-log,.sapi-log{--ac:var(--ac-lite)}
 
 /* hover: a rounded tint that fades in behind the whole row */
 :root{--hov:color-mix(in srgb,var(--ac) 9%,transparent)}

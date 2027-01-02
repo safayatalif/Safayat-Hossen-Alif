@@ -36,7 +36,7 @@ export function ProjectsGrid() {
                 <div className="pg-main">
                   <div className="pg-t">
                     <h2>{p.title}</h2>
-                    {p.live && <span className="prow-live">live</span>}
+                    {p.live && <span className="prow-live">Live</span>}
                   </div>
                   <span className="pg-meta">{p.year ? `${p.cat} · ${p.year}` : p.cat}</span>
                   {orgLabel(p) && <span className="gb-tag gb-tag-soft">{orgLabel(p)}</span>}

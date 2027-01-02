@@ -7,8 +7,9 @@ import { Icon } from "./icons";
 import { useSolid } from "./Solid";
 
 /**
- * Work process as stations on a rail: the active one is lit, earlier ones are done,
- * and a console line prints what the active stage gives back.
+ * Work process as a git history: each stage is a commit on a rail. While a stage runs, what it gives back
+ * is written under it, word by word, and stays there. After the last one the whole history stands
+ * for a moment before it starts again.
  */
 export function WorkProcess() {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,7 +22,7 @@ export function WorkProcess() {
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.3 });
     if (ref.current) io.observe(ref.current);
     const id = window.setInterval(() => {
-      if (visible && !paused) setActive((a) => (a + 1) % PROCESS.length);
+      if (visible && !paused) setActive((a) => (a + 1) % (PROCESS.length + 1)); // one step more than stages: all done
     }, 2600);
     return () => {
       window.clearInterval(id);
@@ -58,7 +59,7 @@ export function WorkProcess() {
     solid.current?.wake();
   }, [active, solid]);
 
-  const pct = (active / (PROCESS.length - 1)) * 100;
+  const pct = Math.min(1, active / (PROCESS.length - 1)) * 100;
 
   return (
     <div
@@ -85,21 +86,16 @@ export function WorkProcess() {
               onClick={() => setActive(i)}
             >
               <span className="ship-node" aria-hidden="true"><Icon name={s.icon} /></span>
+              <code className="ship-hash" aria-hidden="true">{s.type} {s.hash}</code>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
+              <span className="ship-res">
+                {s.log.split(" ").map((w, k) => <i key={k} style={{ ["--w" as string]: k }}>{w} </i>)}
+                <Icon name="check" />
+              </span>
             </li>
           ))}
         </ol>
-      </div>
-
-      <div className="ship-log" aria-live="polite">
-        <span className="ship-pr">❯</span>
-        {PROCESS.map((s, i) => (
-          <span key={s.num} className={`ship-out${i === active ? " on" : ""}`}>
-            <b>[{s.num}/{String(PROCESS.length).padStart(2, "0")}]</b> {s.title.toLowerCase()} <span className="ok">✓</span> {s.log}
-          </span>
-        ))}
-        <span className="caret" aria-hidden="true" />
       </div>
     </div>
   );

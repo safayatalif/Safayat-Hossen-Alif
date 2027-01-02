@@ -64,13 +64,14 @@ export class RailScene implements Model {
     return { x: e.x, y: e.y, a: 0, total };
   }
 
+  /** the stage that runs; one more than the last means all are done */
   active = 0;
   step(t: number, dt: number, look: readonly [number, number], still: boolean) {
     const { rect, nodes } = this.plan, n = nodes.length, act = this.active;
     onPage(this.frame, rect, rect.l + rect.w / 2, rect.t + rect.h / 2, FAR);
     this.frame.key = [-0.42 - look[0] * 0.25, 0.75 - look[1] * 0.2, 1.15];
     const d = still ? 9 : dt, k = 1 - Math.exp(-d * 5.5);
-    const to = act / (n - 1);
+    const to = Math.min(1, act / (n - 1));
     this.at += (to - this.at) * k;
     const base = chain(move(nodes[0].x, -nodes[0].y, HIGH), rotZ(this.angle));
     this.track.m = chain(base, size(this.len, 1, 1));
@@ -92,7 +93,8 @@ export class RailScene implements Model {
       this.icons[i].big = 1 / (1 - (z + 6) / FAR) - 1 / (1 - HIGH / FAR) + 1;
     });
     // a ring of beads fills up around the stage that runs
-    const on = this.coins[act], part0 = still ? 1 : clamp((t - this.since) / this.period);
+    // past the last stage nothing runs: all coins are done
+    const on = this.coins[Math.min(act, n - 1)], part0 = still ? 1 : clamp((t - this.since) / this.period);
     this.beads.forEach((b, j) => {
       const full = clamp(part0 * BEADS - j);
       b.hidden = full < 0.05 || on.kind !== "on";
