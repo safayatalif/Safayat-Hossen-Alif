@@ -240,7 +240,7 @@ export function BotBuddy() {
         seen.add(hit);
         const control = hit.closest("a,button,input,textarea,select,label,[role=button],[role=tab]");
         const box = control?.getBoundingClientRect();
-        const wide = !!box && box.width > w * 0.55;
+        const wide = !!box && (box.width > w * 0.55 || box.width * box.height > 14000);
         if (box && !seenControls.has(control!)) out.push({ rect: box, control: true, wide });
         if (control) seenControls.add(control);
         if (box && !wide) return;
