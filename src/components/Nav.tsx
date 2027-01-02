@@ -8,7 +8,8 @@ import { Wordmark } from "./LogoMark";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { Icon } from "./icons";
 
-/** Floating header: separate rounded pills instead of a full-width bar. Phones get the same pills and the same menu panel; what does not fit the bar moves to the foot of the panel. */
+/** Floating header: three rounded pills instead of a full-width bar: the name, the menu and the way to write to me.
+    Socials and themes wait at the foot of the menu panel, which is the same on every screen. */
 export function Nav() {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -58,7 +59,6 @@ export function Nav() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [mega]);
-  const current = NAV.find((n) => isActive(n.href))?.label ?? (path === "/privacy" ? "Privacy" : null);
 
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`}>
@@ -67,21 +67,15 @@ export function Nav() {
           <Wordmark />
         </Link>
         <div className="nav-desk">
-          <Socials />
-          <div className="nav-pill nav-btheme">
-            <ThemeSwitcher />
-          </div>
           <div className={`nav-mega-wrap${mega ? " open" : ""}`} onPointerEnter={openMega} onPointerLeave={closeMega}>
             <button className="nav-pill nav-menu" aria-expanded={mega} aria-controls="nav-mega" aria-label={mega ? "Close site menu" : "Open site menu"} onClick={toggleMega}>
-              {current && <span className="nm-cur">{current}</span>}
               <span className="nm-lbl">Menu</span>
               <span className="nm-burger" aria-hidden="true"><i /><i /></span>
             </button>
             <div id="nav-mega" className="mega" aria-hidden={!mega}>
               <nav className="mega-grid" aria-label="Main">
                 {NAV.map((n, i) => (
-                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} onClick={() => setMega(false)} tabIndex={mega ? 0 : -1} style={{ ["--dl" as string]: `${20 + i * 18}ms` }}>
-                    <em>{String(i + 1).padStart(2, "0")}</em>
+                  <Link key={n.href} href={n.href} className={`mega-link${isActive(n.href) ? " active" : ""}`} onClick={() => setMega(false)} tabIndex={mega ? 0 : -1} aria-current={isActive(n.href) ? "page" : undefined} style={{ ["--dl" as string]: `${20 + i * 18}ms` }}>
                     <span className="ml-t">{n.label}</span>
                     <Icon name="arrowUpRight" />
                   </Link>
@@ -93,7 +87,6 @@ export function Nav() {
                   Let&apos;s talk <Icon name="arrowUpRight" />
                 </Link>
                 <div className="nav-pill nav-btheme">
-                  <span>Theme</span>
                   <ThemeSwitcher />
                 </div>
               </div>

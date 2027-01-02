@@ -42,10 +42,10 @@ const HOSPITAL: Step[] = [
 ];
 
 const GRAPH = [
-  { x: 60, y: 150, label: "Implementation Engineer", when: "Aug 2023" },
-  { x: 240, y: 110, label: "Software Engineer", when: "Dec 2024" },
-  { x: 420, y: 70, label: "Software Engineer L2", when: "Gigabit" },
-  { x: 600, y: 30, label: "Lead Software Engineer", when: "Gigabit · now" },
+  { x: 30, y: 150, label: "Implementation Engineer", when: "Aug 2023" },
+  { x: 180, y: 110, label: "Software Engineer", when: "Dec 2024" },
+  { x: 330, y: 70, label: "Software Engineer L2", when: "Gigabit" },
+  { x: 460, y: 30, label: "Lead Software Engineer", when: "Gigabit · now" },
 ];
 
 const DECK = VENTURES.map((v) => {
@@ -75,18 +75,15 @@ export default function ExperiencePage() {
             </div>
             <Reveal delay={80}>
               <Solid className="xp-solid"><svg className="xp-graph" viewBox="0 0 660 212" role="img" aria-label="Career path from Implementation Engineer to Software Engineer, Software Engineer L2 and Lead Software Engineer">
-                <path className="xp-g-base" d="M20 150 H640" />
-                <path className="xp-g-path" d="M20 150 H60 C150 150 150 110 240 110 C330 110 330 70 420 70 C510 70 510 30 600 30 H640" />
+                <path className="xp-g-path" d="M8 150 H30 C105 150 105 110 180 110 C255 110 255 70 330 70 C395 70 395 30 460 30 H652" />
                 {GRAPH.map((g, i) => {
-                  const y = g.y;
-                  // first label grows right, last grows left, so none leaves the screen
-                  const anchor = i === 0 ? "start" : i === GRAPH.length - 1 ? "end" : "middle";
-                  const tx = i === 0 ? 20 : i === GRAPH.length - 1 ? 640 : g.x;
+                  // the line climbs to the right, so words that start under their station never touch it
+                  const y = g.y, tx = g.x - 9;
                   return (
                     <g key={g.label} className="xp-g-node" style={{ ["--i" as string]: i }}>
                       <circle cx={g.x} cy={y} r="9" />
-                      <text x={tx} y={y + 32} textAnchor={anchor} className="xp-g-t">{g.label}</text>
-                      <text x={tx} y={y + 50} textAnchor={anchor} className="xp-g-w">{g.when}</text>
+                      <text x={tx} y={y + 32} className="xp-g-t">{g.label}</text>
+                      <text x={tx} y={y + 50} className="xp-g-w">{g.when}</text>
                     </g>
                   );
                 })}
@@ -159,7 +156,6 @@ export default function ExperiencePage() {
         <section className="sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Highlights</div>
               <h2 className="sec-title">In numbers</h2>
             </Reveal>
             <div className="xp-hl">
@@ -179,7 +175,6 @@ export default function ExperiencePage() {
         <section className="sec xp-edu-sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Education</div>
               <h2 className="sec-title">Where I studied</h2>
             </Reveal>
             <StudyPath />
@@ -189,7 +184,6 @@ export default function ExperiencePage() {
         <section className="sec xp-cert-sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Certificates &amp; training</div>
               <h2 className="sec-title">Courses I took</h2>
             </Reveal>
             <div className="xp-certs">

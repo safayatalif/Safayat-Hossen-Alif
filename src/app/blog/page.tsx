@@ -39,13 +39,12 @@ export default function BlogPage() {
           <div className="wrap">
             <div className="crumb"><Link href="/">Home</Link> / Blog</div>
             <Reveal>
-              <div className="eyebrow" style={{ marginTop: 22 }}>Blog</div>
               <h1 className="ph-title">Articles on building software</h1>
               <p className="ph-desc">Guides on AI agents, SaaS, real-time systems and databases.</p>
             </Reveal>
           </div>
         </header>
-        <section className="sec" style={{ paddingTop: 36 }}>
+        <section className="sec first">
           <div className="wrap">
             <Reveal><PostRow p={first} big /></Reveal>
             <div className="posts posts-2">

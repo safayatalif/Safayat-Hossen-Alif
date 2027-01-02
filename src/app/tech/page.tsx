@@ -25,7 +25,6 @@ export default function TechPage() {
             <div className="crumb"><Link href="/">Home</Link> / Tech</div>
             <div className="tech-hero">
               <Reveal>
-                <div className="eyebrow" style={{ marginTop: 22 }}>Tech stack</div>
                 <h1 className="ph-title">Tools I build with</h1>
                 <p className="ph-desc">{TECH.length} languages, frameworks and tools I have worked with.</p>
               </Reveal>

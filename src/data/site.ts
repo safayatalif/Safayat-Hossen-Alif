@@ -98,12 +98,12 @@ export const SERVICE_FAQ: { q: string; a: string }[] = [
   { q: "What should I send you to get started?", a: "A few lines are enough: what you want to build, who will use it, what exists today and when you need it. Links and screenshots help. You will find the form on the Contact page." },
 ];
 
-export const PROCESS: { icon: IconName; num: string; hash: string; type: string; title: string; desc: string; log: string }[] = [
-  { icon: "search", num: "01", hash: "9f2c1a0", type: "feat", title: "Discover", desc: "Goals, users & requirements.", log: "requirements mapped, scope agreed" },
-  { icon: "layout", num: "02", hash: "3b7e4d2", type: "feat", title: "Architect", desc: "Data models, APIs & structure.", log: "schema + API contracts ready" },
-  { icon: "code", num: "03", hash: "c41a8f9", type: "feat", title: "Build", desc: "Small releases you can try.", log: "compiled, 0 type errors" },
-  { icon: "check", num: "04", hash: "e8d05b3", type: "test", title: "Test", desc: "QA & DB optimization.", log: "tests passed, queries optimized" },
-  { icon: "rocket", num: "05", hash: "71fa6c2", type: "ship", title: "Deploy", desc: "CI/CD to production & support.", log: "live in production, 200 OK" },
+export const PROCESS: { icon: IconName; num: string; title: string; desc: string; log: string }[] = [
+  { icon: "search", num: "01", title: "Discover", desc: "Goals, users & requirements.", log: "requirements mapped, scope agreed" },
+  { icon: "layout", num: "02", title: "Architect", desc: "Data models, APIs & structure.", log: "schema + API contracts ready" },
+  { icon: "code", num: "03", title: "Build", desc: "Small releases you can try.", log: "compiled, 0 type errors" },
+  { icon: "check", num: "04", title: "Test", desc: "QA & DB optimization.", log: "tests passed, queries optimized" },
+  { icon: "rocket", num: "05", title: "Deploy", desc: "CI/CD to production & support.", log: "live in production, 200 OK" },
 ];
 
 export const SKILLS: { icon: IconName; title: string; items: string[] }[] = [

@@ -5,9 +5,8 @@ import { Rings } from "./Solid";
 
 /**
  * Coding-agent 3D scene behind the hero photo (pure CSS 3D):
- * an AI agent panel working through a task, a live diff it is writing,
- * glowing orbit rings behind the head and a grid floor. Everything is placed
- * relative to the photo, so it stays below the PORTFOLIO word at every size.
+ * an AI agent panel working through a task, and orbit rings behind the head.
+ * Everything is placed relative to the photo.
  */
 const STEPS = [
   ["Read the codebase", "142 files"],
@@ -15,15 +14,6 @@ const STEPS = [
   ["Edit 3 files", "+86 −12"],
   ["Run tests", "24/24"],
   ["Open pull request", "ready"],
-] as const;
-
-const DIFF = [
-  ["n", "book(slot) {"],
-  ["a", "  await charge(slot);"],
-  ["a", "  await save(slot);"],
-  ["r", "  return save(slot);"],
-  ["a", "  notify(slot.user);"],
-  ["n", "}"],
 ] as const;
 
 export function Hero3DBack() {
@@ -52,22 +42,6 @@ export function Hero3DBack() {
           ))}
         </ol>
       </div>
-      <div className="h3d-screen diff">
-        <div className="df-head">
-          <span>booking.ts</span>
-          <b>+86</b>
-          <em>−12</em>
-        </div>
-        <div className="df-code">
-          {DIFF.map(([k, t], i) => (
-            <div className={`df-ln ${k}`} key={i} style={{ ["--d" as string]: i }}>
-              <span className="df-g">{k === "a" ? "+" : k === "r" ? "−" : " "}</span>
-              <span className="df-t">{t}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="h3d-grid" />
     </div>
   );
 }

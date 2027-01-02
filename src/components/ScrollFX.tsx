@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 /** Elements that move with the scroll. Each gets --v (-1 below the fold … 0 centred … 1 above) and --p (0 → 1 while it passes). */
 export const SFX =
-  ".hero-photo,.hero-word,.cx,.bmedia,.ab-photo,.wp,.tsphere,.sec-title,.ph-title,.ab-stat,.letter-wrap,.techband,.biggraphic,.xp-line,.xp-graph,.ab-xp,.xp-edu,.cta-toon,.pj-stage,.pj-route,.pj-next";
+  ".hero-photo,.cx,.bmedia,.ab-photo,.wp,.tsphere,.sec-title,.ph-title,.ab-stat,.letter-wrap,.techband,.xp-line,.xp-graph,.ab-xp,.xp-edu,.cta-toon,.pj-stage,.pj-route,.pj-next";
 
 export function ScrollFX() {
   const path = usePathname();

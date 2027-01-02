@@ -7,8 +7,8 @@ import { Icon } from "./icons";
 import { useSolid } from "./Solid";
 
 /**
- * Work process drawn as a git history: each stage is a commit on `main`, the active one
- * is "running", earlier ones have passed, and a console line prints the active stage's output.
+ * Work process as stations on a rail: the active one is lit, earlier ones are done,
+ * and a console line prints what the active stage gives back.
  */
 export function WorkProcess() {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,12 +67,6 @@ export function WorkProcess() {
       style={{ ["--p" as string]: `${pct}%` }}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="ship-head" aria-hidden="true">
-        <span className="ship-branch"><Icon name="gitBranch" /> main</span>
-        <span className="ship-cmd">git log --graph --oneline</span>
-        <span className="ship-ci">stage {active + 1} of {PROCESS.length}</span>
-      </div>
-
       <div className="ship-graph" ref={graph}>
         <canvas className="g3c" aria-hidden="true" />
         <div className="wp-rail ship-rail" aria-hidden="true"><span /></div>
@@ -91,14 +85,8 @@ export function WorkProcess() {
               onClick={() => setActive(i)}
             >
               <span className="ship-node" aria-hidden="true"><Icon name={s.icon} /></span>
-              <code className="ship-hash">{s.hash}</code>
-              <h3><em>{s.type}:</em> {s.title}</h3>
+              <h3>{s.title}</h3>
               <p>{s.desc}</p>
-              <span className="ship-st" aria-hidden="true">
-                <b className="q">queued</b>
-                <b className="r">running</b>
-                <b className="d">✓ passed</b>
-              </span>
             </li>
           ))}
         </ol>

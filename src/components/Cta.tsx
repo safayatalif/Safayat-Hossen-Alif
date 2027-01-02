@@ -58,7 +58,6 @@ export function Cta({
       <div className="wrap">
         <div className="cw-top">
           <div>
-            <div className="eyebrow">Let&apos;s Work Together</div>
             <h2>{title}</h2>
           </div>
           <div className="cw-side">

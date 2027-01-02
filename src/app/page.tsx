@@ -8,7 +8,6 @@ import { PostRow } from "@/components/PostRow";
 import { Stage3D } from "@/components/Stage3D";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { TechBackground } from "@/components/TechBackground";
 import { TechBand } from "@/components/TechBand";
 import { Billboard } from "@/components/Billboard";
 import { FlightLine } from "@/components/FlightLine";
@@ -40,23 +39,8 @@ export default function HomePage() {
       <main className="home">
         {/* HERO */}
         <header className="hero">
-          <TechBackground />
-          <svg className="biggraphic" style={{ right: -40, top: 60, width: 340, height: 280, animation: "driftB 20s ease-in-out infinite" }} viewBox="0 0 240 200" aria-hidden="true">
-            <rect x="20" y="20" width="200" height="130" rx="8" />
-            <path d="M20 44h200M40 90l20 16-20 16M80 122h40M90 150v18M150 150v18M70 168h100" />
-          </svg>
           <div className="wrap">
-            <div className="hero-top">
-              <span className="eyebrow">Software Engineer · Full-Stack</span>
-              <span className="r">
-                <span className="mark">Available for work</span>
-              </span>
-            </div>
             <div className="hero-stage">
-              <div className="hero-word" aria-hidden="true">
-                {[..."PORTFOLIO"].map((c, i) => <span key={i} style={{ ["--i" as string]: i }}>{c}</span>)}
-              </div>
-              <div className="hero-circle" aria-hidden="true" />
               <div className="hero-photo">
                 <Hero3DBack />
                 <Toon className="hero-toon" />
@@ -75,18 +59,13 @@ export default function HomePage() {
                     View Projects <Icon name="arrowUpRight" />
                   </Link>
                   <Link className="btn btn-ghost" href="/about">About Me</Link>
-                  <Link className="btn btn-ghost" href="/contact">Hire Me</Link>
+                  <Link className="btn btn-ghost hire" href="/contact">Hire Me</Link>
                   {CV_URL && <a className="btn btn-ghost" href={CV_URL} download>Download CV</a>}
-                </div>
-              </div>
-              <div className="hero-r">
-                <div className="tagline">
-                  <span className="sp"><Icon name="building" /></span> Now building products at Gigabit.
                 </div>
               </div>
             </div>
             <div className="hero-foot">
-              <Icon name="mapPin" /> Based in Dhaka, Bangladesh · Working worldwide
+              <Icon name="mapPin" /> Based in Dhaka, working worldwide. Now building products at Gigabit.
             </div>
           </div>
         </header>
@@ -95,15 +74,10 @@ export default function HomePage() {
 
         {/* PROJECTS */}
         <section className="sec" id="projects">
-          <svg className="biggraphic" style={{ right: -60, top: 30, width: 320, height: 280, animation: "drift 26s ease-in-out infinite" }} viewBox="0 0 200 160" aria-hidden="true">
-            <path d="M30 30h140v100H30z" />
-            <path d="M30 54h140M60 90l-14 14 14 14M100 118h30" />
-          </svg>
           <div className="wrap">
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <div className="eyebrow">Projects</div>
                   <h2 className="sec-title">Selected work</h2>
                 </div>
                 <Link className="link-arrow" href="/projects">
@@ -121,7 +95,6 @@ export default function HomePage() {
         <section className="sec" id="focus" data-bot-say="on it, boss">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Focus</div>
               <h2 className="sec-title">What I work on</h2>
             </Reveal>
             <Reveal delay={80}>
@@ -136,7 +109,6 @@ export default function HomePage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <div className="eyebrow">Services</div>
                   <h2 className="sec-title">What I can build for you</h2>
                 </div>
                 <Link className="link-arrow" href="/services">
@@ -149,7 +121,6 @@ export default function HomePage() {
                 <li key={g.id}>
                   <Reveal delay={i * 70}>
                     <Link className="srow" href={`/services#${g.id}`}>
-                      <span className="srow-n">{String(i + 1).padStart(2, "0")}</span>
                       <h3 className="srow-t">{g.name}</h3>
                       <span className="srow-art"><Stage3D kind={g.scene} mini /></span>
                       <span className="srow-go" aria-hidden="true"><Icon name="arrowUpRight" /></span>
@@ -165,7 +136,6 @@ export default function HomePage() {
         <section className="sec">
           <div className="wrap">
             <Reveal>
-              <div className="eyebrow">Work Process</div>
               <h2 className="sec-title">How a project runs</h2>
             </Reveal>
             <Reveal delay={80}>
@@ -182,12 +152,8 @@ export default function HomePage() {
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <div className="eyebrow">Live products</div>
                   <h2 className="sec-title">Products I built, in use today</h2>
                 </div>
-                <Link className="link-arrow" href="/projects">
-                  All projects <Icon name="arrowUpRight" />
-                </Link>
               </div>
             </Reveal>
             <Reveal delay={80}>
@@ -198,15 +164,10 @@ export default function HomePage() {
 
         {/* BLOG */}
         <section className="sec" id="blog">
-          <svg className="biggraphic" style={{ left: -50, top: 50, width: 280, height: 280, animation: "driftB 23s ease-in-out infinite" }} viewBox="0 0 120 120" aria-hidden="true">
-            <path d="M30 90V40l30-20 30 20v50z" />
-            <path d="M48 90V64h24v26M30 40l30 22 30-22" />
-          </svg>
           <div className="wrap">
             <Reveal>
               <div className="sec-head-row">
                 <div>
-                  <div className="eyebrow">From the Blog</div>
                   <h2 className="sec-title">Latest articles</h2>
                 </div>
                 <Link className="link-arrow" href="/blog">
