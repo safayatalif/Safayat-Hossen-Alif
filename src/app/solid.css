@@ -27,11 +27,8 @@
 @media (max-width:760px){.sp-s>.g3{max-width:430px}}
 @media (max-width:620px){.xp-h .g3{max-width:240px}}
 
-/* rings: on the About page, and the lines of the globe */
-.ab-rings{position:absolute;inset:0;z-index:0;pointer-events:none}
-.ab-rings>.g3c{left:-18%;top:-4%;width:136%;height:104%}
+/* rings: the lines of the globe */
 .ts-core>.g3c{left:-7%;top:-7%;width:114%;height:114%}
-.solid>.ab-orbit{visibility:hidden}
 .ts-core.solid{border-color:transparent}
 .ts-core.solid::before,.ts-core.solid::after{display:none}
 
@@ -128,7 +125,7 @@ main .ph-desc.ph-desc,main .ct-desc.ct-desc{margin-top:18px}
 
 /* "gl3" on <html>: this browser draws in 3D, so the flat drawing that holds its place is never shown, not even for a moment after a reload.
    The class is taken off the moment 3D turns out not to work, and the drawings are there. */
-.gl3 .g3 svg :is(path,rect,circle,ellipse),.gl3 :is(.ab-rings,.ts-core)>.ab-orbit,.gl3 .ship-graph :is(.ship-rail,.ship-fork),.gl3 .mailscene>:is(.ms-stage,.ms-shadow){visibility:hidden}
+.gl3 .g3 svg :is(path,rect,circle,ellipse),.gl3 .ship-graph :is(.ship-rail,.ship-fork),.gl3 .mailscene>:is(.ms-stage,.ms-shadow){visibility:hidden}
 .gl3 .flight .fl-plane{display:none}
 .gl3 .fx-name .fx-giant{opacity:0}
 .gl3 .ts-core{border-color:transparent}

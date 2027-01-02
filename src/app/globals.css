@@ -843,8 +843,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .ab-photo img{position:relative;z-index:1;border-radius:0 0 40% 40% / 0 0 18% 18%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .ab-blob{position:absolute;inset:14% 6% 4%;z-index:0;border-radius:46% 54% 50% 50% / 52% 44% 56% 48%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--ac) 45%,var(--tint)),var(--tint2) 70%);animation:abBlob 12s ease-in-out infinite}
 @keyframes abBlob{50%{border-radius:54% 46% 42% 58% / 46% 56% 44% 54%;rotate:8deg}}
-.ab-orbit{position:absolute;inset:8% -4% 0;z-index:0;border:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);border-radius:50%;animation:obSpin 30s linear infinite}
-.ab-orbit.o2{inset:22% -12% 12%;border-style:solid;opacity:.4;animation-duration:44s;animation-direction:reverse}
 .ab-tag{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:12px;font-weight:600;box-shadow:0 16px 30px -18px color-mix(in srgb,var(--ink) 50%,transparent);animation:floatS 5s ease-in-out infinite}
 .ab-tag svg{width:14px;height:14px;color:var(--ac)}
 .ab-tag.t1{left:-6%;top:30%}.ab-tag.t2{right:-4%;bottom:22%;animation-delay:-2.5s}
@@ -960,7 +958,7 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 
 @media (prefers-reduced-motion: reduce){
   .sfx-on .sfx,.sfx-on .sfx *{translate:none!important;scale:none!important;rotate:none!important}
-  .toon *,.bot *,.ag-steps li,.ag-ic::after,.df-ln,.ag-bar i,.ab-blob,.ab-orbit,.ab-tag,.xp-h-ic{animation:none!important}
+  .toon *,.bot *,.ag-steps li,.ag-ic::after,.df-ln,.ag-bar i,.ab-blob,.ab-tag,.xp-h-ic{animation:none!important}
   .ag-steps li,.df-ln{opacity:1}
   .ag-ic::after{transform:rotate(42deg)}
   .hero-top .mark{animation:none}
