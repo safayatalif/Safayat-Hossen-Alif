@@ -6,6 +6,7 @@ import { hushAll } from "@/lib/voice";
 import { startCall, type Call, type CallEnd, type CallLine, type CallMood, type CallView } from "@/lib/call";
 import { Bot } from "./Bot";
 import { Icon } from "./icons";
+import { Wordmark } from "./LogoMark";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -41,9 +42,20 @@ export const lips = (open: number, wide: number) => {
   return `M${n(100 - w)} 104 Q100 ${n(112 - open * 17)} ${n(100 + w)} 104 Q100 ${n(112 + open * 12)} ${n(100 - w)} 104 Z`;
 };
 
+/** The line the robot stands behind, 1000 wide and level at 24. `high` is how far the sound lifts it, `t` seconds make it travel. */
+export const ripple = (high: number, t: number) => {
+  let d = "";
+  for (let x = 0; x <= 1000; x += 10) {
+    const u = (x - 500) / 500, near = (1 - u * u) ** 3;
+    const y = 24 + high * near * (0.62 * Math.sin(x / 31 - t * 5.2) + 0.38 * Math.sin(x / 17 + t * 3.7));
+    d += `${x ? "L" : "M"}${x} ${y.toFixed(1)}`;
+  }
+  return d;
+};
+
 /**
  * The robot, face to face: it comes up from where it stood and asks whether to call or to chat. On a call it looks at the visitor,
- * listens, thinks, and moves its mouth with the sound of its own voice. The microphone is asked for only once Call is pressed, and
+ * listens, thinks, and moves its mouth with the sound of its own voice. The line in front of it moves with whoever is speaking. The microphone is asked for only once Call is pressed, and
  * taking this off the page ends the call, so it is never on without it.
  */
 export function BotPhone({ ring, callable, onDone, onLeave }: {
@@ -62,6 +74,8 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
   const box = useRef<HTMLDialogElement>(null);
   const call = useRef<Call | null>(null);
   const words = useRef<HTMLParagraphElement>(null);
+  /** how high the line in front of the robot moves now */
+  const high = useRef(0);
   /** what was said in earlier rounds, when the visitor calls again from here */
   const before = useRef<CallLine[]>([]);
 
@@ -105,7 +119,25 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
   const last = view?.lines.at(-1);
   const on = !over && !["pick", "ask", "dial"].includes(mood);
 
-  // the face: the mouth, the halo and the words follow the sound itself
+  // the line in front of the robot: a slow ripple at rest, higher with the voice that is heard
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const d = box.current!, [ground, line] = d.querySelectorAll(".cs-line path");
+    const rest = { pick: 2.5, ask: 2, dial: 4, back: 4, listen: 2, hear: 2, think: 3.5, talk: 2, over: 0 }[mood];
+    let raf = 0;
+    const draw = (now: number) => {
+      const loud = on ? Number(d.style.getPropertyValue("--loud")) || 0 : 0;
+      high.current += (rest + loud * 15 - high.current) * 0.14;
+      const path = ripple(high.current, now / 1000);
+      line.setAttribute("d", path);
+      ground.setAttribute("d", `${path}V90H0Z`);
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [mood, on]);
+
+  // the face: the mouth, the ears and the words follow the sound itself
   useEffect(() => {
     if (!on) return;
     const d = box.current!, mouth = d.querySelector(".b-smile")!, sound = new Uint8Array(256);
@@ -165,7 +197,10 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
   };
 
   const caption = !round ? (
-    <p className="cs-words">Hi! I&apos;m Safayat&apos;s robot. {callable === false ? "Ask me anything." : "Shall we talk or write?"}</p>
+    <>
+      <h2 className="cs-hi">{callable === false ? "Hi! What can I tell you?" : "Hi! Talk or write?"}</h2>
+      <p className="cs-hint">Ask me about the work, the skills or your own project.</p>
+    </>
   ) : over ? (
     <p className="cs-words">{WHY[over]}</p>
   ) : mood === "ask" || (mood === "dial" && !last) ? (
@@ -196,20 +231,26 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
       }}
       onKeyDown={(e) => e.stopPropagation()}
     >
-      <p className="cs-top">
-        <b>Safayat&apos;s robot</b>
-        <span>
-          <span role="status">{!round ? "" : over ? "Call ended" : view?.muted ? "You're muted" : NOW[mood as CallMood]}</span>
-          {!!view?.seconds && <time aria-label="Length of the call">{clock(view.seconds)}</time>}
-        </span>
-      </p>
-      <div className="cs-face">
-        <i className="cs-halo" aria-hidden="true" />
-        <i className="cs-ring" aria-hidden="true" />
-        <i className="cs-ring" aria-hidden="true" />
-        <Bot />
+      <div className="cs-top">
+        <Wordmark />
+        {(!round || over) && <button type="button" className="cs-x" aria-label="Close" title="Close" onClick={leave}><Icon name="x" /></button>}
+      </div>
+      <div className="cs-stage">
+        <div className="cs-face"><Bot /></div>
+        <svg className="cs-line" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cs-ground" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" /><stop offset="1" /></linearGradient>
+            <linearGradient id="cs-stroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop /><stop offset=".3" /><stop offset=".7" /><stop offset="1" /></linearGradient>
+          </defs>
+          <path fill="url(#cs-ground)" d="M0 24H1000V90H0Z" />
+          <path fill="none" stroke="url(#cs-stroke)" vectorEffect="non-scaling-stroke" d="M0 24H1000" />
+        </svg>
       </div>
       <div className="cs-text">
+        <p className="cs-now">
+          <span role="status">{!round ? "" : over ? "Call ended" : view?.muted ? "You're muted" : NOW[mood as CallMood]}</span>
+          {!!view?.seconds && <time aria-label="Length of the call">{clock(view.seconds)}</time>}
+        </p>
         {caption}
         {!!over && !!view?.pages.length && (
           <p className="cs-links">{view.pages.map((p) => <Link key={p.href} href={p.href} onClick={leave}>{p.name} <Icon name="arrowRight" /></Link>)}</p>
@@ -218,30 +259,24 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
       {!round ? (
         <div className="cs-keys cs-pick">
           {callable !== false && (
-            <button type="button" className="cs-go" key="call" disabled={!callable} onClick={again}><span><Icon name="phone" /></span>Call</button>
+            <button type="button" className="cs-go" key="call" disabled={!callable} onClick={again}><Icon name="phone" />Call</button>
           )}
-          <button type="button" className={callable === false ? "cs-go" : undefined} key="chat" onClick={close}><span><Icon name="chat" /></span>Chat</button>
-          <button type="button" key="leave" onClick={leave}><span><Icon name="x" /></span>Close</button>
+          <button type="button" className={callable === false ? "cs-go" : undefined} key="chat" onClick={close}><Icon name="chat" />Chat</button>
         </div>
       ) : over ? (
         <div className="cs-keys">
           {!NO_REDIAL.includes(over) && (
-            <button type="button" className="cs-go" key="again" autoFocus onClick={again}><span><Icon name="phone" /></span>Call again</button>
+            <button type="button" className="cs-go" key="again" autoFocus onClick={again}><Icon name="phone" />Call again</button>
           )}
-          <button type="button" key="chat" autoFocus={NO_REDIAL.includes(over)} onClick={close}><span><Icon name="chat" /></span>Chat</button>
-          <button type="button" key="leave" onClick={leave}><span><Icon name="x" /></span>Close</button>
+          <button type="button" className={NO_REDIAL.includes(over) ? "cs-go" : undefined} key="chat" autoFocus={NO_REDIAL.includes(over)} onClick={close}><Icon name="chat" />Chat</button>
         </div>
       ) : (
-        <div className="cs-keys">
-          <button type="button" aria-pressed={!!view?.muted} disabled={!on} onClick={() => call.current?.mute(!view?.muted)}>
-            <span><Icon name={view?.muted ? "micOff" : "mic"} /></span>
-            {view?.muted ? "Unmute" : "Mute"}
+        <div className="cs-keys cs-live">
+          <button type="button" aria-pressed={!!view?.muted} aria-label="Mute" title={view?.muted ? "Unmute" : "Mute"} disabled={!on} onClick={() => call.current?.mute(!view?.muted)}>
+            <Icon name={view?.muted ? "micOff" : "mic"} />
           </button>
-          <button type="button" className="cs-end" onClick={() => call.current?.hangUp()}>
-            <span><Icon name="hangUp" /></span>
-            End call
-          </button>
-          <button type="button" onClick={close}><span><Icon name="chat" /></span>Chat</button>
+          <button type="button" className="cs-end" onClick={() => call.current?.hangUp()}><Icon name="hangUp" />End call</button>
+          <button type="button" aria-label="End the call and go to the chat" title="Chat" onClick={close}><Icon name="chat" /></button>
         </div>
       )}
     </dialog>
