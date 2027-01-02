@@ -206,6 +206,10 @@ export function BotChat({
         {callable && (
           <button type="button" className="bc-ic bc-call" aria-label="Call the robot" title="Call the robot" disabled={busy} onClick={call}><Icon name="phone" /></button>
         )}
+        {onTilt && (
+          <button type="button" className="bc-ic bc-tilt" aria-label="Move the robot when I tilt the phone" title="Move the robot when I tilt the phone" onClick={onTilt}><Icon name="tilt" /></button>
+        )}
+        <button type="button" className="bc-ic bc-pin" aria-pressed={calm} aria-label="Keep the robot still" title={calm ? "Let the robot walk" : "Keep the robot still"} onClick={onCalm}><Icon name="pin" /></button>
         {canSpeak && (
           <button
             type="button"
@@ -266,10 +270,6 @@ export function BotChat({
         />
         <button type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
       </form>
-      <p className="bc-opts">
-        <button type="button" onClick={onCalm}>{calm ? "Let the robot walk" : "Keep the robot still"}</button>
-        {onTilt && <button type="button" onClick={onTilt}>Move it when I tilt</button>}
-      </p>
       {front && <BotPhone ring={front === "call"} callable={canCall() ? ai : false} onDone={callDone} onLeave={onClose} />}
       {note && <p className="bc-note" role="status">{note}</p>}
     </div>
