@@ -180,7 +180,9 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
   const playing = new Set<AudioBufferSourceNode>();
   let answering = false; // words of an answer are still coming in
   let quiet = 0, nudged = false, heard = false, lastTalk = -1e9;
+  let pause: ReturnType<typeof setTimeout>;
   const rest = () => {
+    if (over) return;
     lastTalk = performance.now();
     if (leaving) end("bye");
     else mood("listen");
@@ -200,9 +202,11 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
     node.start(until);
     until += buffer.duration;
     playing.add(node);
+    clearTimeout(pause);
     node.onended = () => {
       playing.delete(node);
-      if (!playing.size) rest();
+      // a short gap between two pieces of one answer is not its end
+      if (!playing.size) pause = setTimeout(rest, 220);
     };
     heard = false;
     mood("talk");
@@ -216,6 +220,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
       n.stop(ctx.currentTime + 0.08);
     }
     playing.clear();
+    clearTimeout(pause);
     until = 0;
     fresh = true;
     answering = false;

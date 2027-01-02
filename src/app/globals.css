@@ -1482,7 +1482,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 /* the robot, face to face (BotPhone): --loud is the voice that is heard, --open the robot's mouth */
 .calling{overflow:hidden}
 .calling .bb-stage,.calling .bc{visibility:hidden}
-.cs{--s:min(84vw,48dvh,440px);visibility:visible;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0 0 max(30px,4.5dvh,env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);overflow:hidden;overscroll-behavior:contain;outline:none}
+.cs{--s:min(90vw,48dvh,440px);visibility:visible;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0 0 max(30px,4.5dvh,env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);overflow:hidden;overscroll-behavior:contain;outline:none}
 .cs[open]{display:grid;grid-template:auto 1fr auto auto/minmax(0,1fr);justify-items:center;animation:csIn .3s ease both}
 .cs::backdrop{background:none}
 /* the logo stands where the site's header has it */
@@ -1528,7 +1528,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 .cs[data-mood=talk] .b-ant-b{transform:scale(calc(1 + var(--open,0)*.3))}
 .cs[data-mood=talk] .b-arm-r{transform:none;animation:csHand 3.1s ease-in-out infinite}
 .cs[data-mood=talk] .b-arm-l{animation:csHandL 3.9s ease-in-out -1.3s infinite}
-.cs-text{position:relative;display:grid;align-content:start;justify-items:center;gap:10px;width:min(100%,720px);height:clamp(136px,22dvh,176px);padding:clamp(26px,4.4dvh,40px) 24px 0;text-align:center}
+.cs-text{position:relative;display:grid;align-content:start;justify-items:center;gap:10px;width:min(100%,720px);height:clamp(160px,22dvh,184px);padding:clamp(26px,4.4dvh,40px) 24px 0;text-align:center}
 .cs-hi{font-size:clamp(30px,2.6dvh + 2.4vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.035em}
 .cs-now{display:flex;gap:10px;min-height:1.5em;font-size:14px;color:var(--ink2)}
 .cs-now time{font-variant-numeric:tabular-nums;color:var(--ink3)}
@@ -1537,7 +1537,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 .cs-words[data-who=user]{color:var(--ac)}
 .cs-words[data-who=bot] span{opacity:.28;transition:opacity .22s ease}
 .cs-words[data-who=bot] .on{opacity:1}
-.cs-hint{max-width:46ch;font-size:15px;line-height:1.55;color:var(--ink2)}
+.cs-hint{max-width:46ch;text-wrap:balance;font-size:15px;line-height:1.55;color:var(--ink2)}
 .cs-hint a{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
 .cs-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .cs-links a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--ac);font-weight:600}

@@ -42,12 +42,12 @@ export const lips = (open: number, wide: number) => {
   return `M${n(100 - w)} 104 Q100 ${n(112 - open * 17)} ${n(100 + w)} 104 Q100 ${n(112 + open * 12)} ${n(100 - w)} 104 Z`;
 };
 
-/** The line the robot stands behind, 1000 wide and level at 24. `high` is how far the sound lifts it, `t` seconds make it travel. */
-export const ripple = (high: number, t: number) => {
+/** The line the robot stands behind: 1000 units over `wide` pixels, level at 24. `high` is how far the sound lifts it, `t` seconds make it travel. */
+export const ripple = (high: number, t: number, wide: number) => {
   let d = "";
   for (let x = 0; x <= 1000; x += 10) {
-    const u = (x - 500) / 500, near = (1 - u * u) ** 3;
-    const y = 24 + high * near * (0.62 * Math.sin(x / 31 - t * 5.2) + 0.38 * Math.sin(x / 17 + t * 3.7));
+    const px = (x * wide) / 1000, u = (x - 500) / 500, near = (1 - u * u) ** 3;
+    const y = 24 + high * near * (0.62 * Math.sin(px / 42 - t * 5.2) + 0.38 * Math.sin(px / 24 + t * 3.7));
     d += `${x ? "L" : "M"}${x} ${y.toFixed(1)}`;
   }
   return d;
@@ -128,7 +128,7 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
     const draw = (now: number) => {
       const loud = on ? Number(d.style.getPropertyValue("--loud")) || 0 : 0;
       high.current += (rest + loud * 15 - high.current) * 0.14;
-      const path = ripple(high.current, now / 1000);
+      const path = ripple(high.current, now / 1000, d.clientWidth);
       line.setAttribute("d", path);
       ground.setAttribute("d", `${path}V90H0Z`);
       raf = requestAnimationFrame(draw);
@@ -198,8 +198,8 @@ export function BotPhone({ ring, callable, onDone, onLeave }: {
 
   const caption = !round ? (
     <>
-      <h2 className="cs-hi">{callable === false ? "Hi! What can I tell you?" : "Hi! Talk or write?"}</h2>
-      <p className="cs-hint">Ask me about the work, the skills or your own project.</p>
+      <h2 className="cs-hi">{callable === false ? "Hi! What can I tell you?" : "Hi! Call or chat?"}</h2>
+      <p className="cs-hint">Ask me about the work, the skills or your project.</p>
     </>
   ) : over ? (
     <p className="cs-words">{WHY[over]}</p>
