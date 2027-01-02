@@ -222,30 +222,38 @@ export function BotBuddy() {
       run();
     };
 
-    /** Rectangles behind the strip along an edge: controls, and everything else worth reading or seeing. */
+    /**
+     * Rectangles behind the strip along an edge: controls, and everything else worth reading or seeing. A control as wide as the
+     * page still works with a robot on its empty end, so there the words and icons in it are what counts.
+     */
     const blocks = (e: Edge) => {
       const depth = D(), w = V(), h = H();
       const l = e === "right" ? w - depth : 0, r = e === "left" ? depth : w;
       const t = e === "bottom" ? h - depth : T(), b = e === "top" ? T() + depth : h;
       // rows close enough together that a one-line link can't slip between two of them
       const cell = !flat(e) ? depth / 3 : w < 700 ? 24 : 44, row = 10;
-      const out: { rect: DOMRect; control: boolean }[] = [];
-      const seen = new Set<Element>();
+      const out: { rect: DOMRect; control: boolean; wide?: boolean }[] = [];
+      const seen = new Set<Element>(), seenControls = new Set<Element>();
       const look = (x: number, y: number) => {
         const hit = document.elementsFromPoint(x, y).find((n) => !n.closest(".bb-stage,.bc,.nav"));
         if (!hit || seen.has(hit)) return;
         seen.add(hit);
         const control = hit.closest("a,button,input,textarea,select,label,[role=button],[role=tab]");
-        const solid = control ?? hit.closest("img,picture,video,canvas");
+        const box = control?.getBoundingClientRect();
+        const wide = !!box && box.width > w * 0.55;
+        if (box && !seenControls.has(control!)) out.push({ rect: box, control: true, wide });
+        if (control) seenControls.add(control);
+        if (box && !wide) return;
+        const solid = hit.closest("img,picture,video,canvas") ?? (box && hit !== control ? hit.closest("svg") : null);
         if (solid) {
-          out.push({ rect: solid.getBoundingClientRect(), control: !!control });
+          out.push({ rect: solid.getBoundingClientRect(), control: !!box });
           return;
         }
         for (const n of hit.childNodes) {
           if (n.nodeType !== 3 || !n.textContent?.trim()) continue;
           const range = document.createRange();
           range.selectNodeContents(n);
-          for (const rect of range.getClientRects()) out.push({ rect, control: false });
+          for (const rect of range.getClientRects()) out.push({ rect, control: !!box });
         }
       };
       for (let y = t + 4; y < b; y += row) for (let x = l + 6; x < r; x += cell) look(x, y);
@@ -294,24 +302,24 @@ export function BotBuddy() {
     };
     /**
      * The best place to rest on an edge, near a point: on no control, over as little text as possible. Where controls fill the
-     * bottom of the screen it stands higher up, on top of them.
+     * bottom of the screen it stands on top of the lowest one, and where that is too high, on the emptiest place there is.
      */
     const restAt = (e: Edge, want: number, fits: (p: number) => boolean = () => true): { p: number; sink: number } | null => {
-      const b = blocks(e), w = W();
-      const open = places(e).filter((p) => !b.some((q) => q.control && behind(e, p, q.rect)));
-      const over = (p: number) => b.reduce((sum, { rect: q }) => {
+      const b = blocks(e), w = W(), all = places(e);
+      const controls = (p: number) => b.filter((q) => q.control && behind(e, p, q.rect));
+      const cost = (p: number) => b.reduce((sum, { rect: q, control, wide }) => {
         const long = flat(e) ? Math.min(q.right, p + w) - Math.max(q.left, p) : Math.min(q.bottom, p + w) - Math.max(q.top, p);
-        return sum + Math.max(0, long) * (flat(e) ? q.height : Math.min(q.width, D()));
-      }, 0);
-      const cost = new Map(open.map((p) => [p, over(p) + Math.abs(p - want) * 0.6 + (fits(p) ? 0 : 400)]));
-      if (open.length) return { p: open.reduce((a, q) => (cost.get(q)! < cost.get(a)! ? q : a)), sink: 0 };
+        return sum + Math.max(0, long) * Math.min(flat(e) ? q.height : q.width, D()) * (wide ? 0.5 : control ? 8 : 1);
+      }, Math.abs(p - want) * 0.6 + (fits(p) ? 0 : 400));
+      const best = (ps: number[]) => ps.map((p) => ({ p, c: cost(p) })).reduce((x, y) => (y.c < x.c ? y : x)).p;
+      const open = all.filter((p) => !controls(p).length);
+      if (open.length) return { p: best(open), sink: 0 };
       if (e !== "bottom") return null;
-      const ends = [want, start(e) + span(e), start(e)];
-      for (let up = 10; up <= 200; up += 10) for (const p of ends) {
-        const at = spot(e, p, -up);
-        if (!onControl(at.x, at.y, w / 2 - 3, D() / 2)) return { p, sink: -up };
+      for (const p of [want, all[all.length - 1], all[0]]) {
+        const sink = Math.min(...controls(p).map((q) => q.rect.top)) + 7 - H(), at = spot(e, p, sink);
+        if (sink > -96 && !onControl(at.x, at.y, w / 2 - 3, D() / 2 - 6)) return { p, sink };
       }
-      return { p: want, sink: 0 };
+      return { p: best(all), sink: 0 };
     };
     /** The first time it stops on a visit, it waves and says hi. Over a button it keeps the hello for its next stop. */
     const hiText = () => (store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me to chat or call.");
@@ -327,7 +335,7 @@ export function BotBuddy() {
     /** The page can move while it walks. If it ends up on a control, it looks for a better place, a few times at most. */
     let tries = 0;
     const arrived = () => {
-      const [hx, hy] = flat(s.edge) ? [W() / 2 - 3, D() / 2] : [D() / 2, W() / 2 - 3];
+      const [hx, hy] = flat(s.edge) ? [W() / 2 - 3, D() / 2 - 6] : [D() / 2 - 6, W() / 2 - 3];
       if (tries < 3 && onControl(s.at.x, s.at.y, hx, hy)) {
         tries++;
         return soon(300);
@@ -540,6 +548,14 @@ export function BotBuddy() {
         if (on) s.tilt = false;
       },
     };
+    // pictures and filters that arrive late move the page under it
+    let tall = 0;
+    const grown = new ResizeObserver(() => {
+      const now = document.body.offsetHeight;
+      if (tall && Math.abs(now - tall) > 8 && !busy() && !s.scrolling && !s.jump) soon(600);
+      tall = now;
+    });
+    grown.observe(document.body);
     const off = new AbortController();
     const on = { signal: off.signal }, light = { signal: off.signal, passive: true };
     addEventListener("scroll", onScroll, light);
@@ -562,6 +578,7 @@ export function BotBuddy() {
     handle.addEventListener("keydown", onArrow, on);
     return () => {
       engine.current = null;
+      grown.disconnect();
       off.abort();
       removeEventListener("deviceorientation", onTilt);
       cancelAnimationFrame(s.raf);
