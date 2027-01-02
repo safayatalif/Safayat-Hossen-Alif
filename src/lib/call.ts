@@ -206,7 +206,9 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
     node.onended = () => {
       playing.delete(node);
       // a short gap between two pieces of one answer is not its end
-      if (!playing.size) pause = setTimeout(rest, 220);
+      if (playing.size) return;
+      lastTalk = performance.now();
+      pause = setTimeout(rest, 220);
     };
     heard = false;
     mood("talk");
@@ -266,6 +268,7 @@ export function startCall(onView: (v: CallView) => void, onEnd: (why: CallEnd, v
       if (!playing.size) {
         if (speaking) {
           heard = true;
+          if (!leaving) clearTimeout(pause);
           mood("hear");
         } else if (heard) {
           heard = false;
