@@ -8,6 +8,7 @@ import { canCall, wakeCalls, type CallLine } from "@/lib/call";
 import { hush, isSaying, say, voiceFor } from "@/lib/voice";
 import { BotPhone } from "./BotPhone";
 import { Icon } from "./icons";
+import { Wordmark } from "./LogoMark";
 
 export type Msg = { role: "user" | "bot"; text: string };
 export type Mood = "idle" | "think" | "talk";
@@ -201,10 +202,10 @@ export function BotChat({
       onKeyDown={(e) => e.key === "Escape" && onClose()}
     >
       <div className="bc-top">
-        <span className="bc-opts">
-          <button type="button" className="bc-opt" onClick={onCalm}>{calm ? "Walk around" : "Stay still"}</button>
-          {onTilt && <button type="button" className="bc-opt" onClick={onTilt}>Move when I tilt</button>}
-        </span>
+        <Wordmark />
+        {callable && (
+          <button type="button" className="bc-ic bc-call" aria-label="Call the robot" title="Call the robot" disabled={busy} onClick={call}><Icon name="phone" /></button>
+        )}
         {canSpeak && (
           <button
             type="button"
@@ -230,20 +231,22 @@ export function BotChat({
       </div>
 
       <div className="bc-log" ref={log} tabIndex={0} aria-label="Conversation">
-        <p className="bc-b">Hi! I&apos;m Safayat&apos;s robot. Ask me about the work, the skills or how to start a project.</p>
+        {msgs.length ? null : (
+          <div className="bc-hi">
+            <h2>Hi! What would you like to know?</h2>
+            <p>About the work, the skills or how to start a project.</p>
+          </div>
+        )}
         {msgs.map((m, i) => {
           if (m.role === "user") return <p key={i} className="bc-u">{m.text}</p>;
           const live = i === msgs.length - 1 && shown !== null;
           return <p key={i} className="bc-b">{withLinks(live ? words.slice(0, shown).join("") : m.text, onGo)}</p>;
         })}
-        {busy && <p className="bc-wait" aria-label="Thinking"><i /></p>}
+        {busy && <p className="bc-wait" aria-label="Thinking"><i /><i /><i /></p>}
         {!msgs.length && (
           <div className="bc-start">
-            {callable && (
-              <button type="button" className="bc-call1" onClick={call}><Icon name="phone" /> Call me and just talk</button>
-            )}
             {STARTERS.map((s) => (
-              <button key={s} type="button" onClick={() => { focusIn(); void ask(s); }}>{s}</button>
+              <button key={s} type="button" onClick={() => { focusIn(); void ask(s); }}>{s} <Icon name="arrowRight" /></button>
             ))}
           </div>
         )}
@@ -261,12 +264,12 @@ export function BotChat({
           autoComplete="off"
           enterKeyHint="send"
         />
-        {callable && !draft.trim() ? (
-          <button key="call" type="button" className="bc-ic bc-call" aria-label="Call the robot" title="Call the robot" disabled={busy} onClick={call}><Icon name="phone" /></button>
-        ) : (
-          <button key="send" type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
-        )}
+        <button type="submit" className="bc-ic" aria-label="Send" disabled={busy || !draft.trim()}><Icon name="send" /></button>
       </form>
+      <p className="bc-opts">
+        <button type="button" onClick={onCalm}>{calm ? "Let the robot walk" : "Keep the robot still"}</button>
+        {onTilt && <button type="button" onClick={onTilt}>Move it when I tilt</button>}
+      </p>
       {front && <BotPhone ring={front === "call"} callable={canCall() ? ai : false} onDone={callDone} onLeave={onClose} />}
       {note && <p className="bc-note" role="status">{note}</p>}
     </div>
