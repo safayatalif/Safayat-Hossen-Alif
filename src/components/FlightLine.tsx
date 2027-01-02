@@ -159,7 +159,7 @@ export function FlightLine() {
       draw();
       layer.classList.add("on");
       wake();
-      build().catch(() => {});
+      build().catch(() => document.documentElement.classList.remove("gl3"));
     };
     /** the same plane folded from paper, in 3D; loaded after the page itself */
     const build = async () => {
@@ -170,7 +170,7 @@ export function FlightLine() {
       raf = 0;
       draw();
       handle = show({
-        canvas, frame: f.frame, watch: root,
+        canvas, frame: f.frame, watch: root, rides: true,
         box: () => ({ w: nose * 4, h: nose * 4 }),
         onReady: () => layer.classList.add("gl"),
         onFail: () => { handle = null; flyer = null; layer.classList.remove("gl"); wake(); },

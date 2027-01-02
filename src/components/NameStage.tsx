@@ -35,7 +35,7 @@ export function NameStage() {
       const s = (scene = new NameScene());
       measure();
       handle = show({
-        canvas, frame: s.frame,
+        canvas, frame: s.frame, rides: true,
         box: () => ({ w, h }),
         onReady: () => el.classList.add("on"),
         onFail: () => el.classList.remove("on"),
@@ -52,7 +52,7 @@ export function NameStage() {
 
     // the 3D code is fetched when the footer is about two screens away
     const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); build().catch(() => {}); }
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); build().catch(() => document.documentElement.classList.remove("gl3")); }
     }, { rootMargin: "1400px 0px" });
     io.observe(el);
     const ro = new ResizeObserver(() => { if (scene) { measure(); handle?.wake(); } });

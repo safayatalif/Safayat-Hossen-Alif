@@ -1,6 +1,7 @@
 import { Gpu } from "./gpu";
 import { between, makePalette, THEME_VARS, type Palette } from "./palette";
 import type { Frame } from "./scene";
+import { atRest, scroll } from "@/lib/scrolling";
 
 /**
  * One scene on the page. `step` moves it on and says whether it has to be drawn again;
@@ -18,6 +19,8 @@ export type View = {
   onReady?: () => void;
   /** 3D can't run here: show what stands in for it */
   onFail?: () => void;
+  /** goes along with the page, so it also moves while the page is scrolled */
+  rides?: boolean;
 };
 export type Handle = { wake: () => void; stop: () => void };
 
@@ -26,6 +29,7 @@ type Entry = { view: View; ctx: CanvasRenderingContext2D; seen: boolean; awake: 
 const entries = new Set<Entry>();
 let gpu: Gpu | null = null, failed = false, raf = 0, last = 0;
 let from: Palette | null = null, to: Palette | null = null, now: Palette | null = null, faded = 1;
+let resting: (() => void) | null = null;
 let density = 1, slow = 0, count = 0;
 let theme: MutationObserver | null = null, sight: IntersectionObserver | null = null;
 
@@ -45,8 +49,12 @@ const small = () => Math.min(window.innerWidth, window.innerHeight) < 700;
 /** true while the browser may be able to draw 3D */
 export const canDraw = () => !failed && typeof WebGL2RenderingContext !== "undefined";
 
+/** 3D does not work here: the drawings come out */
+export const flatAgain = () => document.documentElement.classList.remove("gl3");
+
 const fail = () => {
   failed = true;
+  flatAgain();
   entries.forEach((e) => e.view.onFail?.());
   entries.clear();
 };
@@ -68,6 +76,8 @@ const loop = (t: number) => {
   if (gpu?.lost) gpu = null;
   for (const e of entries) {
     if (!e.seen || (!e.awake && faded >= 1 && e.ready)) continue;
+    // while the page is scrolled only the first picture of a scene is drawn
+    if (scroll.on && e.ready && !e.view.rides) continue;
     try {
       gpu ??= new Gpu(small() ? 1024 : 2048, small() ? 12 : 18);
     } catch {
@@ -77,7 +87,7 @@ const loop = (t: number) => {
     if (e.awake) more = true;
     const { w, h } = e.view.box();
     if (!w || !h) continue;
-    const px = Math.min(window.devicePixelRatio || 1, small() ? 1.75 : 2) * density;
+    const px = Math.min(window.devicePixelRatio || 1, 1.6) * density;
     const pw = Math.round(w * px), ph = Math.round(h * px);
     if (!gpu.draw(e.view.frame, now!, pw, ph)) { more = true; continue; }
     if (e.view.canvas.width !== pw || e.view.canvas.height !== ph) { e.view.canvas.width = pw; e.view.canvas.height = ph; }
@@ -113,6 +123,7 @@ export function show(view: View): Handle {
       if (e.seen) { e.awake = true; start(); }
     }
   }), { rootMargin: "15% 0px" });
+  resting ??= atRest(start);
   const entry: Entry = { view, ctx, seen: false, awake: true, ready: false };
   entries.add(entry);
   sight.observe(view.watch ?? view.canvas);

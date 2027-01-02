@@ -3,6 +3,7 @@ import { Kit, STRIDE, type Css, type Paint, type Rects, type Scene } from "./kit
 import { clamp, mix, mix3 } from "./math";
 import { meshes } from "./mesh";
 import { FONT } from "./pics";
+import { atRest, scroll } from "@/lib/scrolling";
 import { FLOOR_FS, FLOOR_VS, SHADOW_FS, SHADOW_VS, SOLID_FS, SOLID_VS } from "./shaders";
 
 /**
@@ -336,7 +337,9 @@ function watch(now: number) {
 function loop(now: number) {
   raf = 0;
   if (!engine || !css || !paint) return;
-  const live = [...stages].filter((s) => s.seen);
+  // what is on the screen, and the first picture of what is near, so it is there when the reader arrives
+  // while the page is scrolled the pictures hold still
+  const live = [...stages].filter((s) => !s.drawn || (s.seen && !scroll.on));
   if (!live.length || document.hidden) return;
   try {
     if (!engine.warm()) {
@@ -360,7 +363,7 @@ function loop(now: number) {
     }
     // moving pictures come first; of the resting ones, one is drawn per round
     let rest = 1;
-    live.forEach((s) => { if (s.moving()) s.frame(now); else if (s.dirty && rest-- > 0) s.frame(now); });
+    live.forEach((s) => { if (s.seen && s.moving()) s.frame(now); else if (s.dirty && rest-- > 0) s.frame(now); });
   }
   if (live.some((s) => s.dirty || s.moving()) || fade < 1) raf = requestAnimationFrame(loop);
 }
@@ -374,6 +377,7 @@ function boot() {
   theme();
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   document.addEventListener("visibilitychange", wake);
+  atRest(wake);
   const s = getComputedStyle(document.documentElement);
   FONT.sans = s.getPropertyValue("--font-space").trim() || FONT.sans;
   FONT.mono = s.getPropertyValue("--font-mono").trim() || FONT.mono;
@@ -386,6 +390,7 @@ function boot() {
 /** One picture on the page. */
 export class Stage {
   seen = false;
+  drawn = false;
   dirty = true;
   private kit = new Kit();
   private g: CanvasRenderingContext2D;
@@ -407,11 +412,15 @@ export class Stage {
   private clock = 0;
   private was = 0;
   private onFail?: () => void;
+  private onReady?: () => void;
+  /** the picture a page opens with is whole from the start; only one that replaces another builds itself up */
+  private first = true;
 
-  constructor(private el: HTMLCanvasElement, private name: string, private scene: Scene, o: { still?: boolean; onFail?: () => void } = {}) {
+  constructor(private el: HTMLCanvasElement, private name: string, private scene: Scene, o: { still?: boolean; onFail?: () => void; onReady?: () => void } = {}) {
     boot();
     if (broken) throw new Error("no 3D");
     this.onFail = o.onFail;
+    this.onReady = o.onReady;
     this.rests = o.still ?? false;
     this.playing = !this.rests;
     this.clock = this.rests ? scene.still : 0;
@@ -438,6 +447,7 @@ export class Stage {
     el.addEventListener("pointerleave", out);
     this.off.push(() => { ro.disconnect(); io.disconnect(); el.removeEventListener("pointermove", move); el.removeEventListener("pointerdown", down); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("pointerleave", out); });
     stages.add(this);
+    wake();
   }
 
   show(name: string, scene: Scene) {
@@ -470,9 +480,9 @@ export class Stage {
     if (!engine || !css || !paint) return;
     const go = this.moving();
     if (!go && !this.dirty) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2) * quality;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.6) * quality;
     const w = Math.round(this.el.clientWidth * ratio), h = Math.round(this.el.clientHeight * ratio);
-    if (!w || !h) return;
+    if (!w || !h) { this.drawn = true; return; }
     if (w !== this.w || h !== this.h) { this.el.width = this.w = w; this.el.height = this.h = h; }
 
     // a scene change: the old one fades, then the new one builds itself up
@@ -484,15 +494,16 @@ export class Stage {
         this.next = null;
         this.leaving = 0;
         this.born = 0;
+        this.first = false;
         alpha = 1;
       }
     }
     if (!this.born) this.born = now;
     const age = (now - this.born) / 1000;
-    const enter = go && !this.rests ? Math.min(1, age / 1.5) : 1;
+    const enter = go && !this.rests && !this.first ? Math.min(1, age / 0.9) : 1;
     if (this.rests && go && this.was) this.clock += Math.min(0.1, (now - this.was) / 1000);
     this.was = now;
-    const t = this.rests ? this.clock : go ? Math.max(0, age - 0.5) : this.scene.still;
+    const t = this.rests ? this.clock : go ? (this.first ? this.scene.still + age : Math.max(0, age - 0.3)) : this.scene.still;
 
     // the view leans with the mouse and with the scroll
     const b = this.el.getBoundingClientRect(), vh = window.innerHeight;
@@ -506,5 +517,6 @@ export class Stage {
     this.g.globalAlpha = clamp(alpha);
     this.g.drawImage(engine.canvas, 0, engine.canvas.height - h, w, h, 0, 0, w, h);
     this.dirty = false;
+    if (!this.drawn) { this.drawn = true; this.onReady?.(); }
   }
 }
