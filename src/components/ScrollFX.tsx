@@ -3,10 +3,11 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { gaze } from "@/lib/gaze";
+import { atRest } from "@/lib/scrolling";
 
 /** Elements that move with the scroll. Each gets --v (-1 below the fold … 0 centred … 1 above) and --p (0 → 1 while it passes). */
 export const SFX =
-  ".hero-photo,.hero-word,.cx,.bmedia,.ab-photo,.wp,.tsphere,.sec-title,.ph-title,.ab-stat,.letter-wrap,.techband,.biggraphic,.xp-line,.xp-graph,.ab-xp,.xp-edu,.cta-toon,.pj-stage,.pj-route,.pj-next";
+  ".cx,.bmedia,.ab-photo,.xp-line,.ab-xp,.xp-edu,.pj-stage,.pj-route,.pj-next";
 
 export function ScrollFX() {
   const path = usePathname();
@@ -19,6 +20,13 @@ export function ScrollFX() {
     else window.addEventListener("load", warm, { once: true });
     return () => { clearTimeout(t); window.removeEventListener("load", warm); };
   }, [path]);
+  // animations outside the screen wait
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute("data-away", !e.isIntersecting)), { rootMargin: "12% 0px" });
+    document.querySelectorAll("main section,main header,main .reveal,footer").forEach((el) => { if (!el.querySelector(".prose") && !el.closest(".prose")) io.observe(el); });
+    return () => io.disconnect();
+  }, [path]);
+  useEffect(() => atRest(() => {}), []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = [...document.querySelectorAll<HTMLElement>(SFX)];

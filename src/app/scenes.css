@@ -4,8 +4,12 @@
 /* the still keeps its own shape, so its soft edge falls on the picture and not beside it */
 .st3 img{width:auto;height:auto;max-width:100%;max-height:100%;margin:auto}
 .st3 canvas[hidden]{display:none}
-/* the still that stands in until the moving picture is drawn has the mint colours; in another theme it waits in grey */
-:root:not([data-theme="mint"]) .st3 .wait{filter:grayscale(1)}
+/* the still that stands in until the moving picture is drawn was taken in the mint colours; it is turned to the colours of the theme */
+.st3 .wait{position:absolute;inset:0}
+[data-theme="sky"] .st3 .wait{filter:hue-rotate(42deg)}
+[data-theme="sage"] .st3 .wait{filter:hue-rotate(-13deg) saturate(.45)}
+[data-theme="peach"] .st3 .wait{filter:hue-rotate(-126deg)}
+[data-theme="butter"] .st3 .wait{filter:hue-rotate(-100deg)}
 /* the shadow on the floor runs out softly, so a picture has no edge of its own */
 .st3 canvas,.st3 img{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 92%,transparent);mask-composite:intersect}
 .st3 canvas{touch-action:pan-y;cursor:grab}

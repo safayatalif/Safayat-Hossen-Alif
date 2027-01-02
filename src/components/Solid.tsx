@@ -17,7 +17,7 @@ export function useSolid(box: RefObject<HTMLElement | null>, make: (el: HTMLElem
       try {
         const [{ mount }, build] = await Promise.all([import("@/lib/gl/mount"), how.current(el, canvas)]);
         if (!gone) hand.current = mount(el, canvas, build);
-      } catch { /* the drawing stays */ }
+      } catch { if (!gone) document.documentElement.classList.remove("gl3"); /* the drawing stays */ }
     };
     import("@/lib/gl/mount").then(({ whenNear }) => { if (!gone) off = whenNear(el, go); }).catch(() => {});
     return () => { gone = true; off(); hand.current?.stop(); hand.current = null; };
@@ -143,7 +143,7 @@ export function ToonStage({ pose, className = "", children }: { pose: "stand" | 
           model.gaze = () => [gaze.x, gaze.y];
           return { model: { frame: model.frame, step: (t, dt, look, still) => model.step(t, dt, look, still) && shown() } };
         });
-      } catch { /* the drawing stays */ }
+      } catch { if (!gone) document.documentElement.classList.remove("gl3"); /* the drawing stays */ }
     };
     if (photo) {
       const mo = new MutationObserver(() => { if (shown()) { if (hand) hand.wake(); else go(); } });

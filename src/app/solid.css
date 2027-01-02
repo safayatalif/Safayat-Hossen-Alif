@@ -125,3 +125,17 @@ main .ph-desc.ph-desc,main .ct-desc.ct-desc{margin-top:18px}
   .home .hero-photo:not(.toon) .h3d-screen.diff{left:calc(100% - 40px*var(--s));top:22%}
 }
 @media (prefers-reduced-motion:no-preference){.home .hero-photo .h3d-screen{transition:top .5s ease,left .5s ease}}
+
+/* "gl3" on <html>: this browser draws in 3D, so the flat drawing that holds its place is never shown, not even for a moment after a reload.
+   The class is taken off the moment 3D turns out not to work, and the drawings are there. */
+.gl3 .g3 svg :is(path,rect,circle,ellipse),.gl3 :is(.ab-rings,.ts-core)>.ab-orbit,.gl3 .ship-graph :is(.ship-rail,.ship-fork),.gl3 .mailscene>:is(.ms-stage,.ms-shadow){visibility:hidden}
+.gl3 .flight .fl-plane{display:none}
+.gl3 .fx-name .fx-giant{opacity:0}
+.gl3 .ts-core{border-color:transparent}
+.gl3 .ts-core::before,.gl3 .ts-core::after{display:none}
+.gl3 .ship .ship-node{background:none;border-color:transparent;transform:none}
+.gl3 .ship .ship-node::after{display:none}
+.gl3 .iso-row .iso-plate{background:none;border-color:transparent;box-shadow:none}
+.gl3 .iso-row .iso-t{background:none}
+.gl3 .iso-row .tlogo{animation:none;transform:translateZ(var(--z,4px))}
+.gl3 .toon3:not(.hero-toon)>svg,.gl3 .hero-photo.toon .toon3>svg{opacity:0}

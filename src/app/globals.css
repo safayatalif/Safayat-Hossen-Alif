@@ -72,8 +72,8 @@ button{font-family:inherit}
 
 /* tech background */
 .techbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.techbg .g{position:absolute;font-family:var(--font-mono);font-weight:500;color:var(--ink);opacity:.05;white-space:nowrap;animation:floatY 9s ease-in-out infinite}
-.techbg .ic{position:absolute;color:var(--ink);opacity:.06;animation:drift 16s ease-in-out infinite}
+.techbg .g{position:absolute;font-family:var(--font-mono);font-weight:500;color:var(--ink);opacity:.05;white-space:nowrap}
+.techbg .ic{position:absolute;color:var(--ink);opacity:.06}
 .techbg .ic svg{width:100%;height:100%;stroke-width:1.3}
 .biggraphic{position:absolute;z-index:0;stroke:var(--ink);fill:none;stroke-width:1.1;opacity:.06;pointer-events:none}
 
@@ -118,7 +118,7 @@ button{font-family:inherit}
 .hero-l .acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .hero-r{position:absolute;right:0;bottom:48px;z-index:4;width:244px;text-align:right}
 .hero-r .tagline{display:flex;align-items:flex-start;gap:10px;justify-content:flex-end;color:var(--ink2);font-size:14px;line-height:1.5;text-align:right;margin-bottom:22px}
-.hero-r .tagline .sp{color:var(--ac);flex:none;margin-top:2px;animation:spinSlow 11s linear infinite}
+.hero-r .tagline .sp{color:var(--ac);flex:none;margin-top:2px}
 
 .hero-foot{display:flex;align-items:center;gap:10px;padding:16px 0 30px;position:relative;z-index:3;font-family:var(--font-mono);font-size:12px;color:var(--ink2);letter-spacing:.05em}
 .hero-foot svg{width:15px;height:15px;color:var(--ac);flex:none}
@@ -421,10 +421,9 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 .h3d-screen.editor{left:-18%;top:30%;width:136%;padding-bottom:calc(10px*var(--s));transform:rotateX(calc(8deg + var(--my,0)*-6deg)) rotateY(calc(var(--mx,0)*8deg))}
 
 .caret{display:inline-block;width:.55em;height:1.1em;background:var(--ac)}
-.h3d-grid{position:absolute;left:-60%;width:220%;top:74%;height:46%;transform:rotateX(72deg);transform-origin:50% 0;background-image:linear-gradient(color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 70%);opacity:.5;animation:gridRun 3s linear infinite}
+.h3d-grid{position:absolute;left:-60%;width:220%;top:74%;height:46%;transform:rotateX(72deg);transform-origin:50% 0;background-image:linear-gradient(color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 70%);opacity:.5}
 
 @keyframes scrFloat{50%{translate:0 calc(-8px*var(--s))}}
-@keyframes gridRun{to{background-position:0 40px}}
 @media (max-width:900px){
   .hero{overflow:hidden}
   .hero-word{z-index:0}
@@ -953,22 +952,12 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @media (max-width:560px){.letter{padding:26px 20px 22px}.letter-line{font-size:15.5px}}
 
 /* scroll-driven motion (ScrollFX sets --v and --p) */
-.sfx-on .hero-photo.sfx{scale:calc(1 - max(var(--v,0),0)*.08)}
-.sfx-on .hero-word.sfx{translate:calc(var(--v,0)*-120px) 0}
 .sfx-on .cx.sfx .cx-stage{transform:rotateX(calc(var(--v,0)*-7deg)) scale(calc(1 - var(--v,0)*var(--v,0)*.06));transition:transform .2s linear}
 .sfx-on .cx.sfx{perspective:1400px}
 
 .sfx-on .bmedia.sfx img{scale:1.08;translate:0 calc(var(--v,0)*16px)}
 .sfx-on .ab-photo.sfx{translate:0 calc(var(--v,0)*-30px)}
-.sfx-on .sec-title.sfx,.sfx-on .ph-title.sfx{translate:calc(var(--v,0)*-18px) 0}
-.sfx-on .ab-stat.sfx b{scale:calc(.9 + var(--p,1)*.2)}
 
-.sfx-on .cta-toon.sfx{translate:0 calc((1 - min(var(--p,1)*1.8,1))*24%)}
-.sfx-on .tsphere.sfx{rotate:calc(var(--v,0)*10deg)}
-.sfx-on .biggraphic.sfx{translate:0 calc(var(--v,0)*-80px)}
-.sfx-on .letter-wrap.sfx{translate:0 calc(var(--v,0)*-14px)}
-.sfx-on .wp.sfx{translate:0 calc(var(--v,0)*-12px)}
-.sfx-on .xp-graph.sfx{translate:calc(var(--v,0)*-30px) 0}
 @media (prefers-reduced-motion: reduce){
   .sfx-on .sfx,.sfx-on .sfx *{translate:none!important;scale:none!important;rotate:none!important}
   .toon *,.bot *,.ag-steps li,.ag-ic::after,.df-ln,.ag-bar i,.ab-blob,.ab-orbit,.ab-tag,.xp-h-ic{animation:none!important}
@@ -1181,7 +1170,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 }
 
 /* experience: career line never leaves the screen */
-.sfx-on .xp-graph.sfx{translate:none}
 .xp-graph{max-width:900px;margin-left:auto;margin-right:auto}
 /* experience timeline: each picture centered under its role with room above and below */
 .xp-line{gap:110px}
@@ -1329,7 +1317,6 @@ a:hover .ca-layer,a:hover .ca-top{transform:translateZ(calc(var(--i) * min(34px,
 @media (max-width:900px){:root{--sec-y:48px}.btn{height:48px;padding:0 22px}}
 
 /* titles stay on the content edge (no sideways drift on scroll) */
-.sfx-on .sec-title.sfx,.sfx-on .ph-title.sfx{translate:none}
 
 /* nav bar shows socials, theme switcher, menu and Let's talk */
 .nav-desk{gap:8px}
@@ -1976,7 +1963,7 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 .ls-stage{--d:0;position:relative;height:calc(var(--w)*.625 + 34px);margin-top:-14px;perspective:1500px;touch-action:pan-y;cursor:grab}
 .ls-stage.drag{cursor:grabbing}
 .ls-stage::after{content:"";position:absolute;left:50%;bottom:-1px;width:min(100vw,1400px);height:2px;translate:-50% 0;background:linear-gradient(90deg,transparent,var(--line2) 18%,var(--line2) 82%,transparent)}
-.ls-win{--x:calc(var(--o) + var(--d));--side:clamp(-1,var(--x),1);--far:max(var(--x),-1*var(--x));position:absolute;left:50%;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);transform:translate3d(calc(var(--side)*42% + var(--x)*26%),0,calc(var(--far)*-190px)) rotateY(calc(var(--side)*-34deg));transform-origin:50% 100%;opacity:calc(1.35 - var(--far)*.35);transition:transform .95s cubic-bezier(.2,.8,.2,1),opacity .7s ease;-webkit-box-reflect:below 2px linear-gradient(transparent 84%,rgba(0,0,0,.16));will-change:transform}
+.ls-win{--x:calc(var(--o) + var(--d));--side:clamp(-1,var(--x),1);--far:max(var(--x),-1*var(--x));position:absolute;left:50%;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);transform:translate3d(calc(var(--side)*42% + var(--x)*26%),0,calc(var(--far)*-190px)) rotateY(calc(var(--side)*-34deg));transform-origin:50% 100%;opacity:calc(1.35 - var(--far)*.35);transition:transform .95s cubic-bezier(.2,.8,.2,1),opacity .7s ease;}
 .ls-stage.drag .ls-win{transition:none}
 .ls-win.far{opacity:0;pointer-events:none}
 .ls-frame{display:block;border-radius:12px 12px 0 0;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-bottom:0;transition:border-color .5s}
@@ -2120,23 +2107,12 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
   .hero-word{perspective:900px}
   .hero-word span{display:inline-block;transform-origin:50% 100%;animation:ldLetter .6s calc(var(--i)*.03s) cubic-bezier(.2,.9,.25,1) backwards}
   .home .hero-photo :is(.hero-real,.hero-toon){animation:ldStep .6s cubic-bezier(.2,.85,.25,1) backwards}
-  .home .h3d-screen{animation:scrFloat 7s ease-in-out infinite,ldPanel .5s .15s cubic-bezier(.2,.9,.25,1) backwards}
-  .home .h3d-screen.diff{animation-delay:-3s,.25s}
-
-  /* depth: a section tips up into place as it arrives and leans away as it leaves. Only where the browser runs this off the main thread,
-     and not on phones, where a page this full has to scroll lightly. */
-  @supports (animation-timeline:view()){@media (min-width:901px){
-    .home :is(.sec,.techband)>.wrap{animation:dpIn linear backwards,dpOut linear forwards;animation-timeline:view(),view();animation-range:entry 0% entry 85%,exit 30% exit 100%}
-    .home .cta-sec>.wrap{animation:dpIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 85%}
-    .home .hero>.wrap{animation:dpOut linear forwards;animation-timeline:view();animation-range:exit 30% exit 100%}
-  }}
+  .home .h3d-screen{animation:ldPanel .5s .15s cubic-bezier(.2,.9,.25,1) backwards}
+  .home .h3d-screen.diff{animation-delay:.25s}
 }
 @keyframes ldLetter{from{transform:translateY(38%) rotateX(-88deg);opacity:0}}
 @keyframes ldStep{from{transform:translateY(56px) scale(.94)}}
 @keyframes ldPanel{from{scale:.7;opacity:0}}
-@keyframes dpIn{from{transform-origin:50% 0;transform:perspective(1300px) rotateX(calc(var(--dp,1)*7deg)) translateY(calc(var(--dp,1)*26px)) scale(calc(1 - var(--dp,1)*.03))}to{transform-origin:50% 0;transform:perspective(1300px) rotateX(0) translateY(0) scale(1)}}
-@keyframes dpOut{from{transform-origin:50% 100%;transform:perspective(1300px) rotateX(0) scale(1)}to{transform-origin:50% 100%;transform:perspective(1300px) rotateX(calc(var(--dp,1)*-9deg)) scale(calc(1 - var(--dp,1)*.07))}}
-@media (max-width:900px){.sfx-on .home .hero-word.sfx{translate:calc(var(--v,0)*-24px) 0}}
 /* on phones the sphere shows logos alone; the names stand under each logo further down, and stay in the link for screen readers */
 @media (max-width:760px){
   .ts-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -2206,3 +2182,10 @@ a.ct-item:hover .ct-ic{transform:translateX(3px);transition:transform .2s ease}
 @media (prefers-reduced-motion:reduce){.bl ol.bl-wheel li,.bl-wheel span{transition:none}.bl-fill i,.bl-sub{animation:none}}
 html:not(.js) .bl-wheel{height:auto}
 html:not(.js) .bl ol.bl-wheel li{position:static;visibility:visible}
+
+/* a smooth scroll comes first: nothing plays outside the screen, and what plays inside it holds still while the page moves */
+[data-away] *,[data-away] *::before,[data-away] *::after,
+.scrolling .bb-btn *,.scrolling footer *,
+.scrolling main :not(.prose *,.readbar *,.vd-say *,.ls-now,.ls-name *,.bl-sub,.ship-out,.pj-bar em),
+.scrolling main :not(.prose *)::before,.scrolling main :not(.prose *)::after,
+.hero-photo:not(.toon) .hero-toon *{animation-play-state:paused!important}

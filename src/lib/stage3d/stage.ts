@@ -3,6 +3,7 @@ import { Kit, STRIDE, type Css, type Paint, type Rects, type Scene } from "./kit
 import { clamp, mix, mix3 } from "./math";
 import { meshes } from "./mesh";
 import { FONT } from "./pics";
+import { atRest, scroll } from "@/lib/scrolling";
 import { FLOOR_FS, FLOOR_VS, SHADOW_FS, SHADOW_VS, SOLID_FS, SOLID_VS } from "./shaders";
 
 /**
@@ -337,7 +338,8 @@ function loop(now: number) {
   raf = 0;
   if (!engine || !css || !paint) return;
   // what is on the screen, and the first picture of what is near, so it is there when the reader arrives
-  const live = [...stages].filter((s) => s.seen || !s.drawn);
+  // while the page is scrolled the pictures hold still
+  const live = [...stages].filter((s) => !s.drawn || (s.seen && !scroll.on));
   if (!live.length || document.hidden) return;
   try {
     if (!engine.warm()) {
@@ -375,6 +377,7 @@ function boot() {
   theme();
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   document.addEventListener("visibilitychange", wake);
+  atRest(wake);
   const s = getComputedStyle(document.documentElement);
   FONT.sans = s.getPropertyValue("--font-space").trim() || FONT.sans;
   FONT.mono = s.getPropertyValue("--font-mono").trim() || FONT.mono;
@@ -477,7 +480,7 @@ export class Stage {
     if (!engine || !css || !paint) return;
     const go = this.moving();
     if (!go && !this.dirty) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2) * quality;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.6) * quality;
     const w = Math.round(this.el.clientWidth * ratio), h = Math.round(this.el.clientHeight * ratio);
     if (!w || !h) { this.drawn = true; return; }
     if (w !== this.w || h !== this.h) { this.el.width = this.w = w; this.el.height = this.h = h; }
