@@ -226,12 +226,12 @@ export function BotBuddy() {
      * Rectangles behind the strip along an edge: controls, and everything else worth reading or seeing. A control as wide as the
      * page still works with a robot on its empty end, so there the words and icons in it are what counts.
      */
-    const blocks = (e: Edge) => {
-      const depth = D(), w = V(), h = H();
+    const blocks = (e: Edge, above = 0) => {
+      const depth = D() + above, w = V(), h = H();
       const l = e === "right" ? w - depth : 0, r = e === "left" ? depth : w;
       const t = e === "bottom" ? h - depth : T(), b = e === "top" ? T() + depth : h;
       // rows close enough together that a one-line link can't slip between two of them
-      const cell = !flat(e) ? depth / 3 : w < 700 ? 24 : 44, row = 10;
+      const cell = !flat(e) ? D() / 3 : w < 700 ? 24 : 44, row = 10;
       const out: { rect: DOMRect; control: boolean; wide?: boolean }[] = [];
       const seen = new Set<Element>(), seenControls = new Set<Element>();
       const look = (x: number, y: number) => {
@@ -301,25 +301,28 @@ export function BotBuddy() {
       return size;
     };
     /**
-     * The best place to rest on an edge, near a point: on no control, over as little text as possible. Where controls fill the
-     * bottom of the screen it stands on top of the lowest one, and where that is too high, on the emptiest place there is.
+     * The best place to rest on an edge, near a point: on no control, over as little text as possible. Over a control at the
+     * bottom of the screen it can also stand on top of it, which is often emptier.
      */
     const restAt = (e: Edge, want: number, fits: (p: number) => boolean = () => true): { p: number; sink: number } | null => {
-      const b = blocks(e), w = W(), all = places(e);
-      const controls = (p: number) => b.filter((q) => q.control && behind(e, p, q.rect));
-      const cost = (p: number) => b.reduce((sum, { rect: q, control, wide }) => {
-        const long = flat(e) ? Math.min(q.right, p + w) - Math.max(q.left, p) : Math.min(q.bottom, p + w) - Math.max(q.top, p);
-        return sum + Math.max(0, long) * Math.min(flat(e) ? q.height : q.width, D()) * (wide ? 0.5 : control ? 8 : 1);
-      }, Math.abs(p - want) * 0.6 + (fits(p) ? 0 : 400));
-      const best = (ps: number[]) => ps.map((p) => ({ p, c: cost(p) })).reduce((x, y) => (y.c < x.c ? y : x)).p;
-      const open = all.filter((p) => !controls(p).length);
-      if (open.length) return { p: best(open), sink: 0 };
-      if (e !== "bottom") return null;
-      for (const p of [want, all[all.length - 1], all[0]]) {
-        const sink = Math.min(...controls(p).map((q) => q.rect.top)) + 7 - H(), at = spot(e, p, sink);
-        if (sink > -96 && !onControl(at.x, at.y, w / 2 - 3, D() / 2 - 6)) return { p, sink };
+      const HIGH = 90, b = blocks(e, e === "bottom" ? HIGH : 0), w = W(), d = D() - 6;
+      let best = { p: want, sink: 0, cost: Infinity, free: false };
+      for (const p of places(e)) {
+        const far = Math.abs(p - want) * 0.6 + (fits(p) ? 0 : 400);
+        const tops = e === "bottom" ? b.filter((q) => q.control && q.rect.bottom > H() - d && behind(e, p, q.rect)).map((q) => H() - 7 - q.rect.top) : [];
+        for (const up of [0, ...tops.filter((t) => t > 0 && t <= HIGH)]) {
+          const at = spot(e, p, -up), [hx, hy] = flat(e) ? [w / 2, d / 2] : [d / 2, w / 2];
+          let cost = far + up * 3, free = true;
+          for (const { rect: q, control, wide } of b) {
+            const x = Math.min(q.right, at.x + hx) - Math.max(q.left, at.x - hx), y = Math.min(q.bottom, at.y + hy) - Math.max(q.top, at.y - hy);
+            if (x <= 2 || y <= 2) continue;
+            cost += x * y * (wide ? 0.3 : control ? 8 : 1);
+            if (control) free = false;
+          }
+          if (cost < best.cost) best = { p, sink: -up, cost, free };
+        }
       }
-      return { p: best(all), sink: 0 };
+      return best.free || e === "bottom" ? best : null;
     };
     /** The first time it stops on a visit, it waves and says hi. Over a button it keeps the hello for its next stop. */
     const hiText = () => (store.get("bot:met") ? "Hi again! Ask me anything." : "Hi! I'm Safayat's robot. Tap me to chat or call.");
